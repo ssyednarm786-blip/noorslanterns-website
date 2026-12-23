@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Play KanzQuest: Chapter 1</title>
 <meta name="description" content="Play the free first chapter of KanzQuest in your browser.">
+<link rel="canonical" href="https://noorslanterns.com/KanzQuest/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play KanzQuest: Chapter 1 free">
+<meta property="og:description" content="Five water puzzles for children aged 5 to 11. Plays in your browser, with nothing to install.">
+<meta property="og:url" content="https://noorslanterns.com/KanzQuest/">
+<meta property="og:image" content="https://noorslanterns.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12264f">
 <link rel="icon" href="../images/icon-48.png">
 <link rel="apple-touch-icon" href="../images/icon-180.png">
@@ -57,7 +64,7 @@ a{color:#ffe2a0}
 /* The two big game files are stored compressed (engine.bin and game.bin), so the download is
    14 MB instead of 37 MB on any web host. They are unpacked here as they arrive. */
 const PACKED = {"index.wasm": ["engine.bin", "application/wasm"], "index.pck": ["game.bin", "application/octet-stream"]};
-const VERSION = "2";
+const VERSION = "3";
 const realFetch = window.fetch.bind(window);
 window.fetch = async (input, init) => {
   const name = String(input && input.url || input).split("?")[0].split("/").pop();
@@ -77,11 +84,11 @@ window.fetch = async (input, init) => {
   return new Response(stream, {headers: {"Content-Type": type}});
 };
 </script>
-<script src="index.js?v=2"></script>
+<script src="index.js?v=3"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const SIZES = {"index.pck": 5256180, "index.wasm": 32012415};
+  const SIZES = {"index.pck": 5256884, "index.wasm": 32012415};
   const TOTAL = SIZES["index.pck"] + SIZES["index.wasm"];
   const show = (title, msg) => { $("title").textContent = title; $("msg").textContent = msg; };
   const fail = (title, msg, err) => {
