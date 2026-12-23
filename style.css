@@ -52,6 +52,23 @@ p{margin:0}
 .asleep .stop:nth-child(even) .pic{justify-self:end}
 .asleep h3{color:#d5dbd6}
 
+/* Family Pass prices */
+.pass{padding-block:20px 110px;text-align:center}
+.pass h2{font-size:clamp(38px,4.6vw,56px)}
+.soon{margin-top:10px;font-size:22px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:820px;margin:34px auto 0}
+.plan{padding:28px 26px 30px;border:3px solid var(--copper);border-radius:16px;background:var(--panel)}
+.plan.best{border-color:var(--gold);box-shadow:0 0 44px rgba(255,207,92,.22)}
+.plan h3,.gets h3{font-size:30px}
+.price{margin:10px 0 12px;font-size:23px}
+.price strong{font:800 58px/1 Alegreya,serif;color:var(--gold);font-variant-numeric:lining-nums}
+.trial{margin-top:4px;font-weight:700;color:var(--lamplight)}
+.gets{max-width:820px;margin:38px auto 0}
+.gets ul{display:inline-block;margin:14px 0 0;padding-left:1.2em;text-align:left;font-size:21px}
+.gets li{margin-top:6px}
+.gets li::marker{color:var(--gold)}
+.terms{margin-top:22px;text-wrap:balance;font-size:18px;color:#cfdcdc}
+
 .parents{background:var(--night);border-top:4px solid var(--copper)}
 .parents .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;padding-block:84px}
 .parents h2{font-size:44px;margin-bottom:22px}
@@ -92,8 +109,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
   .stop:nth-child(odd) p{margin-left:0}
   .stop h3{font-size:27px}.stop p{font-size:19px}
   .asleep .stop:nth-child(even) .pic{justify-self:start}
+  .pass{padding-bottom:70px}
+  .plans{grid-template-columns:1fr;gap:18px}
   .parents .wrap{grid-template-columns:1fr;gap:56px;padding-block:60px}
   .parents h2{font-size:36px}
 }
-@media (max-width:350px){.top nav a:first-child{display:none}}
+@media (max-width:520px){.top{flex-wrap:wrap;gap:4px 20px}.top nav{width:100%;justify-content:space-between}.top nav a{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
