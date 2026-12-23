@@ -1,0 +1,99 @@
+@font-face{font-family:Alegreya;font-weight:800;font-display:swap;src:url(fonts/alegreya-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+:root{--night:#0c2036;--panel:#10263f;--dusk:#1f5266;--copper:#b87a4c;--gold:#ffcf5c;--lamplight:#fbe3a6;--text:#f4efe0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);background:var(--night);font:400 20px/1.5 "Alegreya Sans",sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-family:Alegreya,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance;color:var(--lamplight)}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font:800 27px/1 Alegreya,serif;color:var(--lamplight);text-decoration:none}
+.brand img{width:52px}
+.top nav{display:flex;gap:26px}
+.top nav a{color:var(--text);text-decoration:none;padding-block:8px}
+.top nav a:hover{text-decoration:underline}
+
+/* Home: the page is the night map, going from high sky to the glow near the ground */
+.home{background:linear-gradient(#0c2036 0,#12304a 900px,#1b485d 2600px,#1f5266 100%)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:52px;align-items:center;padding-block:34px 0}
+.hero h1{font-size:clamp(42px,5.2vw,68px)}
+.hero .lead{margin-top:20px;font-size:22px;max-width:32em}
+.play{display:inline-block;margin-top:28px;padding:18px 34px 19px;border-radius:14px;background:var(--gold);border:3px solid #fff0c4;color:#33200b;font:800 27px/1 Alegreya,serif;text-decoration:none;box-shadow:0 0 44px rgba(255,207,92,.38)}
+.play:hover{background:#ffdb82}
+.note{margin-top:18px;color:#cfdcdc;max-width:27em}
+.screen{display:block;border:4px solid var(--copper);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #071525,0 26px 60px rgba(4,14,28,.55)}
+
+/* The Golden Path: gold blocks lead to what can be played now, grey blocks to what is still to come */
+.path{position:relative;list-style:none;margin:0;padding:150px 0 40px}
+.path::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px;background:url(images/path-lit.svg) 50% 0/60px 240px repeat-y}
+.path.asleep{padding:60px 0 100px}
+.path.asleep::before{background-image:url(images/path-asleep.svg)}
+.path.asleep::before{-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.signpost{position:relative;text-align:center;padding-block:30px;background:radial-gradient(closest-side,#174055 60%,transparent)}
+.signpost h2{font-size:clamp(34px,4vw,50px)}
+.signpost p{margin:12px auto 0;max-width:34em;font-size:21px}
+.stop{position:relative;display:grid;grid-template-columns:1fr 104px 1fr;align-items:center;margin-top:34px}
+.stop picture,.stop .pic{grid-column:1;grid-row:1;border:3px solid var(--copper);border-radius:16px;overflow:hidden}
+.stop .lamp{grid-column:2;grid-row:1;justify-self:center;width:44px;filter:drop-shadow(0 0 14px rgba(255,207,92,.9))}
+.stop .words{grid-column:3;grid-row:1}
+.stop:nth-child(odd) .pic{grid-column:3}
+.stop:nth-child(odd) .words{grid-column:1;text-align:right}
+.stop h3{font-size:32px}
+.stop p{margin-top:8px;font-size:21px;max-width:24em}
+.stop:nth-child(odd) p{margin-left:auto}
+.asleep .lamp{filter:grayscale(1) brightness(.75)}
+.asleep .pic{border-color:#6e6a63;max-width:360px}
+.asleep .stop:nth-child(even) .pic{justify-self:end}
+.asleep h3{color:#d5dbd6}
+
+.parents{background:var(--night);border-top:4px solid var(--copper)}
+.parents .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;padding-block:84px}
+.parents h2{font-size:44px;margin-bottom:22px}
+.steps{margin:0;padding-left:1.3em}
+.steps li{padding-left:8px;margin-top:12px}
+.steps li::marker{font:800 24px Alegreya,serif;color:var(--gold)}
+.facts{margin:0}
+.facts dt{font-weight:700;color:var(--lamplight);margin-top:16px}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin:2px 0 0}
+
+footer{background:#081728;padding-block:34px;font-size:18px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+
+/* Privacy, support and not-found pages */
+.page{background:linear-gradient(#0c2036,#163b50 900px);min-height:100vh}
+.sheet{width:min(720px,100% - 40px);margin:26px auto 90px}
+.sheet h1{font-size:clamp(38px,5vw,54px)}
+.sheet h2{font-size:28px;margin-top:40px}
+.sheet p,.sheet ul{margin-top:12px}
+.sheet ul{padding-left:1.2em}
+
+@media (max-width:860px){
+  body{font-size:19px}
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:14px}
+  .hero .lead{font-size:20px}
+  .top nav{gap:18px;font-size:18px}
+  .brand{font-size:24px}.brand img{width:44px}
+  .path{padding:90px 0 20px}
+  .path::before{left:22px}
+  .signpost{text-align:left;padding:10px 0 10px 52px;background:none}
+  .signpost p{margin-inline:0}
+  .stop,.stop:nth-child(odd){grid-template-columns:44px 1fr;column-gap:14px;row-gap:12px;align-items:start;margin-top:44px}
+  .stop .lamp{grid-column:1;width:28px;align-self:center}
+  .stop .pic,.stop:nth-child(odd) .pic{grid-column:2;grid-row:1;justify-self:start}
+  .stop .words,.stop:nth-child(odd) .words{grid-column:2;grid-row:2;text-align:left}
+  .stop:nth-child(odd) p{margin-left:0}
+  .stop h3{font-size:27px}.stop p{font-size:19px}
+  .asleep .stop:nth-child(even) .pic{justify-self:start}
+  .parents .wrap{grid-template-columns:1fr;gap:56px;padding-block:60px}
+  .parents h2{font-size:36px}
+}
+@media (max-width:350px){.top nav a:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
