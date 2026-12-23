@@ -80,6 +80,22 @@ p{margin:0}
 .facts dt:first-child{margin-top:0}
 .facts dd{margin:2px 0 0}
 
+/* Tip and the grown-up question */
+.tip{background:var(--panel);text-align:center;padding-block:72px}
+.tip h2{font-size:44px}
+.tip p{max-width:36em;margin:16px auto 0}
+button.play{cursor:pointer}
+#gate{width:min(440px,100% - 40px);padding:30px;border:3px solid var(--gold);border-radius:18px;background:var(--night);color:var(--text);font-size:20px}
+#gate::backdrop{background:rgba(4,14,28,.78)}
+#gate h2{font-size:34px}
+#gate label{display:block;margin:14px 0 10px;font-size:22px}
+#gate-answer{width:100%;padding:12px 14px;border:3px solid var(--copper);border-radius:12px;background:var(--panel);color:#fff;font:700 24px/1.2 "Alegreya Sans",sans-serif}
+#gate-answer:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#gate-wrong{min-height:1.5em;margin-top:8px;color:#ffd9a8}
+#gate .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+#gate .play{margin-top:4px;padding:13px 26px 14px;font-size:23px;box-shadow:none}
+.plain{padding:10px 4px;border:0;background:none;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
 footer{background:#081728;padding-block:34px;font-size:18px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}

@@ -135,10 +135,50 @@
     </dl>
   </div>
 </div></section>
+<section class="tip" id="support" aria-labelledby="tip-title"><div class="wrap">
+  <h2 id="tip-title">Support KanzQuest</h2>
+  <p>If your family enjoys Chapter 1, a grown-up can leave a tip of any amount from $1. It is optional and does not unlock anything in the game.</p>
+  <button class="play" id="tip" type="button">Leave a tip</button>
+  <p class="terms">You will pay on Stripe's secure page. A tip is not a charitable donation.</p>
+</div></section>
+<dialog id="gate" aria-labelledby="gate-title">
+  <form id="gate-form">
+    <h2 id="gate-title">Ask a grown-up</h2>
+    <label for="gate-answer" id="gate-question"></label>
+    <input id="gate-answer" type="text" inputmode="numeric" autocomplete="off" required>
+    <p id="gate-wrong" role="alert"></p>
+    <div class="row"><button class="play" type="submit">Continue</button><button class="plain" id="gate-close" type="button">Go back</button></div>
+  </form>
+</dialog>
 </main>
 <footer><div class="wrap">
   <p>KanzQuest is made by NoorKanz.</p>
   <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><a href="mailto:littlenoorslanterns@gmail.com">littlenoorslanterns@gmail.com</a></nav>
 </div></footer>
+<script>
+/* A grown-up answers a question before the payment page opens. */
+(() => {
+  const TIP_LINK = "https://buy.stripe.com/test_00w00ibjN7hVe33cNa3oA00"; // TEST link. Replace with the live link before publishing.
+  const words = ["six", "seven", "eight", "nine"];
+  const $ = id => document.getElementById(id);
+  let answer = 0, tries = 0, lockedUntil = 0;
+  const ask = () => {
+    const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+    answer = a * b;
+    $("gate-question").textContent = `What is ${words[a - 6]} times ${words[b - 6]}?`;
+    $("gate-answer").value = "";
+  };
+  $("tip").onclick = () => { ask(); $("gate-wrong").textContent = ""; $("gate").showModal(); $("gate-answer").focus(); };
+  $("gate-close").onclick = () => $("gate").close();
+  $("gate-form").onsubmit = e => {
+    e.preventDefault();
+    if (Date.now() < lockedUntil) { $("gate-wrong").textContent = "Please wait a moment, then try again."; return; }
+    if (Number($("gate-answer").value.trim()) === answer) { tries = 0; location.href = TIP_LINK; return; }
+    if (++tries >= 3) { tries = 0; lockedUntil = Date.now() + 30000; $("gate-wrong").textContent = "That is not right. Please wait 30 seconds."; }
+    else $("gate-wrong").textContent = "That is not right. Here is a new question.";
+    ask(); $("gate-answer").focus();
+  };
+})();
+</script>
 </body>
 </html>
