@@ -63,8 +63,8 @@ a{color:#ffe2a0}
 <script>
 /* The two big game files are stored compressed (engine.bin and game.bin), so the download is
    14 MB instead of 37 MB on any web host. They are unpacked here as they arrive. */
-const PACKED = {"index.wasm": ["engine.bin", "application/wasm"], "index.pck": ["game.bin", "application/octet-stream"]};
-const VERSION = "3";
+const PACKED = {"index.wasm": ["engine.bin", "application/wasm"], "index.pck": 5263132["game.bin", "application/octet-stream"]};
+const VERSION = "4";
 const realFetch = window.fetch.bind(window);
 window.fetch = async (input, init) => {
   const name = String(input && input.url || input).split("?")[0].split("/").pop();
@@ -88,7 +88,7 @@ window.fetch = async (input, init) => {
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const SIZES = {"index.pck": 5256884, "index.wasm": 32012415};
+  const SIZES = {"index.pck": 5263132, "index.wasm": 32012415};
   const TOTAL = SIZES["index.pck"] + SIZES["index.wasm"];
   const show = (title, msg) => { $("title").textContent = title; $("msg").textContent = msg; };
   const fail = (title, msg, err) => {
