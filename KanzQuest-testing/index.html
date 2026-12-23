@@ -74,8 +74,8 @@ a{color:#ffe2a0}
    encrypted (AES-256-GCM, key made from the passcode). Without the passcode it cannot be opened. */
 (() => {
   const $ = id => document.getElementById(id);
-  const VERSION = "2", ROUNDS = 600000;
-  const SIZES = {"index.wasm": 32012415, "index.pck": 5256852};
+  const VERSION = "3", ROUNDS = 600000;
+  const SIZES = {"index.wasm": 32012415, "index.pck": 5263100};
   const KEEP = "KanzQuest-testing-passcode";
   const show = (title, msg) => { $("title").textContent = title; $("msg").textContent = msg; };
   const fail = (title, msg, err) => {
