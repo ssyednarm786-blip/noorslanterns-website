@@ -100,7 +100,7 @@
   <div>
     <h2>For parents</h2>
     <dl class="facts">
-      <dt>Safe to explore</dt><dd>There are no ads, chat or accounts. After the free parts, a card shows what the full game will cost, but nothing can be bought here.</dd>
+      <dt>Safe to explore</dt><dd>There are no ads, chat or accounts, and nothing is for sale. Any link that leaves the game asks a grown-up question first.</dd>
       <dt>Private</dt><dd>The game collects nothing about you or your child. Progress is saved only in the browser you play on.</dd>
       <dt>Gentle</dt><dd>Nobody loses, and every puzzle has a Hint button.</dd>
       <dt>Respectful</dt><dd>The prophets are never shown, and the people in the game have no faces.</dd>
@@ -108,10 +108,54 @@
     </dl>
   </div>
 </div></section>
+<section class="tip" id="support" hidden aria-labelledby="tip-title"><div class="wrap">
+  <h2 id="tip-title">Support KanzQuest</h2>
+  <p>If your family enjoys KanzQuest, a grown-up can leave a tip of any amount from $1. It is optional and does not unlock anything in the game.</p>
+  <button class="play" id="tip" type="button">Leave a tip</button>
+  <p class="terms">You will pay on Stripe's secure page. A tip is not a charitable donation.</p>
+</div></section>
+<dialog id="gate" aria-labelledby="gate-title">
+  <form id="gate-form">
+    <h2 id="gate-title">Ask a grown-up</h2>
+    <label for="gate-answer" id="gate-question"></label>
+    <input id="gate-answer" type="text" inputmode="numeric" autocomplete="off" required>
+    <p id="gate-wrong" role="alert"></p>
+    <div class="row"><button class="play" type="submit">Continue</button><button class="plain" id="gate-close" type="button">Go back</button></div>
+  </form>
+</dialog>
 </main>
 <footer><div class="wrap">
   <p>KanzQuest is made by NoorKanz.</p>
   <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><a href="mailto:littlenoorslanterns@gmail.com">littlenoorslanterns@gmail.com</a></nav>
 </div></footer>
+<script src="tip-link.js"></script>
+<script>
+/* A grown-up answers a question before the payment page opens. */
+(() => {
+  // The link is in tip-link.js. The section stays hidden until it holds a live link.
+  const TIP_LINK = String(window.KANZ_TIP_LINK || "");
+  if (!TIP_LINK.startsWith("https://") || TIP_LINK.includes("/test_")) return;
+  document.getElementById("support").hidden = false;
+  const words = ["six", "seven", "eight", "nine"];
+  const $ = id => document.getElementById(id);
+  let answer = 0, tries = 0, lockedUntil = 0;
+  const ask = () => {
+    const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+    answer = a * b;
+    $("gate-question").textContent = `What is ${words[a - 6]} times ${words[b - 6]}?`;
+    $("gate-answer").value = "";
+  };
+  $("tip").onclick = () => { ask(); $("gate-wrong").textContent = ""; $("gate").showModal(); $("gate-answer").focus(); };
+  $("gate-close").onclick = () => $("gate").close();
+  $("gate-form").onsubmit = e => {
+    e.preventDefault();
+    if (Date.now() < lockedUntil) { $("gate-wrong").textContent = "Please wait a moment, then try again."; return; }
+    if (Number($("gate-answer").value.trim()) === answer) { tries = 0; location.href = TIP_LINK; return; }
+    if (++tries >= 3) { tries = 0; lockedUntil = Date.now() + 30000; $("gate-wrong").textContent = "That is not right. Please wait 30 seconds."; }
+    else $("gate-wrong").textContent = "That is not right. Here is a new question.";
+    ask(); $("gate-answer").focus();
+  };
+})();
+</script>
 </body>
 </html>
