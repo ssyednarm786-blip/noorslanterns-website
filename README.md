@@ -51,20 +51,20 @@ src/data/shop.ts         Things to wear, and their prices in gems
 src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLANS is false)
 src/data/explorer.ts     Name words and the ready-made greetings
 
-src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /privacy, /support
+src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /tip, /privacy, /support
 src/components/          The pieces of those pages
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 
 KanzQuest/               The released KanzQuest build, as the game project delivers it
 KanzQuest-testing/       The locked testers' page, if this branch has it
-tip-link.js              The Stripe tip link, for the site and the game
+tip-link.js              The Stripe tip link, for the tip page (/tip/)
 public/games/<slug>/     Builds of the other games. A game opens as soon as its folder is here
 public/sdk/              noor-bridge.js, the link between a game and the site
 public/images, fonts/    Artwork and fonts
 
 godot/noor_bridge.gd     Add this to a Godot game so it can pay gems
-scripts/prepare.mjs      Puts KanzQuest and the tip link in the site before every build
+scripts/prepare.mjs      Puts KanzQuest in the site before every build
 scripts/add-game.mjs     Packs an export and puts it in public/games
 scripts/adapters/        Reads KanzQuest's own save until KanzQuest uses the bridge
 supabase/                Database for later, when you add parent accounts
@@ -80,7 +80,8 @@ supabase/                Database for later, when you add parent accounts
 
 - No prophet is ever shown, and explorers have no face. No Quran text is typed by hand anywhere.
 - No ads, no tracking, no free chat, no gem sales, no loot boxes.
-- Nothing is for sale. The tip is optional and sits behind a grown-up question. When plans open, they
+- Nothing is for sale. Tips are optional and are asked for on one page only, `/tip/`, behind a grown-up
+  question. Never in a game, and never next to a price. When plans open, they
   appear only on the parent dashboard, never during play.
 - Children pick a name from two lists, so nobody can enter a real one.
 
