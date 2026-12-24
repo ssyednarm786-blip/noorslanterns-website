@@ -49,8 +49,8 @@ parent PIN and the testers' page only work on the secure address.
 
 ## The testers' page
 
-Copy the `KanzQuest-testing` folder from the `testing` branch to `main` when you want it at
-`noorslanterns.com/KanzQuest-testing`. The site publishes it as it is, locked with your passcode.
+The testers' page at `noorslanterns.com/play/kanzquestqa/` is locked with a username and password. To put a newer
+build in it, or to change the login, run `scripts/lock-qa.mjs` (the instructions are at the top of that file).
 
 ## Before you sell plans: move to Cloudflare Pages
 

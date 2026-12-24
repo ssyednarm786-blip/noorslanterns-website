@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>KanzQuest QA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12264f">
+<link rel="icon" href="/images/icon-48.png">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<link rel="preload" href="/fonts/alegreya-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Alegreya;font-weight:800;src:url(/fonts/alegreya-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#12264f;color:#fff8e6;overflow:hidden;font:400 19px/1.45 "Alegreya Sans",sans-serif}
+#canvas{display:block;touch-action:none}
+#canvas:focus{outline:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(circle at 50% 34%,#2f8f78 0,#1d5a72 42%,#12264f 100%)}
+#start[hidden]{display:none}
+.box{display:grid;justify-items:center;gap:10px;text-align:center;max-width:460px}
+.box img{width:min(190px,30vh);height:auto;opacity:.35;transition:opacity .4s}
+.box img.lit{opacity:1}
+h1{font:800 34px/1.1 Alegreya,serif;margin:0}
+p{margin:0;text-wrap:balance}
+#bar{width:min(300px,76vw);height:16px;border-radius:9px;background:#0c1a38;border:2px solid #e0a034;overflow:hidden}
+#fill{height:100%;width:0;background:#ffd272}
+[hidden]{display:none!important}
+#lock{display:grid;gap:8px;width:min(330px,82vw);margin-top:8px}
+#lock label{font-weight:700;text-align:left}
+#user,#code{font:700 21px/1.2 "Alegreya Sans",sans-serif;padding:13px 14px;border-radius:12px;border:3px solid #e0a034;background:#0c1a38;color:#fff8e6;width:100%}
+#user:focus-visible,#code:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#open{background:#ffd272;color:#3a210b}
+#wrong{min-height:1.45em;color:#ffd9a8}
+.small{font-size:17px;margin-top:10px}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.go[hidden]{display:none}
+button{font:700 20px/1 "Alegreya Sans",sans-serif;cursor:pointer;border-radius:12px;padding:16px 24px;border:3px solid #e0a034}
+#full{background:#ffd272;color:#3a210b}
+#window{background:#4a2c14;color:#fff1cf}
+button:hover{filter:brightness(1.07)}
+button:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+a{color:#ffe2a0}
+@media (max-height:430px){.box img{width:84px}h1{font-size:27px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<main id="start">
+  <div class="box">
+    <img id="lamp" src="/images/lantern.svg" alt="" width="190" height="191">
+    <h1 id="title">KanzQuest QA</h1>
+    <p id="msg" role="status">This is the full KanzQuest game, for invited testers only.</p>
+    <form id="lock">
+      <label for="user">Username</label>
+      <input id="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="code">Password</label>
+      <input id="code" type="password" autocomplete="current-password" required>
+      <button id="open" type="submit">Open the game</button>
+      <p id="wrong" role="alert"></p>
+    </form>
+    <div id="bar" hidden role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+    <div id="go" class="go" hidden>
+      <button id="full">Play full screen</button>
+      <button id="window">Play in this window</button>
+    </div>
+    <p id="back" class="small">Some stories are still waiting for a scholar's review, so please keep the link, the password and any pictures to yourself. Found a problem? Email <a href="mailto:littlenoorslanterns@gmail.com?subject=KanzQuest%20QA">littlenoorslanterns@gmail.com</a>.</p>
+  </div>
+</main>
+<noscript>KanzQuest needs JavaScript. Please turn it on and reload the page.</noscript>
+<script src="index.js?v=1"></script>
+<script>
+/* engine.bin is the Godot engine, compressed. game.lock is the full game, compressed and then
+   encrypted (AES-256-GCM, key made from the username and password). Without them it cannot be opened.
+   scripts/lock-qa.mjs makes game.lock. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const VERSION = "7b544b6b";
+  const ROUNDS = 600000;
+  const SIZES = {"index.wasm": 32012415, "index.pck": 5388812};
+  const KEEP = "KanzQuest-qa-login";
+  const show = (title, msg) => { $("title").textContent = title; $("msg").textContent = msg; };
+  const fail = (title, msg, err) => {
+    if (err) console.error(err);
+    $("start").hidden = false; $("bar").hidden = $("go").hidden = $("lock").hidden = true;
+    $("lamp").classList.remove("lit"); show(title, msg);
+  };
+  const tooOld = "Please update your browser, or open this page in the latest Chrome, Edge, Firefox or Safari.";
+  if (typeof Engine === "undefined") return fail("The page did not load", "Check your internet connection, then reload the page.");
+  if (location.protocol === "http:" && /(^|\.)noorslanterns\.com$/.test(location.hostname)) return location.replace("https:" + location.href.slice(5));
+  if (!window.isSecureContext || !window.crypto || !crypto.subtle) return fail("Please use the secure link", "The address must start with https.");
+  if (typeof DecompressionStream === "undefined" || Engine.getMissingFeatures({threads: false}).length) return fail("This browser cannot run the game", tooOld);
+
+  // Testing progress is kept apart from the free chapter's progress on the same website.
+  const openStore = IDBFactory.prototype.open;
+  IDBFactory.prototype.open = function (name, ...rest) { return openStore.call(this, "qa" + name, ...rest); };
+
+  const unzip = body => body.pipeThrough(new DecompressionStream("gzip"));
+  const get = async file => { const r = await realFetch(file + "?v=" + VERSION); if (!r.ok) throw new Error(file + " " + r.status); return r; };
+  const realFetch = window.fetch.bind(window);
+  let game = null;
+  window.fetch = async (input, init) => {
+    const name = String(input && input.url || input).split("?")[0].split("/").pop();
+    if (name === "index.wasm") return new Response(unzip((await get("engine.bin")).body), {headers: {"Content-Type": "application/wasm"}});
+    if (name === "index.pck") return new Response(unzip(new Blob([game]).stream()), {headers: {"Content-Type": "application/octet-stream"}});
+    return realFetch(input, init);
+  };
+
+  const locked = get("game.lock").then(r => r.arrayBuffer());   // starts at once, while the password is typed
+  locked.catch(() => {});
+  const clean = text => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  async function unlock(user, code) {
+    const all = new Uint8Array(await locked);
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(clean(user) + "\n" + clean(code)), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt: all.slice(0, 16), iterations: ROUNDS}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+    return crypto.subtle.decrypt({name: "AES-GCM", iv: all.slice(16, 28)}, key, all.slice(28));
+  }
+
+  async function open(user, code, saved) {
+    $("open").disabled = true; $("wrong").textContent = "";
+    try { await locked; } catch (e) { return fail("The game did not finish loading", "Check your internet connection, then reload the page.", e); }
+    try { game = await unlock(user, code); } catch (e) {
+      $("open").disabled = false; $("lock").hidden = false;
+      try { localStorage.removeItem(KEEP); } catch (_) {}
+      show("KanzQuest QA", "This is the full KanzQuest game, for invited testers only.");
+      $("wrong").textContent = saved ? "The login has changed. Please ask for the new one." : "That username and password do not match. Check them and try again.";
+      $("code").focus(); return;
+    }
+    try { localStorage.setItem(KEEP, JSON.stringify([user, code])); } catch (_) {}
+    $("lock").hidden = true; $("bar").hidden = false;
+    show("Lighting the lantern", "The game is loading. The first visit takes the longest.");
+    const engine = new Engine({args: [], canvas: $("canvas"), canvasResizePolicy: 2, executable: "index",
+      experimentalVK: false, fileSizes: SIZES, focusCanvas: true, gdextensionLibs: [],
+      onProgress(now, total) {
+        const part = Math.min(100, Math.round(100 * now / (total || SIZES["index.wasm"] + SIZES["index.pck"])));
+        $("fill").style.width = part + "%"; $("bar").setAttribute("aria-valuenow", part);
+      }});
+    try { await Promise.all([engine.init("index"), engine.preloadFile("index.pck", "index.pck", SIZES["index.pck"])]); }
+    catch (e) { return fail("The game did not finish loading", "Check your internet connection, then reload the page.", e); }
+    game = null;
+    const canFull = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled);
+    $("bar").hidden = true; $("lamp").classList.add("lit");
+    show("The lantern is lit", "Every chapter is open in this version.");
+    $("full").hidden = !canFull; if (!canFull) $("window").textContent = "Play";
+    $("go").hidden = false; (canFull ? $("full") : $("window")).focus({preventScroll: true});
+    let begun = false;
+    const begin = async full => {
+      if (begun) return; begun = true;
+      if (full) { try { await document.documentElement.requestFullscreen({navigationUI: "hide"}); } catch (e) { /* stay in the window */ } }
+      show("Opening the courtyard", "Almost there."); $("go").hidden = $("back").hidden = true;
+      engine.start({args: ["--main-pack", "index.pck"]}).then(() => { $("start").hidden = true; $("canvas").focus(); },
+        e => fail("The game could not start", "Close other tabs, then reload this page. If it still will not open, try another device.", e));
+    };
+    $("full").onclick = () => begin(true); $("window").onclick = () => begin(false);
+  }
+
+  $("lock").onsubmit = e => { e.preventDefault(); open($("user").value, $("code").value, false); };
+  let kept = null; try { kept = JSON.parse(localStorage.getItem(KEEP)); } catch (_) {}
+  if (Array.isArray(kept)) { $("lock").hidden = true; show("Welcome back", "Opening the full game."); open(kept[0], kept[1], true); }
+})();
+</script>
+</body>
+</html>
