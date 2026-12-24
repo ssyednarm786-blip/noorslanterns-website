@@ -12,7 +12,7 @@ execFileSync(process.execPath, [join(root, "scripts", "add-game.mjs"), "kanzques
 // One tip link for the website and the game.
 copyFileSync(join(root, "tip-link.js"), join(root, "public", "tip-link.js"));
 
-// The locked page for testers, if this branch has it.
-const testing = join(root, "public", "KanzQuest-testing");
-rmSync(testing, { recursive: true, force: true });
-if (existsSync(join(root, "KanzQuest-testing"))) cpSync(join(root, "KanzQuest-testing"), testing, { recursive: true });
+// The locked page for testers, at /play/kanzquestqa/. scripts/lock-qa.mjs makes the files.
+const qa = join(root, "public", "play", "kanzquestqa");
+rmSync(qa, { recursive: true, force: true });
+if (existsSync(join(root, "kanzquestqa"))) cpSync(join(root, "kanzquestqa"), qa, { recursive: true });
