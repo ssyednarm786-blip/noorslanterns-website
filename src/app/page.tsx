@@ -17,7 +17,8 @@ export default function Home() {
         <div className="wrap relative grid items-center gap-x-12 gap-y-7 pb-16 pt-6 lg:grid-cols-[5fr_7fr] lg:pb-20 lg:pt-8">
           <div className="max-lg:order-2 max-lg:text-center">
             <h1 className="text-[clamp(3.4rem,7.5vw,6.2rem)] leading-[.95]">{FLAGSHIP.title}</h1>
-            <p className="mt-4 max-w-[27em] text-[1.35rem] leading-snug max-lg:mx-auto">{FLAGSHIP.tagline}</p>
+            <p className="mt-4 max-w-[24em] font-display text-[1.3rem] font-semibold leading-snug text-lamplight max-lg:mx-auto">Kanz means treasure, and the greatest treasure is patience and remembrance of Allah.</p>
+            <p className="mt-3 max-w-[27em] text-[1.35rem] leading-snug max-lg:mx-auto">{FLAGSHIP.tagline}</p>
             <Link href={`/play/${FLAGSHIP.slug}/`} className="btn btn-gold btn-big mt-7">Play now</Link>
             <p className="mt-5 text-mist">Free to play, with nothing to install. {FLAGSHIP.ages}.</p>
           </div>
