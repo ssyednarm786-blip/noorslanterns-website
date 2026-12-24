@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>{{TITLE}}</title>
+<meta name="theme-color" content="#0a1c33">
+<link rel="icon" href="/images/icon-48.png">
+<!-- Made by scripts/add-game.mjs. Change scripts/game-shell.html and add the game again, not this file. -->
+<link rel="preload" href="/fonts/baloo-bhaijaan-2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:400 800;src:url(/fonts/baloo-bhaijaan-2-latin.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0a1c33;color:#f4efe0;overflow:hidden;font:400 19px/1.45 "Alegreya Sans","Trebuchet MS",sans-serif}
+#canvas{display:block;touch-action:none}
+#canvas:focus{outline:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(circle at 50% 36%,#1f6f7c 0,#17435a 40%,#0a1c33 100%)}
+.box{display:grid;justify-items:center;gap:10px;text-align:center;max-width:460px}
+.box img{width:min(170px,30vh);height:auto;opacity:.35;transition:opacity .4s}
+.box img.lit{opacity:1}
+h1{font:800 32px/1.1 "Baloo Bhaijaan 2","Trebuchet MS",sans-serif;margin:0;color:#fbe3a6}
+p{margin:0;text-wrap:balance}
+#bar{width:min(300px,76vw);height:16px;border-radius:9px;background:#081728;border:2px solid #b87a4c;overflow:hidden}
+#fill{height:100%;width:0;background:#ffcf5c}
+button{font:800 26px/1 "Baloo Bhaijaan 2","Trebuchet MS",sans-serif;cursor:pointer;border-radius:16px;padding:18px 44px 14px;border:3px solid #fff0c4;background:#ffcf5c;color:#33200b;margin-top:6px}
+button:hover{background:#ffdb82}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (max-height:380px){.box img{width:72px}h1{font-size:25px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<main id="start"><div class="box">
+  <img id="lamp" src="/images/lantern.svg" alt="" width="190" height="191">
+  <h1 id="title">Lighting the lantern</h1>
+  <p id="msg" role="status">{{TITLE}} is loading. The first visit takes the longest.</p>
+  <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+  <button id="play" hidden>Play</button>
+</div></main>
+<noscript>This game needs JavaScript. Please turn it on and reload the page.</noscript>
+<script src="/sdk/noor-bridge.js"></script>
+<script src="/tip-link.js"></script>
+<script>
+/* engine.bin and game.bin are the .wasm and .pck files, gzipped. Unpacking them here keeps the
+   download small on every web host, including hosts that do not compress .wasm themselves. */
+const GAME = {{CONFIG}};
+const realFetch = window.fetch.bind(window);
+window.fetch = async (input, init) => {
+  const name = decodeURIComponent(String(input && input.url || input).split("?")[0].split("/").pop());
+  const packed = name === GAME.name + ".wasm" ? ["engine.bin", "application/wasm"]
+    : name === GAME.name + ".pck" ? ["game.bin", "application/octet-stream"] : null;
+  if (!packed) return realFetch(input, init);
+  const answer = await realFetch(packed[0] + "?v=" + GAME.version, init);
+  if (!answer.ok) return answer;
+  // Some hosts unpack gzip on the way. Look at the first bytes to see whether there is work left.
+  const reader = answer.body.getReader();
+  const first = await reader.read();
+  const zipped = !first.done && first.value[0] === 0x1f && first.value[1] === 0x8b;
+  let stream = new ReadableStream({
+    start(c) { if (first.done) c.close(); else c.enqueue(first.value); },
+    async pull(c) { const r = await reader.read(); if (r.done) c.close(); else c.enqueue(r.value); },
+    cancel(why) { return reader.cancel(why); }
+  });
+  if (zipped) stream = stream.pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream, { headers: { "Content-Type": packed[1] } });
+};
+</script>
+<script src="{{ENGINE}}"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const show = (title, msg) => { $("title").textContent = title; $("msg").textContent = msg; };
+  const fail = (title, msg, err) => {
+    if (err) console.error(err);
+    $("start").hidden = false; $("bar").hidden = true; $("play").hidden = true;
+    $("lamp").classList.remove("lit"); show(title, msg);
+  };
+  const tooOld = "Please update your browser, or open this page in the latest Chrome, Edge, Firefox or Safari.";
+  if (typeof Engine === "undefined") return fail("The game did not load", "Check your internet connection, then reload the page.");
+  if (typeof DecompressionStream === "undefined" || Engine.getMissingFeatures({ threads: false }).length) return fail("This browser cannot run the game", tooOld);
+
+  const pck = GAME.name + ".pck", wasm = GAME.name + ".wasm";
+  const engine = new Engine({
+    args: [], canvas: $("canvas"), canvasResizePolicy: 2, executable: GAME.name, experimentalVK: false,
+    fileSizes: { [pck]: GAME.pckSize, [wasm]: GAME.wasmSize }, focusCanvas: true, gdextensionLibs: [],
+    onProgress(now, total) {
+      const part = Math.min(100, Math.round(100 * now / (total || GAME.pckSize + GAME.wasmSize)));
+      $("fill").style.width = part + "%"; $("bar").setAttribute("aria-valuenow", part);
+    }
+  });
+  Promise.all([engine.init(GAME.name), engine.preloadFile(pck, pck, GAME.pckSize)]).then(() => {
+    $("bar").hidden = true; $("lamp").classList.add("lit");
+    show("The lantern is lit", "Press Play to begin.");
+    // The press is needed: browsers only allow sound after a tap or click.
+    $("play").hidden = false; if (document.hasFocus()) $("play").focus({ preventScroll: true });
+    $("play").onclick = () => {
+      $("play").hidden = true; show("Opening the game", "Almost there.");
+      engine.start({ args: ["--main-pack", pck] }).then(
+        () => { $("start").hidden = true; $("canvas").focus(); NoorBridge.started(); },
+        e => fail("The game could not start", "Close other tabs, then reload this page. If it still will not open, try another computer.", e));
+    };
+  }, e => fail("The game did not finish loading", "Check your internet connection, then reload the page.", e));
+})();
+</script>
+{{ADAPTER}}
+</body>
+</html>

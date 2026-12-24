@@ -1,0 +1,98 @@
+/* Noor Bridge: the link between a game and the Noor's Lanterns site.
+   Load it in a game's index.html BEFORE the engine script. add-game.mjs does this for you.
+
+     NoorBridge.completeQuest("first-trickle")   tell the site a quest is finished
+     NoorBridge.explorerName()                   "Kind Falcon", or "" outside the site
+     NoorBridge.onMessage(function (type, a, b) {})
+         "reward", questId, gems                 the site paid gems for a quest
+         "pause",  true or false                 rest time started or ended
+
+   The game only says WHICH quest is finished. The site decides what it is worth and pays
+   it once. Opened on its own, outside the site, every call does nothing and is safe. */
+(function () {
+  "use strict";
+  var inSite = window.parent !== window;
+  var self = document.currentScript;
+  var site = (self && self.getAttribute("data-site")) || location.origin;
+  var name = "";
+  var listeners = [];
+  var quests = {}; // quest id -> true once the site has answered
+
+  function post(message) {
+    if (inSite) window.parent.postMessage(Object.assign({ noor: 1 }, message), site);
+  }
+  function tell(type, a, b) {
+    listeners.forEach(function (f) { f(type, a, b); });
+  }
+
+  // ---- Mute: every sound is sent through one volume control that the site can close ----
+  var muted = false;
+  var volumes = [];
+  if (window.AudioNode) {
+    var connect = AudioNode.prototype.connect;
+    var disconnect = AudioNode.prototype.disconnect;
+    var masterOf = function (context) {
+      if (!context.noorMaster) {
+        var gain = context.createGain();
+        gain.gain.value = muted ? 0 : 1;
+        connect.call(gain, context.destination);
+        context.noorMaster = gain;
+        volumes.push(gain);
+      }
+      return context.noorMaster;
+    };
+    var reroute = function (original) {
+      return function (target) {
+        var args = Array.prototype.slice.call(arguments);
+        if (target instanceof AudioDestinationNode && target.context.noorMaster !== this) args[0] = masterOf(target.context);
+        return original.apply(this, args);
+      };
+    };
+    AudioNode.prototype.connect = reroute(connect);
+    AudioNode.prototype.disconnect = reroute(disconnect);
+  }
+  // Read-aloud voices do not go through game audio, so they are quietened separately.
+  if (window.speechSynthesis) {
+    var speak = speechSynthesis.speak;
+    speechSynthesis.speak = function (line) {
+      if (muted) line.volume = 0;
+      return speak.call(speechSynthesis, line);
+    };
+  }
+  function setMuted(value) {
+    muted = value;
+    volumes.forEach(function (gain) { gain.gain.value = value ? 0 : 1; });
+    document.querySelectorAll("audio, video").forEach(function (m) { m.muted = value; });
+    if (value && window.speechSynthesis) speechSynthesis.cancel();
+  }
+
+  window.addEventListener("message", function (event) {
+    if (event.source !== window.parent || event.origin !== site || !event.data || event.data.noor !== 1) return;
+    var m = event.data;
+    if (m.type === "welcome") {
+      name = String(m.name || "");
+      setMuted(!!m.muted);
+      // The site may have started after the game: tell it again about anything it missed.
+      Object.keys(quests).forEach(function (id) { if (!quests[id]) post({ type: "quest", quest: id }); });
+    }
+    if (m.type === "got") quests[m.quest] = true;
+    if (m.type === "pause") tell("pause", !!m.paused);
+    if (m.type === "reward") tell("reward", String(m.quest), Number(m.gems));
+  });
+
+  window.NoorBridge = {
+    inSite: inSite,
+    completeQuest: function (id) {
+      id = String(id);
+      if (id in quests) return;
+      quests[id] = false;
+      post({ type: "quest", quest: id });
+    },
+    explorerName: function () { return name; },
+    onMessage: function (listener) { listeners.push(listener); },
+    /** Called by the loading page when the child presses Play. */
+    started: function () { post({ type: "started" }); }
+  };
+
+  post({ type: "hello" });
+})();

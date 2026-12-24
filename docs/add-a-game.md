@@ -1,0 +1,84 @@
+# Add a game
+
+## A new version of KanzQuest
+
+Nothing changes in how you release it. Put the new `engine.bin`, `game.bin` and `index.js` in the
+`KanzQuest` folder in this repository and commit to `main`. Before every build, the site picks them up
+and adds its own loading screen, mute button and gem link. `noorslanterns.com/KanzQuest` opens it.
+
+`KanzQuest/index.html` is not used on the site any more. The site makes its own from
+`scripts/game-shell.html`, so version numbers and file sizes are worked out for you.
+
+The rest of this page is for the **other** games.
+
+## 1. Export it from Godot
+
+1. **Project > Export > Web.** Check that **Thread Support** and **Extensions Support** are off.
+2. Export to an empty folder, with the file name `index.html`.
+
+## 2. Put it in the site
+
+In a terminal in the website folder, with quotes around the path because it has a space:
+
+```
+node scripts/add-game.mjs sky-of-noor "C:\Users\Syeda Syed\Documents\SkyOfNoor\build\web"
+```
+
+The first word is the game's slug: `sky-of-noor`, `quran-garden`, `ramadan-bazaar` or `jannahcraft`.
+
+The tool checks the export, shrinks it (KanzQuest goes from 37 MB to 14 MB), adds the loading
+screen, the mute button link and the gem link, and puts it in `public/games/<slug>/`. If the export
+has a problem, it says what to change and leaves the old build alone. Games that are not made in
+Godot work as well, if the folder has an `index.html`.
+
+**Do not copy an export in by hand.** It would open, but it could not pay gems, and `npm run build`
+will stop and tell you so.
+
+## 3. Look at it
+
+`npm run dev`, then open http://localhost:3000/play/sky-of-noor/. The card on the homepage changes
+from "Being built" to "Play now" by itself, because the site looks for the folder.
+
+## Pay gems for quests
+
+**In the site**, list the quests in `src/data/games.ts`:
+
+```ts
+quests: [
+  { id: "first-star", name: "First star", gems: 20, learns: "Patience (sabr)", skill: "Waiting" },
+],
+```
+
+**In the game**, add `godot/noor_bridge.gd` once, under *Project Settings > Globals > Autoload*, with
+the name `NoorBridge`. Then call it when a quest is finished:
+
+```gdscript
+NoorBridge.complete_quest("first-star")
+```
+
+That is all. The site pays the amount in `games.ts`, once per child, however often the game asks.
+On phones and in the editor the call does nothing, so the same project works everywhere.
+
+Also there if you want them: `NoorBridge.explorer_name()`, and the signal
+`NoorBridge.gems_earned(quest_id, gems)` for a celebration. When play time runs out, the bridge
+pauses the game's scene tree and starts it again if a parent gives more time.
+
+### KanzQuest pays gems already
+
+This build was made before the bridge, so `scripts/adapters/kanzquest.js` reads KanzQuest's own save
+in the browser and reports the five Water Gardens puzzles, the
+quiz, the chest and the four full stories. Gems arrive a few
+seconds after the "You lit a lantern!" card, when the game writes its save.
+
+When the later chapters go on the web, add their quests to `games.ts` with these ids, which the
+adapter already sends: `s1` to `s5`, `sky-quiz`, `sky-chest`, `q1` to `q5`, `garden-quiz`, `garden-chest`, and `story-`
+with the prophet's id from `content/stories/index.json`, such as `story-idris`.
+
+If you change where KanzQuest saves (`user://noor_save.json`, project name `KanzQuest`), change the
+path in the adapter too, or move to the bridge and delete the adapter.
+
+## Add a brand new game
+
+Copy one of the blocks in `src/data/games.ts`, give it a new slug, and put a square picture (720 by
+720) in `public/images`. The card, its page and the parent dashboard appear by themselves. Then run
+`npm run make-seed` and `npm test`.

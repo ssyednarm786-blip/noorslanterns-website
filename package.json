@@ -1,0 +1,35 @@
+{
+  "name": "noorslanterns-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "prepare-games": "node scripts/prepare.mjs",
+    "predev": "npm run prepare-games",
+    "dev": "next dev",
+    "prebuild": "npm run prepare-games",
+    "build": "next build && node scripts/finish-build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "tsc --noEmit",
+    "add-game": "node scripts/add-game.mjs",
+    "make-seed": "node scripts/make-seed.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}
