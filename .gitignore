@@ -6,6 +6,6 @@ out
 !.env.example
 .DS_Store
 
-# Made by scripts/prepare.mjs from KanzQuest/ and KanzQuest-testing/
+# Made by scripts/prepare.mjs from KanzQuest/ and kanzquestqa/
 /public/games/kanzquest
-/public/KanzQuest-testing
+/public/play/kanzquestqa

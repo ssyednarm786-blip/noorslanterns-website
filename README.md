@@ -57,7 +57,7 @@ src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 
 KanzQuest/               The released KanzQuest build, as the game project delivers it
-KanzQuest-testing/       The locked testers' page, if this branch has it
+kanzquestqa/             The locked testers' page, at /play/kanzquestqa/ (made by scripts/lock-qa.mjs)
 tip-link.js              The Stripe tip link, for the tip page (/tip/)
 public/games/<slug>/     Builds of the other games. A game opens as soon as its folder is here
 public/sdk/              noor-bridge.js, the link between a game and the site
