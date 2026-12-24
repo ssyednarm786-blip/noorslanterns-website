@@ -3,7 +3,6 @@ import { ExplorerCorner } from "@/components/ExplorerCorner";
 import { GameArcade } from "@/components/GameArcade";
 import { Stars } from "@/components/Stars";
 import { ArchWindow } from "@/components/SvgDefs";
-import { TipJar } from "@/components/TipJar";
 import { FLAGSHIP, GAMES } from "@/data/games";
 import { SHOW_PLANS } from "@/data/plans";
 import { isPlayable } from "@/lib/playable";
@@ -59,7 +58,6 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          <TipJar className="!bg-night/50 lg:col-span-2" />
         </div>
       </section>
     </>

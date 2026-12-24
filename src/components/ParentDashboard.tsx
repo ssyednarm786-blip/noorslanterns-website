@@ -1,10 +1,10 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { GAMES } from "@/data/games";
 import { dayKey, explorerName, giveExtraTime, removePin, resetExplorer, secondsLeft, setLimit, setPin, useExplorer } from "@/lib/store";
 import { SHOW_PLANS } from "@/data/plans";
 import { PlansDialog } from "./PlansDialog";
-import { TipJar } from "./TipJar";
 
 const LIMITS: { value: number | null; label: string }[] = [
   { value: 15, label: "15 min" }, { value: 30, label: "30 min" }, { value: 45, label: "45 min" }, { value: 60, label: "1 hour" }, { value: 90, label: "1½ hours" }, { value: null, label: "No limit" },
@@ -12,7 +12,8 @@ const LIMITS: { value: number | null; label: string }[] = [
 const mins = (seconds: number) => Math.round(seconds / 60);
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
-export function ParentDashboard() {
+/** tips: whether the tip page is open, so it can be linked. */
+export function ParentDashboard({ tips }: { tips: boolean }) {
   const s = useExplorer();
   const [plans, setPlans] = useState(false);
 
@@ -78,7 +79,7 @@ export function ParentDashboard() {
         {next && <p className="mt-5 rounded-xl bg-night/60 p-4"><span className="font-bold text-lamplight">Up next: </span>{next.name} in {next.game}. It is about {next.learns.charAt(0).toLowerCase() + next.learns.slice(1)}.</p>}
       </section>
 
-      {SHOW_PLANS ? (
+      {SHOW_PLANS && (
         <section className="panel !border-copper lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
@@ -88,12 +89,11 @@ export function ParentDashboard() {
             <button type="button" className="btn btn-gold" onClick={() => setPlans(true)}>See plans</button>
           </div>
         </section>
-      ) : (
-        <TipJar className="lg:col-span-2" />
       )}
 
       <PinPanel hasPin={!!s.pin} />
       <ResetPanel name={explorerName(s)} />
+      {tips && <p className="lg:col-span-2">If your family enjoys KanzQuest, you can <Link className="link" href="/tip/">leave a tip</Link>. It is optional.</p>}
       {SHOW_PLANS && <PlansDialog open={plans} onClose={() => setPlans(false)} />}
     </div>
   );
