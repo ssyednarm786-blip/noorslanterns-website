@@ -54,7 +54,7 @@ export const GAMES: Game[] = [
     title: "KanzQuest",
     tagline: "Solve water puzzles with Noor, the little winged lantern, and light the Golden Path again.",
     description:
-      "A sandy wind has put out every lantern along the Golden Path. Explore the courtyard, open the World Map and bring water back to the Water Gardens to light them again. Then open the books in Story Time: the stories of Prophets Adam, Nuh, Hud and Yunus (peace be upon them) are there from start to finish. Kanz is Arabic for treasure.",
+      "A sandy wind has put out every lantern along the Golden Path. Explore the courtyard, open the World Map and bring water back to the Water Gardens to light them again. Then open the books in Story Time: the stories of Prophets Adam, Nuh, Hud and Yunus (peace be upon them) are there from start to finish. Kanz is Arabic for treasure, and the greatest treasure is patience and remembrance of Allah.",
     image: "/images/kanzquest.webp",
     imageAlt: "Water running through clay channels towards a thirsty palm tree.",
     ages: "Ages 5+",
