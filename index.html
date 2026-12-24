@@ -30,10 +30,10 @@
   <div>
     <h1>Light the lanterns along the Golden Path</h1>
     <p class="lead">KanzQuest is a cozy 3D puzzle adventure for children aged 5 to 11, inspired by the lives of the prophets and the patience that carried them through hard times. Families of all faiths are welcome.</p>
-    <a class="play" href="play/">Play Chapter 1 free</a>
+    <a class="play" href="KanzQuest/">Play Chapter 1 free</a>
     <p class="note">Nothing to install. It plays best on a laptop or computer, in an up-to-date browser such as Chrome.</p>
   </div>
-  <a class="screen" href="play/" aria-label="Play Chapter 1"><img src="images/map.webp" srcset="images/map-800.webp 800w, images/map.webp 1600w" sizes="(max-width: 860px) 92vw, 660px" alt="The game's night map. Water Gardens glows with lantern light and the islands beyond it are asleep." width="1600" height="900" fetchpriority="high"></a>
+  <a class="screen" href="KanzQuest/" aria-label="Play Chapter 1"><img src="images/map.webp" srcset="images/map-800.webp 800w, images/map.webp 1600w" sizes="(max-width: 860px) 92vw, 660px" alt="The game's night map. Water Gardens glows with lantern light and the islands beyond it are asleep." width="1600" height="900" fetchpriority="high"></a>
 </section>
 
 <div class="wrap">
@@ -70,8 +70,8 @@
 </ol>
 <ul class="path asleep" aria-label="Later chapters">
   <li class="signpost">
-    <h2>Still asleep</h2>
-    <p>These chapters are part of the full game, coming soon to iPhone and Android.</p>
+    <h2>A taste of the full game</h2>
+    <p>Play the whole stories of Prophets Adam, Nuh, Hud and Yunus (peace be upon them) and the first page of 21 more, and explore other places for a few minutes each. The rest is in the full game, coming soon to iPhone and Android.</p>
   </li>
   <li class="stop">
     <div class="pic"><img src="images/sky-of-noor.webp" alt="A dark blue island with great brass rings." width="500" height="368" loading="lazy"></div>
@@ -95,12 +95,12 @@
       <li>Tap World Map in the courtyard. Listen to Noor, or tap Skip.</li>
       <li>Tap Water Gardens and choose a puzzle age: 5 to 6, 7 to 9, or 10 to 11.</li>
     </ol>
-    <a class="play" href="play/">Play Chapter 1 free</a>
+    <a class="play" href="KanzQuest/">Play Chapter 1 free</a>
   </div>
   <div>
     <h2>For parents</h2>
     <dl class="facts">
-      <dt>Safe to explore</dt><dd>There are no ads, chat, accounts or purchases in this version.</dd>
+      <dt>Safe to explore</dt><dd>There are no ads, chat or accounts, and nothing is for sale. Any link that leaves the game asks a grown-up question first.</dd>
       <dt>Private</dt><dd>The game collects nothing about you or your child. Progress is saved only in the browser you play on.</dd>
       <dt>Gentle</dt><dd>Nobody loses, and every puzzle has a Hint button.</dd>
       <dt>Respectful</dt><dd>The prophets are never shown, and the people in the game have no faces.</dd>
@@ -108,10 +108,54 @@
     </dl>
   </div>
 </div></section>
+<section class="tip" id="support" hidden aria-labelledby="tip-title"><div class="wrap">
+  <h2 id="tip-title">Support KanzQuest</h2>
+  <p>If your family enjoys KanzQuest, a grown-up can leave a tip of any amount from $1. It is optional and does not unlock anything in the game.</p>
+  <button class="play" id="tip" type="button">Leave a tip</button>
+  <p class="terms">You will pay on Stripe's secure page. A tip is not a charitable donation.</p>
+</div></section>
+<dialog id="gate" aria-labelledby="gate-title">
+  <form id="gate-form">
+    <h2 id="gate-title">Ask a grown-up</h2>
+    <label for="gate-answer" id="gate-question"></label>
+    <input id="gate-answer" type="text" inputmode="numeric" autocomplete="off" required>
+    <p id="gate-wrong" role="alert"></p>
+    <div class="row"><button class="play" type="submit">Continue</button><button class="plain" id="gate-close" type="button">Go back</button></div>
+  </form>
+</dialog>
 </main>
 <footer><div class="wrap">
   <p>KanzQuest is made by NoorKanz.</p>
   <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a><a href="mailto:littlenoorslanterns@gmail.com">littlenoorslanterns@gmail.com</a></nav>
 </div></footer>
+<script src="tip-link.js"></script>
+<script>
+/* A grown-up answers a question before the payment page opens. */
+(() => {
+  // The link is in tip-link.js. The section stays hidden until it holds a live link.
+  const TIP_LINK = String(window.KANZ_TIP_LINK || "");
+  if (!TIP_LINK.startsWith("https://") || TIP_LINK.includes("/test_")) return;
+  document.getElementById("support").hidden = false;
+  const words = ["six", "seven", "eight", "nine"];
+  const $ = id => document.getElementById(id);
+  let answer = 0, tries = 0, lockedUntil = 0;
+  const ask = () => {
+    const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+    answer = a * b;
+    $("gate-question").textContent = `What is ${words[a - 6]} times ${words[b - 6]}?`;
+    $("gate-answer").value = "";
+  };
+  $("tip").onclick = () => { ask(); $("gate-wrong").textContent = ""; $("gate").showModal(); $("gate-answer").focus(); };
+  $("gate-close").onclick = () => $("gate").close();
+  $("gate-form").onsubmit = e => {
+    e.preventDefault();
+    if (Date.now() < lockedUntil) { $("gate-wrong").textContent = "Please wait a moment, then try again."; return; }
+    if (Number($("gate-answer").value.trim()) === answer) { tries = 0; location.href = TIP_LINK; return; }
+    if (++tries >= 3) { tries = 0; lockedUntil = Date.now() + 30000; $("gate-wrong").textContent = "That is not right. Please wait 30 seconds."; }
+    else $("gate-wrong").textContent = "That is not right. Here is a new question.";
+    ask(); $("gate-answer").focus();
+  };
+})();
+</script>
 </body>
 </html>
