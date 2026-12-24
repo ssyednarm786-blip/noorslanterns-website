@@ -1,0 +1,88 @@
+# noorslanterns.com
+
+The Noor's Lanterns game hub: one explorer, one bag of Noor Gems, many games.
+KanzQuest is playable. Sky of Noor, Quran Garden, Ramadan Bazaar and JannahCraft are on their way.
+
+## The three things you will change most
+
+| To change | Edit | Then |
+|---|---|---|
+| **KanzQuest itself** | Put the new build in the `KanzQuest` folder, the same way as before | Commit to `main` |
+| **The tip link** | Paste the live Stripe link into `tip-link.js` | Commit to `main` |
+| **Words, ages, games and gems** | `src/data/games.ts` | Commit to `main` |
+
+Every change to `main` is tested, built and published by itself. You can edit small things right on
+github.com with the pencil button. The site is made from `src`, so there is no `index.html` to edit.
+
+## Run it on your computer
+
+You need Node.js 22.18 or newer (you have 24). Open a terminal in this folder:
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Work on the site, with changes showing as you save |
+| `npm run build` | Make the finished site in the `out` folder |
+| `npm run preview` | Look at the finished site, at http://localhost:4000 |
+| `npm test` | Check the catalogue and the database rules |
+| `node scripts/add-game.mjs <slug> "<folder>"` | Put a game build into the site |
+
+## The stack, and why
+
+**Next.js 16, React 19 and Tailwind CSS 4, exported as plain files.** You get React components to
+grow with, and what you publish is a folder of HTML, so hosting is free and fast and there is no
+server to look after. It suits Godot because a web export is also just files, on the same address
+as the site. That lets a game report finished quests and lets the site mute or pause it.
+
+Games are exported **without Thread Support**, Godot's default since 4.3. Threads need special
+headers that GitHub Pages cannot send, and they cause trouble on iPhones. Your preset is already right.
+
+## Where things are
+
+```
+src/data/games.ts        THE GAME CATALOGUE: text, ages, categories, quests, gems
+src/data/shop.ts         Things to wear, and their prices in gems
+src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLANS is false)
+src/data/explorer.ts     Name words and the ready-made greetings
+
+src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /privacy, /support
+src/components/          The pieces of those pages
+src/lib/store.ts         The child's progress (saved in the browser)
+src/lib/level.ts         Lantern Levels
+
+KanzQuest/               The released KanzQuest build, as the game project delivers it
+KanzQuest-testing/       The locked testers' page, if this branch has it
+tip-link.js              The Stripe tip link, for the site and the game
+public/games/<slug>/     Builds of the other games. A game opens as soon as its folder is here
+public/sdk/              noor-bridge.js, the link between a game and the site
+public/images, fonts/    Artwork and fonts
+
+godot/noor_bridge.gd     Add this to a Godot game so it can pay gems
+scripts/prepare.mjs      Puts KanzQuest and the tip link in the site before every build
+scripts/add-game.mjs     Packs an export and puts it in public/games
+scripts/adapters/        Reads KanzQuest's own save until KanzQuest uses the bridge
+supabase/                Database for later, when you add parent accounts
+```
+
+## Guides
+
+1. [Add a game](docs/add-a-game.md)
+2. [Publish to noorslanterns.com](docs/publish.md)
+3. [How progress and gems are saved, now and later](docs/data.md)
+
+## House rules this site keeps
+
+- No prophet is ever shown, and explorers have no face. No Quran text is typed by hand anywhere.
+- No ads, no tracking, no free chat, no gem sales, no loot boxes.
+- Nothing is for sale. The tip is optional and sits behind a grown-up question. When plans open, they
+  appear only on the parent dashboard, never during play.
+- Children pick a name from two lists, so nobody can enter a real one.
+
+**For your scholar's review:** the learning goals and quest values in `src/data/games.ts`, and the
+greetings in `src/data/explorer.ts`.

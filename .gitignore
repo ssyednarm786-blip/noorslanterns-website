@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+
+# Made by scripts/prepare.mjs from KanzQuest/, KanzQuest-testing/ and tip-link.js
+/public/games/kanzquest
+/public/KanzQuest-testing
+/public/tip-link.js
