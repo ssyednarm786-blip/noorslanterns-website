@@ -78,7 +78,6 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
               {game === games[0] && <p className="mt-2 font-medium">Kanz means treasure, and the greatest treasure is patience and remembrance of Allah.</p>}
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <Link href={`/play/${game.slug}/`} className={ready ? "bt-btn bt-green bt-big" : "bt-btn"}>{ready ? "Play" : "Take a peek"}</Link>
-                {game === games[0] && <a href="/play/kanzquestqa/" className="bt-link">VIP testers: open the full game</a>}
               </div>
             </div>
           </div>
