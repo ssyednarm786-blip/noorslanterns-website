@@ -23,6 +23,19 @@ node scripts/add-game.mjs jannahcraft jannahcraft/out
 npm test
 ```
 
-Never rename a quest id that is live. A scholar has not reviewed the religious wording yet, and a native reader has
-not checked the Arabic. Path of Light is in English only until its hadith wording is ready in Arabic.
-If you change an English line, change the left side of the same line in `src/ar.txt` too; `npm test` tells you when one is missing.
+## Recording real voices
+
+Until there are recordings, the device's own voice reads aloud. To use a real voice:
+
+1. Run `npm run voices` in this folder. It writes `voices/lines.csv`: every line, who says it, and its file name, in English and Arabic.
+2. Record a line, save it as an MP3 with that file name, and put it in `voices`.
+3. Build the game as above. Lines with a recording use it, and the rest keep the device's voice, so you can add them a few at a time.
+
+If you change the words of a line, its file name changes, so run `npm run voices` again.
+
+## Before you change the words
+
+Never rename a quest id that is live. A scholar has not reviewed the religious wording yet, and a native reader has not
+checked the Arabic. The tellings and accounts are in plain words, not the text of the verses or hadith, and the source is
+beside each one. If you change an English line, change the left side of the same line in `src/ar.txt` too; `npm test` tells
+you when one is missing.
