@@ -89,7 +89,7 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
   return (
     <section className="sky pb-8 pt-2 sm:pt-4">
       <div ref={stage} className={`flex flex-col bg-[#050f1d] ${full === "window" ? "fixed inset-0 z-50" : full === "screen" ? "h-full w-full" : "wrap max-w-[1320px] overflow-hidden rounded-[22px] border-[3px] border-copper max-sm:w-full max-sm:rounded-none max-sm:border-x-0"}`}>
-        <div className={`relative ${full ? "min-h-0 flex-1" : "aspect-video max-h-[calc(100dvh-150px)] min-h-[min(420px,64dvh)] w-full"}`}>
+        <div className={`relative ${full ? "min-h-0 flex-1" : `aspect-video max-h-[calc(100dvh-150px)] min-h-[min(420px,64dvh)] w-full ${game.upright ? "max-sm:portrait:aspect-auto max-sm:portrait:h-[calc(100dvh-170px)] max-sm:portrait:max-h-none" : ""}`}`}>
           {playable ? (
             // These are our own games. The sandbox is only here to stop surprise pop-ups and page changes.
             <iframe ref={frame} src={`/games/${game.slug}/index.html`} title={game.title} allow="autoplay; fullscreen; gamepad" className="absolute inset-0 h-full w-full border-0" inert={resting}
@@ -150,7 +150,7 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
           <button type="button" className="btn btn-gold mt-7" onClick={() => setHelp(false)}>Got it</button>
         </Dialog>
       </div>
-      {playable && !full && <p className="wrap mt-3 text-center text-mist sm:hidden">Turn your phone sideways and press full screen for a bigger view.</p>}
+      {playable && !full && !game.upright && <p className="wrap mt-3 text-center text-mist sm:hidden">Turn your phone sideways and press full screen for a bigger view.</p>}
     </section>
   );
 }

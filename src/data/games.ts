@@ -46,6 +46,8 @@ export type Game = {
   quests: Quest[];
   /** Lets the game open an app store link in a new tab (keep it behind the game's own parent check). */
   opensLinks?: boolean;
+  /** Made to be played on a phone held upright, so the player gives it more height there. */
+  upright?: boolean;
 };
 
 export const GAMES: Game[] = [
@@ -91,6 +93,46 @@ export const GAMES: Game[] = [
       { id: "story-yunus", name: "The story of Prophet Yunus", gems: 40, learns: "Calling on Allah when you feel sad or scared", skill: "Listening and choosing" },
     ],
     opensLinks: true,
+  },
+  {
+    slug: "lantern-race",
+    title: "Lantern Race",
+    tagline: "Race a rival to find the hidden answers from the Quran and hadith.",
+    description:
+      "Every board hides a set of answers, like animals in the Quran or the five pillars of Islam. Each one you find brings more lanterns to your side of the courtyard. Start in the Courtyard, then take on the School, the City, the Country and the World. After every board you can read where each answer comes from.",
+    image: "/images/lantern-race.webp",
+    imageAlt: "Two explorers with gold and teal lanterns in a courtyard, with a crowd between them.",
+    ages: "Ages 5+",
+    players: "1 or 2 players",
+    difficulty: 2,
+    difficultyNote: "Five levels, from ages 5+ to grown-ups. Answer by tapping or by typing.",
+    categories: ["quran", "puzzles"],
+    waiting: "Being built",
+    upright: true,
+    howToPlay: [
+      "Choose a place: Courtyard is the easiest and World is the hardest.",
+      "Pick tapping or typing, then start the race.",
+      "Find the hidden answers before your rival does. Harder answers give more points.",
+      "Spelling does not have to be perfect, and names work in Arabic or English.",
+      "Beat three rivals to light a place.",
+      "Two players? Choose Two players and take turns on one screen.",
+    ],
+    goals: [
+      "Facts from the Quran: surahs, prophets, animals, colors, places and the names of the Day of Judgment.",
+      "Hadith about everyday life: wudu, eating, kindness, Fridays, and how Muslims treat each other.",
+      "Where things come from: every answer shows its verse or hadith number.",
+      "Remembering, spelling and quick thinking, and saying well done to the other player.",
+    ],
+    quests: [
+      { id: "first-race", name: "First race", gems: 10, learns: "Good manners when you win and when you lose", skill: "Having a go" },
+      { id: "full-board", name: "Light a whole board", gems: 20, learns: "Quran and hadith facts", skill: "Remembering" },
+      { id: "play-together", name: "Play together", gems: 10, learns: "Taking turns", skill: "Playing fairly" },
+      { id: "win-courtyard", name: "Light the Courtyard", gems: 20, learns: "The five pillars, wudu and the prophets' names", skill: "Remembering" },
+      { id: "win-school", name: "Light the School", gems: 20, learns: "Short surahs, and what Muslims believe", skill: "Remembering" },
+      { id: "win-city", name: "Light the City", gems: 30, learns: "Prophets' stories, and good character", skill: "Quick thinking" },
+      { id: "win-country", name: "Light the Country", gems: 40, learns: "People and places in the Quran", skill: "Quick thinking" },
+      { id: "win-world", name: "Light the World", gems: 50, learns: "Deeper Quran and hadith knowledge", skill: "Sticking with it" },
+    ],
   },
   {
     slug: "sky-of-noor",

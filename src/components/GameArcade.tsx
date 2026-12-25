@@ -29,7 +29,7 @@ export function GameArcade({ games, playable }: { games: Game[]; playable: strin
       </div>
 
       <div className="wall">
-        <ul className="wrap grid gap-x-7 gap-y-12 pb-20 pt-9 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 xl:gap-x-6">
+        <ul className={`wrap grid gap-x-7 gap-y-12 pb-20 pt-9 sm:grid-cols-2 md:grid-cols-3 ${shown.length > 5 ? "" : "xl:grid-cols-5 xl:gap-x-6"}`}>
           {shown.map((g) => (
             <li key={g.slug} className="flex"><GameBay game={g} playable={playable.includes(g.slug)} /></li>
           ))}
