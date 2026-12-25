@@ -32,3 +32,7 @@ test("every line a child hears in the Village has Arabic", () => {
   ].filter(Boolean);
   for (const l of lines) assert.match(ar.get(l) ?? "", /[\u0600-\u06ff]/, `No Arabic for: ${l}`);
 });
+
+test("JannahCraft uses no form, because the player's frame blocks them", () => {
+  assert.doesNotMatch(readFileSync(new URL("../public/games/jannahcraft/index.html", import.meta.url), "utf8"), /<form/);
+});
