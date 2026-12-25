@@ -92,7 +92,7 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
         <div className={`relative ${full ? "min-h-0 flex-1" : `aspect-video max-h-[calc(100dvh-150px)] min-h-[min(420px,64dvh)] w-full ${game.upright ? "max-sm:portrait:aspect-auto max-sm:portrait:h-[calc(100dvh-170px)] max-sm:portrait:max-h-none" : ""}`}`}>
           {playable ? (
             // These are our own games. The sandbox is only here to stop surprise pop-ups and page changes.
-            <iframe ref={frame} src={`/games/${game.slug}/index.html`} title={game.title} allow="autoplay; fullscreen; gamepad" className="absolute inset-0 h-full w-full border-0" inert={resting}
+            <iframe ref={frame} src={`/games/${game.slug}/index.html`} title={game.title} allow="autoplay; fullscreen; gamepad; clipboard-write" className="absolute inset-0 h-full w-full border-0" inert={resting}
               sandbox={`allow-scripts allow-same-origin allow-pointer-lock${game.opensLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}`} />
           ) : (
             <NotBuiltYet game={game} />

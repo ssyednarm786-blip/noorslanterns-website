@@ -7,14 +7,22 @@
    from     where it comes from: "Quran 16:68" is surah 16, verse 68. Hadith numbers are the ones on sunnah.com
    why      one line the player reads afterwards
    exact    true: the spelling must be one of the listed ways
-   wrong    tiles that are NOT answers, used when the player taps instead of typing */
+   wrong    believable tiles that are NOT answers. "why" is what the player reads after picking one.
+            Five are shown each time, so give six or more */
 window.LANTERN_BOARDS = [
 
   // ---- LEVEL 1: COURTYARD ----
   {
     id: "surah-animals", level: 1, topic: "quran", find: 5,
     ask: "Some surahs are named after an animal or insect. Which ones?",
-    wrong: ["Cat", "Penguin", "Giraffe", "Duck", "Butterfly"],
+    wrong: [
+      { say: "Camel", why: "Camels are in the Quran, but no surah is named after them." },
+      { say: "Lion", why: "A lion is mentioned in 74:51, but no surah is named after it." },
+      { say: "Wolf", why: "The wolf is in the story of Yusuf, but no surah is named after it." },
+      { say: "Snake", why: "Musa's staff became a snake, but no surah is named after it." },
+      { say: "Donkey", why: "Donkeys are in the Quran, but no surah is named after them." },
+      { say: "Crow", why: "A crow is in the story of the sons of Adam, but no surah is named after it." },
+    ],
     answers: [
       { say: "Cow", also: "cows, baqarah, baqara", points: 10, from: "Quran 2:67", why: "Surah Al-Baqarah means The Cow." },
       { say: "Bee", also: "bees, nahl", points: 20, from: "Quran 16:68", why: "Surah An-Nahl means The Bee. Allah taught bees where to build their homes." },
@@ -28,7 +36,14 @@ window.LANTERN_BOARDS = [
   {
     id: "sky", level: 1, topic: "quran", find: 6,
     ask: "Look up! Name something in the sky that the Quran tells us about.",
-    wrong: ["Airplanes", "Kites", "Balloons", "Rockets", "Helicopters"],
+    wrong: [
+      { say: "Rainbow", why: "Allah made rainbows too, but the Quran does not name them." },
+      { say: "Bats", why: "Bats fly at night, but the Quran does not name them." },
+      { say: "Airplanes", why: "People built airplanes long after the Quran came down." },
+      { say: "Northern lights", why: "They are one of Allah's wonders, but the Quran does not name them." },
+      { say: "Satellites", why: "People sent satellites up only in modern times." },
+      { say: "Kites", why: "Kites are fun to fly, but the Quran does not name them." },
+    ],
     answers: [
       { say: "Sun", also: "the sun, shams", points: 10, from: "Quran 91:1", why: "Surah Ash-Shams is named after the sun." },
       { say: "Moon", also: "the moon, qamar", points: 10, from: "Quran 91:2", why: "The moon follows the sun." },
@@ -45,7 +60,14 @@ window.LANTERN_BOARDS = [
   {
     id: "fruits", level: 1, topic: "quran", find: 5,
     ask: "Name a fruit from the Quran.",
-    wrong: ["Pineapple", "Strawberry", "Mango", "Kiwi", "Blueberry"],
+    wrong: [
+      { say: "Apple", why: "Apples are good to eat, but the Quran does not name them." },
+      { say: "Mango", why: "Mangoes are sweet, but the Quran does not name them." },
+      { say: "Strawberry", why: "The Quran does not name strawberries." },
+      { say: "Peach", why: "The Quran does not name peaches." },
+      { say: "Pear", why: "The Quran does not name pears." },
+      { say: "Cherry", why: "The Quran does not name cherries." },
+    ],
     answers: [
       { say: "Dates", also: "date, date palm, palm", points: 10, from: "Quran 19:25", why: "Maryam was told to shake the palm tree, and fresh dates fell." },
       { say: "Grapes", also: "grape", points: 10, from: "Quran 80:28", why: "Allah makes grapes grow for us." },
@@ -58,7 +80,14 @@ window.LANTERN_BOARDS = [
   {
     id: "prophets", level: 1, topic: "quran", find: 6,
     ask: "Name a prophet who is named in the Quran (peace be upon them all).",
-    wrong: ["Jibril", "Abu Bakr", "Umar", "Bilal", "Khadijah"],
+    wrong: [
+      { say: "Jibril", why: "Jibril is an angel. He brought the Quran to the Prophet Muhammad." },
+      { say: "Mikail", why: "Mikail is an angel." },
+      { say: "Abu Bakr", why: "Abu Bakr was the closest friend of the Prophet Muhammad." },
+      { say: "Bilal", why: "Bilal was a companion, famous for calling the adhan." },
+      { say: "Hamzah", why: "Hamzah was the brave uncle of the Prophet Muhammad." },
+      { say: "Qarun", why: "Qarun was a proud rich man in the time of Musa." },
+    ],
     answers: [
       { say: "Adam", also: "aadam", points: 10, from: "Quran 3:33", why: "The first human being and the first prophet." },
       { say: "Nuh", also: "noah, nooh", points: 10, from: "Quran 3:33", why: "He built the ark." },
@@ -90,7 +119,14 @@ window.LANTERN_BOARDS = [
   {
     id: "jannah", level: 1, topic: "quran", find: 6,
     ask: "What does the Quran say is waiting in Jannah (Paradise)?",
-    wrong: ["Sadness", "Homework", "Tiredness", "Fighting", "Headaches"],
+    wrong: [
+      { say: "Tiredness", why: "Nobody gets tired in Jannah (35:35)." },
+      { say: "Sadness", why: "Allah takes all sadness away there (35:34)." },
+      { say: "Burning heat", why: "There is no burning sun there (76:13)." },
+      { say: "Freezing cold", why: "There is no freezing cold there (76:13)." },
+      { say: "Bad words", why: "Nobody hears bad words there (56:25)." },
+      { say: "Fear", why: "Nobody is afraid there (43:68)." },
+    ],
     answers: [
       { say: "Gardens", also: "garden", points: 10, from: "Quran 2:25", why: "Gardens with rivers flowing beneath them." },
       { say: "Rivers", also: "river, water", points: 10, from: "Quran 2:25", why: "Rivers flow beneath the gardens." },
@@ -115,7 +151,14 @@ window.LANTERN_BOARDS = [
   {
     id: "five-pillars", level: 1, topic: "hadith", find: 5,
     ask: "What are the five pillars of Islam?",
-    wrong: ["Sleeping early", "Eid gifts", "Riding a camel", "Growing a garden", "Eating dates"],
+    wrong: [
+      { say: "Wudu", why: "Wudu gets us ready to pray, but it is not one of the five pillars." },
+      { say: "Umrah", why: "Umrah is a beautiful act of worship. The pillar is Hajj." },
+      { say: "Reading the Quran", why: "We love to read the Quran, but it is not one of the five pillars." },
+      { say: "Being good to parents", why: "Allah loves it, but it is not one of the five pillars." },
+      { say: "Making dua", why: "We can make dua any time, but it is not one of the five pillars." },
+      { say: "Visiting the sick", why: "It has a great reward, but it is not one of the five pillars." },
+    ],
     answers: [
       { say: "Shahadah", also: "shahada, shahadat, kalimah, kalima, declaration of faith, testimony, faith, la ilaha illallah", points: 10, from: "Bukhari 8", why: "Saying there is no god but Allah, and Muhammad is His messenger." },
       { say: "Prayer", also: "pray, praying, salah, salat, namaz", points: 10, from: "Bukhari 8", why: "Praying five times a day." },
@@ -127,7 +170,14 @@ window.LANTERN_BOARDS = [
   {
     id: "daily-prayers", level: 1, topic: "hadith", find: 5,
     ask: "What are the names of the five daily prayers?",
-    wrong: ["Eid", "Tarawih", "Hajj", "Bismillah", "Zakat"],
+    wrong: [
+      { say: "Eid", why: "We pray the Eid prayer twice a year." },
+      { say: "Tarawih", why: "We pray Tarawih at night in Ramadan." },
+      { say: "Witr", why: "Witr is an extra prayer at night, after Isha." },
+      { say: "Duha", why: "Duha is an extra prayer in the morning." },
+      { say: "Tahajjud", why: "Tahajjud is an extra prayer deep in the night." },
+      { say: "Jumu'ah", why: "We pray Jumu'ah on Fridays, in place of Dhuhr." },
+    ],
     answers: [
       { say: "Fajr", also: "fajar, subh", points: 10, from: "Muslim 612", why: "Before the sun comes up." },
       { say: "Dhuhr", also: "zuhr, duhr, thuhr, dhur, zuhur, dhuhur, zohar", points: 10, from: "Muslim 612", why: "After the middle of the day." },
@@ -139,7 +189,14 @@ window.LANTERN_BOARDS = [
   {
     id: "wudu", level: 1, topic: "hadith", find: 7,
     ask: "Which parts of the body do we wash or wipe in wudu?",
-    wrong: ["Knees", "Tummy", "Back", "Shoulders", "Chin"],
+    wrong: [
+      { say: "Knees", why: "We do not wash our knees in wudu." },
+      { say: "Shoulders", why: "We wash our arms up to the elbows, not the shoulders." },
+      { say: "Chest", why: "We do not wash our chest in wudu." },
+      { say: "Tummy", why: "We do not wash our tummy in wudu." },
+      { say: "Back", why: "We do not wash our back in wudu." },
+      { say: "Hips", why: "We do not wash our hips in wudu." },
+    ],
     answers: [
       { say: "Hands", also: "hand, wrists", points: 10, from: "Bukhari 159", why: "We wash them first, three times." },
       { say: "Mouth", also: "teeth", points: 10, from: "Bukhari 159", why: "We rinse it." },
@@ -154,7 +211,14 @@ window.LANTERN_BOARDS = [
   {
     id: "eating-manners", level: 1, topic: "hadith", find: 5,
     ask: "Which good manners for eating and drinking do we learn from the Prophet ﷺ?",
-    wrong: ["Use your left hand", "Waste the leftovers", "Grab from every plate", "Eat as fast as you can", "Shout for more food"],
+    wrong: [
+      { say: "Use your left hand", why: "He taught us to eat with the right hand (Bukhari 5376)." },
+      { say: "Drink standing up", why: "He did not like that (Muslim 2024)." },
+      { say: "Fill up until it hurts", why: "He taught us to leave room for drink and for breath (Tirmidhi 2380)." },
+      { say: "Start from the middle", why: "He taught us to eat from the edges of the dish (Tirmidhi 1805)." },
+      { say: "Take the biggest piece", why: "Good manners mean leaving nice things for others." },
+      { say: "Eat as fast as you can", why: "There is no hurry. Eat calmly and thank Allah." },
+    ],
     answers: [
       { say: "Say Bismillah", also: "bismillah, name of allah", points: 10, from: "Bukhari 5376", why: "He told a young boy to say Allah's name first." },
       { say: "Use your right hand", also: "right hand, right", points: 10, from: "Bukhari 5376", why: "He told the boy to eat with his right hand." },
@@ -168,7 +232,14 @@ window.LANTERN_BOARDS = [
   {
     id: "sadaqah", level: 1, topic: "hadith", find: 6,
     ask: "Which small kind acts did the Prophet ﷺ call charity (sadaqah)?",
-    wrong: ["Telling lies", "Dropping litter", "Shouting at people", "Showing off", "Breaking toys"],
+    wrong: [
+      { say: "Telling a small lie", why: "Even a small lie is not a good deed." },
+      { say: "Teasing a friend", why: "Teasing can hurt. A kind word is charity." },
+      { say: "Keeping the best toy", why: "Sharing is the kind thing to do." },
+      { say: "Leaving litter behind", why: "Picking it up is the kind act." },
+      { say: "Reminding people of your gifts", why: "That spoils the reward of giving (2:264)." },
+      { say: "Pushing in line", why: "Waiting for your turn is the kind thing to do." },
+    ],
     answers: [
       { say: "Smiling", also: "smile, a smile", points: 10, from: "Tirmidhi 1956", why: "Smiling at someone is charity." },
       { say: "Saying a kind word", also: "kind word, good word, kind words, nice words, be nice, good words", points: 10, from: "Bukhari 2989", why: "A good word is charity." },
@@ -188,7 +259,14 @@ window.LANTERN_BOARDS = [
   {
     id: "colors", level: 2, topic: "quran", find: 6,
     ask: "Which six colors are named in the Quran?",
-    wrong: ["Pink", "Orange", "Brown", "Turquoise", "Gray"],
+    wrong: [
+      { say: "Orange", why: "The Quran does not name the color orange." },
+      { say: "Brown", why: "The Quran does not name the color brown." },
+      { say: "Gray", why: "The Quran does not name the color gray." },
+      { say: "Turquoise", why: "The Quran does not name the color turquoise." },
+      { say: "Beige", why: "The Quran does not name the color beige." },
+      { say: "Lavender", why: "The Quran does not name the color lavender." },
+    ],
     answers: [
       { say: "White", points: 10, from: "Quran 35:27", why: "White paths in the mountains." },
       { say: "Black", points: 10, from: "Quran 35:27", why: "Mountains of deep black." },
@@ -201,7 +279,14 @@ window.LANTERN_BOARDS = [
   {
     id: "foods-of-baqarah", level: 2, topic: "quran", find: 5,
     ask: "In Surah Al-Baqarah, the people of Musa (peace be upon him) grew tired of one food. What did they ask for?",
-    wrong: ["Rice", "Potatoes", "Carrots", "Cheese", "Noodles"],
+    wrong: [
+      { say: "Manna", why: "Allah was already sending them manna (2:57)." },
+      { say: "Quails", why: "Allah was already sending them quails (2:57)." },
+      { say: "Dates", why: "Dates are in the Quran, but they did not ask for them here." },
+      { say: "Honey", why: "Honey is in the Quran, but they did not ask for it here." },
+      { say: "Olives", why: "Olives are in the Quran, but they did not ask for them here." },
+      { say: "Milk", why: "Milk is in the Quran, but they did not ask for it here." },
+    ],
     answers: [
       { say: "Green herbs", also: "herbs, herb, greens, vegetables, leaves", points: 30, from: "Quran 2:61", why: "Allah had already sent them manna and quails." },
       { say: "Cucumbers", also: "cucumber", points: 20, from: "Quran 2:61", why: "One of the five things they asked for." },
@@ -213,7 +298,14 @@ window.LANTERN_BOARDS = [
   {
     id: "animals", level: 2, topic: "quran", find: 8,
     ask: "Name an animal, bird or insect from the Quran.",
-    wrong: ["Cat", "Penguin", "Tiger", "Rabbit", "Kangaroo"],
+    wrong: [
+      { say: "Cat", why: "Cats are in hadith, but the Quran does not name them." },
+      { say: "Scorpion", why: "The Quran does not name the scorpion." },
+      { say: "Eagle", why: "The Quran does not name the eagle." },
+      { say: "Deer", why: "The Quran does not name the deer." },
+      { say: "Tiger", why: "The Quran does not name the tiger." },
+      { say: "Rabbit", why: "The Quran does not name the rabbit." },
+    ],
     answers: [
       { say: "Cow", also: "cows, cattle, bull", points: 10, from: "Quran 2:67", why: "The cow in Surah Al-Baqarah." },
       { say: "Camel", also: "camels, she camel", points: 10, from: "Quran 88:17", why: "Look how the camel was made!" },
@@ -242,13 +334,21 @@ window.LANTERN_BOARDS = [
       { say: "Moth", also: "moths, butterfly, butterflies", points: 30, from: "Quran 101:4", why: "On the Last Day people will be like scattered moths." },
       { say: "Hoopoe", also: "hudhud, hud hud", points: 20, from: "Quran 27:20", why: "The bird that brought news to Sulayman." },
       { say: "Crow", also: "crows, raven", points: 20, from: "Quran 5:31", why: "It showed the son of Adam how to bury." },
+      { say: "Bird", also: "birds", points: 10, from: "Quran 67:19", why: "Only the Most Merciful holds the birds up in the air." },
       { say: "Quail", also: "quails", points: 30, from: "Quran 2:57", why: "Food that Allah sent to the people of Musa." },
     ],
   },
   {
     id: "last-ten-surahs", level: 2, topic: "quran", find: 6,
     ask: "Name one of the last ten surahs of the Quran (105 to 114).",
-    wrong: ["Al-Baqarah", "Yusuf", "Ya-Sin", "Maryam", "Al-Kahf"],
+    wrong: [
+      { say: "Al-Humazah", why: "Al-Humazah is surah 104, just before the last ten." },
+      { say: "Al-Asr", why: "Al-Asr is surah 103." },
+      { say: "Al-Qadr", why: "Al-Qadr is surah 97." },
+      { say: "At-Tin", why: "At-Tin is surah 95." },
+      { say: "Ash-Sharh", why: "Ash-Sharh is surah 94." },
+      { say: "Ad-Duha", why: "Ad-Duha is surah 93." },
+    ],
     answers: [
       { say: "Al-Fil", also: "feel, elephant", points: 10, from: "Quran 105", why: "The Elephant." },
       { say: "Quraysh", also: "quraish, koraysh", points: 20, from: "Quran 106", why: "Named after the tribe of Makkah." },
@@ -265,7 +365,14 @@ window.LANTERN_BOARDS = [
   {
     id: "surahs-of-prophets", level: 2, topic: "quran", find: 6,
     ask: "Six surahs carry the name of a prophet (peace be upon them). Which prophets?",
-    wrong: ["Musa", "Isa", "Adam", "Dawud", "Sulayman"],
+    wrong: [
+      { say: "Musa", why: "Musa is named more than any other prophet, but no surah has his name." },
+      { say: "Isa", why: "Isa's story is in Surah Maryam, but no surah has his name." },
+      { say: "Adam", why: "Adam's story is in Al-Baqarah, but no surah has his name." },
+      { say: "Dawud", why: "Dawud's story is in Surah Sad, but no surah has his name." },
+      { say: "Sulayman", why: "Sulayman's story is in An-Naml, but no surah has his name." },
+      { say: "Ayyub", why: "Ayyub's story is in Surah Sad, but no surah has his name." },
+    ],
     answers: [
       { say: "Yunus", also: "jonah, younus", points: 20, from: "Quran 10", why: "Surah 10." },
       { say: "Hud", also: "hood", points: 30, from: "Quran 11", why: "Surah 11." },
@@ -278,7 +385,14 @@ window.LANTERN_BOARDS = [
   {
     id: "articles-of-faith", level: 2, topic: "hadith", find: 6,
     ask: "What six things does a Muslim believe in (the articles of faith)?",
-    wrong: ["Lucky charms", "Superheroes", "Fairies", "Horoscopes", "Wishing wells"],
+    wrong: [
+      { say: "Prayer", why: "Prayer is one of the five pillars, the things we do." },
+      { say: "Zakat", why: "Zakat is one of the five pillars, the things we do." },
+      { say: "Fasting", why: "Fasting is one of the five pillars, the things we do." },
+      { say: "Hajj", why: "Hajj is one of the five pillars, the things we do." },
+      { say: "The companions", why: "We love the companions, but they are not one of these six." },
+      { say: "The Ka'bah", why: "We face the Ka'bah to pray, but it is not one of these six." },
+    ],
     answers: [
       { say: "Allah", also: "god, one god", points: 10, from: "Muslim 8", why: "The One who made everything." },
       { say: "Angels", also: "angel, his angels", points: 10, from: "Muslim 8", why: "Made from light, they always obey Allah." },
@@ -291,7 +405,14 @@ window.LANTERN_BOARDS = [
   {
     id: "rights-of-a-muslim", level: 2, topic: "hadith", find: 6,
     ask: "One hadith names six things we owe to every other Muslim. What are they?",
-    wrong: ["Win every game", "Copy their homework", "Ignore them", "Tell their secrets", "Laugh at mistakes"],
+    wrong: [
+      { say: "Give them a gift", why: "Gifts are lovely, but this hadith does not list them." },
+      { say: "Lend them money", why: "It is kind to help, but this hadith does not list it." },
+      { say: "Cook for them", why: "It is kind, but this hadith does not list it." },
+      { say: "Help them move house", why: "It is kind, but this hadith does not list it." },
+      { say: "Teach them to read", why: "It is kind, but this hadith does not list it." },
+      { say: "Clean their home", why: "It is kind, but this hadith does not list it." },
+    ],
     answers: [
       { say: "Give salam", also: "salam, greet, greeting, say salam, assalamu alaikum", points: 10, from: "Muslim 2162", why: "Greet them when you meet." },
       { say: "Accept their invitation", also: "invitation, invite, accept invitation", points: 20, from: "Muslim 2162", why: "Go when they invite you." },
@@ -304,7 +425,14 @@ window.LANTERN_BOARDS = [
   {
     id: "sujud", level: 2, topic: "hadith", find: 5,
     ask: "Which parts of the body touch the ground in sujud?",
-    wrong: ["Elbows", "Tummy", "Ears", "Shoulders", "Back"],
+    wrong: [
+      { say: "Elbows", why: "We keep our arms up off the ground (Bukhari 822)." },
+      { say: "Chin", why: "The forehead and nose touch the ground, not the chin." },
+      { say: "Chest", why: "The chest stays up off the ground." },
+      { say: "Tummy", why: "The tummy stays up off the ground." },
+      { say: "Ears", why: "The ears do not touch the ground." },
+      { say: "Shoulders", why: "The shoulders stay up off the ground." },
+    ],
     answers: [
       { say: "Forehead", also: "head", points: 10, from: "Bukhari 812", why: "The forehead and nose count as one part together." },
       { say: "Nose", also: "tip of the nose", points: 20, from: "Bukhari 812", why: "The Prophet ﷺ pointed to his nose as he said it." },
@@ -316,7 +444,14 @@ window.LANTERN_BOARDS = [
   {
     id: "after-prayer", level: 2, topic: "hadith", find: 5,
     ask: "What do hadith teach us to say after we finish the prayer?",
-    wrong: ["Good night", "Happy birthday", "See you later", "Ready, set, go", "Yum yum"],
+    wrong: [
+      { say: "Bismillah", why: "We say Bismillah before we start something." },
+      { say: "Yarhamukallah", why: "We say it when someone sneezes and praises Allah." },
+      { say: "In sha Allah", why: "We say it about something we plan to do (18:23 to 24)." },
+      { say: "Masha Allah", why: "We say it when we see something good." },
+      { say: "Subhana Rabbiyal A'la", why: "We say it in sujud." },
+      { say: "Labbayk Allahumma labbayk", why: "Pilgrims say it on Hajj and Umrah." },
+    ],
     answers: [
       { say: "SubhanAllah", also: "subhan allah, glory be to allah, tasbih", points: 10, from: "Bukhari 843", why: "33 times. How perfect Allah is!" },
       { say: "Alhamdulillah", also: "alhamdu lillah, hamd", points: 10, from: "Bukhari 843", why: "33 times. All praise is for Allah." },
@@ -330,7 +465,14 @@ window.LANTERN_BOARDS = [
   {
     id: "foods-he-liked", level: 2, topic: "hadith", find: 6,
     ask: "Name a food or drink that hadith say the Prophet ﷺ had.",
-    wrong: ["Pizza", "Chocolate", "Potato chips", "Ice cream", "Popcorn"],
+    wrong: [
+      { say: "Raw garlic", why: "He left it because of its smell (Muslim 2053)." },
+      { say: "Lizard", why: "He let others eat it, but he left it (Bukhari 5537)." },
+      { say: "Potatoes", why: "Potatoes came from the Americas hundreds of years later." },
+      { say: "Tomatoes", why: "Tomatoes came from the Americas hundreds of years later." },
+      { say: "Chocolate", why: "Chocolate came from the Americas hundreds of years later." },
+      { say: "Pineapple", why: "Pineapples came from the Americas hundreds of years later." },
+    ],
     answers: [
       { say: "Dates", also: "date", points: 10, from: "Bukhari 5440", why: "He ate fresh dates with cucumber." },
       { say: "Honey", also: "sweets, sweet things", points: 10, from: "Bukhari 5431", why: "He loved honey and sweet things." },
@@ -350,7 +492,14 @@ window.LANTERN_BOARDS = [
   {
     id: "signs-to-pharaoh", level: 3, topic: "quran", find: 5,
     ask: "Surah Al-A'raf (7:133) names five signs sent to Pharaoh's people. What were they?",
-    wrong: ["Snow", "Bees", "Lions", "An earthquake", "Darkness"],
+    wrong: [
+      { say: "Darkness", why: "Darkness is not one of the five in this verse." },
+      { say: "Hail", why: "Hail is not one of the five in this verse." },
+      { say: "Flies", why: "Flies are not one of the five in this verse." },
+      { say: "An earthquake", why: "An earthquake came to other peoples, like Thamud (7:78)." },
+      { say: "Ants", why: "Ants are in the story of Sulayman." },
+      { say: "A great wind", why: "A great wind came to the people of 'Ad (69:6)." },
+    ],
     answers: [
       { say: "The flood", also: "flood, floods, flooding", points: 10, from: "Quran 7:133", why: "They were warned again and again, but stayed proud." },
       { say: "Locusts", also: "locust, grasshoppers", points: 10, from: "Quran 7:133", why: "Insects that eat the crops." },
@@ -362,7 +511,14 @@ window.LANTERN_BOARDS = [
   {
     id: "miracles-of-isa", level: 3, topic: "quran", find: 6,
     ask: "What miracles did Allah give to Prophet Isa (peace be upon him)?",
-    wrong: ["Splitting the sea", "Building the ark", "Sleeping in a cave", "Living inside a fish", "A staff that became a snake"],
+    wrong: [
+      { say: "Splitting the sea", why: "That was the miracle of Musa (26:63)." },
+      { say: "A fire that turned cool", why: "That was the miracle of Ibrahim (21:69)." },
+      { say: "Softening iron", why: "Allah gave that to Dawud (34:10)." },
+      { say: "Commanding the wind", why: "Allah gave that to Sulayman (38:36)." },
+      { say: "The she-camel", why: "That was the sign of Salih (7:73)." },
+      { say: "A staff that became a snake", why: "That was the miracle of Musa (7:107)." },
+    ],
     answers: [
       { say: "Speaking as a baby", also: "speak, talk, talking, talked as a baby, cradle, baby, spoke, speaking", points: 10, from: "Quran 5:110", why: "He spoke to people from the cradle." },
       { say: "Healing the blind", also: "blind, heal the blind, healing", points: 10, from: "Quran 3:49", why: "By Allah's permission." },
@@ -376,7 +532,14 @@ window.LANTERN_BOARDS = [
   {
     id: "dreams-in-yusuf", level: 3, topic: "quran", find: 7,
     ask: "Surah Yusuf tells us about dreams. What was seen in them?",
-    wrong: ["A flying horse", "A boat", "A golden crown", "A river of milk", "A lion"],
+    wrong: [
+      { say: "The bottom of a well", why: "The well was real. His brothers threw him in (12:10)." },
+      { say: "A wolf", why: "The brothers lied about a wolf (12:17). It was not a dream." },
+      { say: "A torn shirt", why: "The shirt was real. It was torn from behind (12:25)." },
+      { say: "The king's cup", why: "The cup was real. It was found in a bag (12:72 to 76)." },
+      { say: "A caravan of travelers", why: "The travelers were real. They took him to Egypt (12:19)." },
+      { say: "Locked doors", why: "The doors were real. He ran to them (12:23 to 25)." },
+    ],
     answers: [
       { say: "Eleven stars", also: "stars, star, 11 stars", points: 10, from: "Quran 12:4", why: "In the dream of Prophet Yusuf as a boy." },
       { say: "The sun", also: "sun", points: 10, from: "Quran 12:4", why: "In the dream of Prophet Yusuf as a boy." },
@@ -392,7 +555,14 @@ window.LANTERN_BOARDS = [
   {
     id: "gifts-of-sulayman", level: 3, topic: "quran", find: 6,
     ask: "What did Allah give to Prophet Sulayman (peace be upon him)?",
-    wrong: ["A staff that became a snake", "The ark", "A she-camel", "The Zamzam well", "A table from heaven"],
+    wrong: [
+      { say: "Soft iron", why: "Allah gave that to his father Dawud (34:10)." },
+      { say: "Mountains that praised Allah", why: "They praised Allah with his father Dawud (34:10)." },
+      { say: "A staff that became a snake", why: "Allah gave that to Musa (7:107)." },
+      { say: "The ark", why: "Nuh built the ark (11:37)." },
+      { say: "A she-camel", why: "That was the sign of Salih (7:73)." },
+      { say: "Healing the blind", why: "Allah gave that to Isa (3:49)." },
+    ],
     answers: [
       { say: "The wind", also: "wind, winds", points: 10, from: "Quran 34:12", why: "It blew by his command." },
       { say: "Jinn to work for him", also: "jinn, jinns, jin", points: 10, from: "Quran 34:12", why: "They worked for him by Allah's permission." },
@@ -407,7 +577,14 @@ window.LANTERN_BOARDS = [
   {
     id: "oaths-of-shams", level: 3, topic: "quran", find: 7,
     ask: "Surah Ash-Shams opens with oaths by seven things Allah made. What are they?",
-    wrong: ["The fig", "The pen", "The sea", "The wind", "The stars"],
+    wrong: [
+      { say: "The fig", why: "That oath opens Surah At-Tin (95:1)." },
+      { say: "The pen", why: "That oath opens Surah Al-Qalam (68:1)." },
+      { say: "The dawn", why: "That oath opens Surah Al-Fajr (89:1)." },
+      { say: "The star", why: "That oath opens Surah An-Najm (53:1)." },
+      { say: "Time", why: "That oath opens Surah Al-Asr (103:1)." },
+      { say: "Racing horses", why: "That oath opens Surah Al-Adiyat (100:1)." },
+    ],
     answers: [
       { say: "The sun", also: "sun, shams", points: 10, from: "Quran 91:1", why: "By the sun and its brightness." },
       { say: "The moon", also: "moon, qamar", points: 10, from: "Quran 91:2", why: "And the moon as it follows." },
@@ -421,7 +598,14 @@ window.LANTERN_BOARDS = [
   {
     id: "extra-fasts", level: 3, topic: "hadith", find: 6,
     ask: "Outside Ramadan, when do hadith show us extra fasting?",
-    wrong: ["Eid al-Fitr", "Eid al-Adha", "On your birthday", "When you are ill", "Every single day"],
+    wrong: [
+      { say: "Eid al-Fitr", why: "Fasting on Eid is forbidden (Bukhari 1990)." },
+      { say: "Eid al-Adha", why: "Fasting on Eid is forbidden (Bukhari 1990)." },
+      { say: "Friday on its own", why: "Fast the day before or after it as well (Bukhari 1985)." },
+      { say: "The day before Ramadan", why: "Only if you usually fast that day (Bukhari 1914)." },
+      { say: "Just after Eid al-Adha", why: "Those are days of eating and drinking (Muslim 1141)." },
+      { say: "Every single day", why: "The best is every other day, like Dawud (Bukhari 1131)." },
+    ],
     answers: [
       { say: "Mondays", also: "monday", points: 10, from: "Muslim 1162", why: "The day the Prophet ﷺ was born." },
       { say: "Thursdays", also: "thursday", points: 10, from: "Tirmidhi 745", why: "He tried to fast Mondays and Thursdays." },
@@ -437,7 +621,14 @@ window.LANTERN_BOARDS = [
   {
     id: "friday", level: 3, topic: "hadith", find: 6,
     ask: "What good things do hadith teach us to do on Friday?",
-    wrong: ["Chat while the imam talks", "Climb over people", "Come at the very end", "Skip the prayer", "Push to the front"],
+    wrong: [
+      { say: "Whisper to a friend", why: "We do not talk while the imam speaks (Bukhari 934)." },
+      { say: "Step over people", why: "He told a man who did this to sit down (Abu Dawud 1118)." },
+      { say: "Keep shopping at the adhan", why: "The Quran tells us to leave trade and go (62:9)." },
+      { say: "Fast on Friday alone", why: "Fast the day before or after it as well (Bukhari 1985)." },
+      { say: "Eat raw garlic first", why: "Its smell bothers people in the masjid (Bukhari 855)." },
+      { say: "Come at the last minute", why: "Going early has a bigger reward (Bukhari 881)." },
+    ],
     answers: [
       { say: "Take a bath", also: "bath, ghusl, shower, wash", points: 10, from: "Bukhari 877", why: "Before going to the Friday prayer." },
       { say: "Wear perfume", also: "perfume, scent, attar, smell nice", points: 20, from: "Bukhari 880", why: "If you have some." },
@@ -453,7 +644,14 @@ window.LANTERN_BOARDS = [
   {
     id: "hypocrite", level: 3, topic: "hadith", find: 4,
     ask: "Which four habits of a hypocrite must we stay away from?",
-    wrong: ["Feeling shy", "Crying", "Making a mistake", "Being quiet", "Forgetting something"],
+    wrong: [
+      { say: "Feeling shy", why: "Modesty is a part of faith (Bukhari 24)." },
+      { say: "Making mistakes", why: "Everyone makes mistakes. The best people say sorry to Allah." },
+      { say: "Eating too much", why: "Not a good habit, but not one of these four." },
+      { say: "Talking too loudly", why: "Not good manners, but not one of these four." },
+      { say: "Spending too much", why: "Not a good habit, but not one of these four." },
+      { say: "Sleeping too much", why: "Not a good habit, but not one of these four." },
+    ],
     answers: [
       { say: "Telling lies", also: "lying, lie, lies", points: 10, from: "Bukhari 34", why: "When he speaks, he lies." },
       { say: "Breaking promises", also: "promise, promises, break promises, broken promises", points: 10, from: "Bukhari 34", why: "When he makes a promise, he breaks it." },
@@ -464,7 +662,14 @@ window.LANTERN_BOARDS = [
   {
     id: "be-brothers", level: 3, topic: "hadith", find: 6,
     ask: "The Prophet ﷺ told us to be like brothers. What did he say to stay away from?",
-    wrong: ["Sharing food", "Asking questions", "Playing sports", "Giving gifts", "Visiting friends"],
+    wrong: [
+      { say: "Racing each other", why: "Friendly races are fine." },
+      { say: "Asking questions", why: "Asking is how we learn." },
+      { say: "Lending money", why: "Lending to someone in need is kind." },
+      { say: "Giving advice", why: "Good advice is something we owe each other (Muslim 2162)." },
+      { say: "Eating together", why: "Eating together brings hearts closer." },
+      { say: "Having different ideas", why: "We can think differently and still be brothers." },
+    ],
     answers: [
       { say: "Suspicion", also: "assuming, bad thoughts, assumptions, thinking badly, suspicious", points: 20, from: "Bukhari 6064", why: "Do not think the worst of people." },
       { say: "Spying", also: "spy", points: 10, from: "Bukhari 6064", why: "Do not listen in on others." },
@@ -477,7 +682,14 @@ window.LANTERN_BOARDS = [
   {
     id: "mothers-of-believers", level: 3, topic: "hadith", find: 6,
     ask: "The wives of the Prophet ﷺ are the Mothers of the Believers. Name one (may Allah be pleased with them).",
-    wrong: ["Fatimah", "Asma", "Sumayyah", "Asiyah", "Halimah"],
+    wrong: [
+      { say: "Fatimah", why: "Fatimah was his daughter." },
+      { say: "Ruqayyah", why: "Ruqayyah was his daughter." },
+      { say: "Asma", why: "Asma was the sister of Aisha." },
+      { say: "Sumayyah", why: "Sumayyah was the first martyr in Islam." },
+      { say: "Halimah", why: "Halimah cared for him when he was a baby." },
+      { say: "Umm Sulaym", why: "Umm Sulaym was the mother of Anas." },
+    ],
     answers: [
       { say: "Khadijah", also: "khadija, khadeeja, khadeejah", points: 10, from: "Bukhari 3816", why: "The first person to believe in him." },
       { say: "Aisha", also: "aishah, ayesha, aysha, ayisha", points: 10, from: "Bukhari 3816", why: "She taught more than two thousand hadith." },
@@ -497,7 +709,14 @@ window.LANTERN_BOARDS = [
   {
     id: "luqman", level: 4, topic: "quran", find: 7,
     ask: "What advice is in the story of Luqman and his son (31:13 to 19)?",
-    wrong: ["Get rich quickly", "Win every argument", "Build a tall tower", "Trust nobody", "Talk the loudest"],
+    wrong: [
+      { say: "Keep your promises", why: "Good advice, but it is in 17:34." },
+      { say: "Weigh fairly", why: "Good advice, but it is in 17:35." },
+      { say: "Don't waste money", why: "Good advice, but it is in 17:26." },
+      { say: "Eat what is halal and good", why: "Good advice, but it is in 2:168." },
+      { say: "Write down your debts", why: "Good advice, but it is in 2:282." },
+      { say: "Don't backbite", why: "Good advice, but it is in 49:12." },
+    ],
     answers: [
       { say: "Worship only Allah", also: "worship allah, shirk, no shirk, tawhid, dont associate partners, one god, only worship allah", points: 10, from: "Quran 31:13", why: "Joining others with Allah is a great wrong." },
       { say: "Be good to your parents", also: "parents, mother, respect parents, be kind to parents", points: 10, from: "Quran 31:14", why: "Thank Allah, and thank your parents." },
@@ -515,7 +734,14 @@ window.LANTERN_BOARDS = [
   {
     id: "zakat-groups", level: 4, topic: "quran", find: 8,
     ask: "The Quran names eight groups who can receive zakat. Who are they?",
-    wrong: ["Kings", "The richest people", "Winners of a race", "Shop owners", "Famous people"],
+    wrong: [
+      { say: "Orphans", why: "The verse does not name orphans, but a poor orphan counts as poor." },
+      { say: "Neighbors", why: "The verse does not name neighbors, but a poor neighbor counts as poor." },
+      { say: "Guests", why: "We honor guests ourselves. The verse does not name them." },
+      { say: "Teachers", why: "The verse does not name teachers." },
+      { say: "The sick", why: "The verse does not name the sick, but a sick person may be in need." },
+      { say: "Soldiers' horses", why: "The verse names the cause of Allah, not horses." },
+    ],
     answers: [
       { say: "The poor", also: "poor, poor people, fuqara", points: 10, from: "Quran 9:60", why: "People who have very little." },
       { say: "The needy", also: "needy, miskin, masakin", points: 10, from: "Quran 9:60", why: "People who do not have enough." },
@@ -530,7 +756,14 @@ window.LANTERN_BOARDS = [
   {
     id: "people-in-quran", level: 4, topic: "quran", find: 6,
     ask: "Name a person mentioned by name in the Quran, other than its 25 prophets.",
-    wrong: ["Abu Jahl", "Khadijah", "Bilal", "Aisha", "Abu Talib"],
+    wrong: [
+      { say: "Abu Jahl", why: "He was an enemy of the Prophet ﷺ, but the Quran does not give his name." },
+      { say: "Khadijah", why: "Her name is in hadith, not in the Quran." },
+      { say: "Aisha", why: "Verses came down about her, but they do not give her name." },
+      { say: "Asiyah", why: "Pharaoh's wife is in 66:11, but her name is not given there." },
+      { say: "Al-Khidr", why: "His story is in Al-Kahf. His name comes from hadith (Bukhari 122)." },
+      { say: "Hawwa (Eve)", why: "Adam's wife is in the Quran, but her name is not given there." },
+    ],
     answers: [
       { say: "Maryam", also: "mary, mariam, miriam", points: 10, from: "Quran 19:16", why: "The only woman mentioned by name in the Quran." },
       { say: "Luqman", also: "lukman, luqmaan", points: 10, from: "Quran 31:12", why: "Allah gave him wisdom." },
@@ -551,7 +784,14 @@ window.LANTERN_BOARDS = [
   {
     id: "treasures", level: 4, topic: "quran", find: 6,
     ask: "Name a metal or precious thing from the Quran.",
-    wrong: ["Diamonds", "Emeralds", "Platinum", "Plastic", "Bronze"],
+    wrong: [
+      { say: "Diamonds", why: "The Quran does not name diamonds." },
+      { say: "Emeralds", why: "The Quran does not name emeralds." },
+      { say: "Sapphires", why: "The Quran does not name sapphires." },
+      { say: "Amber", why: "The Quran does not name amber." },
+      { say: "Jade", why: "The Quran does not name jade." },
+      { say: "Platinum", why: "The Quran does not name platinum." },
+    ],
     answers: [
       { say: "Gold", points: 10, from: "Quran 3:14", why: "People love heaps of gold and silver." },
       { say: "Silver", points: 10, from: "Quran 3:14", why: "People love heaps of gold and silver." },
@@ -565,7 +805,14 @@ window.LANTERN_BOARDS = [
   {
     id: "places", level: 4, topic: "quran", find: 6,
     ask: "Name a city, mountain or other place on earth from the Quran.",
-    wrong: ["Mount Uhud", "Ta'if", "Damascus", "Mount Everest", "Paris"],
+    wrong: [
+      { say: "Mount Uhud", why: "The battle is in Al Imran, but the name Uhud is not." },
+      { say: "Hudaybiyah", why: "The pledge there is in 48:18, but the name is not." },
+      { say: "Cave of Thawr", why: "The cave is in 9:40, but its name is not." },
+      { say: "Cave of Hira", why: "The first verses came down there, but the Quran does not name it." },
+      { say: "Khaybar", why: "The Quran does not name Khaybar." },
+      { say: "Ta'if", why: "The Quran does not name Ta'if." },
+    ],
     answers: [
       { say: "Makkah", also: "mecca, makka, bakkah", points: 10, from: "Quran 48:24", why: "It is also called Bakkah in 3:96." },
       { say: "Madinah", also: "medina, yathrib, madina", points: 10, from: "Quran 33:60", why: "Its old name, Yathrib, is in 33:13." },
@@ -593,7 +840,14 @@ window.LANTERN_BOARDS = [
   {
     id: "seven-in-the-shade", level: 4, topic: "hadith", find: 7,
     ask: "Allah will give shade to seven on the Day when there is no other shade. Who are they?",
-    wrong: ["The richest person", "The fastest runner", "The strongest fighter", "The most famous person", "The loudest speaker"],
+    wrong: [
+      { say: "One who fasts on Mondays", why: "A good deed, but not one of the seven in this hadith." },
+      { say: "One who is kind to animals", why: "A good deed, but not one of the seven in this hadith." },
+      { say: "One who has many children", why: "A blessing, but not one of the seven in this hadith." },
+      { say: "One who travels far", why: "Not one of the seven in this hadith." },
+      { say: "A famous poet", why: "Not one of the seven in this hadith." },
+      { say: "A wealthy merchant", why: "Not one of the seven in this hadith." },
+    ],
     answers: [
       { say: "A just leader", also: "leader, ruler, just ruler, king, imam, fair leader, just leader", points: 10, from: "Bukhari 660", why: "Someone in charge who is fair." },
       { say: "A youth who worships Allah", also: "youth, young, young person, young man, youth who worships", points: 10, from: "Bukhari 660", why: "Who grew up worshipping Allah." },
@@ -606,11 +860,18 @@ window.LANTERN_BOARDS = [
   },
   {
     id: "seven-sins", level: 4, topic: "hadith", find: 7,
-    ask: "Which seven destructive sins did the Prophet ﷺ tell us to avoid?",
-    wrong: ["Sleeping late", "Eating too fast", "Losing a game", "Being shy", "Forgetting a name"],
+    ask: "One hadith names seven destructive sins to stay away from. What are they?",
+    wrong: [
+      { say: "Telling lies", why: "Lying is wrong too, but it is not one of these seven." },
+      { say: "Disobeying parents", why: "Also a great sin (Bukhari 2654), but not one of these seven." },
+      { say: "Backbiting", why: "Also wrong (49:12), but not one of these seven." },
+      { say: "Gambling", why: "Also wrong (5:90), but not one of these seven." },
+      { say: "Drinking wine", why: "Also wrong (5:90), but not one of these seven." },
+      { say: "Stealing", why: "Also wrong (60:12), but not one of these seven." },
+    ],
     answers: [
       { say: "Shirk", also: "associating partners, worshipping others, idol worship, polytheism, idols", points: 10, from: "Bukhari 2766", why: "Worshipping others along with Allah." },
-      { say: "Magic", also: "sorcery, sihr, witchcraft, black magic", points: 20, from: "Bukhari 2766", why: "Practising sorcery." },
+      { say: "Magic", also: "sorcery, sihr, witchcraft, black magic", points: 20, from: "Bukhari 2766", why: "Using sorcery." },
       { say: "Murder", also: "killing, kill, killing someone", points: 10, from: "Bukhari 2766", why: "Taking a life that Allah made sacred." },
       { say: "Riba (interest)", also: "riba, interest, usury", points: 20, from: "Bukhari 2766", why: "Taking extra money on a loan." },
       { say: "Taking an orphan's money", also: "orphan, orphans, orphans money, orphans wealth", points: 20, from: "Bukhari 2766", why: "Orphans must be protected." },
@@ -621,7 +882,14 @@ window.LANTERN_BOARDS = [
   {
     id: "ten-promised", level: 4, topic: "hadith", find: 7,
     ask: "One hadith promises Paradise to ten companions by name. Name one (may Allah be pleased with them).",
-    wrong: ["Bilal", "Khalid ibn al-Walid", "Salman al-Farsi", "Anas ibn Malik", "Abu Hurayrah"],
+    wrong: [
+      { say: "Bilal", why: "A great companion, but not one of the ten in this hadith." },
+      { say: "Khalid ibn al-Walid", why: "A great companion, but not one of the ten in this hadith." },
+      { say: "Salman al-Farsi", why: "A great companion, but not one of the ten in this hadith." },
+      { say: "Anas ibn Malik", why: "A great companion, but not one of the ten in this hadith." },
+      { say: "Abu Hurayrah", why: "A great companion, but not one of the ten in this hadith." },
+      { say: "Hamzah", why: "A great companion, but not one of the ten in this hadith." },
+    ],
     answers: [
       { say: "Abu Bakr", also: "abu baker, abubakr, siddiq, abu bakar", points: 10, from: "Tirmidhi 3747", why: "The first caliph and the closest friend of the Prophet ﷺ." },
       { say: "Umar", also: "omar, umar ibn al khattab, umer, omer", points: 10, from: "Tirmidhi 3747", why: "The second caliph." },
@@ -638,7 +906,14 @@ window.LANTERN_BOARDS = [
   {
     id: "miraj", level: 4, topic: "hadith", find: 8,
     ask: "Which prophets did the Prophet ﷺ meet in the seven heavens on the Night Journey?",
-    wrong: ["Nuh", "Yunus", "Sulayman", "Dawud", "Lut"],
+    wrong: [
+      { say: "Nuh", why: "Nuh is not named in this hadith." },
+      { say: "Yunus", why: "Yunus is not named in this hadith." },
+      { say: "Sulayman", why: "Sulayman is not named in this hadith." },
+      { say: "Dawud", why: "Dawud is not named in this hadith." },
+      { say: "Lut", why: "Lut is not named in this hadith." },
+      { say: "Zakariya", why: "Zakariya is not named in this hadith. His son Yahya is." },
+    ],
     answers: [
       { say: "Adam", also: "aadam", points: 10, from: "Bukhari 3887", why: "In the first heaven." },
       { say: "Yahya", also: "john, yahia", points: 30, from: "Bukhari 3887", why: "In the second heaven, with his cousin Isa." },
@@ -653,7 +928,14 @@ window.LANTERN_BOARDS = [
   {
     id: "gates-of-paradise", level: 4, topic: "hadith", find: 4,
     ask: "One hadith in Bukhari names four gates of Paradise. What are they?",
-    wrong: ["Gate of Gold", "Gate of Kings", "Gate of Riches", "Gate of Fame", "Gate of Strength"],
+    wrong: [
+      { say: "Gate of Patience", why: "Not one of the four in this hadith." },
+      { say: "Gate of Kindness", why: "Not one of the four in this hadith." },
+      { say: "Gate of Knowledge", why: "Not one of the four in this hadith." },
+      { say: "Gate of Honesty", why: "Not one of the four in this hadith." },
+      { say: "Gate of Courage", why: "Not one of the four in this hadith." },
+      { say: "Gate of Travelers", why: "Not one of the four in this hadith." },
+    ],
     answers: [
       { say: "Gate of Prayer", also: "prayer, salah, salat", points: 10, from: "Bukhari 1897", why: "For people who loved to pray." },
       { say: "Ar-Rayyan", also: "rayyan, fasting, gate of fasting, rayan", points: 20, from: "Bukhari 1897", why: "For people who fasted." },
@@ -666,7 +948,14 @@ window.LANTERN_BOARDS = [
   {
     id: "names-of-the-day", level: 5, topic: "quran", find: 6,
     ask: "The Quran has many names for the Day of Judgment. Name one, in Arabic or English.",
-    wrong: ["Yawm al-Jumu'ah", "Laylat al-Qadr", "Yawm Arafah", "Al-Isra", "Yawm Ashura"],
+    wrong: [
+      { say: "Laylat al-Qadr", why: "That is the Night of Decree, in Ramadan." },
+      { say: "Yawm al-Jumu'ah", why: "That is Friday (62:9)." },
+      { say: "Yawm Arafah", why: "That is the ninth of Dhul-Hijjah." },
+      { say: "Yawm Ashura", why: "That is the tenth of Muharram." },
+      { say: "Yawm an-Nahr", why: "That is the day of sacrifice, Eid al-Adha." },
+      { say: "Yawm Hunayn", why: "That was the day of a battle (9:25)." },
+    ],
     answers: [
       { say: "Yawm al-Qiyamah", also: "qiyamah, qiyama, day of resurrection, resurrection", points: 10, from: "Quran 75:1", why: "The Day of Resurrection." },
       { say: "Yawm ad-Din", also: "day of judgment, day of recompense, yawm din, yawm deen", points: 10, from: "Quran 1:4", why: "The Day of Judgment, from Al-Fatihah." },
@@ -691,7 +980,14 @@ window.LANTERN_BOARDS = [
   {
     id: "opening-letters", level: 5, topic: "quran", find: 6, exact: true,
     ask: "Some surahs open with separate letters whose meaning Allah knows best. Name one set.",
-    wrong: ["Ba Ta Tha", "Jim Dal", "Kaf Lam Nun", "Waw Ya", "Mim Ba Ra"],
+    wrong: [
+      { say: "Alif Lam Nun", why: "No surah opens with these letters together." },
+      { say: "Ha Mim Sad", why: "No surah opens with these letters together." },
+      { say: "Ta Ha Mim", why: "No surah opens with these letters together." },
+      { say: "Ya Mim", why: "No surah opens with these letters together." },
+      { say: "Kaf Nun", why: "No surah opens with these letters together." },
+      { say: "Sad Qaf", why: "No surah opens with these letters together." },
+    ],
     answers: [
       { say: "Alif Lam Mim", also: "alif laam meem, alm, alif lam meem", points: 10, from: "Quran 2:1", why: "Al-Baqarah and five other surahs." },
       { say: "Alif Lam Ra", also: "alif laam raa", points: 20, from: "Quran 10:1", why: "Yunus, Hud, Yusuf, Ibrahim and Al-Hijr." },
@@ -712,7 +1008,14 @@ window.LANTERN_BOARDS = [
   {
     id: "alhamdulillah-surahs", level: 5, topic: "quran", find: 5,
     ask: "Which five surahs open with the praise Alhamdulillah?",
-    wrong: ["Al-Baqarah", "Al-Mulk", "Ya-Sin", "Al-Ikhlas", "Yusuf"],
+    wrong: [
+      { say: "Al-Mulk", why: "Al-Mulk opens with Tabarak: Blessed is He." },
+      { say: "Al-Furqan", why: "Al-Furqan opens with Tabarak: Blessed is He." },
+      { say: "Al-Isra", why: "Al-Isra opens with Subhan: how perfect is He." },
+      { say: "Al-Hadid", why: "Al-Hadid opens with Sabbaha: everything glorifies Allah." },
+      { say: "Al-Fath", why: "Al-Fath opens with news of a clear victory." },
+      { say: "Ya-Sin", why: "Ya-Sin opens with two separate letters." },
+    ],
     answers: [
       { say: "Al-Fatihah", also: "fatiha, fatihah", points: 10, from: "Quran 1:2", why: "Right after the Bismillah." },
       { say: "Al-An'am", also: "anam, anaam, cattle", points: 20, from: "Quran 6:1", why: "Praise to the One who made the heavens and earth." },
@@ -724,7 +1027,14 @@ window.LANTERN_BOARDS = [
   {
     id: "names-of-the-quran", level: 5, topic: "quran", find: 5,
     ask: "The Quran has many names and descriptions for itself. Name one, in Arabic or English.",
-    wrong: ["Az-Zabur", "At-Tawrah", "Al-Injil", "Al-Bukhari", "As-Sunnah"],
+    wrong: [
+      { say: "Az-Zabur", why: "The Zabur was given to Dawud (4:163)." },
+      { say: "At-Tawrah", why: "The Tawrah was sent down before the Quran (3:3)." },
+      { say: "Al-Injil", why: "The Injil was given to Isa (5:46)." },
+      { say: "As-Sunnah", why: "The Sunnah is the way of the Prophet ﷺ." },
+      { say: "As-Sirah", why: "The Sirah is the life story of the Prophet ﷺ." },
+      { say: "Al-Fiqh", why: "Fiqh is the study of Islamic rules." },
+    ],
     answers: [
       { say: "Al-Furqan", also: "furqan, criterion", points: 10, from: "Quran 25:1", why: "The Criterion, which shows right from wrong." },
       { say: "Al-Kitab", also: "kitab, book, the book", points: 10, from: "Quran 2:2", why: "The Book." },
@@ -745,7 +1055,14 @@ window.LANTERN_BOARDS = [
   {
     id: "glory-surahs", level: 5, topic: "quran", find: 7,
     ask: "Seven surahs open by glorifying Allah, with words like Subhan and Sabbaha. Which ones?",
-    wrong: ["Al-Mulk", "Ar-Rahman", "Al-Waqi'ah", "Al-Fath", "Maryam"],
+    wrong: [
+      { say: "Al-Mujadilah", why: "Surah 58 comes between two that do, but it opens another way." },
+      { say: "Al-Mumtahanah", why: "Surah 60 comes between two that do, but it opens another way." },
+      { say: "Al-Munafiqun", why: "Surah 63 comes between two that do, but it opens another way." },
+      { say: "Al-Mulk", why: "Al-Mulk opens with Tabarak: Blessed is He." },
+      { say: "Al-Kahf", why: "Al-Kahf opens with Alhamdulillah." },
+      { say: "Al-Fath", why: "Al-Fath opens with news of a clear victory." },
+    ],
     answers: [
       { say: "Al-Isra", also: "isra, bani israil", points: 10, from: "Quran 17:1", why: "Subhan: how perfect is He." },
       { say: "Al-Hadid", also: "hadid, hadeed, iron", points: 20, from: "Quran 57:1", why: "Sabbaha: everything glorifies Allah." },
@@ -759,7 +1076,14 @@ window.LANTERN_BOARDS = [
   {
     id: "dua-for-protection", level: 5, topic: "hadith", find: 8,
     ask: "In one dua, the Prophet ﷺ asked Allah to protect him from eight things. What are they?",
-    wrong: ["Bad weather", "Losing a race", "Spicy food", "Long journeys", "Hard work"],
+    wrong: [
+      { say: "Poverty", why: "That is in another dua (Abu Dawud 1544), not in this one." },
+      { say: "Hunger", why: "That is in another dua (Abu Dawud 1547), not in this one." },
+      { say: "Old age", why: "That is in another dua (Bukhari 6367), not in this one." },
+      { say: "Loneliness", why: "Not one of the eight in this dua." },
+      { say: "Thirst", why: "Not one of the eight in this dua." },
+      { say: "Anger", why: "Not one of the eight in this dua." },
+    ],
     answers: [
       { say: "Worry", also: "worries, anxiety, stress, hamm", points: 10, from: "Bukhari 6369", why: "About what is coming." },
       { say: "Sadness", also: "grief, sorrow, sad, hazan", points: 10, from: "Bukhari 6369", why: "About what has passed." },
@@ -774,7 +1098,14 @@ window.LANTERN_BOARDS = [
   {
     id: "miqats", level: 5, topic: "hadith", find: 5,
     ask: "Pilgrims put on ihram at places called miqats. Which five are named in Bukhari?",
-    wrong: ["Mina", "Arafat", "Muzdalifah", "Safa", "Badr"],
+    wrong: [
+      { say: "Mina", why: "Pilgrims stay in Mina, but they are already in ihram." },
+      { say: "Arafat", why: "Pilgrims stand at Arafat, but they are already in ihram." },
+      { say: "Muzdalifah", why: "Pilgrims sleep at Muzdalifah, but they are already in ihram." },
+      { say: "Tan'im", why: "Aisha began an Umrah there (Bukhari 1784), but it is not one of these five." },
+      { say: "Badr", why: "Badr is where the famous battle took place." },
+      { say: "Khaybar", why: "Khaybar is north of Madinah. It is not a miqat." },
+    ],
     answers: [
       { say: "Dhul-Hulayfah", also: "dhul hulaifa, zul hulaifa, dhul hulayfa, abyar ali", points: 10, from: "Bukhari 1524", why: "For people coming from Madinah." },
       { say: "Al-Juhfah", also: "juhfa, juhfah, rabigh", points: 20, from: "Bukhari 1524", why: "For people coming from Sham." },
@@ -786,7 +1117,14 @@ window.LANTERN_BOARDS = [
   {
     id: "six-goods", level: 5, topic: "hadith", find: 6,
     ask: "One hadith names six goods that must be equal and hand to hand when traded for their own kind. Which six?",
-    wrong: ["Milk", "Honey", "Olives", "Camels", "Cloth"],
+    wrong: [
+      { say: "Rice", why: "This hadith does not name rice." },
+      { say: "Honey", why: "This hadith does not name honey." },
+      { say: "Olive oil", why: "This hadith does not name olive oil." },
+      { say: "Camels", why: "This hadith does not name camels." },
+      { say: "Cloth", why: "This hadith does not name cloth." },
+      { say: "Iron", why: "This hadith does not name iron." },
+    ],
     answers: [
       { say: "Gold", points: 10, from: "Muslim 1587", why: "Gold for gold." },
       { say: "Silver", points: 10, from: "Muslim 1587", why: "Silver for silver." },
@@ -799,7 +1137,14 @@ window.LANTERN_BOARDS = [
   {
     id: "signs-of-the-hour", level: 5, topic: "hadith", find: 8,
     ask: "One hadith lists the great signs before the Last Hour. Name them (its three landslides count as one here).",
-    wrong: ["Endless snow", "A second moon", "A flying city", "Rivers of milk", "A year with no wind"],
+    wrong: [
+      { say: "Very tall buildings", why: "A smaller sign (Muslim 8), not one of the great ones here." },
+      { say: "Knowledge disappearing", why: "A smaller sign (Bukhari 80), not one of the great ones here." },
+      { say: "Time passing quickly", why: "A smaller sign (Bukhari 1036), not one of the great ones here." },
+      { say: "Too much wealth", why: "A smaller sign (Bukhari 1412), not one of the great ones here." },
+      { say: "The moon splitting", why: "This is in 54:1, but not in this hadith." },
+      { say: "The blowing of the Horn", why: "This is in 39:68, but not in this hadith." },
+    ],
     answers: [
       { say: "The Dajjal", also: "dajjal, antichrist, false messiah", points: 10, from: "Muslim 2901", why: "The great deceiver." },
       { say: "The return of Isa", also: "isa, jesus, descent of isa, return of jesus, isa returning, prophet isa", points: 10, from: "Muslim 2901", why: "Prophet Isa, son of Maryam (peace be upon him), will come down." },
@@ -814,7 +1159,14 @@ window.LANTERN_BOARDS = [
   {
     id: "names-of-the-prophet", level: 5, topic: "hadith", find: 6,
     ask: "Which names did the Prophet ﷺ say belong to him?",
-    wrong: ["Al-Masih", "Kalimullah", "Dhun-Nun", "As-Siddiq", "Al-Faruq"],
+    wrong: [
+      { say: "Al-Masih", why: "That is a title of Isa (3:45)." },
+      { say: "Kalimullah", why: "That is a title of Musa. Allah spoke to him (4:164)." },
+      { say: "Dhun-Nun", why: "That is a name for Yunus (21:87)." },
+      { say: "As-Siddiq", why: "That is the title of Abu Bakr." },
+      { say: "Al-Faruq", why: "That is the title of Umar." },
+      { say: "Abu Turab", why: "That is a nickname of Ali." },
+    ],
     answers: [
       { say: "Muhammad", also: "mohammed, mohammad, muhammed, mohamed", points: 10, from: "Bukhari 3532", why: "The one who is praised." },
       { say: "Ahmad", also: "ahmed", points: 10, from: "Bukhari 3532", why: "The one who praises Allah the most." },

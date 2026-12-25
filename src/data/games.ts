@@ -99,7 +99,7 @@ export const GAMES: Game[] = [
     title: "Lantern Race",
     tagline: "Race a rival to find the hidden answers from the Quran and hadith.",
     description:
-      "Every board hides a set of answers, like animals in the Quran or the five pillars of Islam. Each one you find brings more lanterns to your side of the courtyard. Start in the Courtyard, then take on the School, the City, the Country and the World. After every board you can read where each answer comes from.",
+      "Every board hides a set of answers, like animals in the Quran or the five pillars of Islam. Each one you find brings more lanterns to your side of the courtyard. Start in the Courtyard, then take on the School, the City, the Country and the World. After every board you can read where each answer comes from, and the ones you missed come back later. Every day there is also a short race with the same three boards for everyone.",
     image: "/images/lantern-race.webp",
     imageAlt: "Two explorers with gold and teal lanterns in a courtyard, with a crowd between them.",
     ages: "Ages 5+",
@@ -115,7 +115,9 @@ export const GAMES: Game[] = [
       "Find the hidden answers before your rival does. Harder answers give more points.",
       "Spelling does not have to be perfect, and names work in Arabic or English.",
       "Beat three rivals to light a place.",
+      "Answers you miss come back in a later race. Remember them for extra points.",
       "Two players? Choose Two players and take turns on one screen.",
+      "Today's race is the same for everyone, so you can compare your score with your family.",
     ],
     goals: [
       "Facts from the Quran: surahs, prophets, animals, colors, places and the names of the Day of Judgment.",
@@ -127,6 +129,9 @@ export const GAMES: Game[] = [
       { id: "first-race", name: "First race", gems: 10, learns: "Good manners when you win and when you lose", skill: "Having a go" },
       { id: "full-board", name: "Light a whole board", gems: 20, learns: "Quran and hadith facts", skill: "Remembering" },
       { id: "play-together", name: "Play together", gems: 10, learns: "Taking turns", skill: "Playing fairly" },
+      { id: "first-daily", name: "Today's race", gems: 10, learns: "Learning a little every day", skill: "Quick thinking" },
+      { id: "daily-7", name: "Seven days of races", gems: 30, learns: "Coming back to learn, day after day", skill: "Sticking with it" },
+      { id: "remember-10", name: "Remember 10 answers", gems: 30, learns: "Going back to what you did not know", skill: "Remembering" },
       { id: "win-courtyard", name: "Light the Courtyard", gems: 20, learns: "The five pillars, wudu and the prophets' names", skill: "Remembering" },
       { id: "win-school", name: "Light the School", gems: 20, learns: "Short surahs, and what Muslims believe", skill: "Remembering" },
       { id: "win-city", name: "Light the City", gems: 30, learns: "Prophets' stories, and good character", skill: "Quick thinking" },
