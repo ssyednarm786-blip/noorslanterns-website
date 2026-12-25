@@ -22,6 +22,11 @@ test("games are complete and have their own addresses", () => {
   }
 });
 
+test("no game shows an age", () => {
+  const seen = [JSON.stringify(GAMES), ...["public/games/lantern-race/game.js", "public/games/jannahcraft/index.html", "public/games/jannahcraft/game.js"].map((f) => readFileSync(new URL(f, root), "utf8"))];
+  for (const text of seen) assert.doesNotMatch(text, /\bages? (of )?\d|\d ?\+ years|\d years old|"\d+\+"/i);
+});
+
 test("every slot in the shop has something free", () => {
   assert.ok(unique(ITEMS.map((i) => i.id)));
   for (const s of SLOTS) assert.ok(ITEMS.some((i) => i.slot === s.id && i.price === 0), s.id);

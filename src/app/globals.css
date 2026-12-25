@@ -3,78 +3,140 @@
 /* "short:" is for phones held sideways */
 @custom-variant short (@media (max-height: 480px));
 
+/* Quiet Nook: one warm room. Every colour on the site comes from here, so a new wall is one line. */
 @theme {
-  --color-night: #0a1c33;
-  --color-panel: #10263f;
-  --color-dusk: #1f5266;
-  --color-wall: #17435a;
-  --color-teal: #2fb7a8;
-  --color-copper: #b87a4c;
-  --color-gold: #ffcf5c;
-  --color-lamplight: #fbe3a6;
-  --color-linen: #f4efe0;
-  --color-mist: #c3d3d6;
-  --color-ink: #33200b;
-  --font-display: var(--font-baloo), "Trebuchet MS", sans-serif;
-  --font-sans: var(--font-alegreya), "Trebuchet MS", sans-serif;
+  --color-wall: #ded5ef;
+  --color-ink: #3a2a52;
+  --color-soft: #5e4c7a;
+  --color-card: #fbf9ff;
+  --color-field: #f0eaf9;
+  --color-tint: #e6ddf4;
+  --color-edge: #b7a6d3;
+  --color-line: #8a76ae;
+  --color-floor: #7a4f62;
+  --color-wood: #8a5e3c;
+  --color-shelf: #6b4529;
+  --color-leaf: #2f6b63;
+  --color-leafdark: #1e4a44;
+  --color-link: #2a625a;
+  --color-lamp: #f5c542;
+  --color-sky: #4b5fa8;
+  --color-hill: #3f7a6c;
+  --font-sans: var(--font-nunito), "Trebuchet MS", sans-serif;
 }
 
+/* "Dim the lights" and "Bigger words". The switches are on the home page, and src/lib/store.ts keeps them. */
+html[data-dim] {
+  color-scheme: dark;
+  --color-wall: #2a2140;
+  --color-ink: #f6f1ff;
+  --color-soft: #c9bbe6;
+  --color-card: #3d3159;
+  --color-field: #2f2549;
+  --color-tint: #51437a;
+  --color-edge: #6d5b8e;
+  --color-line: #9885c2;
+  --color-floor: #3a2430;
+  --color-wood: #5f4029;
+  --color-shelf: #3f2817;
+  --color-link: #9fdfd3;
+  --color-sky: #1b2450;
+  --color-hill: #1c3a3a;
+}
+html[data-big] { font-size: 122%; }
+
 @layer base {
-  html { color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { background: var(--color-night); color: var(--color-linen); font-size: 1.1875rem; line-height: 1.5; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.12; color: var(--color-lamplight); text-wrap: balance; }
+  html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--color-floor); }
+  body { background: var(--color-wall); color: var(--color-ink); font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
+  h1, h2, h3 { font-weight: 900; line-height: 1.1; letter-spacing: -.012em; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5vw, 3.6rem); }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0; }
   button { cursor: pointer; }
   button:disabled { cursor: default; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 4px solid var(--focus, var(--color-ink)); outline-offset: 3px; border-radius: 10px; }
   dialog { margin: auto; }
 }
 
 @layer components {
-  .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  .wrap { width: min(1280px, 100% - 40px); margin-inline: auto; }
   .arch-clip { clip-path: url(#arch); }
 
-  /* Baloo sits high in its box, so buttons get a little less space below the text. */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 14px; font-family: var(--font-display); font-weight: 700; line-height: 1.1; padding: .8rem 1.3rem .65rem; border: 2px solid var(--color-copper); background: var(--color-panel); color: var(--color-linen); text-decoration: none; }
-  .btn:hover:not(:disabled) { background: #183755; }
-  .btn-gold { background: var(--color-gold); border-color: #fff0c4; color: var(--color-ink); }
-  .btn-gold:hover:not(:disabled) { background: #ffdb82; }
-  .btn-gold:disabled { background: #4a5560; border-color: #5d6973; color: #d8dfe0; }
-  .btn-big { font-weight: 800; font-size: 1.8rem; padding: 1.15rem 2.6rem .95rem; border-radius: 18px; border-width: 3px; box-shadow: 0 0 46px rgb(255 207 92 / .38); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 50px; padding: .4rem 1.5rem; border: 2px solid var(--color-line); border-radius: 999px; background: var(--color-card); color: var(--color-ink); font-weight: 800; line-height: 1.15; text-align: center; text-decoration: none; }
+  .btn:hover:not(:disabled) { background: var(--color-tint); }
+  .btn:disabled { border-color: transparent; background: var(--color-tint); color: var(--color-soft); }
+  .btn-main { border-color: var(--color-leaf); background: var(--color-leaf); color: #fff; }
+  .btn-main:hover:not(:disabled) { border-color: var(--color-leafdark); background: var(--color-leafdark); }
+  .btn-big { min-height: 58px; padding-inline: 2.1rem; font-size: 1.15em; }
+  .btn:focus-visible, .chip:focus-visible { border-radius: 999px; }
 
-  .link { color: var(--color-gold); text-underline-offset: 3px; text-decoration: underline; }
-  .link:hover { color: #ffe39b; }
+  .chip { min-height: 48px; padding: .25rem 1.15rem; border: 2.5px solid var(--color-edge); border-radius: 999px; font-weight: 700; line-height: 1.2; }
+  .chip:hover { background: var(--color-tint); }
+  .chip[aria-pressed="true"], .chip[aria-selected="true"] { border-color: var(--color-leaf); background: var(--color-leaf); color: #fff; }
 
-  .panel { background: var(--color-panel); border: 2px solid #2b4a63; border-radius: 20px; padding: 1.6rem; }
+  .link { color: var(--color-link); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .link:hover { color: var(--color-ink); }
 
-  /* The night sky, going from high dark blue to the teal glow near the ground */
-  .sky { background: linear-gradient(#0a1c33, #123650 55%, #1f6273); }
+  .card { background: var(--color-card); border-radius: 28px; padding: 1.7rem 1.8rem; }
+  .field { width: 100%; min-width: 0; min-height: 52px; padding: .5rem 1rem; border: 2px solid var(--color-line); border-radius: 18px; background: var(--color-field); color: var(--color-ink); font-weight: 600; }
+  .field::placeholder { color: var(--color-soft); opacity: 1; }
 
-  /* The courtyard wall. Its stepped top is the same as the walls in KanzQuest. */
-  .wall { position: relative; background: #12364d; margin-top: 44px; }
-  .wall::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; margin-bottom: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='34'%3E%3Cpath fill='%2312364d' d='M8 34V17h12V0h22v17h12v17z'/%3E%3Cpath fill='%232d6f82' d='M20 0h22v3H20zM8 17h12v3H8zM42 17h12v3H42z'/%3E%3C/svg%3E") 50% 100% / 76px 34px repeat-x; }
+  /* The floor of the room: everything at the bottom of a page */
+  .floor { --focus: #fff; background: var(--color-floor); color: #fff; }
+  .floor .card { --focus: var(--color-ink); color: var(--color-ink); }
+  .skirting { border-top: 12px solid var(--color-wood); }
+  main:has(.floor) + .skirting { border-top: 0; }
 
-  /* Eight-pointed star tiles, used once: the band between the children's side and the grown-ups' side */
-  .tiles { height: 56px; background: #0d2a42 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23b87a4c' stroke-width='1.6'%3E%3Cpath d='M28 6l6.4 6.6H43.4V21.6L50 28l-6.6 6.4V43.4H34.4L28 50l-6.4-6.6H12.6V34.4L6 28l6.6-6.4V12.6H21.6z'/%3E%3Cpath d='M28 0v6M28 50v6M0 28h6M50 28h6M0 0l12.6 12.6M56 0L43.4 12.6M0 56l12.6-12.6M56 56L43.4 43.4'/%3E%3Cpath d='M28 19l9 9-9 9-9-9z' fill='%232f8f86' stroke='none'/%3E%3C/svg%3E") 50% 0 / 56px 56px; }
+  .shelf { display: flex; align-items: flex-end; justify-content: center; gap: clamp(4px, 1vw, 8px); min-height: 326px; padding: 26px clamp(4px, 2vw, 20px) 0; border: 14px solid var(--color-wood); border-bottom-width: 10px; border-radius: 14px 14px 0 0; background: var(--color-shelf); }
+  .book { --focus: #fff; flex: 0 1 82px; min-width: 38px; display: flex; align-items: center; justify-content: center; border-radius: 8px 8px 0 0; color: #fff; font-size: 1.3rem; font-weight: 800; line-height: 1; text-decoration: none; transition: height .18s ease-out; }
+  .book > span { writing-mode: vertical-rl; white-space: nowrap; }
+  .book:hover { filter: brightness(1.09); }
+  .book:focus-visible { outline-offset: -7px; border-radius: 8px 8px 0 0; }
 
-  .sheet { width: min(720px, 100% - 40px); margin: 2.5rem auto 6rem; }
-  .sheet h1 { font-size: clamp(2.3rem, 5vw, 3.2rem); }
-  .sheet h2 { font-size: 1.6rem; margin-top: 2.2rem; }
-  .sheet p, .sheet ul { margin-top: .75rem; }
-  .sheet a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+  .sheet { width: min(760px, 100% - 40px); margin: 1.5rem auto 4.5rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 32px; background: var(--color-card); overflow-wrap: anywhere; }
+  .sheet h2 { font-size: 1.45rem; margin-top: 2rem; }
+  .sheet p { margin-top: .75rem; }
+  .sheet :is(p, li) a { color: var(--color-link); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
-  dialog::backdrop { background: rgb(4 14 28 / .78); }
-  .dialog { background: #10263f; color: var(--color-linen); border: 3px solid var(--color-copper); border-radius: 24px; padding: 0; width: min(560px, 100% - 28px); max-height: min(92dvh, 900px); overflow: auto; }
+  dialog::backdrop { background: rgb(35 22 52 / .72); }
+  .dialog { --focus: var(--color-ink); width: min(720px, 100% - 24px); max-height: min(94dvh, 940px); overflow: auto; padding: 0; border: 0; border-radius: 32px; background: var(--color-card); color: var(--color-ink); }
+  .dialog.dialog-wide { width: min(940px, 100% - 24px); }
+
+  /* Fanoos */
+  .corner { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; pointer-events: none; color: var(--color-ink); }
+  .corner[hidden] { display: none; }
+  .corner > * { pointer-events: auto; }
+  .ask { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 26px 6px 16px; border-radius: 34px; background: #fff; color: #3a2a52; font-weight: 800; box-shadow: 0 6px 20px rgb(28 16 40 / .35); }
+  .ask:hover { background: #e6ddf4; }
+  .ask:focus-visible { outline-color: #3a2a52; border-radius: 34px; outline-offset: -7px; }
+  .chat { width: min(404px, 100vw - 24px); height: min(620px, 100dvh - 116px); margin-right: -8px; display: flex; flex-direction: column; overflow: hidden; border-radius: 32px; background: var(--color-card); font-size: 1.0625rem; line-height: 1.4; box-shadow: 0 12px 44px rgb(28 16 40 / .45); }
+  .chat:focus { outline: none; }
+  .bubble { max-width: 86%; padding: .65rem 1rem; border-radius: 22px 22px 22px 6px; background: var(--color-tint); align-self: flex-start; overflow-wrap: anywhere; }
+  .bubble-me { align-self: flex-end; border-radius: 22px 22px 6px 22px; background: #5b3f8c; color: #fff; }
+
+  .switch { min-height: 60px; padding: .5rem .75rem .5rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-radius: 30px; background: rgb(28 16 40 / .42); color: #fff; font-size: 1.05em; font-weight: 800; text-align: left; }
+  .switch:hover { background: rgb(28 16 40 / .56); }
+  .switch:focus-visible { border-radius: 30px; }
+  .switch > span { width: 72px; height: 40px; padding: 5px; flex-shrink: 0; border-radius: 20px; background: #8e7fa6; }
+  .switch > span::before { content: ""; display: block; width: 30px; height: 30px; border-radius: 15px; background: #fff; transition: transform .15s ease-out; }
+  .switch[aria-checked="true"] > span { background: #2f8f80; }
+  .switch[aria-checked="true"] > span::before { transform: translateX(32px); }
+
+  @media (max-width: 640px) {
+    .corner { right: 12px; bottom: 12px; }
+    .chat { margin-right: 0; }
+    .ask { min-height: 58px; }
+    .shelf { border-width: 10px; padding-top: 16px; }
+    .card { padding: 1.4rem 1.35rem; }
+  }
 }
 
-@media (max-width: 700px) {
-  .btn-big { font-size: 1.55rem; padding: 1rem 2.1rem .8rem; }
-}
-
-@keyframes twinkle { 50% { opacity: .15; } }
 @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
-.twinkle { animation: twinkle 4s ease-in-out infinite; }
+@keyframes breathe { from { transform: scale(.82); } to { transform: scale(1.08); } }
 .rise { animation: rise .35s ease-out; }
+.breathe { transform-origin: 50% 60%; animation: breathe 4s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .twinkle, .rise { animation: none; }
+  .rise, .breathe { animation: none; }
+  .book, .switch > span::before { transition: none; }
 }
