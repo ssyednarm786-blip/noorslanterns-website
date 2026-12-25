@@ -8,7 +8,7 @@ const NAMES = "(Khadijah|Fatimah|Maryam|Asiyah)";
 // Lines that are put together from smaller ones. Every (.+) is translated on its own.
 const RULES = [
   [/^(\d+) pieces?$/, (a) => pc(a), 1], [/^(\d+ pieces?) in (.+)$/, (a, b) => `${a} في ${b}`], [/^(\d+) of 30 good deeds$/, (a) => `${a} من 30 عملًا طيبًا`], [/^(\d+) of 10 chapters$/, (a) => `${a} من 10 فصول`], [/^(\d+) of 6 lanterns lit$/, (a) => `${a} من 6 فوانيس مضاءة`],
-  [/^(Quran|Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah) ([\d:–-]+)$/, (a, b) => `${BOOK[a]} ${b}`, 1], [/^([A-F])$/, (a) => LET[a], 1],
+  [/^(Quran|Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah) ([\d:–-]+)$/, (a, b) => `${BOOK[a]} \u2066${b}\u2069`, 1], [/^([A-F])$/, (a) => LET[a], 1],
   [/^Opens when (.+) is lit$/, (a) => `يُفتح بعد إضاءة ${a}`], [/^Moving: (.+)$/, (a) => `ننقل: ${a}`], [/^Pattern: (.+)$/, (a) => `النقش: ${a}`], [/^(.+)! You made it\.$/, (a) => `${a}! لقد صنعته.`], [/^Here is a new pattern for you: (.+)\.$/, (a) => `هذا نقش جديد لك: ${a}.`],
   [/^(.+): from the road, in (.+)$/, (a, b) => `${a}: من الدرب، في فصل «${b}»`], [/^(.+): from (.+), in (.+)$/, (a, b, c) => `${a}: من «${b}»، في ${c}`],
   [/^I think (.+) could use some help\. Look for the golden light\.$/, (a) => `أظن أن أحدًا بحاجة إلى مساعدة: ${a}. ابحث عن الضوء الذهبي.`], [/^Look for the golden light above (.+)\.$/, (a) => `ابحث عن الضوء الذهبي فوق: ${a}.`],
@@ -19,7 +19,12 @@ const RULES = [
   [/^Hole for a (.+)$/, (a) => `ثقب: ${a}`], [/^Board ([A-F])$/, (a) => `لوح ${a}`], [/^Give (half|one quarter|three quarters)\.$/, (a) => `أعطِ ${a}.`], [/^(.+) The bag holds (\d+)\.$/, (a, b) => `${a} الحقيبة تتسع لـ ${b}.`], [/^Trip (\d+): (\d+) of (\d+)$/, (a, b, c) => `الرحلة ${a}: ${b} من ${c}`], [/^Books weighing (\d+)$/, (a) => `كتب وزنها ${a}`],
   [/^This one is (.+)\.$/, (a) => `هذا ${a}.`], [/^Not this one: (.+)\.$/, (a) => `ليس هذا: ${a}.`], [/^Person (\d+)$/, (a) => `شخص ${a}`], [/^Rope (\d+)$/, (a) => `حبل ${a}`],
   [/^The boat takes (\d) at a time, and Captain Faris rows\. Tap who goes, then tap Row\. (.+)$/, (a, b) => `القارب يتسع لـ ${a} في كل مرة، والقبطان فارس يجدّف. اضغط على من يذهب، ثم على زر التجديف. ${b}`],
-  [/^(\d+) of (\d+) groves have water\.$/, (a, b) => `وصل الماء إلى ${a} من ${b}.`], [/^Channel, row (\d+), column (\d+)$/, (a, b) => `قناة، صف ${a}، عمود ${b}`], [/^(.+), row (\d+), column (\d+)$/, (a, b, c) => `${a}، صف ${b}، عمود ${c}`],
+  [/^(\d+) of (\d+) (?:groves|tents) have water\.$/, (a, b) => `وصل الماء إلى ${a} من ${b}.`],
+  [/^To talk about together: (.+)$/, (a) => `لنتكلم عنه معًا: ${a}`], [/^(.+) To talk about together: (.+)$/, (a, b) => `${a} لنتكلم عنه معًا: ${b}`], [/^Walk on: (.+)$/, (a) => `واصل السير: ${a}`], [/^(\d+)\. (.+)$/, (a, b) => `${a}. ${b}`],
+  [/^(\d) of 7 have shade$/, (a) => `${a} من 7 في الظل`], [/^Listen to everyone who is waiting \((\d) of 4\)$/, (a) => `استمع إلى كل من ينتظر (${a} من 4)`], [/^Light the five lamps \((\d) of 5\)$/, (a) => `أشعل المصابيح الخمسة (${a} من 5)`], [/^Weight of (\d+)$/, (a) => `ثقل وزنه ${a}`], [/^Four weights\. You have (\d)\.$/, (a) => `أربعة أثقال. معك ${a}.`], [/^Find the lost weights \((\d) of 4\)$/, (a) => `ابحث عن الأثقال الضائعة (${a} من 4)`],
+  [/^Find the pieces of the jar \((\d) of 3\)$/, (a) => `ابحث عن قطع الجرة (${a} من 3)`], [/^(.+) is looking to you\. Find the door\.$/, (a) => `${a} بانتظارك. ابحث عن الباب.`], [/^(.+)\? Not one of ours, but what a dear face\. Keep looking\.$/, (a) => `${a}؟ ليس من أهل بيتنا، لكن ما ألطف هذا الوجه. واصل البحث.`], [/^Find (.+)'s door$/, (a) => `ابحث عن باب ${a}`], [/^Bring everyone home \((\d) of 4\)$/, (a) => `أوصل الجميع إلى بيوتهم (${a} من 4)`],
+  [/^Next comes: (.+)$/, (a) => `السطر التالي: ${a}`], [/^(\d+) hours? left\. (\d) of 5 lamps have oil\.$/, (a, b) => `الساعات الباقية: ${a}. وفي ${b} من 5 مصابيح زيت.`], [/^(\d+) h$/, (a) => `${a} س`], [/^(A bag of dates|A sack of flour) is on the left\. Put weights on the right until the beam is level\.$/, (a) => `${a} في الكفة اليسرى. ضع أثقالًا في اليمنى حتى يتوازن الميزان.`], [/^Bag ([A-F]) is a full bag\. Weigh them against each other\.$/, (a) => `الكيس ${a} كامل. قارن وزن الأكياس بعضها ببعض.`],
+  [/^Hook (\d+)$/, (a) => `خطّاف ${a}`], [/^(\d+) planks$/, (a) => `${a} ألواح`], [/^(\d+) dark planks? left\.$/, (a) => `الألواح المظلمة الباقية: ${a}.`], [/^Channel, row (\d+), column (\d+)$/, (a, b) => `قناة، صف ${a}، عمود ${b}`], [/^(.+), row (\d+), column (\d+)$/, (a, b, c) => `${a}، صف ${b}، عمود ${c}`],
 ];
 export function tr(t) {
   if (!I.on || !t || !/[A-Za-z]/.test(t)) return t; const k = t.trim(), d = look(k); if (d == null) { if (!/^(JannahCraft|English)$/.test(k)) I.miss.add(k); return t; } return t.replace(k, () => d);
@@ -42,3 +47,5 @@ export function language(ar) { // true: Arabic, right to left
   if (I.on === ar && root.dir) return; if (I.on && !ar) walk(root, (x) => { const o = EN.get(x); if (o && x.data === o[1]) x.data = o[0]; }, (e) => { const o = EN.get(e); if (o) for (const k in o) if (e.getAttribute(k) === o[k][1]) e.setAttribute(k, o[k][0]); });
   I.on = ar; root.dir = ar ? "rtl" : "ltr"; root.lang = ar ? "ar" : "en"; if (ar) walk(root, text, attrs);
 }
+// The file name of a recorded line: the same words always give the same name.
+export const voiceId = (t) => { let h = 2166136261; for (const c of t.trim()) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(16).padStart(8, "0"); };
