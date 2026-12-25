@@ -18,6 +18,9 @@ export function TopNav() {
   const { level, into, needed, progress } = levelFor(s.gems.lifetime);
   const name = explorerName(s);
 
+  // Block Town, the home page, has its own menu.
+  if (path === "/") return null;
+
   return (
     <header className="relative z-20 bg-night">
       <div className="wrap flex flex-wrap items-center gap-x-7 gap-y-1 py-3">
