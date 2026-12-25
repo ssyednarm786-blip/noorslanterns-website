@@ -2,6 +2,7 @@
 
 insert into public.games (slug, title) values
   ('kanzquest', 'KanzQuest'),
+  ('lantern-race', 'Lantern Race'),
   ('sky-of-noor', 'Sky of Noor'),
   ('quran-garden', 'Quran Garden'),
   ('ramadan-bazaar', 'Ramadan Bazaar'),
@@ -19,7 +20,15 @@ insert into public.quests (game_slug, id, name, gems, learns, skill) values
   ('kanzquest', 'story-adam', 'The story of Prophet Adam', 40, 'Saying Astaghfirullah and making things right', 'Listening and choosing'),
   ('kanzquest', 'story-nuh', 'The story of Prophet Nuh', 40, 'Doing good even when others laugh', 'Listening and choosing'),
   ('kanzquest', 'story-hud', 'The story of Prophet Hud', 40, 'Thanking Allah instead of showing off', 'Listening and choosing'),
-  ('kanzquest', 'story-yunus', 'The story of Prophet Yunus', 40, 'Calling on Allah when you feel sad or scared', 'Listening and choosing')
+  ('kanzquest', 'story-yunus', 'The story of Prophet Yunus', 40, 'Calling on Allah when you feel sad or scared', 'Listening and choosing'),
+  ('lantern-race', 'first-race', 'First race', 10, 'Good manners when you win and when you lose', 'Having a go'),
+  ('lantern-race', 'full-board', 'Light a whole board', 20, 'Quran and hadith facts', 'Remembering'),
+  ('lantern-race', 'play-together', 'Play together', 10, 'Taking turns', 'Playing fairly'),
+  ('lantern-race', 'win-courtyard', 'Light the Courtyard', 20, 'The five pillars, wudu and the prophets'' names', 'Remembering'),
+  ('lantern-race', 'win-school', 'Light the School', 20, 'Short surahs, and what Muslims believe', 'Remembering'),
+  ('lantern-race', 'win-city', 'Light the City', 30, 'Prophets'' stories, and good character', 'Quick thinking'),
+  ('lantern-race', 'win-country', 'Light the Country', 40, 'People and places in the Quran', 'Quick thinking'),
+  ('lantern-race', 'win-world', 'Light the World', 50, 'Deeper Quran and hadith knowledge', 'Sticking with it')
 on conflict (game_slug, id) do update set name = excluded.name, gems = excluded.gems, learns = excluded.learns, skill = excluded.skill;
 
 insert into public.items (id, slot, name, price) values
