@@ -25,8 +25,8 @@ export default function Home() {
           </div>
           <Link href={`/play/${FLAGSHIP.slug}/`} aria-label={`Play ${FLAGSHIP.title}`} className="relative mx-auto block w-full max-w-[720px]" tabIndex={-1}>
             <ArchWindow className="aspect-[8/7] w-full sm:aspect-[6/5]">
-              <img src="/images/kanzquest-hero.webp" srcSet="/images/kanzquest-hero-900.webp 900w, /images/kanzquest-hero.webp 1620w" sizes="(max-width: 1023px) 92vw, 680px"
-                alt="Two explorers in a courtyard lit by lanterns, beside a map table on a golden eight-pointed star." width={1620} height={940} fetchPriority="high" className="h-full w-full object-cover object-[64%_50%]" />
+              <img src="/images/kanzquest-hero.webp" srcSet="/images/kanzquest-hero-900.webp 900w, /images/kanzquest-hero.webp 1680w" sizes="(max-width: 1023px) 92vw, 680px"
+                alt="Noor, the winged lantern, shining above two explorers in a courtyard with teal domes, where a golden path leads to the great gateway." width={1680} height={1400} fetchPriority="high" className="h-full w-full object-cover" />
             </ArchWindow>
           </Link>
         </div>
