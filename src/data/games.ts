@@ -46,6 +46,8 @@ export type Game = {
   quests: Quest[];
   /** Lets the game open an app store link in a new tab (keep it behind the game's own parent check). */
   opensLinks?: boolean;
+  /** Lets the game save a file and open the print window (a picture of the garden, a page of cards for parents). */
+  savesFiles?: boolean;
   /** Made to be played on a phone held upright, so the player gives it more height there. */
   upright?: boolean;
 };
@@ -208,6 +210,7 @@ export const GAMES: Game[] = [
       "Open My Garden. Tap a piece, then tap the grass. Undo is always there.",
       "Stuck for an idea? Ideas has twelve Builder's Cards, and each one gives a new pattern.",
       "Path of Light is for ages 10 and up. A grown-up opens it and chooses how much is told.",
+      "Want to play in Arabic? Press العربية on the front page. The Village and My Garden change completely.",
     ],
     goals: [
       "Thirty good deeds a child can really do: helping, sharing, fixing, clearing up, and caring for animals and plants.",
@@ -262,6 +265,9 @@ export const GAMES: Game[] = [
       { id: "the-archway", name: "Path of Light: The Archway", gems: 30, learns: "Making peace", skill: "Choosing careful words" },
       { id: "home", name: "Path of Light: Home", gems: 30, learns: "Bringing people together", skill: "Matching clues" },
     ],
+    opensLinks: true,
+    savesFiles: true,
+    upright: true,
   },
 ];
 

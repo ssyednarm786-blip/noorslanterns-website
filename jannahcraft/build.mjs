@@ -8,12 +8,13 @@ const FONTS = [
   ["Alegreya Sans", 400, site + "alegreya-sans-latin-400-normal.woff2", "alegreya-sans-400.woff2"],
   ["Alegreya Sans", 700, site + "alegreya-sans-latin-700-normal.woff2", "alegreya-sans-700.woff2"],
   ["Baloo Bhaijaan 2", "400 800", site + "baloo-bhaijaan-2-latin.woff2", "baloo-bhaijaan-2.woff2"],
+  ["Baloo Bhaijaan 2", "400 800", "fonts/baloo-bhaijaan-2-arabic.woff2", "baloo-bhaijaan-2-arabic.woff2", "U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDF9,U+FDFC-FDFF,U+FE70-FEFC"],
   ["Amiri Quran", 400, "node_modules/@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2", "amiri-quran.woff2"],
 ];
 mkdirSync("out/fonts", { recursive: true });
 for (const [, , from, name] of FONTS) copyFileSync(from, "out/fonts/" + name);
-await build({ entryPoints: ["src/app.js"], bundle: true, minify: true, format: "iife", target: "es2021", outfile: "out/game.js", legalComments: "none", charset: "utf8", tsconfigRaw: "{}" });
-const faces = FONTS.map(([family, weight, , name]) => `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(fonts/${name}) format("woff2")}`).join("");
+await build({ entryPoints: ["src/app.js"], bundle: true, minify: true, format: "iife", target: "es2021", outfile: "out/game.js", legalComments: "none", charset: "utf8", tsconfigRaw: "{}", loader: { ".txt": "text" } });
+const faces = FONTS.map(([family, weight, , name, range]) => `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(fonts/${name}) format("woff2")${range ? `;unicode-range:${range}` : ""}}`).join("");
 writeFileSync("out/style.css", faces + "\n" + readFileSync("src/style.css", "utf8"));
 copyFileSync("LICENSES.txt", "out/LICENSES.txt");
 writeFileSync("out/index.html", `<!doctype html>

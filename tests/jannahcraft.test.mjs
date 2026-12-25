@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { STAGES, refs } from "../jannahcraft/src/content.js";
 import { CARDS, DEEDS, KEEPSAKES, KIND_SOURCES, PLACES, STORIES } from "../jannahcraft/src/craft.js";
@@ -21,4 +21,14 @@ test("every religious account in JannahCraft has a source", () => {
   const sources = [...Object.values(CARDS).map((c) => c[1]), ...Object.values(STORIES).map((s) => s.refs), ...KIND_SOURCES.map((k) => k[1]), ...STAGES.flatMap((s) => s.all.map((a) => a[1]))];
   for (const s of sources) for (const r of refs(s)) assert.match(r.t, /^(Quran \d+:\d+(-\d+)?|(Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah) \d+)$/);
   for (const p of PIECES.filter((q) => q.card)) assert.ok(CARDS[p.id], `${p.id} has no card`);
+});
+
+test("every line a child hears in the Village has Arabic", () => {
+  const ar = new Map(readFileSync(new URL("../jannahcraft/src/ar.txt", import.meta.url), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split(" => ")));
+  const REAL = " Ours is a little one. The real one is more beautiful than anything we can build.";
+  const lines = [
+    ...DEEDS.flatMap((d) => [d.name, d.learns, d.skill, d.home, d.who, d.see, d.ask, d.thanks, d.feel, d.run[1]?.title, d.run[1]?.note, ...(d.run[1]?.steps ?? []).map((s) => s[1]), ...(d.run[1]?.bins ?? [])]),
+    ...PLACES.flatMap((p) => [p.name, p.about]), ...PIECES.map((p) => p.n), ...Object.values(CARDS).map((c) => c[0].replace(REAL, "")), ...Object.values(STORIES).flatMap((s) => [s.title, s.sub, ...s.tell]),
+  ].filter(Boolean);
+  for (const l of lines) assert.match(ar.get(l) ?? "", /[\u0600-\u06ff]/, `No Arabic for: ${l}`);
 });
