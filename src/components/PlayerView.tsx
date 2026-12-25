@@ -93,7 +93,7 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
           {playable ? (
             // These are our own games. The sandbox is only here to stop surprise pop-ups and page changes.
             <iframe ref={frame} src={`/games/${game.slug}/index.html`} title={game.title} allow="autoplay; fullscreen; gamepad" className="absolute inset-0 h-full w-full border-0" inert={resting}
-              sandbox={`allow-scripts allow-same-origin allow-pointer-lock${game.opensLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}`} />
+              sandbox={`allow-scripts allow-same-origin allow-pointer-lock${game.opensLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}${game.savesFiles ? " allow-downloads allow-modals" : ""}`} />
           ) : (
             <NotBuiltYet game={game} />
           )}
