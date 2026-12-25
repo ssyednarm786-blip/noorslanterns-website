@@ -1,6 +1,6 @@
 // Builds the game into jannahcraft/out. See README.md in this folder.
 import { build } from "esbuild";
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 process.chdir(import.meta.dirname);
 const site = "../public/fonts/";
@@ -17,6 +17,12 @@ await build({ entryPoints: ["src/app.js"], bundle: true, minify: true, format: "
 const faces = FONTS.map(([family, weight, , name, range]) => `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(fonts/${name}) format("woff2")${range ? `;unicode-range:${range}` : ""}}`).join("");
 writeFileSync("out/style.css", faces + "\n" + readFileSync("src/style.css", "utf8"));
 copyFileSync("LICENSES.txt", "out/LICENSES.txt");
+// Recorded voices, when there are any. voices.mjs lists the lines and their file names.
+rmSync("out/voices", { recursive: true, force: true });
+mkdirSync("out/voices", { recursive: true });
+const voices = existsSync("voices") ? readdirSync("voices").filter((f) => /^[0-9a-f]{8}\.mp3$/.test(f)) : [];
+for (const f of voices) copyFileSync(`voices/${f}`, `out/voices/${f}`);
+writeFileSync("out/voices/index.json", JSON.stringify(voices.map((f) => f.slice(0, 8))));
 writeFileSync("out/index.html", `<!doctype html>
 <html lang="en">
 <head>

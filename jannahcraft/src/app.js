@@ -10,7 +10,7 @@ import { activities, FAMILY } from "./deeds.js";
 import { VILLAGE, LOOKS, NIGHT, GUESTS, prints, kiteMesh } from "./village.js";
 import { Garden, BUILDS, LIMIT, sample, patternPic, dims } from "./garden.js";
 import { piecePic, personPic, itemPic } from "./thumb.js";
-import { I, tr, begin, language } from "./i18n.js";
+import { I, tr, begin, language, voiceId } from "./i18n.js";
 import { Around, noises } from "./sounds.js";
 
 const $ = (s) => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
@@ -33,15 +33,18 @@ const A = { ctx: null, around: null, spot: "title",
   tone(f, d = 1.2, v = 0.08, t = 0, type = "sine") { if (!this.ctx || !S.sound) return; const c = this.ctx, o = c.createOscillator(), g = c.createGain(), w = c.currentTime + t; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, w); g.gain.linearRampToValueAtTime(v, w + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, w + d); o.connect(g).connect(c.destination); o.start(w); o.stop(w + d); },
   chime() { [523, 659, 784, 1047].forEach((f, i) => { this.tone(f, 1.8, 0.06, i * 0.11); this.tone(f * 2.76, 0.6, 0.012, i * 0.11); }); },
   tap() { this.tone(330, 0.14, 0.05, 0, "triangle"); }, step() { this.tone(90 + Math.random() * 30, 0.07, 0.05, 0, "triangle"); }, soft() { this.tone(220, 0.35, 0.05); this.tone(196, 0.5, 0.04, 0.1); } };
-// The device's own voice, in the language of the words. The sound around gets quieter while it speaks.
-const utter = (t) => { const s = window.speechSynthesis; if (!s) return; s.cancel(); const x = [].concat(t).map(tr).join(" "), ar = /[\u0621-\u064a]/.test(x), u = new SpeechSynthesisUtterance(x.replace(/ﷺ/g, ar ? "صلى الله عليه وسلم" : "peace be upon him")), v = s.getVoices().find((q) => (ar ? /^ar/i : /^en[-_](US|GB)/i).test(q.lang)); u.lang = ar ? "ar-SA" : "en-US"; if (v) u.voice = v; u.rate = 0.92; u.onstart = () => A.around?.duck(true); u.onend = u.onerror = () => A.around?.duck(false); s.speak(u); };
+// A recorded voice when there is one for every line (see jannahcraft/voices), and the device's own voice when there is not.
+// The sound around gets quieter while it speaks.
+const REC = new Set(), tape = new Audio(); if (/^http/.test(location.protocol) && !window.claude) fetch("voices/index.json").then((r) => r.json()).then((l) => l.forEach((x) => REC.add(x))).catch(() => {});
+const play = (ids) => { const next = () => { const id = ids.shift(); if (!id) return A.around?.duck(false); tape.src = `voices/${id}.mp3`; tape.play().catch(() => A.around?.duck(false)); }; tape.onended = next; A.around?.duck(true); next(); };
+const utter = (t) => { hush(); const L = [].concat(t).map(tr), ids = L.map(voiceId); if (ids.every((q) => REC.has(q))) return play(ids); const s = window.speechSynthesis; if (!s) return; const x = L.join(" "), ar = /[\u0621-\u064a]/.test(x), u = new SpeechSynthesisUtterance(x.replace(/ﷺ/g, ar ? "صلى الله عليه وسلم" : "peace be upon him")), v = s.getVoices().find((q) => (ar ? /^ar/i : /^en[-_](US|GB)/i).test(q.lang)); u.lang = ar ? "ar-SA" : "en-US"; if (v) u.voice = v; u.rate = 0.92; u.onstart = () => A.around?.duck(true); u.onend = u.onerror = () => A.around?.duck(false); s.speak(u); };
 const speak = (t) => { if (S.voice) utter(t); };
-const hush = () => { window.speechSynthesis?.cancel(); A.around?.duck(false); };
+const hush = () => { window.speechSynthesis?.cancel(); tape.onended = null; tape.pause(); A.around?.duck(false); };
 // Text with the salawat sign in the Quran font, never as markup.
 const put = (e, t0) => { const t = tr(t0); e.dataset.put = ""; e.__t = t0; e.textContent = ""; t.split("ﷺ").forEach((p, i) => { if (i) { const s = el("span", "saw", "ﷺ"); s.setAttribute("aria-label", I.on ? "صلى الله عليه وسلم" : "peace be upon him"); e.append(s); } e.append(p); }); return e; };
 
-// English or Arabic. Path of Light is only in English for now, so the road always switches to it.
-const lang = (road = false) => { lang.road = road; const ar = S.lang === "ar" && !road; if (I.on === ar && $("#game").dir) return; language(ar); document.querySelectorAll("[data-put]").forEach((e) => { if (e.__t && !e.closest("[data-en]")) put(e, e.__t); }); };
+// English or Arabic, everywhere.
+const lang = () => { const ar = S.lang === "ar"; if (I.on === ar && $("#game").dir) return; language(ar); document.querySelectorAll("[data-put]").forEach((e) => { if (e.__t && !e.closest("[data-en]")) put(e, e.__t); }); };
 const layout = () => { const c = $("#game").classList; c.toggle("lefty", !!S.left); c.toggle("still", calm()); };
 
 const W = new World($("#view"));
@@ -85,7 +88,7 @@ function scene(lv, i, label, radius) {
   return dead;
 }
 function level(i) {
-  lang(true);   const st = STAGES[i], lv = LEVELS[st.id], dead = scene(lv, i, st.title, Math.max(3.6, S.light || 0));
+  lang(); const st = STAGES[i], lv = LEVELS[st.id], dead = scene(lv, i, st.title, Math.max(3.6, S.light || 0));
   const ends = async () => {
     try {
       await lv.play(G); if (dead()) return;
@@ -126,7 +129,7 @@ function telling(st, dead) {
   });
 }
 function accounts(st) {
-  const B = $("#book"), list = $("#bookList"); english(true); B.hidden = false; list.textContent = ""; $("#bookTitle").textContent = st ? st.stage : "Every account";
+  const B = $("#book"), list = $("#bookList"); B.hidden = false; list.textContent = ""; $("#bookTitle").textContent = st ? st.stage : "Every account";
   $("#bookNote").textContent = S.mode === "full" ? "In plain words, with where each one comes from. A scholar has not reviewed these yet." : "The hardest accounts, about the Fire and punishment, are left out. A grown-up can turn them on. A scholar has not reviewed these yet.";
   for (const s of st ? [st] : STAGES) { if (!st) list.append(el("h3", "", `${s.n}. ${s.stage}`)); const ol = el("ul");
     for (const a of s.all) { if (a[2] && S.mode !== "full") continue; const li = el("li"); li.append(put(el("p"), a[0])); const r = el("p", "refs"); refs(a[1]).forEach((x) => { const q = el("a", "ref", x.t); q.href = x.u; q.target = "_blank"; q.rel = "noopener"; r.append(q, " "); }); li.append(r); ol.append(li); } list.append(ol); }
@@ -181,7 +184,7 @@ function map(k = 0) {
 
 // ---- Path of Light: the night road for older children ----
 function road(next, after) {
-  lang(true); clean("menu"); A.place("road"); $("#roadAr").hidden = S.lang !== "ar"; run++; view = "world"; G = null; sky("#0a1030", "#1d2a5c", 1); $("#road").hidden = false;
+  lang(); clean("menu"); A.place("road"); run++; view = "world"; G = null; sky("#0a1030", "#1d2a5c", 1); $("#road").hidden = false;
   const box = $("#stops"); box.textContent = ""; $("#roadHead").textContent = after ? "Your light is wider now" : "Path of Light";
   $("#ask").hidden = !after; if (after) $("#ask").textContent = `To talk about together: ${STAGES[next - 1].ask}`; $("#break").hidden = !(after && next % 2 === 0);
   STAGES.forEach((s, i) => { const done = S.done.includes(s.id), can = S.open || done || i === 0 || S.done.includes(STAGES[i - 1].id), b = el("button", `stop${done ? " done" : ""}${i === next ? " next" : ""}`); b.disabled = !can; b.append(el("span", "num", s.n), el("span", "name", s.title), el("span", "sub", done ? s.stage : can ? "Ready" : "Dark")); b.onclick = () => { A.start(); A.tap(); level(i); }; box.append(b); });
@@ -207,15 +210,14 @@ function gate(then) {
   const go = () => { if (+inp.value === a * b) { g.hidden = true; then(); } else { $("#gateMsg").textContent = "Not quite. Please ask a grown-up."; inp.select(); } }; $("#gateGo").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } }; // no form: the website's frame does not allow them
   $("#gateBack").onclick = () => (g.hidden = true);
 }
-const syncMenu = () => { document.querySelectorAll("[name=mode]").forEach((r) => { r.checked = r.value === (S.mode || "full"); r.onchange = () => { S.mode = r.value; save(); }; }); document.querySelectorAll("[name=band]").forEach((r) => { r.checked = +r.value === S.band; r.onchange = () => { S.band = +r.value; save(); }; }); document.querySelectorAll("[name=lang]").forEach((r) => { r.checked = r.value === S.lang; r.onchange = () => { S.lang = r.value; save(); lang(lang.road); }; }); for (const [id, k, f] of [["#setVoice", "voice"], ["#setSound", "sound", () => (S.sound ? (A.start(), A.mute()) : A.mute())], ["#setOpen", "open"], ["#setRoad", "road"], ["#setLeft", "left", layout], ["#setStill", "still", layout]]) { const q = $(id); q.checked = S[k]; q.onchange = () => { S[k] = q.checked; if (k === "road" && !S.mode) S.mode = "full"; save(); f?.(); }; } };
+const syncMenu = () => { document.querySelectorAll("[name=mode]").forEach((r) => { r.checked = r.value === (S.mode || "full"); r.onchange = () => { S.mode = r.value; save(); }; }); document.querySelectorAll("[name=band]").forEach((r) => { r.checked = +r.value === S.band; r.onchange = () => { S.band = +r.value; save(); }; }); document.querySelectorAll("[name=lang]").forEach((r) => { r.checked = r.value === S.lang; r.onchange = () => { S.lang = r.value; save(); lang(); }; }); for (const [id, k, f] of [["#setVoice", "voice"], ["#setSound", "sound", () => (S.sound ? (A.start(), A.mute()) : A.mute())], ["#setOpen", "open"], ["#setRoad", "road"], ["#setLeft", "left", layout], ["#setStill", "still", layout]]) { const q = $(id); q.checked = S[k]; q.onchange = () => { S[k] = q.checked; if (k === "road" && !S.mode) S.mode = "full"; save(); f?.(); }; } };
 function intro() { const m = $("#menu"); m.hidden = false; $("#menuBox").classList.add("roadOnly"); $("#menuHead").textContent = "Path of Light, for grown-ups"; if (!S.mode) S.mode = "full"; syncMenu(); $("#menuBox").scrollTop = 0; $("#seeAll").onclick = () => accounts(null); $("#reset").hidden = true; const c = $("#menuClose"); c.textContent = "Open the road"; c.onclick = () => { S.road = true; save(); m.hidden = true; road(Math.max(0, STAGES.findIndex((s) => !S.done.includes(s.id)))); }; $("#menuBack").hidden = false; $("#menuBack").onclick = () => (m.hidden = true); }
 function parents() {
   const m = $("#menu"); m.hidden = false; $("#menuBox").classList.remove("roadOnly"); $("#menuHead").textContent = "For grown-ups"; $("#menuBox").scrollTop = 0; syncMenu(); $("#menuBack").hidden = true;
   $("#seeAll").onclick = () => accounts(null); $("#seeSrc").onclick = sources; $("#seeHome").onclick = homeCards; $("#seePrint").onclick = printable; const rs = $("#reset"); rs.hidden = false; rs.textContent = "Clear everything and start again"; let sure = 0; rs.onclick = () => { if (!sure++) return (rs.textContent = "Tap again to erase every garden and all progress"); const k = S; S = { ...fresh(), voice: k.voice, sound: k.sound }; save(); m.hidden = true; title(); };
   const c = $("#menuClose"); c.textContent = "Done"; c.onclick = () => { save(); m.hidden = true; if (!$("#title").hidden) title(); };
 }
-const english = (on) => { const b = $("#bookBox"); b.toggleAttribute("data-en", on); if (on) { b.dir = "ltr"; b.lang = "en"; } else { b.removeAttribute("dir"); b.removeAttribute("lang"); } };
-const sheet = (h, note, fill) => { english(false); const L = $("#bookList"); $("#book").hidden = false; L.textContent = ""; $("#bookTitle").textContent = h; $("#bookNote").textContent = note; fill(L); $("#bookBox").scrollTop = 0; $("#bookClose").focus({ preventScroll: true }); };
+const sheet = (h, note, fill) => { const L = $("#bookList"); $("#book").hidden = false; L.textContent = ""; $("#bookTitle").textContent = h; $("#bookNote").textContent = note; fill(L); $("#bookBox").scrollTop = 0; $("#bookClose").focus({ preventScroll: true }); };
 const li = (ul, text, ref, pic, child) => { const q = el("li"); if (pic) { const i = el("img", "lipic"); i.src = pic; i.alt = ""; q.append(i); } q.append(put(el("p"), text)); if (ref) { const r = el("p", "refs"); refs(ref).forEach((x) => { const a = el(child ? "span" : "a", "ref", x.t); if (!child) { a.href = x.u; a.target = "_blank"; a.rel = "noopener"; } r.append(a, " "); }); q.append(r); } ul.append(q); return q; };
 function sources() { sheet("Where the words come from", "In plain words. A scholar has not reviewed these yet. The Village and My Garden never mention the Fire or punishment.", (L) => { let u = el("ul"); L.append(el("h3", "", "Behind the good deeds"), u); KIND_SOURCES.forEach(([t, r]) => li(u, t, r)); u = el("ul"); L.append(el("h3", "", "The Jannah cards"), u); Object.entries(CARDS).forEach(([id, c]) => li(u, `${PIECE[id].n}: ${c[0]}${id === "clearwall" ? " (Al-Albani graded this good, Zubair Ali Zai weak.)" : ""}`, c[1])); u = el("ul"); L.append(el("h3", "", "The four stories"), u); Object.values(STORIES).forEach((s) => li(u, `${s.title}, ${s.sub}.${s.also ? ` ${s.also}` : ""}`, s.refs)); li(u, `The dua at the Night of Lanterns: ${DUA.say}`, DUA.ref); }); }
 function homeCards() { sheet("Take it home", "One small thing for real life after each good deed. The game never counts these, and never asks for proof.", (L) => PLACES.forEach((p, k) => { const u = el("ul"); L.append(el("h3", "", p.name), u); placeDeeds(k).forEach((d) => li(u, `${d.name}: ${d.home}`)); })); }
@@ -341,4 +343,4 @@ garden = new Garden(W.r); size();
 const start = (d) => { load(d?.S); touch = performance.now(); title(true); requestAnimationFrame(loop); $("#boot").remove(); };
 try { window.claude?.hot?.snapshot(() => ({ S })); } catch {}
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
-window.__pol = { get G() { return G; }, get S() { return S; }, set S(v) { S = v; }, W, get garden() { return garden; }, BUILDS, sample, view: () => view, village, openGarden, title, road, DEEDS, PLACES, PIECES, act: (id) => act(G.ents.get(id)), go: (id) => goTo(G.ents.get(id)), get busyWalk() { return path.length > 0; }, level, I, A, night, map, step: frame, get busy() { return busy; } };
+window.__pol = { get G() { return G; }, get S() { return S; }, set S(v) { S = v; }, W, get garden() { return garden; }, BUILDS, sample, view: () => view, village, openGarden, title, road, DEEDS, PLACES, PIECES, act: (id) => act(G.ents.get(id)), go: (id) => goTo(G.ents.get(id)), get busyWalk() { return path.length > 0; }, level, I, A, night, map, tell: (i) => telling(STAGES[i], () => false), step: frame, get busy() { return busy; } };
