@@ -7,7 +7,7 @@ export default function Support() {
   return (
     <div className="sheet">
       <h1>Support</h1>
-      <p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with any question or problem. It helps to say which phone, tablet or computer you use, and to add a screenshot.</p>
+      <p>The quickest way is the Report a problem button at the bottom of every page. You can also email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with any question or problem. It helps to say which phone, tablet or computer you use, and to add a screenshot.</p>
       <h2>The browser game is slow</h2>
       <p>Close other tabs and programs, and use an up-to-date browser. On an older laptop, plug in the charger. The first visit is the slowest, because the game is downloading.</p>
       <h2>The game does not open</h2>
@@ -25,7 +25,7 @@ export default function Support() {
       <h2>Starting again</h2>
       <p>For the site, open <a href="/parents/">the parent dashboard</a> and choose Clear progress. For KanzQuest, tap the lock at the top right of the courtyard to open the Parent Zone, then choose Reset progress.</p>
       <h2>Privacy</h2>
-      <p>The site and the games collect no personal information. Read the <a href="/privacy/">privacy policy</a>.</p>
+      <p>The games collect no personal information, and the site sends us a note only when somebody presses Send. Read the <a href="/privacy/">privacy policy</a>.</p>
     </div>
   );
 }

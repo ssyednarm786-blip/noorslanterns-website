@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/sdk/noor-bridge.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JannahCraft</title>
+<meta name="description" content="Do good deeds, earn new pieces, and build a garden inspired by the gardens of Paradise.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="view" aria-label="The game, seen from above"></canvas>
+  <div id="pins" aria-hidden="true"></div>
+  <p id="boot">Lighting the lantern</p>
+
+  <div id="hud" hidden>
+    <div class="where"><p id="chap"></p><p id="goal" aria-live="polite"></p></div>
+    <div class="tools"><button id="hint">Ask Noor</button><button id="home">Leave</button><button id="hudGrown">Grown-ups</button></div>
+    <button id="act" hidden></button>
+  </div>
+  <div id="bag" hidden aria-label="Your bag"></div>
+  <p id="toast" role="status" hidden></p>
+
+  <section id="talk" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div id="picks"></div><div class="talkr"><button id="hear" class="hear" aria-label="Hear it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button><button id="more">Go on</button></div></section>
+
+  <section id="panel" class="over" hidden><div class="sheet" id="panelBox"><div class="bookTop"><h2 id="panelTitle"></h2><button id="panelHear" class="hear" aria-label="Hear it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button></div><p id="panelNote"></p><div id="panelBody"></div><p id="panelMsg" role="status"></p><div class="row"><button id="panelHelp" class="quiet">Show me a step</button><button id="panelDone" class="main" hidden>Done</button></div></div></section>
+
+  <section id="title" hidden>
+    <div class="name"><h1>JannahCraft</h1><p class="lead">Do good deeds, earn new pieces, and build a garden inspired by the gardens of Paradise.</p></div>
+    <nav class="doors">
+      <button id="goVillage" class="door"><img alt=""><span><b>The Village</b><small></small></span></button>
+      <button id="goGarden" class="door"><img alt=""><span><b>My Garden</b><small></small></span></button>
+      <button id="goRoad" class="door dusk"><img alt=""><span><b>Path of Light</b><small></small></span></button>
+    </nav>
+    <div class="foot"><button id="goBook" class="quiet">My card book</button><button id="goToday" class="quiet" hidden>Finish for today</button><button id="grown" class="quiet">Grown-ups</button><button id="goLang" class="quiet" data-en></button></div>
+  </section>
+
+  <section id="ages" class="over" hidden><div class="sheet"><h2>Who is playing?</h2><p>This can be changed later, in Grown-ups.</p><div class="agesr"><button class="gift" data-band="0"><img alt=""><b>5 to 6</b></button><button class="gift" data-band="1"><img alt=""><b>7 to 9</b></button><button class="gift" data-band="2"><img alt=""><b>10 and up</b></button></div></div></section>
+
+  <section id="map" class="over night" hidden><div id="mapBox" class="roadlike"><h2>The Village</h2><div id="places" class="stopsg"></div><div class="row"><button id="mapGarden" class="main">My Garden</button><button id="mapNight" class="glass" hidden>The Night of Lanterns</button><button id="mapHome" class="glass">Front page</button></div></div></section>
+
+  <section id="reward" class="over" hidden><div class="sheet" id="rewardBox"><p id="rewardSub"></p><h2 id="rewardHead"></h2><div id="rewardBody"></div><div class="row"><button id="rewardBuild" class="main">Build with it</button><button id="rewardStay" class="quiet">Stay here</button></div></div></section>
+
+  <section id="garden" hidden>
+    <div class="gtop"><div class="gname"><b id="gname"></b><span id="gcount"></span></div>
+      <div class="tools"><button id="gWalk" class="ib"></button><button id="gCards" class="ib" data-icon="cards">Ideas</button><button id="gVillage" class="ib" data-icon="people">Village</button><button id="gMore" class="ib" data-icon="more">More</button><button id="gHome" class="ib" data-icon="home">Home</button></div></div>
+    <div class="gside"><button id="gSpin" class="ib" data-icon="spin">Spin</button><button id="gNear" class="ib" data-icon="near">Closer</button><button id="gFar" class="ib" data-icon="far">Farther</button><button id="gUndo" class="ib" data-icon="undo">Undo</button></div>
+    <div id="dock">
+      <div class="bar" id="held" hidden><b id="heldName"></b><button id="hTurn" class="ib" data-icon="turn">Turn</button><button id="gMirror" class="ib" data-icon="mirror" hidden>Mirror</button><button id="hAway" class="ib" data-icon="off">Put away</button></div>
+      <div class="bar" id="picked" hidden><b id="pickedName"></b><button id="pMove" class="ib" data-icon="move">Move</button><button id="pTurn" class="ib" data-icon="turn">Turn</button><button id="pAgain" class="ib" data-icon="again">Another</button><button id="pOff" class="ib" data-icon="off">Take away</button></div>
+      <div id="pats" hidden aria-label="Patterns"></div>
+      <div id="shelf"><div id="fams" role="group" aria-label="Kinds of pieces"></div><div id="tray"></div></div>
+    </div>
+  </section>
+  <button id="unhide" class="glass" hidden>Show the buttons</button>
+  <section id="cards" class="over" hidden><div class="sheet wide"><div class="bookTop"><h2>Builder's Cards</h2><button id="cardsClose" class="quiet">Close</button></div><p>Twelve ideas, if you want one. Each gives you a new pattern.</p><div id="cardList"></div></div></section>
+  <section id="gmenu" class="over" hidden><div class="sheet"><div class="bookTop"><h2>My gardens</h2><button id="gmenuClose" class="quiet">Close</button></div><div id="gslots"></div><div class="row"><button id="gRename" class="quiet">Another name</button><button id="gSnap" class="quiet">Take a picture</button><button id="gPhoto" class="quiet">Hide the buttons</button><button id="gClear" class="quiet">Empty this garden</button></div></div></section>
+
+  <section id="snap" class="over" hidden><div class="sheet wide"><div class="bookTop"><h2>Your picture</h2><button id="snapClose" class="quiet">Close</button></div><img id="snapPic" alt=""><p>Or press and hold the picture to save it. It never leaves this device.</p><p id="snapMsg" role="status"></p><div class="row"><button id="snapSave" class="main">Save the picture</button></div></div></section>
+
+  <section id="tell" hidden>
+    <div class="top"><p id="tellStage"></p><button id="tellSkip" class="glass">Skip the telling</button></div>
+    <div class="words"><p id="ayah" lang="ar" dir="rtl"></p><p id="mean"></p><p id="tellLine"></p>
+      <div id="dots" aria-hidden="true"></div>
+      <div class="row"><button id="tellBack" class="glass">Back</button><button id="tellNext" class="main">Next</button></div>
+      <div class="row small"><button id="tellVoice" class="link"></button><button id="tellAll" class="link">Read every account</button><button id="tellWorry" class="link">This worries me</button></div></div>
+  </section>
+
+  <section id="road" class="over night" hidden><div id="roadBox"><p id="roadAr" lang="ar" dir="rtl" hidden>درب النور بالإنجليزية الآن. كلماته تحتاج إلى نصوص الأحاديث العربية، وإلى مراجعة عالم.</p><h2 id="roadHead"></h2><p id="ask"></p><p id="break">Two chapters is a good walk for one day. The road will wait.</p><div class="row"><button id="roadGo" class="main"></button><button id="roadGarden" class="main" hidden>Open the gate</button><button id="roadHome" class="glass">Front page</button></div><div id="stops"></div></div></section>
+
+  <section id="menu" class="over" hidden><div class="sheet" id="menuBox">
+    <h2 id="menuHead"></h2>
+    <div class="gen"><p>In the Village, a child helps thirty people. Each good deed gives two building pieces for My Garden, and nothing is ever bought, lost or timed. The garden is inspired by what the Quran and the Prophet ﷺ told us about Jannah. The game never says that it is Jannah, or that deeds buy a place there.</p>
+    <fieldset><legend>Language</legend><div class="threes two2" data-en><label class="opt"><input type="radio" name="lang" value="en"><span><b>English</b></span></label><label class="opt"><input type="radio" name="lang" value="ar"><span><b lang="ar">العربية</b></span></label></div></fieldset>
+    <fieldset><legend>Age</legend><div class="threes"><label class="opt"><input type="radio" name="band" value="0"><span><b>5 to 6</b></span></label><label class="opt"><input type="radio" name="band" value="1"><span><b>7 to 9</b></span></label><label class="opt"><input type="radio" name="band" value="2"><span><b>10 and up</b></span></label></div></fieldset>
+    <label class="opt sw"><input type="checkbox" id="setRoad"><span><b>Path of Light is open</b>A night journey for ages 10 and up. After each of its ten chapters, Noor tells about one stage of the Day of Judgment.</span></label></div>
+    <p class="rd">The ten chapters are set in this world. After each one, Noor sits by a campfire and tells what the Quran and the hadith say about one stage of the Day of Judgment. The game never judges the child. Nobody can lose, and the light never gets smaller.</p>
+    <fieldset><legend>On Path of Light, how much should Noor tell?</legend>
+      <label class="opt"><input type="radio" name="mode" value="full"><span><b>Everything</b>Includes what is said about the Fire. Every telling ends with hope.</span></label>
+      <label class="opt"><input type="radio" name="mode" value="gentle"><span><b>Gentle</b>Leaves out the hardest lines, about the Fire and punishment.</span></label>
+      <label class="opt"><input type="radio" name="mode" value="play"><span><b>Only the chapters</b>No tellings at the campfire.</span></label></fieldset>
+    <label class="opt sw"><input type="checkbox" id="setVoice"><span><b>Read aloud</b>The device's own voice reads the words.</span></label>
+    <label class="opt sw"><input type="checkbox" id="setSound"><span><b>Sound</b>Wind, water, birds, steps and bells. No music.</span></label>
+    <label class="opt sw"><input type="checkbox" id="setLeft"><span><b>Left-handed</b>Puts the buttons on the other side.</span></label>
+    <label class="opt sw"><input type="checkbox" id="setStill"><span><b>Less motion</b>The view stays still, and nothing bobs or slides.</span></label>
+    <label class="opt sw"><input type="checkbox" id="setOpen"><span><b>Open every place and chapter</b>For visiting out of order.</span></label>
+    <p class="fine">Meanings are in our own plain words, with the source beside each one. A scholar has not reviewed them yet. No account, no ads and nothing to buy. Everything stays on this device, so clearing the browser's data erases it.</p>
+    <div class="row gen"><button id="seeSrc" class="quiet">Sources for the Village and Garden</button><button id="seeHome" class="quiet">Take it home cards</button><button id="seePrint" class="quiet">Print the cards and sources</button></div>
+    <div class="row"><button id="menuClose" class="main"></button><button id="menuBack" class="quiet" hidden>Not now</button><button id="seeAll" class="quiet">Sources for Path of Light</button><button id="reset" class="quiet"></button></div></div></section>
+
+  <section id="gate" class="over" hidden><div class="sheet narrow" id="gateForm"><h2>Ask a grown-up</h2><p>A grown-up opens this part. Please ask them to answer.</p><label for="gateIn" id="gateQ"></label><input id="gateIn" inputmode="numeric" autocomplete="off" pattern="[0-9]*"><p id="gateMsg" role="alert"></p><div class="row"><button id="gateGo" class="main">Open</button><button id="gateBack" class="quiet">Back</button></div></div></section>
+
+  <section id="book" class="over" hidden><div class="sheet wide" id="bookBox"><div class="bookTop"><h2 id="bookTitle"></h2><button id="bookClose" class="quiet">Close</button></div><p id="bookNote"></p><div id="bookList"></div></div></section>
+  <div id="rest" class="over night" hidden><p>Resting. Noor is keeping the light.</p></div>
+</div>
+<script src="game.js" defer></script>
+</body>
+</html>

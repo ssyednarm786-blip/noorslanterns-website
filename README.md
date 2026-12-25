@@ -1,7 +1,7 @@
 # noorslanterns.com
 
 The Noor's Lanterns game hub: one explorer, one bag of Noor Gems, many games.
-KanzQuest and Lantern Race are playable. Sky of Noor, Quran Garden, Ramadan Bazaar and JannahCraft are on their way.
+KanzQuest, Lantern Race and JannahCraft are playable. Sky of Noor, Quran Garden and Ramadan Bazaar are on their way.
 
 ## The things you will change most
 
@@ -10,6 +10,7 @@ KanzQuest and Lantern Race are playable. Sky of Noor, Quran Garden, Ramadan Baza
 | **KanzQuest itself** | Put the new build in the `KanzQuest` folder, the same way as before | Commit to `main` |
 | **The tip link** | Paste the live Stripe link into `tip-link.js` | Commit to `main` |
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
+| **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
 | **Words, ages, games and gems** | `src/data/games.ts` | Commit to `main` |
 
 Every change to `main` is tested, built and published by itself. You can edit small things right on
@@ -53,9 +54,10 @@ src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLA
 src/data/explorer.ts     Name words and the ready-made greetings
 
 src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /privacy, /support
-src/components/          The pieces of those pages
+src/components/          The pieces of those pages. BlockTown.tsx is the home page
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
+src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
 
 KanzQuest/               The released KanzQuest build, as the game project delivers it
 kanzquestqa/             The locked testers' page, at /play/kanzquestqa/ (made by scripts/lock-qa.mjs)
@@ -81,6 +83,8 @@ supabase/                Database for later, when you add parent accounts
 
 - No prophet is ever shown, and explorers have no face. No Quran text is typed by hand anywhere.
 - No ads, no tracking, no free chat, no gem sales, no loot boxes.
+- Fanoos, the helper, uses set replies, not an AI service. Notes are sent only when somebody presses Send,
+  and email addresses, phone numbers and links are taken out first.
 - Nothing is for sale. The tip is optional and sits behind a grown-up question. When plans open, they
   appear only on the parent dashboard, never during play.
 - Children pick a name from two lists, so nobody can enter a real one.
