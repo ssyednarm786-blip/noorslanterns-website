@@ -32,7 +32,6 @@ export type Game = {
   description: string;
   image: string;
   imageAlt: string;
-  ages: string;
   players: string;
   /** 1 = gentle, 2 = medium, 3 = tricky */
   difficulty: 1 | 2 | 3;
@@ -61,17 +60,16 @@ export const GAMES: Game[] = [
       "A sandy wind has put out every lantern along the Golden Path. Explore the courtyard, open the World Map and bring water back to the Water Gardens to light them again. Then open the books in Story Time: the stories of Prophets Adam, Nuh, Hud and Yunus (peace be upon them) are there from start to finish. Kanz is Arabic for treasure, and the greatest treasure is patience and remembrance of Allah.",
     image: "/images/kanzquest.webp",
     imageAlt: "Noor, the winged lantern, shining over clay channels as water runs to a green palm tree.",
-    ages: "Ages 5+",
     players: "1 player",
     difficulty: 2,
-    difficultyNote: "Pick a puzzle age in the game: 5 to 6, 7 to 9, or 10 to 11.",
+    difficultyNote: "Pick easy, medium or tricky puzzles in the game.",
     categories: ["adventure", "stories", "puzzles"],
     waiting: "Being built",
     howToPlay: [
       "Press Play and wait for the lantern to light. The first visit takes the longest.",
       "Click or tap the ground to walk. The arrow keys work too.",
       "Walk to the World Map in the courtyard and open it.",
-      "Choose Water Gardens, then pick a puzzle age.",
+      "Choose Water Gardens, then pick easy, medium or tricky.",
       "For a story, walk to Story Time and pick a book.",
       "Stuck? Press Hint. Nobody loses in KanzQuest.",
     ],
@@ -104,10 +102,9 @@ export const GAMES: Game[] = [
       "Every board hides a set of answers, like animals in the Quran or the five pillars of Islam. Each one you find brings more lanterns to your side of the courtyard. Start in the Courtyard, then take on the School, the City, the Country and the World. After every board you can read where each answer comes from.",
     image: "/images/lantern-race.webp",
     imageAlt: "Two explorers with gold and teal lanterns in a courtyard, with a crowd between them.",
-    ages: "Ages 5+",
     players: "1 or 2 players",
     difficulty: 2,
-    difficultyNote: "Five levels, from ages 5+ to grown-ups. Answer by tapping or by typing.",
+    difficultyNote: "Five levels, from easy to very hard. Answer by tapping or by typing.",
     categories: ["quran", "puzzles"],
     waiting: "Being built",
     upright: true,
@@ -144,7 +141,6 @@ export const GAMES: Game[] = [
       "Rise from cloud to cloud, line up great brass rings and wake sleeping stars. Some paths open only when you wait, and some only when you give thanks.",
     image: "/images/sky-of-noor.webp",
     imageAlt: "Three brass rings with colored gems standing under a gold star.",
-    ages: "Ages 13+",
     players: "1 player",
     difficulty: 3,
     difficultyNote: "Jumping and logic puzzles that get harder as you climb.",
@@ -162,7 +158,6 @@ export const GAMES: Game[] = [
       "Start with one small bed of soil. Each short surah or daily dua you learn waters a tree, until the whole garden is green and full of lanterns.",
     image: "/images/quran-garden.webp",
     imageAlt: "A green terraced garden at night with a stream, young trees and glowing lanterns.",
-    ages: "Ages 10+",
     players: "1 player",
     difficulty: 1,
     difficultyNote: "Cozy and unhurried. There is no timer.",
@@ -180,7 +175,6 @@ export const GAMES: Game[] = [
       "A creative sandbox. Lay the paving, raise the stalls, hang the lanterns and get the bazaar ready for iftar.",
     image: "/images/ramadan-bazaar.webp",
     imageAlt: "A night market with striped stalls, building blocks and strings of small lanterns.",
-    ages: "Ages 13+",
     players: "1 player",
     difficulty: 1,
     difficultyNote: "Free building, with no right or wrong.",
@@ -195,13 +189,12 @@ export const GAMES: Game[] = [
     title: "JannahCraft",
     tagline: "Do good deeds, earn new pieces, and build a garden inspired by the gardens of Paradise!",
     description:
-      "Thirty people in a small village need a hand. Each good deed lights a lantern and gives you two new pieces, so you can add walls, domes, trees and streams to a garden of your own. For ages 10 and up, a grown-up can also open Path of Light: a night journey in ten chapters, with a lantern that grows whenever you help somebody.",
+      "Thirty people in a small village need a hand. Each good deed lights a lantern and gives you two new pieces, so you can add walls, domes, trees and streams to a garden of your own. A grown-up can also open Path of Light: a night journey in ten chapters, with a lantern that grows whenever you help somebody.",
     image: "/images/jannahcraft.webp",
     imageAlt: "A garden built from blocks, with a pearl dome on columns, a stone bridge over a stream, fruit trees and lanterns.",
-    ages: "Ages 5+",
     players: "1 player",
     difficulty: 1,
-    difficultyNote: "Pick an age in the game: 5 to 6, 7 to 9, or 10 and up. Nobody can lose.",
+    difficultyNote: "Pick easy, medium or tricky puzzles in the game. Nobody can lose.",
     categories: ["adventure", "puzzles"],
     waiting: "Being built",
     howToPlay: [
@@ -209,7 +202,7 @@ export const GAMES: Game[] = [
       "Tap anybody with a golden light above them to help. In a puzzle, press Show me a step whenever you like.",
       "Open My Garden. Tap a piece, then tap the grass. Undo is always there.",
       "Stuck for an idea? Ideas has twelve Builder's Cards, and each one gives a new pattern.",
-      "Path of Light is for ages 10 and up. A grown-up opens it and chooses how much is told.",
+      "A grown-up opens Path of Light, and chooses how much is told.",
       "Want to play in Arabic? Press العربية on the front page. The whole game changes, and Path of Light too.",
     ],
     goals: [

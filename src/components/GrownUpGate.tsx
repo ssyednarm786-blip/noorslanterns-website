@@ -52,16 +52,16 @@ export function GrownUpGate({ children, reason }: { children: React.ReactNode; r
       <p>{reason}</p>
       {ready && a > 0 && (
         <>
-          <label htmlFor="gate" className="mt-5 block font-display text-[1.5rem] font-bold leading-tight text-lamplight">
+          <label htmlFor="gate" className="mt-5 block text-[1.6rem] font-black leading-tight">
             {s.pin ? "Enter your family PIN" : `What is ${a} × ${b}?`}
           </label>
           <div className="mt-3 flex gap-3">
             <input id="gate" key={s.pin ? "pin" : "sum"} type={s.pin ? "password" : "text"} inputMode="numeric" autoComplete="off" required maxLength={4} value={answer}
               onChange={(e) => { setAnswer(e.target.value.replace(/\D/g, "")); setProblem(""); }}
-              aria-describedby="gate-note" className="w-32 rounded-xl border-2 border-copper bg-night px-4 pb-1.5 pt-2.5 font-display text-[1.5rem] font-bold leading-none" />
-            <button type="submit" className="btn btn-gold">Continue</button>
+              aria-describedby="gate-note" className="field w-32 text-[1.4rem] font-extrabold" />
+            <button type="submit" className="btn btn-main">Continue</button>
           </div>
-          <p id="gate-note" role="alert" className="mt-3 min-h-[1.5em] text-lamplight">{problem}</p>
+          <p id="gate-note" role="alert" className="mt-3 min-h-[1.5em] font-bold">{problem}</p>
         </>
       )}
     </form>

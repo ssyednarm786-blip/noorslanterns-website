@@ -1,4 +1,4 @@
-/** Shapes shared by the whole site: the pointed arch every game window is cut with, and lantern glows. */
+/** Shapes shared by the whole site: the pointed arch of the explorer's window, and lantern glows. */
 export const ARCH = "M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z";
 
 export function SvgDefs() {
@@ -13,14 +13,13 @@ export function SvgDefs() {
   );
 }
 
-/** A picture seen through a pointed arch with a brass edge. */
-export function ArchWindow({ children, className = "", dim = false }: { children: React.ReactNode; className?: string; dim?: boolean }) {
+/** A picture seen through a pointed arch with a wooden frame. */
+export function ArchWindow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <div className={`arch-clip h-full w-full bg-night ${dim ? "brightness-75 saturate-[.8]" : ""}`}>{children}</div>
+      <div className="arch-clip h-full w-full">{children}</div>
       <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-        <path d={ARCH} fill="none" stroke="#0a1c33" strokeWidth="9" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-        <path d={ARCH} fill="none" stroke={dim ? "#7d6a58" : "#d79a55"} strokeWidth="4" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <path d={ARCH} className="fill-none stroke-wood" strokeWidth="14" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       </svg>
     </div>
   );

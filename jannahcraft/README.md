@@ -1,6 +1,6 @@
 # JannahCraft
 
-The source of the game in `public/games/jannahcraft`. Path of Light, the night journey for ages 10 and up, is inside it.
+The source of the game in `public/games/jannahcraft`. Path of Light, the night journey that a grown-up opens, is inside it.
 
 | To change | Edit |
 | --- | --- |

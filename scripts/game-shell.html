@@ -5,29 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
 <title>{{TITLE}}</title>
-<meta name="theme-color" content="#0a1c33">
+<meta name="theme-color" content="#ded5ef">
 <link rel="icon" href="/images/icon-48.png">
 <!-- Made by scripts/add-game.mjs. Change scripts/game-shell.html and add the game again, not this file. -->
-<link rel="preload" href="/fonts/baloo-bhaijaan-2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Baloo Bhaijaan 2";font-weight:400 800;src:url(/fonts/baloo-bhaijaan-2-latin.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(/fonts/nunito-latin.woff2) format("woff2")}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:#0a1c33;color:#f4efe0;overflow:hidden;font:400 19px/1.45 "Alegreya Sans","Trebuchet MS",sans-serif}
+html,body{margin:0;height:100%;background:#ded5ef;color:#3a2a52;overflow:hidden;font:600 19px/1.45 Nunito,"Trebuchet MS",sans-serif}
 #canvas{display:block;touch-action:none}
 #canvas:focus{outline:none}
-#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(circle at 50% 36%,#1f6f7c 0,#17435a 40%,#0a1c33 100%)}
+#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(circle at 50% 36%,#fbf1cf 0,#ded5ef 46%)}
 .box{display:grid;justify-items:center;gap:10px;text-align:center;max-width:460px}
 .box img{width:min(170px,30vh);height:auto;opacity:.35;transition:opacity .4s}
 .box img.lit{opacity:1}
-h1{font:800 32px/1.1 "Baloo Bhaijaan 2","Trebuchet MS",sans-serif;margin:0;color:#fbe3a6}
+h1{font:900 33px/1.1 Nunito,"Trebuchet MS",sans-serif;margin:0}
 p{margin:0;text-wrap:balance}
-#bar{width:min(300px,76vw);height:16px;border-radius:9px;background:#081728;border:2px solid #b87a4c;overflow:hidden}
-#fill{height:100%;width:0;background:#ffcf5c}
-button{font:800 26px/1 "Baloo Bhaijaan 2","Trebuchet MS",sans-serif;cursor:pointer;border-radius:16px;padding:18px 44px 14px;border:3px solid #fff0c4;background:#ffcf5c;color:#33200b;margin-top:6px}
-button:hover{background:#ffdb82}
-button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#bar{width:min(300px,76vw);height:16px;border-radius:9px;background:#fbf9ff;border:2px solid #8a76ae;overflow:hidden}
+#fill{height:100%;width:0;background:#2f6b63}
+button{font:900 25px/1 Nunito,"Trebuchet MS",sans-serif;cursor:pointer;border-radius:99px;padding:17px 48px;border:0;background:#2f6b63;color:#fff;margin-top:6px}
+button:hover{background:#1e4a44}
+button:focus-visible{outline:4px solid #3a2a52;outline-offset:3px}
 @media (max-height:380px){.box img{width:72px}h1{font-size:25px}body{font-size:16px}}
 </style>
 </head>

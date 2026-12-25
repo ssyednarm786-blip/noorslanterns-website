@@ -44,46 +44,46 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
   }
 
   return (
-    <Dialog block open={open} title={state === "sent" ? "Sent. Thank you!" : "Tell us what went wrong"} onClose={() => { setPanel(null); if (state === "sent") setState("writing"); }}>
+    <Dialog open={open} title={state === "sent" ? "Sent. Thank you!" : "Tell us what went wrong"} onClose={() => { setPanel(null); if (state === "sent") setState("writing"); }}>
       {state === "sent" ? (
         <>
           <p role="status" className="mt-3 text-[1.25rem]">Your note is on its way to the people who make the games. You just helped everyone who plays.</p>
-          <button type="button" className="bt-btn bt-blue mt-6" onClick={() => setState("writing")}>Tell us something else</button>
+          <button type="button" className="btn btn-main mt-6" onClick={() => setState("writing")}>Tell us something else</button>
         </>
       ) : (
         <form onSubmit={submit} noValidate>
-          <h3 id="report-what">What happened?</h3>
+          <h3 id="report-what" className="mb-2.5 mt-4">What happened?</h3>
           <div role="group" aria-labelledby="report-what" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {KINDS.map(([name, icon]) => (
-              <button key={name} type="button" aria-pressed={kind === name} onClick={() => setKind(name)} className="bt-chip flex !min-h-16 items-center gap-2.5 !px-3 text-left leading-tight">
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2"><path d={icon} /></svg>{name}
+              <button key={name} type="button" aria-pressed={kind === name} onClick={() => setKind(name)} className="chip flex min-h-16 items-center gap-2 px-3 text-left leading-tight max-sm:text-[1rem] sm:gap-2.5 sm:px-4">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 shrink-0 sm:size-7" fill="none" stroke="currentColor" strokeWidth="2.2"><path d={icon} /></svg>{name}
               </button>
             ))}
           </div>
           <p role="status" className="font-bold">{kind === UPSET && <span className="mt-3 block">We are sorry that happened. Please tell a grown-up you trust right now, too.</span>}</p>
 
-          <h3 id="report-where">Where?</h3>
+          <h3 id="report-where" className="mb-2.5 mt-6">Where?</h3>
           <div role="group" aria-labelledby="report-where" className="flex flex-wrap gap-2.5">
-            {places.map((p) => <button key={p} type="button" aria-pressed={place === p} onClick={() => setChosen(p)} className="bt-chip">{p}</button>)}
+            {places.map((p) => <button key={p} type="button" aria-pressed={place === p} onClick={() => setChosen(p)} className="chip">{p}</button>)}
           </div>
 
-          <h3><label htmlFor="report-text">Tell us more</label></h3>
-          <p id="report-hint" className="mb-2 text-[#4b5b6c]">Please leave out your name, phone number and address.</p>
-          <textarea id="report-text" aria-describedby="report-hint" className="bt-field" rows={3} maxLength={1000} placeholder="I tapped the door and the screen went black." value={text} onChange={(e) => { setText(e.target.value); setProblem(""); }} />
+          <h3 className="mb-1 mt-6"><label htmlFor="report-text">Tell us more</label></h3>
+          <p id="report-hint" className="mb-2 text-soft">Please leave out your name, phone number and address.</p>
+          <textarea id="report-text" aria-describedby="report-hint" className="field" rows={3} maxLength={1000} placeholder="I tapped the door and the screen went black." value={text} onChange={(e) => { setText(e.target.value); setProblem(""); }} />
 
-          <label className="mt-2 flex min-h-12 items-center gap-3 font-medium">
-            <input type="checkbox" className="size-6 accent-[#1f4fbf]" checked={grownUp} onChange={(e) => { setGrownUp(e.target.checked); setProblem(""); }} />I&rsquo;m a grown-up and I&rsquo;d like a reply
+          <label className="mt-2 flex min-h-12 items-center gap-3 font-bold">
+            <input type="checkbox" className="size-6 accent-leaf" checked={grownUp} onChange={(e) => { setGrownUp(e.target.checked); setProblem(""); }} />I&rsquo;m a grown-up and I&rsquo;d like a reply
           </label>
           {grownUp && (
-            <label className="mt-1 block font-medium">Your email
-              <input type="email" autoComplete="email" className="bt-field mt-1.5" value={email} onChange={(e) => { setEmail(e.target.value); setProblem(""); }} />
+            <label className="mt-1 block font-bold">Your email
+              <input type="email" autoComplete="email" className="field mt-1.5" value={email} onChange={(e) => { setEmail(e.target.value); setProblem(""); }} />
             </label>
           )}
           <input className="absolute -left-[9999px]" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <p role="alert" className="flex-[1_1_220px] font-medium">{problem}</p>
-            <button type="submit" className="bt-btn bt-blue bt-big flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
+            <p role="alert" className="flex-[1_1_220px] font-bold">{problem}</p>
+            <button type="submit" className="btn btn-main btn-big flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
           </div>
         </form>
       )}

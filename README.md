@@ -11,7 +11,7 @@ KanzQuest, Lantern Race and JannahCraft are playable. Sky of Noor, Quran Garden 
 | **The tip link** | Paste the live Stripe link into `tip-link.js` | Commit to `main` |
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
-| **Words, ages, games and gems** | `src/data/games.ts` | Commit to `main` |
+| **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
 
 Every change to `main` is tested, built and published by itself. You can edit small things right on
 github.com with the pencil button. The site is made from `src`, so there is no `index.html` to edit.
@@ -48,13 +48,13 @@ headers that GitHub Pages cannot send, and they cause trouble on iPhones. Your p
 ## Where things are
 
 ```
-src/data/games.ts        THE GAME CATALOGUE: text, ages, categories, quests, gems
+src/data/games.ts        THE GAME CATALOGUE: text, categories, quests, gems
 src/data/shop.ts         Things to wear, and their prices in gems
 src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLANS is false)
 src/data/explorer.ts     Name words and the ready-made greetings
 
 src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /privacy, /support
-src/components/          The pieces of those pages. BlockTown.tsx is the home page
+src/components/          The pieces of those pages. QuietNook.tsx is the home page
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
