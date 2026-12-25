@@ -1,0 +1,33 @@
+// Builds the game into jannahcraft/out. See README.md in this folder.
+import { build } from "esbuild";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
+process.chdir(import.meta.dirname);
+const site = "../public/fonts/";
+const FONTS = [
+  ["Alegreya Sans", 400, site + "alegreya-sans-latin-400-normal.woff2", "alegreya-sans-400.woff2"],
+  ["Alegreya Sans", 700, site + "alegreya-sans-latin-700-normal.woff2", "alegreya-sans-700.woff2"],
+  ["Baloo Bhaijaan 2", "400 800", site + "baloo-bhaijaan-2-latin.woff2", "baloo-bhaijaan-2.woff2"],
+  ["Amiri Quran", 400, "node_modules/@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2", "amiri-quran.woff2"],
+];
+mkdirSync("out/fonts", { recursive: true });
+for (const [, , from, name] of FONTS) copyFileSync(from, "out/fonts/" + name);
+await build({ entryPoints: ["src/app.js"], bundle: true, minify: true, format: "iife", target: "es2021", outfile: "out/game.js", legalComments: "none", charset: "utf8", tsconfigRaw: "{}" });
+const faces = FONTS.map(([family, weight, , name]) => `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(fonts/${name}) format("woff2")}`).join("");
+writeFileSync("out/style.css", faces + "\n" + readFileSync("src/style.css", "utf8"));
+copyFileSync("LICENSES.txt", "out/LICENSES.txt");
+writeFileSync("out/index.html", `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JannahCraft</title>
+<meta name="description" content="Do good deeds, earn new pieces, and build a garden inspired by the gardens of Paradise.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+${readFileSync("src/body.html", "utf8")}<script src="game.js" defer></script>
+</body>
+</html>
+`);
+console.log("Built. Next: node scripts/add-game.mjs jannahcraft jannahcraft/out");
