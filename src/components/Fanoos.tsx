@@ -100,7 +100,7 @@ export function Fanoos({ places }: { places: string[] }) {
     <section ref={box} tabIndex={-1} className="chat" aria-label="Fanoos the helper" onKeyDown={(e) => e.key === "Escape" && setPanel(null)}>
       <div className="flex items-center gap-3 bg-sky py-2.5 pl-4 pr-2">
         <FanoosLamp className="h-12 w-10" />
-        <div className="flex-1"><h2 className="text-[1.4rem]">Fanoos</h2><p className="text-[.95rem] font-medium">Robot helper, not a person</p></div>
+        <div className="flex-1"><h2 className="text-[1.4rem]">Fanoos</h2><p className="text-[.95rem] font-medium">Robot helper, not a person. <a className="underline underline-offset-2" href="/privacy/">Privacy</a></p></div>
         <button type="button" className="grid size-12 place-items-center hover:bg-card" aria-label="Close helper" onClick={() => setPanel(null)}><Close className="size-6" /></button>
       </div>
 
