@@ -29,7 +29,7 @@ export default function Terms() {
       <ul className="mt-3 list-disc space-y-1.5 pl-6">
         <li>Do not copy, sell or republish the games, their art or their words as your own.</li>
         <li>Do not try to break, overload or get around the security of the site.</li>
-        <li>Do not use the note form to send spam, threats or somebody else&rsquo;s private information.</li>
+        <li>Do not use our forms to send spam, threats or somebody else&rsquo;s private information.</li>
         <li>Do not use the site for anything against the law.</li>
       </ul>
 
@@ -46,6 +46,9 @@ export default function Terms() {
       ) : (
         <p>Everything on this website is free to play today. If a grown-up is ever asked to pay for something here, we will show the price, whether it renews and how to cancel before you pay. Payments are taken by Stripe, or by the app store you use, and their terms apply too.</p>
       )}
+
+      <h2>Working with us</h2>
+      <p>A grown-up can <a href="/work-with-me/">send a work request</a> for an AI project, a class or a talk. Sending one is free, and it is not a contract. If we work together, we agree on the work, the price and the dates in writing first.</p>
 
       <h2>Your ideas</h2>
       <p>We love hearing ideas. If you send us one, you let us use it in our games without paying you, and you keep the right to use it yourself. Please send only what you are happy to share.</p>

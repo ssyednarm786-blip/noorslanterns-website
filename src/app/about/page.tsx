@@ -55,6 +55,7 @@ export default function About() {
 
       <h2>Learning to tell people about it</h2>
       <p>I didn’t know social media marketing, and I’m still learning it. So I went back to something I do know, which is automation. I made a reel bot. One run in the terminal gives me 10 reels. It never gets tired, never asks for water and never wants one more story. It’s my employee of the month.</p>
+      <p>If you’d like a bot for your own business, or somebody to teach your group about AI, you can <Link href="/work-with-me/">work with me</Link>.</p>
 
       <h2>What you can play today</h2>
       <ul className="mt-3 list-disc space-y-1.5 pl-6">

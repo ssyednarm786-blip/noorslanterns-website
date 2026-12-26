@@ -1,4 +1,5 @@
 // Notes that visitors send from the report form and from Fanoos. They arrive by email.
+// Work requests use deliver() too. They are in requests.ts.
 //
 // FormSubmit (formsubmit.co) delivers them, because this site has no server of its own. The first
 // note ever sent from the live address makes FormSubmit email you an Activate link. Press it once.
@@ -36,8 +37,8 @@ function device() {
 
 let lastSent = 0;
 
-/** Sends a note. If it fails, the error's message can be shown to the visitor as it is. */
-export async function sendNote(note: Note) {
+/** Emails these fields to the owner of the site. If it fails, the error's message can be shown to the visitor as it is. */
+export async function deliver(fields: Record<string, string>) {
   if (Date.now() - lastSent < 10_000) throw new Error("Wait a few seconds, then send your next note.");
 
   let response: Response;
@@ -45,17 +46,7 @@ export async function sendNote(note: Note) {
     response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: `${note.kind}: ${note.place}`,
-        _template: "table",
-        _honey: note.trap ?? "",
-        What: note.kind,
-        Where: note.place,
-        Message: scrub(note.text),
-        Page: location.pathname,
-        Device: device(),
-        ...(note.email && { email: note.email }),
-      }),
+      body: JSON.stringify(fields),
     });
   } catch {
     throw new Error("That did not go through. Check the internet and try again.");
@@ -69,6 +60,20 @@ export async function sendNote(note: Note) {
   if (/activat/i.test(answer.message ?? "")) throw new Error("Site owner: open your email and press the Activate link from FormSubmit. After that, notes will arrive.");
   throw new Error("That did not go through. Please try again in a minute.");
 }
+
+/** Sends a note from the report form or Fanoos. */
+export const sendNote = (note: Note) =>
+  deliver({
+    _subject: `${note.kind}: ${note.place}`,
+    _template: "table",
+    _honey: note.trap ?? "",
+    What: note.kind,
+    Where: note.place,
+    Message: scrub(note.text),
+    Page: location.pathname,
+    Device: device(),
+    ...(note.email && { email: note.email }),
+  });
 
 export type Topic = "hard" | "login" | "idea" | "broke" | "stuck" | "other";
 
