@@ -14,8 +14,8 @@ export function QuestList({ game }: { game: Game }) {
           return (
             <li key={q.id} className="flex items-center gap-4 py-3">
               <img src="/images/lamp.svg" alt={finished ? "Finished" : "Not finished yet"} width={22} height={45} className={finished ? "drop-shadow-[0_0_7px_#f5c542]" : "opacity-45 grayscale"} />
-              <span className="leading-snug"><span className="font-extrabold">{q.name}</span><span className="block text-soft">{q.learns}</span></span>
-              <span className="ml-auto flex items-center gap-1.5 font-extrabold tabular-nums"><Gem className="size-5" />{q.gems}<span className="sr-only"> Noor Gems</span></span>
+              <span className="leading-snug"><span className="font-bold">{q.name}</span><span className="block text-soft">{q.learns}</span></span>
+              <span className="ml-auto flex items-center gap-1.5 font-bold tabular-nums"><Gem className="size-5" />{q.gems}<span className="sr-only"> Noor Gems</span></span>
             </li>
           );
         })}

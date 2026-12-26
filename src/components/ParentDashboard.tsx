@@ -50,7 +50,7 @@ export function ParentDashboard() {
               <dd>
                 <span className="flex h-28 flex-col justify-end">
                   <span className="text-[1rem] leading-none">{d.minutes || <span className="text-soft">0</span>}</span>
-                  <span className="mx-auto mt-1 w-full max-w-9 rounded-t-[4px] bg-leaf" style={{ height: d.minutes ? `${Math.max(3, (d.minutes / most) * 86)}px` : "2px", opacity: d.minutes ? 1 : 0.3 }} />
+                  <span className="mx-auto mt-1 w-full max-w-9 bg-blue" style={{ height: d.minutes ? `${Math.max(3, (d.minutes / most) * 86)}px` : "2px", opacity: d.minutes ? 1 : 0.3 }} />
                 </span>
                 <span className="sr-only"> minutes</span>
               </dd>
@@ -68,13 +68,13 @@ export function ParentDashboard() {
           <ul className="mt-3 divide-y-2 divide-tint">
             {learned.map((q) => (
               <li key={q.game + q.id} className="flex items-baseline justify-between gap-4 py-3">
-                <span className="leading-snug"><span className="text-[1.1rem] font-extrabold">{q.learns}</span><span className="block text-soft">Skill: {q.skill.toLowerCase()}. From {q.name} in {q.game}.</span></span>
+                <span className="leading-snug"><span className="text-[1.1rem] font-bold">{q.learns}</span><span className="block text-soft">Skill: {q.skill.toLowerCase()}. From {q.name} in {q.game}.</span></span>
                 <time dateTime={q.on} className="shrink-0 text-soft">{date(q.on)}</time>
               </li>
             ))}
           </ul>
         )}
-        {next && <p className="mt-5 rounded-[20px] bg-field p-4"><span className="font-extrabold">Up next: </span>{next.name} in {next.game}. It is about {next.learns.charAt(0).toLowerCase() + next.learns.slice(1)}.</p>}
+        {next && <p className="mt-5 bg-field p-4"><span className="font-bold">Up next: </span>{next.name} in {next.game}. It is about {next.learns.charAt(0).toLowerCase() + next.learns.slice(1)}.</p>}
       </section>
 
       {SHOW_PLANS ? (
@@ -84,7 +84,7 @@ export function ParentDashboard() {
               <h2>Your plan: Chapter 1, free</h2>
               <p className="mt-1.5">The Full Story and the Family Pass add more chapters and quests.</p>
             </div>
-            <button type="button" className="btn btn-main" onClick={() => setPlans(true)}>See plans</button>
+            <button type="button" className="btn btn-blue" onClick={() => setPlans(true)}>See plans</button>
           </div>
         </section>
       ) : (
@@ -107,7 +107,7 @@ function PinPanel({ hasPin }: { hasPin: boolean }) {
       <p className="mt-2">{hasPin ? "Your PIN is on. It replaces the times-table question." : "Some children can solve the question. A 4-digit PIN keeps this page yours."}</p>
       <form className="mt-4 flex flex-wrap gap-3" onSubmit={async (e) => { e.preventDefault(); await setPin(pin); setValue(""); setSaved(true); }}>
         <input aria-label="New 4-digit PIN" type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{4}" title="Four numbers" required maxLength={4} placeholder="0000" value={pin}
-          onChange={(e) => { setValue(e.target.value.replace(/\D/g, "")); setSaved(false); }} className="field w-28 text-[1.3rem] font-extrabold" />
+          onChange={(e) => { setValue(e.target.value.replace(/\D/g, "")); setSaved(false); }} className="field w-28 text-[1.3rem] font-bold" />
         <button type="submit" className="btn">{hasPin ? "Change PIN" : "Save PIN"}</button>
         {hasPin && <button type="button" className="btn" onClick={() => { removePin(); setSaved(false); }}>Remove PIN</button>}
       </form>

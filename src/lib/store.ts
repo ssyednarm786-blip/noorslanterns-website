@@ -28,7 +28,7 @@ export type State = {
     days: Record<string, number>;
   };
   pin: { salt: string; hash: string } | null;
-  /** The room switches on the home page: quiet games, dim lights and bigger words. */
+  /** The switches on the home page: quiet games, dim lights and bigger words. */
   muted: boolean;
   dim: boolean;
   big: boolean;
@@ -208,7 +208,7 @@ export async function checkPin(pin: string) {
 
 export const setRoom = (part: Partial<Pick<State, "muted" | "dim" | "big">>) => set({ ...current(), ...part });
 
-/** Clears the child's progress. The parent's PIN, the time limit and the room switches stay. */
+/** Clears the child's progress. The parent's PIN, the time limit and the switches stay. */
 export function resetExplorer() {
   const s = current();
   set({ ...START, pin: s.pin, muted: s.muted, dim: s.dim, big: s.big, time: { ...START.time, limit: s.time.limit, days: s.time.days } });

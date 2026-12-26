@@ -27,12 +27,12 @@ export function TipJar({ className = "" }: { className?: string }) {
           <p className="mt-1.5">If your family enjoys KanzQuest, a grown-up can leave a tip of any amount from $1. It is optional and does not unlock anything in the game.</p>
           <p className="mt-1.5 text-[1.0625rem] text-soft">You will pay on Stripe&rsquo;s secure page. A tip is not a charitable donation.</p>
         </div>
-        <button type="button" className="btn btn-main" onClick={() => setOpen(true)}>Leave a tip</button>
+        <button type="button" className="btn btn-blue" onClick={() => setOpen(true)}>Leave a tip</button>
       </div>
       <Dialog open={open} onClose={() => setOpen(false)} title="Ask a grown-up">
         <GrownUpGate reason="Tips are for grown-ups. Please answer first.">
           <p className="mt-4">Thank you! The next page is run by Stripe.</p>
-          <a href={link} className="btn btn-main mt-5">Continue to the tip page</a>
+          <a href={link} className="btn btn-blue mt-5">Continue to the tip page</a>
         </GrownUpGate>
       </Dialog>
     </section>
