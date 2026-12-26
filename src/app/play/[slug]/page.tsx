@@ -31,8 +31,8 @@ export default async function PlayPage({ params }: Props) {
             <h2>About {game.title}</h2>
             <p className="mt-3">{game.description}</p>
             <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-              <dt className="font-extrabold">For</dt><dd>{game.players}</dd>
-              <dt className="font-extrabold">Difficulty</dt><dd><Difficulty level={game.difficulty} /><span className="mt-0.5 block text-soft">{game.difficultyNote}</span></dd>
+              <dt className="font-bold">For</dt><dd>{game.players}</dd>
+              <dt className="font-bold">Difficulty</dt><dd><Difficulty level={game.difficulty} /><span className="mt-0.5 block text-soft">{game.difficultyNote}</span></dd>
             </dl>
           </section>
           <section className="card">

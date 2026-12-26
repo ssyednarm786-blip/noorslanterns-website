@@ -88,7 +88,7 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
 
   return (
     <section className="pb-8 pt-1">
-      <div ref={stage} className={`flex flex-col bg-[#1c1028] ${full === "window" ? "fixed inset-0 z-50" : full === "screen" ? "h-full w-full" : "wrap overflow-hidden rounded-[22px] border-[12px] border-wood max-sm:w-full max-sm:rounded-none max-sm:border-x-0 max-sm:border-y-8"}`}>
+      <div ref={stage} className={`flex flex-col bg-[#0b1522] ${full === "window" ? "fixed inset-0 z-50" : full === "screen" ? "h-full w-full" : "wrap overflow-hidden border-[8px] border-frame max-sm:w-full max-sm:border-x-0 max-sm:border-y-[6px]"}`}>
         <div className={`relative ${full ? "min-h-0 flex-1" : `aspect-video max-h-[calc(100dvh-150px)] min-h-[min(420px,64dvh)] w-full ${game.upright ? "max-sm:portrait:aspect-auto max-sm:portrait:h-[calc(100dvh-170px)] max-sm:portrait:max-h-none" : ""}`}`}>
           {playable ? (
             // These are our own games. The sandbox is only here to stop surprise pop-ups and page changes.
@@ -108,7 +108,7 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
                   <summary className="link cursor-pointer text-center">I am a grown-up</summary>
                   <GrownUpGate reason="Give more play time today?">
                     <div className="mt-4 flex flex-wrap justify-center gap-3">
-                      <button type="button" className="btn btn-main" onClick={() => giveExtraTime(15)}>15 more minutes</button>
+                      <button type="button" className="btn btn-blue" onClick={() => giveExtraTime(15)}>15 more minutes</button>
                       <Link href="/parents/" className="btn">Change the limit</Link>
                     </div>
                   </GrownUpGate>
@@ -119,23 +119,23 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
 
           <div aria-live="polite" className="pointer-events-none absolute inset-x-0 top-4 z-10 grid justify-items-center gap-2 px-4">
             {rewards.map((r) => (
-              <p key={r.key} className="rise flex items-center gap-3 rounded-full border-[3px] border-lamp bg-[#fff3c9] px-6 py-2.5 text-[1.25rem] font-black leading-tight text-[#3a2a52] shadow-[0_0_40px_rgb(245_197_66/.5)]">
+              <p key={r.key} className="rise flex items-center gap-3 border-4 border-[#1e2b3a] bg-sun px-6 py-2.5 text-[1.25rem] font-bold leading-tight text-[#1e2b3a]">
                 <Gem className="size-7 shrink-0" /> {r.gems} Noor Gems for {r.name}!
               </p>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-card px-3 py-2.5 sm:px-5 short:py-1">
-          <h1 className="text-[1.5rem]">{game.title}</h1>
-          {playable && ready && minutes !== null && !resting && <p className={minutes <= 5 ? "font-extrabold" : "text-soft"}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} left today</p>}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 frame bg-card px-3 py-2.5 sm:px-5 short:py-1">
+          <h1 className="text-[1.6rem]">{game.title}</h1>
+          {playable && ready && minutes !== null && !resting && <p className={minutes <= 5 ? "font-bold" : "text-soft"}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} left today</p>}
           {playable && (
             <div className="ml-auto flex gap-2">
               <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => { setRoom({ muted: !s.muted }); backToGame(); }} aria-pressed={s.muted}>
                 {s.muted ? <SoundOff className="size-6" /> : <SoundOn className="size-6" />}<span className="max-sm:sr-only short:sr-only">{s.muted ? "Sound is off" : "Sound is on"}</span>
               </button>
               {game.howToPlay.length > 0 && <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => setHelp(true)}><Question className="size-6" /><span className="max-sm:sr-only short:sr-only">How to play</span></button>}
-              <button type="button" className="btn btn-main px-3.5 short:min-h-10 short:py-0" onClick={toggleFull}>
+              <button type="button" className="btn btn-blue px-3.5 short:min-h-10 short:py-0" onClick={toggleFull}>
                 {full ? <Shrink className="size-6" /> : <Expand className="size-6" />}<span className="max-sm:sr-only short:sr-only">{full ? "Leave full screen" : "Full screen"}</span>
               </button>
             </div>
@@ -144,10 +144,10 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
 
         {/* Inside the stage, so it also shows in full screen */}
         <Dialog open={help} onClose={() => { setHelp(false); backToGame(); }} title={`How to play ${game.title}`}>
-          <ol className="mt-4 grid list-decimal gap-3 pl-7 marker:font-black marker:text-link">
+          <ol className="mt-4 grid list-decimal gap-3 pl-7 marker:font-bold marker:text-link">
             {game.howToPlay.map((step) => <li key={step} className="pl-1">{step}</li>)}
           </ol>
-          <button type="button" className="btn btn-main mt-7" onClick={() => setHelp(false)}>Got it</button>
+          <button type="button" className="btn btn-blue mt-7" onClick={() => setHelp(false)}>Got it</button>
         </Dialog>
       </div>
       {playable && !full && !game.upright && <p className="wrap mt-3 text-center text-soft sm:hidden">Turn your phone sideways and press full screen for a bigger view.</p>}
@@ -161,9 +161,9 @@ function NotBuiltYet({ game }: { game: Game }) {
       <img src={game.image} alt="" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-15" />
       <div className="relative max-w-[34rem] p-6 text-center">
         <img src="/images/lamp.svg" alt="" width={56} height={114} className="mx-auto opacity-60 grayscale" />
-        <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.6rem)]">This book is still being written</h2>
+        <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.6rem)]">This world is still being built</h2>
         <p className="mt-2">{game.title} is on its way. KanzQuest is ready to play now.</p>
-        <Link href="/play/kanzquest/" className="btn btn-main mt-6">Play KanzQuest</Link>
+        <Link href="/play/kanzquest/" className="btn btn-green mt-6">Play KanzQuest</Link>
       </div>
     </div>
   );

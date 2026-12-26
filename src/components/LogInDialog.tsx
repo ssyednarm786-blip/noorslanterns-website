@@ -24,8 +24,8 @@ export function LogInDialog() {
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); setName([first, second]); close(); }}>
           <h3>I&rsquo;m a kid</h3>
           <div className="flex items-center gap-4">
-            <span className="size-20 shrink-0 overflow-hidden rounded-[24px] bg-sky"><Avatar look={s.look} view="head" className="size-full" /></span>
-            <p aria-live="polite" className="text-[1.7rem] font-black leading-tight">{first} {second}</p>
+            <span className="size-20 shrink-0 overflow-hidden bg-sky"><Avatar look={s.look} view="head" className="size-full" /></span>
+            <p aria-live="polite" className="font-display text-[1.7rem] font-bold leading-tight">{first} {second}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <label className="font-bold">First word
@@ -36,13 +36,13 @@ export function LogInDialog() {
             </label>
           </div>
           <p>Your explorer and gems are saved on this device.</p>
-          <button type="submit" className="btn btn-main btn-big">Let&rsquo;s go</button>
+          <button type="submit" className="btn btn-green btn-big">Let&rsquo;s go</button>
           <Link href="/avatar/" className="link flex min-h-11 items-center self-start" onClick={close}>Dress up my explorer</Link>
         </form>
 
         <div className="flex flex-col gap-3">
           <h3>I&rsquo;m a grown-up</h3>
-          <Link href="/parents/" className="btn btn-main" onClick={close}>Open the parent dashboard</Link>
+          <Link href="/parents/" className="btn btn-blue" onClick={close}>Open the parent dashboard</Link>
           <a href="/play/kanzquestqa/" className="btn">I&rsquo;m a VIP tester</a>
           <p id="later" className="mt-3 font-bold">Family accounts are coming soon</p>
           {LATER.map((name) => <button key={name} type="button" className="btn" disabled aria-describedby="later">{name}</button>)}

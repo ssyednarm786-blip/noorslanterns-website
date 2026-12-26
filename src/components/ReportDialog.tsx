@@ -48,7 +48,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
       {state === "sent" ? (
         <>
           <p role="status" className="mt-3 text-[1.25rem]">Your note is on its way to the people who make the games. You just helped everyone who plays.</p>
-          <button type="button" className="btn btn-main mt-6" onClick={() => setState("writing")}>Tell us something else</button>
+          <button type="button" className="btn btn-blue mt-6" onClick={() => setState("writing")}>Tell us something else</button>
         </>
       ) : (
         <form onSubmit={submit} noValidate>
@@ -72,7 +72,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
           <textarea id="report-text" aria-describedby="report-hint" className="field" rows={3} maxLength={1000} placeholder="I tapped the door and the screen went black." value={text} onChange={(e) => { setText(e.target.value); setProblem(""); }} />
 
           <label className="mt-2 flex min-h-12 items-center gap-3 font-bold">
-            <input type="checkbox" className="size-6 accent-leaf" checked={grownUp} onChange={(e) => { setGrownUp(e.target.checked); setProblem(""); }} />I&rsquo;m a grown-up and I&rsquo;d like a reply
+            <input type="checkbox" className="size-6 accent-blue" checked={grownUp} onChange={(e) => { setGrownUp(e.target.checked); setProblem(""); }} />I&rsquo;m a grown-up and I&rsquo;d like a reply
           </label>
           {grownUp && (
             <label className="mt-1 block font-bold">Your email
@@ -83,7 +83,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <p role="alert" className="flex-[1_1_220px] font-bold">{problem}</p>
-            <button type="submit" className="btn btn-main btn-big flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
+            <button type="submit" className="btn btn-blue btn-big flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
           </div>
         </form>
       )}

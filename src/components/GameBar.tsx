@@ -1,0 +1,27 @@
+import Link from "next/link";
+import type { Game } from "@/data/games";
+
+const BLOCK = "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8";
+const ICONS: Record<string, string> = {
+  kanzquest: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14",
+  "lantern-race": "M13 2L5 14h6l-1 8 9-13h-6z",
+  "sky-of-noor": "M12 3l2.500 6 6.500.500-5 4.300 1.600 6.200-5.600-3.500L6.400 20 8 13.800 3 9.500 9.500 9z",
+  "quran-garden": "M12 21v-9M12 12c-5 0-7-3-7-7 5 0 7 3 7 7zM12 14c4 0 6-2 6-6-4 0-6 2-6 6z",
+  "ramadan-bazaar": "M4 10h16v10H4zM3 10l2-6h14l2 6M9 20v-5h6v5",
+  jannahcraft: "M4 21V10l8-6 8 6v11zM10 21v-6h4v6",
+};
+
+export const Icon = ({ d, className }: { d: string; className: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.1"><path d={d} /></svg>
+);
+/** A game's own drawing. A new game gets a block until it has one in ICONS. */
+export const GameIcon = ({ slug }: { slug: string }) => <Icon d={ICONS[slug] ?? BLOCK} className="size-12" />;
+
+/** The other games, at the foot of a game's page. The home page has its own bar, where a game is picked first. */
+export const GameBar = ({ games, playable }: { games: Game[]; playable: string[] }) => (
+  <nav aria-label="Other games" className="bar">
+    {games.map((g) => (
+      <Link key={g.slug} href={`/play/${g.slug}/`}><GameIcon slug={g.slug} />{g.title}{!playable.includes(g.slug) && <span className="sr-only">, {g.waiting.toLowerCase()}</span>}</Link>
+    ))}
+  </nav>
+);
