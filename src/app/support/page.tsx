@@ -21,7 +21,7 @@ export default function Support() {
       <h2>I forgot the family PIN</h2>
       <p>Clear this website&rsquo;s data in your browser&rsquo;s settings. That also clears progress and gems on this device.</p>
       <h2>Some places are locked</h2>
-      <p>The browser version of KanzQuest is a free taste: all of Chapter 1, the whole stories of Prophets Adam, Nuh, Hud and Yunus (peace be upon them), the first page of 21 more, and a few minutes in other places. The rest is part of the full game, coming soon to iPhone and Android.</p>
+      <p>Everything that is finished in KanzQuest is open: the stories of all 25 prophets (peace be upon them), Hajar&rsquo;s chapter, and the first three places on the World Map. The Dunes of Patience and four of the five lanterns in Women of Wisdom &amp; Courage are still being built, so they stay asleep for now.</p>
       <h2>Starting again</h2>
       <p>For the site, open <a href="/parents/">the parent dashboard</a> and choose Clear progress. For KanzQuest, tap the lock at the top right of the courtyard to open the Parent Zone, then choose Reset progress.</p>
       <h2>Privacy</h2>

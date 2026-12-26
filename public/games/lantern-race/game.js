@@ -54,8 +54,9 @@
 
   // Kept in this browser only: races won, boards already seen, and the choices on the first screen.
   var KEY = "lantern-race";
+  // race: the race that is going on, so a refresh does not lose it.
   // missed: answers to bring back, by board. at: how many races had been finished when they were missed.
-  var save = { wins: {}, seen: [], players: "one", topic: "both", answer: "", mute: false, missed: {}, races: 0, remembered: 0, daily: {}, days: 0 };
+  var save = { wins: {}, seen: [], players: "one", topic: "both", answer: "", mute: false, missed: {}, races: 0, remembered: 0, daily: {}, days: 0, race: null };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* private window: start fresh */ }
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* still playable */ } }
 
@@ -71,7 +72,7 @@
     return look;
   }
   var rivalOf = function (level, n) { var r = RIVALS[level * 3 + n]; return { name: r[0], look: { head: r[1], skin: SKINS[r[2]], outfit: r[3] } }; };
-  var answerBy = function (level) { return save.answer || (level === 0 || matchMedia("(pointer: coarse)").matches ? "tap" : "type"); };
+  var answerBy = function () { return save.answer || "tap"; }; // the same everywhere, until the player picks typing
 
   // ---- Sound: soft water drops, made on the spot ---------------------------------------------
   var audio;
@@ -158,8 +159,24 @@
   }
 
   // ---- First screen ------------------------------------------------------------------------------
+  /** A place opens after one win in the place before it. Two players can race anywhere. */
+  var isOpen = function (i) { return i === 0 || save.players === "two" || save.wins[i - 1] > 0 || save.wins[i] > 0; };
+  var LOCK = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></svg>';
+  function places() {
+    return LEVELS.map(function (l, i) {
+      var wins = save.wins[i] || 0, open = isOpen(i);
+      return '<li><button type="button" class="place' + (open ? "" : " locked") + '" data-do="place" data-level="' + i + '"' + (open ? "" : ' aria-disabled="true"') + '><span class="arch"><img src="' + ART.place(i) + '" alt="">' + (open ? "" : LOCK) +
+        '<svg class="edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z" fill="none" stroke="#0a1c33" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z" fill="none" stroke="#d79a55" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></span>' +
+        "<b>" + l.name + "</b><small>" + (open ? l.how : "Win a race in the " + LEVELS[i - 1].name + " to open") + "</small>" +
+        (open ? '<span class="wins" role="img" aria-label="' + wins + ' of 3 rivals beaten">' + [0, 1, 2].map(function (n) { return "<span" + (n < wins ? ' class="lit"' : "") + ">" + ART.LAMP + "</span>"; }).join("") + "</span>" : "") + "</button></li>";
+    }).join("");
+  }
+  var busy = function (on) { if (SITE && SITE.busy) SITE.busy(on); };
+
   function home() {
     race = null;
+    busy(false);
+    if (save.race) { save.race = null; keep(); }
     var today = dayNumber(), waiting = Object.keys(save.missed).reduce(function (n, id) { return n + save.missed[id].say.length; }, 0);
     show('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z"/></clipPath></svg>' +
       '<div class="home"><header><div><h1>Lantern Race</h1><p>Find the hidden answers from the Quran and hadith before your rival does. Every right answer brings more lanterns to your side.</p>' +
@@ -170,12 +187,7 @@
         return '<button type="button" class="btn' + (done ? "" : " gold") + '" data-do="daily" data-band="' + id + '">' + BANDS[id].name + (done ? ": " + done.score : "") + "</button>";
       }).join("") + "</div></div></section></header>" +
       '<div class="choose"><h2>Choose your competition</h2><div class="picks">' + seg("players", "Players", save.players, [["one", "Race a rival"], ["two", "Two players"]]) +
-      seg("topic", "Questions", save.topic, [["both", "Both"], ["quran", "Quran"], ["hadith", "Hadith"]]) + '</div></div><ol class="places">' + LEVELS.map(function (l, i) {
-        var wins = save.wins[i] || 0;
-        return '<li><button type="button" class="place" data-do="place" data-level="' + i + '"><span class="arch"><img src="' + ART.place(i) + '" alt="">' +
-          '<svg class="edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z" fill="none" stroke="#0a1c33" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z" fill="none" stroke="#d79a55" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></span>' +
-          "<b>" + l.name + "</b><small>" + l.how + '</small><span class="wins" role="img" aria-label="' + wins + ' of 3 rivals beaten">' + [0, 1, 2].map(function (n) { return "<span" + (n < wins ? ' class="lit"' : "") + ">" + ART.LAMP + "</span>"; }).join("") + "</span></button></li>";
-      }).join("") + '</ol><div class="foot"><span>Beat three rivals to light a place.' + (waiting ? " " + plural(waiting, "answer") + " you missed will come back in later races." : "") + '</span><button type="button" class="link" data-do="sources">All questions and sources</button>' +
+      seg("topic", "Questions", save.topic, [["both", "Both"], ["quran", "Quran"], ["hadith", "Hadith"]]) + '</div></div><ol class="places">' + places() + '</ol><div class="foot"><span>Beat three rivals to light a place.' + (waiting ? " " + plural(waiting, "answer") + " you missed will come back in later races." : "") + '</span><button type="button" class="link" data-do="sources">All questions and sources</button>' +
       (SITE && SITE.inSite ? "" : '<button type="button" class="link" data-do="mute">' + (save.mute ? "Turn sound on" : "Turn sound off") + "</button>") + "</div></div>");
   }
 
@@ -221,7 +233,7 @@
     show('<div class="meet"><h1>Today\'s race, ' + band.name.toLowerCase() + '</h1><div class="pair one"><div>' + who(race.sides[0].look, "you") + "<b>" + esc(race.sides[0].name) + "</b><small>Day " + day + "</small></div></div>" +
       '<p class="rules">' + (done ? "Your score today is " + done.score + ". You can play again for practice, but that score stays." :
         "Three boards and no rival. Everyone gets the same ones today. Every second left becomes a point. A wrong tap costs 5 seconds.") + "</p>" +
-      seg("answer", "Answer by", answerBy(band.level), [["tap", "Tapping"], ["type", "Typing"]]) +
+      seg("answer", "Answer by", answerBy(), [["tap", "Tapping"], ["type", "Typing"]]) +
       '<div class="row"><button type="button" class="btn gold big" data-do="next">' + (done ? "Practice again" : "Start") + '</button><button type="button" class="link" data-do="home">Back</button></div></div>');
   }
 
@@ -231,13 +243,56 @@
     return boards.reduce(function (sum, b, i) { return sum + b.answers.reduce(function (s, a) { return s + a.points; }, 0) / b.answers.length * b.find * (i === 2 ? 2 : 1); }, 0);
   }
 
+  var sidesOf = function (level, two, which) {
+    return [{ name: two ? "Gold team" : myName(), look: myLook() }, two ? { name: "Teal team", look: { head: "hijab-gold", skin: SKINS[4], outfit: OUTFITS.sky } } : rivalOf(level, which)];
+  };
+
+  // ---- A race that waits: kept while you play, so a refresh or a closed tab does not lose it -----------------
+  var byName = function (list, say) { return list.filter(function (x) { return x.say === say; })[0]; };
+  function hold() {
+    if (!race || race.at < 0 || race.done) return;
+    var b = board && !board.over ? board : null, says = function (list) { return list.map(function (a) { return a.say; }); };
+    save.race = {
+      level: race.level, n: race.n, two: race.two, which: race.which, solo: race.solo, day: race.day, band: race.band, key: race.key,
+      boards: race.boards.map(function (x) { return x.id; }), at: race.at, scores: race.scores, lit: race.lit, speed: race.speed, rows: race.rows,
+      missed: race.missed.map(function (a) { return [race.boards.findIndex(function (x) { return x.answers.indexOf(a) >= 0; }), a.say]; }),
+      // No board: it was finished, so the next one comes.
+      board: b && { tap: b.tap, tiles: b.tap ? says(b.tiles) : 0, gone: b.tap ? says(b.tiles.filter(function (t) { return t.gone; })) : 0, picked: says(b.picked), answers: says(b.answers), again: b.again, remembered: says(b.remembered),
+        found: b.found.map(function (f) { return [f.a.say, f.side]; }), time: b.time, hint: b.hint, turn: b.turn, lives: b.lives, wait: b.wait }
+    };
+    keep();
+  }
+  /** Builds the kept race again. Gives nothing when the questions have changed since then, or the day of today's race is over. */
+  function wake(k) {
+    try {
+      var boards = k.boards.map(function (id) { return BOARDS.filter(function (b) { return b.id === id; })[0]; });
+      if (!boards.every(Boolean) || k.solo && k.day !== dayNumber()) return false;
+      race = { level: k.level, n: k.n, two: k.two, which: k.which, solo: k.solo, day: k.day, band: k.band, key: k.key, boards: boards, at: k.at, scores: k.scores, lit: k.lit, speed: k.speed, rows: k.rows, worth: worthOf(boards),
+        sides: k.solo ? [{ name: myName(), look: myLook() }] : sidesOf(k.level, k.two, k.which), missed: k.missed.map(function (m) { return byName(boards[m[0]].answers, m[1]); }) };
+      if (!k.board) { board = { b: boards[k.at], over: true }; return true; }
+      var b = boards[k.at], o = k.board, answer = function (say) { return byName(b.answers, say); }, full = timeFor();
+      board = { b: b, tap: o.tap, answers: o.answers.map(answer), again: o.again, remembered: o.remembered.map(answer), found: o.found.map(function (f) { return { a: answer(f[0]), side: f[1] }; }), picked: [],
+        double: k.at === 2, time: o.time, full: full, over: false, hint: o.hint, rest: 0, next: [], turn: o.turn, lives: o.lives, bonus: 0, wait: k.solo ? Infinity : o.wait || 5 };
+      if (o.tap) {
+        board.tiles = o.tiles.map(function (say) { var a = byName(board.answers, say), w = byName(b.wrong, say); return a ? { say: say, a: a } : { say: say, why: w.why, gone: o.gone.indexOf(say) >= 0 }; });
+        board.picked = o.picked.map(function (say) { return byName(board.tiles, say); });
+      }
+      return board.answers.concat(board.found.map(function (f) { return f.a; }), board.remembered, race.missed).every(Boolean);
+    } catch (e) { return false; }
+  }
+  function askCarryOn() {
+    var place = race.solo ? "Today's race, " + BANDS[race.band].name.toLowerCase() : LEVELS[race.level].name;
+    show('<div class="meet"><h1>Your race is still here</h1><div class="pair' + (race.solo ? " one" : "") + '"><div>' + who(race.sides[0].look, "you") + "<b>" + esc(race.sides[0].name) + "</b><small>" + race.scores[0] + " points</small></div>" +
+      (race.solo ? "" : "<span>vs</span><div>" + who(race.sides[1].look, "rival") + "<b>" + esc(race.sides[1].name) + "</b><small>" + race.scores[1] + " points</small></div>") + "</div>" +
+      '<p class="rules">' + place + ", board " + (race.at + 1) + " of 3. The clock stopped when you left.</p>" +
+      '<div class="row"><button type="button" class="btn gold big" data-do="carryOn">Carry on</button><button type="button" class="link" data-do="home">Leave this race</button></div></div>');
+  }
+
   function meet(level) {
-    var n = Math.min(save.wins[level] || 0, 3), two = save.players === "two", rival = rivalOf(level, n === 3 ? Math.floor(Math.random() * 3) : n);
-    var left = { name: two ? "Gold team" : myName(), look: myLook() };
-    var right = two ? { name: "Teal team", look: { head: "hijab-gold", skin: SKINS[4], outfit: OUTFITS.sky } } : rival;
+    var n = Math.min(save.wins[level] || 0, 3), two = save.players === "two", which = n === 3 ? Math.floor(Math.random() * 3) : n;
     var boards = pickBoards(level);
     race = {
-      level: level, n: n, two: two, sides: [left, right], boards: boards, at: -1, scores: [0, 0], missed: [], worth: worthOf(boards)
+      level: level, n: n, two: two, which: which, sides: sidesOf(level, two, which), boards: boards, at: -1, scores: [0, 0], missed: [], worth: worthOf(boards)
     };
     drawMeet();
   }
@@ -248,7 +303,7 @@
       who(race.sides[1].look, "rival") + "<b>" + esc(race.sides[1].name) + "</b><small>" + (two ? "Goes second" : "Computer rival") + "</small></div></div>" +
       '<p class="rules">' + (two ? "Take turns on this screen. A right answer lights a lantern. Three misses and you sit out the rest of the board." :
         "Three boards. Light as many lanterns as you can before your rival finds them. The last board gives double points.") + "</p>" +
-      seg("answer", "Answer by", answerBy(race.level), [["tap", "Tapping"], ["type", "Typing"]]) +
+      seg("answer", "Answer by", answerBy(), [["tap", "Tapping"], ["type", "Typing"]]) +
       '<div class="row"><button type="button" class="btn gold big" data-do="next">Start the race</button><button type="button" class="link" data-do="home">Choose another place</button></div></div>');
   }
 
@@ -257,26 +312,34 @@
     return n <= most ? n : most === 4 && (n === 5 || n === 6 || n === 9) ? 3 : most;
   }
 
+  var timeFor = function () { return race.two ? TURN : race.solo ? BANDS[race.band].time : LEVELS[race.level].time; };
   function nextBoard() {
     race.at++;
-    var b = race.boards[race.at], tap = answerBy(race.level) === "tap", time = race.two ? TURN : race.solo ? BANDS[race.band].time : LEVELS[race.level].time;
+    var b = race.boards[race.at], tap = answerBy() === "tap", time = timeFor();
     var random = race.solo ? sameForAll(race.key + " board " + race.at) : null; // today's race has the same tiles for everybody
     var again = race.two || race.solo || !save.missed[b.id] ? [] : save.missed[b.id].say;
     var isAgain = function (a) { return again.indexOf(a.say) >= 0; }, mixed = shuffle(b.answers, random);
     var answers = tap ? mixed.filter(isAgain).concat(mixed.filter(function (a) { return !isAgain(a); })).slice(0, b.find) : b.answers;
-    board = { b: b, tap: tap, answers: answers, again: again, remembered: [], found: [], picked: [], double: race.at === 2, time: time, full: time, over: false, hint: false, rest: 0, turn: 0, lives: [LIVES, LIVES], bonus: 0 };
+    board = { b: b, tap: tap, answers: answers, again: again, remembered: [], found: [], picked: [], double: race.at === 2, time: time, full: time, over: false, hint: false, rest: 0, next: [], turn: 0, lives: [LIVES, LIVES], bonus: 0 };
     board.wait = race.solo ? Infinity : pace() * 1.3;
     if (tap) {
       board.wrong = shuffle(b.wrong, random).slice(0, 5);
       board.tiles = shuffle(answers.map(function (a) { return { say: a.say, a: a }; }).concat(board.wrong.map(function (w) { return { say: w.say, why: w.why }; })), random);
     }
     drawRace();
+    startClock();
+  }
+  function startClock() {
+    busy(true);
+    hold();
     clearInterval(clock);
-    var last = performance.now();
+    var last = performance.now(), kept = 0;
     clock = setInterval(function () {
       var now = performance.now(), dt = Math.min(0.5, (now - last) / 1000);
       last = now;
-      if (!paused && !document.hidden && !ask.open) tick(dt);
+      if (paused || document.hidden || ask.open) return;
+      tick(dt);
+      if ((kept += dt) > 2 && board && !board.over) { kept = 0; hold(); }
     }, 100);
   }
 
@@ -306,8 +369,24 @@
     crowdNow(true);
     drawClock();
     if (two) drawTurn();
+    relight();
     if (!board.tap && matchMedia("(pointer: fine)").matches) $("#typed").focus();
     tell("Board " + (race.at + 1) + " of 3. " + b.ask);
+  }
+  var worthNow = function (a) { return a.points * (board.double ? 2 : 1); };
+  /** Shows what was already found and tried, when a race carries on after a refresh. */
+  function relight() {
+    var tiles = all(".tile"), slots = all(".slot");
+    board.found.forEach(function (f, n) {
+      var el = board.tap ? tiles[board.tiles.findIndex(function (t) { return t.a === f.a; })] : slots[n], again = board.remembered.indexOf(f.a) >= 0;
+      if (!board.tap) el.querySelector("span").textContent = f.a.say;
+      el.classList.add("lit", f.side ? "rival" : "you");
+      if (again) el.classList.add("again");
+      el.insertAdjacentHTML("beforeend", "<em>" + (worthNow(f.a) + (again ? 10 : 0)) + "</em>");
+      if (board.tap) el.disabled = true;
+    });
+    if (board.tap) board.tiles.forEach(function (t, i) { if (t.gone) { tiles[i].classList.add("no"); tiles[i].disabled = true; } });
+    if (board.hint) { $("#hint").disabled = true; $("#hint").style.opacity = 0.4; }
   }
   var crowdNow = function (still) { moveCrowd(race.scores[0] / race.worth, race.solo ? 0 : race.scores[1] / race.worth, still); };
 
@@ -335,7 +414,16 @@
 
   function tick(dt) {
     if (board.over) return;
-    if (board.rest > 0) { board.rest -= dt; if (board.rest <= 0) $(".tiles").classList.remove("rest"); }
+    if (board.rest > 0 && (board.rest -= dt) <= 0) {
+      $(".tiles").classList.remove("rest");
+      // Now the taps that came during the rest, in order. A wrong one starts a new rest, and the others wait again.
+      while (board.next.length && board.rest <= 0 && !board.over) {
+        var i = board.next.shift();
+        all(".tile")[i].classList.remove("next");
+        tapTile(i);
+      }
+      if (board.over) return;
+    }
     board.time -= dt;
     drawClock();
     if (board.time <= 0) return race.two ? miss("Time is up.") : endBoard();
@@ -346,7 +434,9 @@
     if (Math.random() > LEVELS[race.level].right) { $("#bubble").textContent = "Hmm, not that one."; return; }
     // Rivals think of the well-known answers first, like people do.
     // They leave the ones you are trying to remember until the end.
-    var open = board.answers.filter(function (a) { return !isFound(a); }), others = open.filter(function (a) { return board.again.indexOf(a.say) < 0; }), hat = [];
+    // An answer you have already tapped is yours, even while you wait for the short rest to end.
+    var yours = board.next.map(function (i) { return board.tiles[i].a; });
+    var open = board.answers.filter(function (a) { return !isFound(a) && yours.indexOf(a) < 0; }), others = open.filter(function (a) { return board.again.indexOf(a.say) < 0; }), hat = [];
     if (others.length) open = others;
     open.forEach(function (a) { for (var i = a.points; i <= 30; i += 10) hat.push(a); });
     if (hat.length) light(hat[Math.floor(Math.random() * hat.length)], 1);
@@ -355,7 +445,7 @@
 
   /** Somebody found an answer: 0 is the left side, 1 is the right side. */
   function light(a, side) {
-    var points = a.points * (board.double ? 2 : 1), kind = side ? "rival" : "you", el, remembered = !side && board.again.indexOf(a.say) >= 0;
+    var points = worthNow(a), kind = side ? "rival" : "you", el, remembered = !side && board.again.indexOf(a.say) >= 0;
     if (remembered) { points += 10; board.remembered.push(a); save.remembered++; }
     if (board.tap) el = all(".tile")[board.tiles.findIndex(function (t) { return t.a === a; })];
     else { el = all(".slot")[board.found.length]; el.querySelector("span").textContent = a.say; }
@@ -371,8 +461,9 @@
     if (remembered) { sound.again(); message("You remembered! " + a.say + ". " + points + " points.", "yes"); if (save.remembered >= 10) quest("remember-10"); }
     else     if (race.two || !side) { sound.yes(); message((race.two ? race.sides[side].name + ": " : "Yes! ") + a.say + ". " + points + " points.", side ? "them" : "yes"); }
     else { sound.them(); $("#bubble").textContent = a.say + "!"; message(race.sides[1].name + " found " + a.say + ".", "them"); }
-    if (board.found.length >= board.b.find) endBoard();
-    else if (race.two) passTurn();
+    if (board.found.length >= board.b.find) return endBoard();
+    if (race.two) passTurn();
+    hold();
   }
 
   function passTurn() {
@@ -402,20 +493,26 @@
   }
   function tapTile(i) {
     var t = board.tiles[i], el = all(".tile")[i];
-    if (board.over || board.rest > 0 || el.disabled) return;
+    if (board.over || el.disabled) return;
+    if (board.rest > 0) {
+      if (board.next.length < 3 && board.next.indexOf(i) < 0) { board.next.push(i); el.classList.add("next"); }
+      return;
+    }
     if (t.a) return light(t.a, race.two ? board.turn : 0);
     el.classList.add("no", "shake"); el.disabled = true; t.gone = true;
     board.picked.push(t);
     if (race.solo) { board.time -= 5; drawClock(); }
     // A short rest, so that tapping everything quickly does not work.
-    if (!race.two) { board.rest = 2; $(".tiles").classList.add("rest"); }
+    if (!race.two) { board.rest = 1.5; $(".tiles").classList.add("rest"); }
     miss(t.why + (race.solo ? " That cost 5 seconds." : ""));
+    if (!board.over) hold();
   }
   function hint() {
     if (board.hint || board.over) return;
     board.hint = true;
     $("#hint").disabled = true; $("#hint").style.opacity = 0.4;
     if (race.solo) { board.time -= 10; drawClock(); }
+    setTimeout(hold, 0);
     if (board.tap) {
       shuffle(board.tiles.map(function (t, i) { return i; }).filter(function (i) { return !board.tiles[i].a && !board.tiles[i].gone; })).slice(0, 2).forEach(function (i) {
         var el = all(".tile")[i]; el.classList.add("no"); el.disabled = true; board.tiles[i].gone = true;
@@ -441,7 +538,8 @@
       race.rows.push([board.found.length, board.b.find]);
     }
     if (!race.two && board.found.length === board.b.find && board.found.every(function (f) { return f.side === 0; })) quest("full-board");
-    if (board.tap) all(".tile").forEach(function (el, i) { el.disabled = true; if (board.tiles[i].a && !isFound(board.tiles[i].a)) el.classList.add("lit", "missed"); });
+    hold();
+    if (board.tap) all(".tile").forEach(function (el, i) { el.disabled = true; el.classList.remove("next"); if (board.tiles[i].a && !isFound(board.tiles[i].a)) el.classList.add("lit", "missed"); });
     setTimeout(function () { if (race && board.over) review(); }, 1400);
   }
 
@@ -477,12 +575,16 @@
       (wrong.length ? "<h2>Why the others were wrong</h2><ul class=\"why\">" + wrong.map(function (t) { return "<li><b>" + esc(t.say) + "</b> " + esc(t.why) + "</li>"; }).join("") + "</ul>" : "") + "</div>");
   }
 
+  /** Says why no gems came, because each quest pays only once. The site shows its own banner when it does pay. */
+  var gems = function (words) { return SITE && SITE.inSite && words ? '<p class="gems">' + words + "</p>" : ""; };
+
   function finishDaily() {
     var s = race.scores[0], of = race.rows.reduce(function (n, r) { return n + r[1]; }, 0), first = !save.daily[race.key];
     save.races++;
+    var firstEver = !save.days;
     if (first) {
       if (!save.daily[race.day + (race.band === "young" ? "older" : "young")]) save.days++;
-      save.daily[race.key] = { score: s, lit: race.lit, of: of, rows: race.rows, by: answerBy(race.level) };
+      save.daily[race.key] = { score: s, lit: race.lit, of: of, rows: race.rows, by: answerBy() };
       Object.keys(save.daily).forEach(function (k) { if (parseInt(k, 10) < race.day - 30) delete save.daily[k]; });
     }
     keep();
@@ -493,6 +595,7 @@
     var learn = race.boards.reduce(function (list, b) { return list.concat(learning(b)); }, []).slice(0, 6);
     show('<div class="page finish"><h1>' + (race.lit === of ? "You lit every lantern!" : "You lit " + race.lit + " of " + of + " lanterns") + "</h1><p>" +
       (first ? "That is your score for today. Three new boards come tomorrow, in sha Allah." : "That was practice. Your score for today is still " + today.score + ".") + "</p>" + tally(race.speed) +
+      gems(firstEver ? "" : save.days < 7 ? "You already have the Noor Gems for your first daily race. Race on 7 days to earn more. So far: " + plural(save.days, "day") + "." : save.days === 7 && first ? "" : "You already have all the Noor Gems for daily races. Each quest pays once.") +
       '<div class="floor" id="floor">' + who(race.sides[0].look, "me you") + "</div>" +
       '<div class="share"><pre id="share">' + esc(text) + '</pre><button type="button" class="btn gold" data-do="copy" id="copy">Copy my score</button><p id="copied">Send it to family or friends. It has no name in it and gives no answers away.</p></div>' +
       '<div class="row"><button type="button" class="btn" data-do="home">Choose a place</button></div>' +
@@ -507,8 +610,11 @@
   }
 
   function finish() {
+    save.race = null;
+    race.done = true;
+    busy(false);
     if (race.solo) return finishDaily();
-    var s = race.scores, won = s[0] > s[1], tie = s[0] === s[1], l = LEVELS[race.level], names = race.sides, title, words, next;
+    var note = "", s = race.scores, won = s[0] > s[1], tie = s[0] === s[1], l = LEVELS[race.level], names = race.sides, title, words, next;
     var greeting = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
     if (race.two) {
       title = tie ? "It is a tie!" : names[won ? 0 : 1].name + " wins!";
@@ -521,15 +627,17 @@
       var before = save.wins[race.level] || 0;
       if (won && race.n < 3 && before === race.n) save.wins[race.level] = before + 1;
       var now = save.wins[race.level] || 0, lit = won && now === 3 && before === 2;
+      var opened = won && race.level < 4 && before === 0 && !save.wins[race.level + 1] ? " The " + LEVELS[race.level + 1].name + " is open now!" : "";
+      if (won && !lit) note = now < 3 ? "Beat " + plural(3 - now, "more rival") + " here to light the " + l.name + " and earn its Noor Gems." : "You already have the Noor Gems for the " + l.name + ". Each quest pays once, but you can race here as often as you like.";
       if (now === 3) quest("win-" + l.id);
       keep();
       title = tie ? "It is a tie!" : lit ? "You lit the " + l.name + "!" : won ? "You won the race!" : names[1].name + " won this race";
-      words = tie || !won ? names[1].name + " says: " + greeting + " Look at the answers below, then race again." : names[1].name + " says: " + greeting;
+      words = tie || !won ? names[1].name + " says: " + greeting + " Look at the answers below, then race again." : names[1].name + " says: " + greeting + opened;
       next = lit && race.level < 4 ? '<button type="button" class="btn gold" data-do="place" data-level="' + (race.level + 1) + '">Go to the ' + LEVELS[race.level + 1].name + "</button>" :
         '<button type="button" class="btn gold" data-do="again">' + (won && now < 3 ? "Meet the next rival" : "Race again") + "</button>";
     }
     var learn = (race.two ? shuffle(race.missed) : race.boards.reduce(function (list, b) { return list.concat(learning(b)); }, [])).slice(0, 6);
-    show('<div class="page finish"><h1>' + esc(title) + "</h1><p>" + esc(words) + "</p>" + tally() +
+    show('<div class="page finish"><h1>' + esc(title) + "</h1><p>" + esc(words) + "</p>" + tally() + gems(note) +
       '<div class="floor" id="floor">' + who(names[0].look, "me you") + who(names[1].look, "them rival") + "</div>" +
       '<div class="row">' + next + '<button type="button" class="btn" data-do="home">Choose a place</button></div>' +
       (learn.length ? "<h2>" + (race.two ? "Worth remembering" : "These will come back in later races") + "</h2>" + facts(learn) : "") + "</div>");
@@ -559,8 +667,15 @@
       save[el.dataset.name] = el.dataset.value;
       keep();
       all('[data-name="' + el.dataset.name + '"]').forEach(function (b) { b.setAttribute("aria-pressed", b === el); });
+      if (el.dataset.name === "players") $(".places").innerHTML = places();
     },
-    place: function (el) { meet(Number(el.dataset.level)); },
+    place: function (el) {
+      var level = Number(el.dataset.level);
+      if (isOpen(level)) return meet(level);
+      el.classList.remove("shake"); el.offsetWidth; el.classList.add("shake");
+      tell("Win a race in the " + LEVELS[level - 1].name + " to open the " + LEVELS[level].name + ".");
+    },
+    carryOn: function () { if (board.over) return DO.next(); drawRace(); startClock(); },
     again: function () { meet(race.level); },
     daily: function (el) { meetDaily(el.dataset.band); },
     copy: function () {
@@ -610,9 +725,10 @@
     }, 150);
   });
 
+  addEventListener("pagehide", hold);
   if (SITE) {
     SITE.onMessage(function (type, value) { if (type === "pause") paused = value; });
     SITE.started();
   }
-  home();
+  if (save.race && wake(save.race)) askCarryOn(); else home();
 })();

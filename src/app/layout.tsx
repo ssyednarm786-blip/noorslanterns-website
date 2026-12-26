@@ -14,7 +14,7 @@ import { ROOM_FIRST } from "@/lib/room";
 const rubik = localFont({ src: "../../public/fonts/rubik-latin.woff2", weight: "300 900", variable: "--font-rubik", display: "swap" });
 const pixelify = localFont({ src: "../../public/fonts/pixelify-sans-latin.woff2", weight: "400 700", variable: "--font-pixelify", display: "swap" });
 
-const description = "Safe Islamic games for children, with no ads and no chat. Play KanzQuest Chapter 1 free in your browser, earn Noor Gems and dress up your explorer.";
+const description = "Safe Islamic games for children, with no ads and no chat. Play KanzQuest free in your browser, earn Noor Gems and dress up your explorer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://noorslanterns.com"),

@@ -47,6 +47,8 @@ export type Game = {
   opensLinks?: boolean;
   /** Lets the game save a file and open the print window (a picture of the garden, a page of cards for parents). */
   savesFiles?: boolean;
+  /** The game has a pause menu of its own, so the site does not add a second Pause button. */
+  ownPause?: boolean;
   /** Made to be played on a phone held upright, so the player gives it more height there. */
   upright?: boolean;
 };
@@ -57,14 +59,14 @@ export const GAMES: Game[] = [
     title: "KanzQuest",
     tagline: "Solve water puzzles with Noor, the little winged lantern, and light the Golden Path again.",
     description:
-      "A sandy wind has put out every lantern along the Golden Path. Explore the courtyard, open the World Map and bring water back to the Water Gardens to light them again. Then open the books in Story Time: the stories of Prophets Adam, Nuh, Hud and Yunus (peace be upon them) are there from start to finish. Kanz is Arabic for treasure, and the greatest treasure is patience and remembrance of Allah.",
+      "A sandy wind has put out every lantern along the Golden Path. Explore the courtyard, open the World Map and bring water back to the Water Gardens to light them again. Then open the books in Story Time: the stories of all 25 prophets named in the Quran (peace be upon them) are there from start to finish. Kanz is Arabic for treasure, and the greatest treasure is patience and remembrance of Allah.",
     image: "/images/kanzquest.webp",
     imageAlt: "Noor, the winged lantern, shining over clay channels as water runs to a green palm tree.",
     players: "1 player",
     difficulty: 2,
     difficultyNote: "Pick easy, medium or tricky puzzles in the game.",
     categories: ["adventure", "stories", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [
       "Press Play and wait for the lantern to light. The first visit takes the longest.",
       "Click or tap the ground to walk. The arrow keys work too.",
@@ -76,7 +78,7 @@ export const GAMES: Game[] = [
     goals: [
       "Five everyday values: kindness to animals, sharing fairly, looking after things, not wasting, and thankfulness (shukr).",
       "What the Quran says about water, and saying Bismillah before eating, in the Lantern Quiz.",
-      "Good manners from four prophets' stories: saying sorry to Allah, doing good when others laugh, being thankful, and calling on Allah when you are sad or scared.",
+      "Good manners from the prophets' stories: saying sorry to Allah, doing good when others laugh, being thankful, and calling on Allah when you are sad or scared.",
       "Planning, counting, comparing sizes and measuring, at three levels.",
     ],
     quests: [
@@ -88,9 +90,30 @@ export const GAMES: Game[] = [
       { id: "water-quiz", name: "Lantern Quiz", gems: 30, learns: "Water in the Quran, and saying Bismillah", skill: "Remembering" },
       { id: "water-chest", name: "Treasure chest", gems: 50, learns: "Finishing what you start", skill: "Sticking with it" },
       { id: "story-adam", name: "The story of Prophet Adam", gems: 40, learns: "Saying Astaghfirullah and making things right", skill: "Listening and choosing" },
+      { id: "story-idris", name: "The story of Prophet Idris", gems: 40, learns: "Reading and learning, as gifts from Allah", skill: "Listening and choosing" },
       { id: "story-nuh", name: "The story of Prophet Nuh", gems: 40, learns: "Doing good even when others laugh", skill: "Listening and choosing" },
       { id: "story-hud", name: "The story of Prophet Hud", gems: 40, learns: "Thanking Allah instead of showing off", skill: "Listening and choosing" },
+      { id: "story-salih", name: "The story of Prophet Salih", gems: 40, learns: "Being kind to animals and keeping promises", skill: "Listening and choosing" },
+      { id: "story-ibrahim", name: "The story of Prophet Ibrahim", gems: 40, learns: "Thinking, looking, and worshipping only Allah", skill: "Listening and choosing" },
+      { id: "story-lut", name: "The story of Prophet Lut", gems: 40, learns: "Choosing good friends, and staying good when others do not", skill: "Listening and choosing" },
+      { id: "story-ismail", name: "The story of Prophet Ismail", gems: 40, learns: "Keeping promises and trusting Allah", skill: "Listening and choosing" },
+      { id: "story-ishaq", name: "The story of Prophet Ishaq", gems: 40, learns: "Thanking Allah for the people we love", skill: "Listening and choosing" },
+      { id: "story-yaqub", name: "The story of Prophet Yaqub", gems: 40, learns: "Telling Allah when we are sad, and never losing hope", skill: "Listening and choosing" },
+      { id: "story-yusuf", name: "The story of Prophet Yusuf", gems: 40, learns: "Staying honest when it is hard, and forgiving", skill: "Listening and choosing" },
+      { id: "story-ayyub", name: "The story of Prophet Ayyub", gems: 40, learns: "Patience, and saying Alhamdulillah on hard days", skill: "Listening and choosing" },
+      { id: "story-shuaib", name: "The story of Prophet Shuaib", gems: 40, learns: "Being fair and honest", skill: "Listening and choosing" },
+      { id: "story-musa", name: "The story of Prophet Musa", gems: 40, learns: "Asking Allah for help when something feels too hard", skill: "Listening and choosing" },
+      { id: "story-harun", name: "The story of Prophet Harun", gems: 40, learns: "Helping each other with kind, clear words", skill: "Listening and choosing" },
+      { id: "story-dhul_kifl", name: "The story of Prophet Dhul-Kifl", gems: 40, learns: "Keeping promises, and staying calm when angry", skill: "Listening and choosing" },
+      { id: "story-dawud", name: "The story of Prophet Dawud", gems: 40, learns: "Praising Allah, and being fair to everyone", skill: "Listening and choosing" },
+      { id: "story-sulaiman", name: "The story of Prophet Sulaiman", gems: 40, learns: "Caring for the smallest creatures, and being thankful", skill: "Listening and choosing" },
+      { id: "story-ilyas", name: "The story of Prophet Ilyas", gems: 40, learns: "Remembering Allah even when others forget", skill: "Listening and choosing" },
+      { id: "story-al_yasa", name: "The story of Prophet Al-Yasa", gems: 40, learns: "Listening to good teachers and passing on what we learn", skill: "Listening and choosing" },
       { id: "story-yunus", name: "The story of Prophet Yunus", gems: 40, learns: "Calling on Allah when you feel sad or scared", skill: "Listening and choosing" },
+      { id: "story-zakariya", name: "The story of Prophet Zakariya", gems: 40, learns: "Asking Allah for anything, even with a whisper", skill: "Listening and choosing" },
+      { id: "story-yahya", name: "The story of Prophet Yahya", gems: 40, learns: "Being gentle with parents, animals and everyone around us", skill: "Listening and choosing" },
+      { id: "story-isa", name: "The story of Prophet Isa", gems: 40, learns: "Sharing good things, and being gentle with people who are ill or alone", skill: "Listening and choosing" },
+      { id: "story-muhammad", name: "The story of Prophet Muhammad ﷺ", gems: 40, learns: "Honesty, gentleness and kindness", skill: "Listening and choosing" },
     ],
     opensLinks: true,
   },
@@ -106,11 +129,11 @@ export const GAMES: Game[] = [
     difficulty: 2,
     difficultyNote: "Five levels, from easy to very hard. Answer by tapping or by typing.",
     categories: ["quran", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     upright: true,
     howToPlay: [
-      "Choose a place: Courtyard is the easiest and World is the hardest.",
-      "Pick tapping or typing, then start the race.",
+      "Start in the Courtyard, the easiest place. Win a race there to open the next place, all the way to the World.",
+      "Pick tapping or typing, then start the race. Need a break? Press Pause.",
       "Find the hidden answers before your rival does. Harder answers give more points.",
       "Spelling does not have to be perfect, and names work in Arabic or English.",
       "Beat three rivals to light a place.",
@@ -150,7 +173,7 @@ export const GAMES: Game[] = [
     difficulty: 3,
     difficultyNote: "Jumping and logic puzzles that get harder as you climb.",
     categories: ["adventure", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [],
     goals: ["Patience (sabr): some puzzles reward waiting and trying again.", "Gratitude (shukr): noticing and naming good things.", "Logic, timing and number patterns."],
     quests: [],
@@ -167,7 +190,7 @@ export const GAMES: Game[] = [
     difficulty: 1,
     difficultyNote: "Cozy and unhurried. There is no timer.",
     categories: ["quran"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [],
     goals: ["Short surahs, a few words at a time.", "Everyday duas and when to say them.", "Coming back a little each day."],
     quests: [],
@@ -201,7 +224,7 @@ export const GAMES: Game[] = [
     difficulty: 1,
     difficultyNote: "Pick easy, medium or tricky puzzles in the game. Nobody can lose.",
     categories: ["adventure", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [
       "Choose The Village, then tap the ground to walk. The arrow keys work too.",
       "Tap anybody with a golden light above them to help. In a puzzle, press Show me a step whenever you like.",
@@ -279,15 +302,16 @@ export const GAMES: Game[] = [
     difficulty: 3,
     difficultyNote: "Trials get easier each time you try again. Pause has a gentle mode and a less movement setting.",
     categories: ["adventure"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     upright: true,
+    ownPause: true,
     howToPlay: [
       "A grown-up answers one question to open the game on this device.",
       "On the street, choose what to do. Your choices change how the bridge feels.",
       "On the bridge, move left and right, and hold Shield when the wind comes.",
       "After the bridge, walk with W A S D or the arrow keys, and drag to look. On a phone, drag on the left to walk and on the right to look.",
       "Hold Space, or the round button, when it appears.",
-      "The game saves after every trial. Choose a part opens any part you like.",
+      "The game saves your place. Choose a part goes back to any part you have reached, and a grown-up can open them all.",
     ],
     goals: [
       "Fourteen reasons the Quran and hadith give for people being in the Fire, and a good deed to do instead of each one.",

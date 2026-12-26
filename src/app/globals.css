@@ -73,6 +73,8 @@ html[data-big] { font-size: 122%; }
   .rail nav > [aria-current] { background: #fff; color: #1e2b3a; box-shadow: inset 4px 4px 0 #f4fafd, inset -4px -4px 0 #c3d1dc; }
   .rail nav > button { background: #f2b53b; color: #1e2b3a; box-shadow: inset 4px 4px 0 #ffd980, inset -4px -4px 0 #b87e12; }
   .rail nav > button:hover { background: #ffc552; }
+  .rail nav > .rail-fanoos { background: #fff; box-shadow: inset 4px 4px 0 #f4fafd, inset -4px -4px 0 #c3d1dc; font-size: .8rem; line-height: 1.05; }
+  .rail nav > .rail-fanoos:hover { background: #eef6fa; }
   .rail nav > :focus-visible { outline-offset: -7px; }
   .rail nav > [aria-current]:focus-visible, .rail nav > button:focus-visible { outline-color: #1e2b3a; }
 
@@ -118,6 +120,9 @@ html[data-big] { font-size: 122%; }
   .sheet { width: min(780px, 100% - 40px); margin: 1rem auto 4rem; padding: clamp(1.4rem, 5vw, 2.8rem); background: var(--color-card); box-shadow: inset 5px 5px 0 var(--hi), inset -5px -5px 0 var(--lo); overflow-wrap: anywhere; }
   .sheet h2 { font-size: 1.6rem; margin-top: 2rem; }
   .sheet p { margin-top: .75rem; }
+  .policy-table { width: 100%; margin-top: 1rem; border-collapse: collapse; text-align: left; line-height: 1.35; overflow-wrap: break-word; }
+  .policy-table :is(th, td) { padding: .65rem .9rem .65rem 0; vertical-align: top; }
+  .policy-table td { border-top: 2px solid var(--color-tint); }
   .sheet :is(p, li) a { color: var(--color-link); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 
   dialog::backdrop { background: rgb(30 43 58 / .78); }
@@ -125,13 +130,12 @@ html[data-big] { font-size: 122%; }
   .dialog.dialog-wide { width: min(940px, 100% - 24px); }
 
   /* Fanoos */
-  .corner { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; pointer-events: none; color: var(--color-ink); }
-  .corner[hidden] { display: none; }
+  .corner { position: fixed; left: 116px; bottom: 12px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; pointer-events: none; color: var(--color-ink); }
   .corner > * { pointer-events: auto; }
-  .ask { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 6px 22px 6px 12px; border: 4px solid #1e2b3a; background: #fff; color: #1e2b3a; font-size: 1.05em; font-weight: 700; box-shadow: inset -4px -4px 0 #d3dee6; }
+  .ask { display: none; place-items: center; width: 60px; height: 60px; border: 4px solid #1e2b3a; background: #fff; box-shadow: inset -4px -4px 0 #d3dee6; }
   .ask:hover { background: #eef6fa; }
   .ask:focus-visible { outline-color: #1f4fbf; outline-offset: -9px; }
-  .chat { width: min(404px, 100vw - 24px); height: min(620px, 100dvh - 116px); margin-right: -8px; display: flex; flex-direction: column; overflow: hidden; border: 4px solid #1e2b3a; background: var(--color-card); font-size: 1.0625rem; line-height: 1.4; }
+  .chat { width: min(404px, 100vw - 24px); height: min(620px, 100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; border: 4px solid #1e2b3a; background: var(--color-card); font-size: 1.0625rem; line-height: 1.4; }
   .chat:focus { outline: none; }
   .bubble { max-width: 86%; padding: .6rem .95rem; background: var(--color-tint); align-self: flex-start; overflow-wrap: anywhere; }
   .bubble-me { align-self: flex-end; background: var(--color-green); color: #fff; }
@@ -148,14 +152,16 @@ html[data-big] { font-size: 122%; }
     .town { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
     .rail > nav { position: static; flex-direction: row; gap: 6px; padding: 8px; }
     .rail nav > * { flex: 1 1 0; min-width: 0; height: 62px; gap: 2px; font-size: 13px; }
+    .policy-table { font-size: 1rem; }
     .rail nav > .rail-home { display: none; } /* On a phone the name at the top goes home. */
     .rail svg { width: 24px; height: 24px; }
-    .corner { right: 12px; bottom: 12px; }
-    .chat { margin-right: 0; }
-    .ask { min-height: 58px; }
+    .rail nav > .rail-fanoos { display: none; }
+    .corner { left: auto; right: 12px; bottom: 12px; }
+    .ask { display: grid; }
+    .chat { height: min(620px, 100dvh - 100px); }
     .card { padding: 1.3rem 1.25rem; }
   }
-  @media (max-height: 640px) and (min-width: 761px) {
+  @media (max-height: 716px) and (min-width: 761px) {
     .rail > nav { gap: 6px; padding-block: 8px; }
     .rail nav > * { height: 58px; font-size: .8rem; gap: 1px; }
     .rail svg { width: 22px; height: 22px; }

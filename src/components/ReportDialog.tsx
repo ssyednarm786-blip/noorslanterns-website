@@ -68,7 +68,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
           </div>
 
           <h3 className="mb-1 mt-6"><label htmlFor="report-text">Tell us more</label></h3>
-          <p id="report-hint" className="mb-2 text-soft">Please leave out your name, phone number and address.</p>
+          <p id="report-hint" className="mb-2 text-soft">Please leave out your name, phone number and address. Our <a className="link" href="/privacy/">privacy policy</a> says how we use notes.</p>
           <textarea id="report-text" aria-describedby="report-hint" className="field" rows={3} maxLength={1000} placeholder="I tapped the door and the screen went black." value={text} onChange={(e) => { setText(e.target.value); setProblem(""); }} />
 
           <label className="mt-2 flex min-h-12 items-center gap-3 font-bold">
