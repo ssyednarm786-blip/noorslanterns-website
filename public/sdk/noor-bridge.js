@@ -3,6 +3,7 @@
 
      NoorBridge.completeQuest("first-trickle")   tell the site a quest is finished
      NoorBridge.explorerName()                   "Kind Falcon", or "" outside the site
+     NoorBridge.openGame("before-the-bridge")    go to another game on the site
      NoorBridge.onMessage(function (type, a, b) {})
          "reward", questId, gems                 the site paid gems for a quest
          "pause",  true or false                 rest time started or ended
@@ -89,6 +90,11 @@
       post({ type: "quest", quest: id });
     },
     explorerName: function () { return name; },
+    /** Leaves this game for the page of another one. The site only opens games it knows. */
+    openGame: function (slug) {
+      if (inSite) post({ type: "open", game: String(slug) });
+      else location.href = "/play/" + encodeURIComponent(slug) + "/";
+    },
     onMessage: function (listener) { listeners.push(listener); },
     /** Called by the loading page when the child presses Play. */
     started: function () { post({ type: "started" }); }

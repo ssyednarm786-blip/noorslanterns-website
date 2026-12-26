@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Game } from "@/data/games";
+import { getGame, type Game } from "@/data/games";
 import { addPlayTime, completeQuest, explorerName, giveExtraTime, secondsLeft, setRoom, useExplorer, useReady } from "@/lib/store";
 import { Dialog } from "./Dialog";
 import { GrownUpGate } from "./GrownUpGate";
@@ -37,6 +37,10 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
       if (e.source !== frame.current?.contentWindow || e.origin !== location.origin || e.data?.noor !== 1) return;
       if (e.data.type === "hello") send({ type: "welcome", name, muted });
       if (e.data.type === "started") setPlaying(true);
+      if (e.data.type === "open") {
+        const next = getGame(String(e.data.game));
+        if (next) location.assign(`/play/${next.slug}/`);
+      }
       if (e.data.type === "quest") {
         const paid = completeQuest(game.slug, String(e.data.quest));
         send({ type: "got", quest: e.data.quest });

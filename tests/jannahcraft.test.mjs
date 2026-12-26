@@ -34,6 +34,12 @@ test("every line in JannahCraft has Arabic", () => {
   for (const l of lines) assert.match(ar.get(l) ?? "", /[\u0600-\u06ff]/, `No Arabic for: ${l}`);
 });
 
+test("the end of Path of Light leads to a game the site knows", () => {
+  const next = readFileSync(new URL("../public/games/jannahcraft/game.js", import.meta.url), "utf8").match(/openGame\("([a-z-]+)"\)/)[1];
+  assert.ok(getGame(next));
+  assert.ok(existsSync(new URL(`../public/games/${next}/index.html`, import.meta.url)));
+});
+
 test("JannahCraft uses no form, because the player's frame blocks them", () => {
   assert.doesNotMatch(readFileSync(new URL("../public/games/jannahcraft/index.html", import.meta.url), "utf8"), /<form/);
 });
