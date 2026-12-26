@@ -29,7 +29,7 @@ export default function Privacy() {
       <ul className="mt-3 list-disc space-y-1.5 pl-6">
         <li><strong>If you ask for a reply to a note,</strong> we receive the email address you type.</li>
         <li><strong>If you email us,</strong> we receive your address and message.</li>
-        <li><strong>If you pay for something,</strong> you pay on a page run by Stripe, not on this website, after a grown-up question. We can see your email address, the amount and basic payment details. We never see your full card number.</li>
+        <li><strong>If you pay for something,</strong> you pay on a page run by Stripe, not on this website, after a grown-up question. We can see your name, email address, phone number if you gave one, the amount and basic payment details. We never see your full card number.</li>
       </ul>
 
       <h2>Internet addresses</h2>

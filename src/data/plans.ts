@@ -49,7 +49,7 @@ export const PLANS: Record<Plan["id"], Plan> = {
     period: "a month",
     note: "Renews each month until you cancel.",
     includes: ["Every chapter of KanzQuest", "A new quest every month", "A movement challenge and a printable with each quest"],
-    checkoutUrl: "",
+    checkoutUrl: "https://buy.stripe.com/eVqaEWgDmfu5adp3re2go02",
   },
 };
 

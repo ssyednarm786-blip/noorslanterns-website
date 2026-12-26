@@ -9,7 +9,7 @@ export const OPERATOR = {
 };
 
 // Change this whenever the words of a policy change.
-export const POLICIES_UPDATED = "December 25, 2026";
+export const POLICIES_UPDATED = "December 26, 2026";
 
 /** Everything the site and its games save on a visitor's device. tests/legal.test.mjs checks that nothing is missing. */
 export const SAVED: { key: string; where: string; keeps: string }[] = [
