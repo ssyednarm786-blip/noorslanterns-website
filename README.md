@@ -89,6 +89,8 @@ supabase/                Database for later, when you add parent accounts
 - Nothing is for sale. The tip is optional and sits behind a grown-up question. When plans open, they
   appear only on the parent dashboard, never during play.
 - Children pick a name from two lists, so nobody can enter a real one.
+- The three policies (`src/app/privacy`, `src/app/terms`, `src/app/cookies`) are promises. Change them before you add
+  accounts, payments, analytics or anything new that is saved, and delete notes from the email within 90 days.
 
 **For your scholar's review:** the learning goals and quest values in `src/data/games.ts`, and the
 greetings in `src/data/explorer.ts`.

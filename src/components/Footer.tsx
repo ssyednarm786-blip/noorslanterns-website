@@ -9,6 +9,8 @@ export function Footer() {
         <p>Noor&rsquo;s Lanterns and KanzQuest are made by NoorKanz.</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 font-medium *:underline *:underline-offset-4">
           <Link href="/privacy/">Privacy policy</Link>
+          <Link href="/terms/">Terms</Link>
+          <Link href="/cookies/">Cookies</Link>
           <Link href="/support/">Support</Link>
           <ReportButton />
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

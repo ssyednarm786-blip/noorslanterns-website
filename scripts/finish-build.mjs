@@ -7,8 +7,8 @@ import { GAMES } from "../src/data/games.ts";
 const out = resolve(dirname(fileURLToPath(import.meta.url)), "..", "out");
 const mb = (bytes) => (bytes / 1024 / 1024).toFixed(1) + " MB";
 
-// The app stores and older links use these two exact addresses.
-for (const page of ["privacy", "support"]) copyFileSync(join(out, page, "index.html"), join(out, page + ".html"));
+// The app stores and older links use these exact addresses.
+for (const page of ["privacy", "support", "terms", "cookies"]) copyFileSync(join(out, page, "index.html"), join(out, page + ".html"));
 
 const files = readdirSync(out, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => join(f.parentPath, f.name));
 let total = 0;

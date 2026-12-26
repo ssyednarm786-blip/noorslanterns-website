@@ -118,6 +118,9 @@ html[data-big] { font-size: 122%; }
   .sheet { width: min(780px, 100% - 40px); margin: 1rem auto 4rem; padding: clamp(1.4rem, 5vw, 2.8rem); background: var(--color-card); box-shadow: inset 5px 5px 0 var(--hi), inset -5px -5px 0 var(--lo); overflow-wrap: anywhere; }
   .sheet h2 { font-size: 1.6rem; margin-top: 2rem; }
   .sheet p { margin-top: .75rem; }
+  .policy-table { width: 100%; margin-top: 1rem; border-collapse: collapse; text-align: left; line-height: 1.35; overflow-wrap: break-word; }
+  .policy-table :is(th, td) { padding: .65rem .9rem .65rem 0; vertical-align: top; }
+  .policy-table td { border-top: 2px solid var(--color-tint); }
   .sheet :is(p, li) a { color: var(--color-link); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 
   dialog::backdrop { background: rgb(30 43 58 / .78); }
@@ -148,6 +151,7 @@ html[data-big] { font-size: 122%; }
     .town { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
     .rail > nav { position: static; flex-direction: row; gap: 6px; padding: 8px; }
     .rail nav > * { flex: 1 1 0; min-width: 0; height: 62px; gap: 2px; font-size: 13px; }
+    .policy-table { font-size: 1rem; }
     .rail nav > .rail-home { display: none; } /* On a phone the name at the top goes home. */
     .rail svg { width: 24px; height: 24px; }
     .corner { right: 12px; bottom: 12px; }

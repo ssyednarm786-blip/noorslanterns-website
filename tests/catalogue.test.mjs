@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { gunzipSync } from "node:zlib";
 import { seed } from "../scripts/make-seed.mjs";
 import { NAME_FIRST, NAME_SECOND } from "../src/data/explorer.ts";
 import { CATEGORIES, GAMES } from "../src/data/games.ts";
@@ -20,6 +21,15 @@ test("games are complete and have their own addresses", () => {
     assert.ok(unique(g.quests.map((q) => q.id)), `${g.slug} uses a quest id twice`);
     for (const q of g.quests) assert.ok(Number.isInteger(q.gems) && q.gems > 0 && q.gems <= 100, `${q.id} pays an odd number of gems`);
   }
+});
+
+test("every KanzQuest story pays gems, and is really in the game", () => {
+  const stories = GAMES.find((g) => g.slug === "kanzquest").quests.filter((q) => q.id.startsWith("story-"));
+  assert.equal(stories.length, 25);
+  assert.ok(stories.every((q) => q.gems === 40), "every story pays the same");
+  // The game's own list of stories is stored as plain text inside the packed build.
+  const game = gunzipSync(readFileSync(new URL("KanzQuest/game.bin", root))).toString("latin1");
+  for (const q of stories) assert.match(game, new RegExp(`"id":\\s*"${q.id.slice(6)}"`), `${q.id} is not a story in the game`);
 });
 
 test("no game shows an age", () => {

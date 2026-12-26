@@ -1,0 +1,22 @@
+// Used by the privacy policy, the terms and the cookies policy.
+// Fill in owner, address and phone when you have them (a PO box and a business number, never your home).
+// Empty ones are simply left out of the pages.
+export const OPERATOR = {
+  name: "NoorKanz",
+  owner: "",
+  address: "",
+  phone: "",
+};
+
+// Change this whenever the words of a policy change.
+export const POLICIES_UPDATED = "December 25, 2026";
+
+/** Everything the site and its games save on a visitor's device. tests/legal.test.mjs checks that nothing is missing. */
+export const SAVED: { key: string; where: string; keeps: string }[] = [
+  { key: "noors-lanterns", where: "This website", keeps: "The explorer’s two-word name and look, Noor Gems, finished quests, minutes played on the last 14 days, the daily time limit, a scrambled copy of the family PIN, and the switches for dim lights, bigger words and quiet games." },
+  { key: "/userfs", where: "KanzQuest", keeps: "Finished puzzles and stories, stickers, settings and play time." },
+  { key: "jannahcraft-1", where: "JannahCraft", keeps: "The village, the gardens, finished deeds and settings. Two spare copies end in b and c, and older games may have one called path-of-light-1." },
+  { key: "lantern-race", where: "Lantern Race", keeps: "Levels, scores and settings." },
+  { key: "btb", where: "Before the Bridge", keeps: "How far you have come, and settings." },
+  { key: "KanzQuest-qa-login", where: "The invited testers’ page", keeps: "The testers’ username and password, so testers do not have to type them again." },
+];
