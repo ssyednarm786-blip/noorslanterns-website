@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
@@ -30,6 +31,20 @@ test("every KanzQuest story pays gems, and is really in the game", () => {
   // The game's own list of stories is stored as plain text inside the packed build.
   const game = gunzipSync(readFileSync(new URL("KanzQuest/game.bin", root))).toString("latin1");
   for (const q of stories) assert.match(game, new RegExp(`"id":\\s*"${q.id.slice(6)}"`), `${q.id} is not a story in the game`);
+});
+
+test("the list of surfaces belongs to this KanzQuest build", () => {
+  // Without the right list, a story takes up to a minute to open in Chrome or Edge on Windows.
+  const game = gunzipSync(readFileSync(new URL("KanzQuest/game.bin", root)));
+  const list = JSON.parse(gunzipSync(readFileSync(new URL("KanzQuest/surfaces.bin", root))).toString());
+  assert.equal(list.game, createHash("sha256").update(game).digest("hex"), "surfaces.bin is from another build. Make it again with tools/web/collect.mjs in the game project");
+  assert.ok(list.first > 0 && list.first <= list.programs.length);
+  const code = (runs) => runs.flatMap((at, i) => (i % 2 ? [] : list.lines.slice(at, at + runs[i + 1]))).join("\n");
+  for (const [vertex, fragment] of list.programs) {
+    assert.match(code(vertex), /void main/);
+    assert.match(code(vertex), /gl_Position/);
+    assert.match(code(fragment), /void main/);
+  }
 });
 
 test("no game shows an age", () => {
