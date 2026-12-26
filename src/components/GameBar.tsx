@@ -9,6 +9,7 @@ const ICONS: Record<string, string> = {
   "quran-garden": "M12 21v-9M12 12c-5 0-7-3-7-7 5 0 7 3 7 7zM12 14c4 0 6-2 6-6-4 0-6 2-6 6z",
   "ramadan-bazaar": "M4 10h16v10H4zM3 10l2-6h14l2 6M9 20v-5h6v5",
   jannahcraft: "M4 21V10l8-6 8 6v11zM10 21v-6h4v6",
+  "before-the-bridge": "M2 19V9M22 19V9M2 13h20M5 19c1-4 3-6 7-6s6 2 7 6M8 9v4M16 9v4M12 9v4",
 };
 
 export const Icon = ({ d, className }: { d: string; className: string }) => (
