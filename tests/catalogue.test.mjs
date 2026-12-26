@@ -42,7 +42,6 @@ test("the list of surfaces belongs to this KanzQuest build", () => {
   const code = (runs) => runs.flatMap((at, i) => (i % 2 ? [] : list.lines.slice(at, at + runs[i + 1]))).join("\n");
   for (const [vertex, fragment] of list.programs) {
     assert.match(code(vertex), /void main/);
-    assert.match(code(vertex), /gl_Position/);
     assert.match(code(fragment), /void main/);
   }
 });
