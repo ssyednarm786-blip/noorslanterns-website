@@ -18,7 +18,7 @@ export function SubscribeButton({ link }: { link: string }) {
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Ask a grown-up">
         <GrownUpGate reason="Subscribing is for grown-ups. No asking the children for the answer!">
-          <p className="mt-4">Thank you! You will pay {price} today on Stripe&rsquo;s secure page. It renews every month until you cancel.</p>
+          <p className="mt-4">Thank you! You will pay {price} today, plus any sales tax, on Stripe&rsquo;s secure page. It renews every month until you cancel.</p>
           <a href={link} className="btn btn-blue btn-big mt-5">Continue to Stripe</a>
         </GrownUpGate>
       </Dialog>
