@@ -188,7 +188,8 @@ function road(next, after) {
   const box = $("#stops"); box.textContent = ""; $("#roadHead").textContent = after ? "Your light is wider now" : "Path of Light";
   $("#ask").hidden = !after; if (after) $("#ask").textContent = `To talk about together: ${STAGES[next - 1].ask}`; $("#break").hidden = !(after && next % 2 === 0);
   STAGES.forEach((s, i) => { const done = S.done.includes(s.id), can = S.open || done || i === 0 || S.done.includes(STAGES[i - 1].id), b = el("button", `stop${done ? " done" : ""}${i === next ? " next" : ""}`); b.disabled = !can; b.append(el("span", "num", s.n), el("span", "name", s.title), el("span", "sub", done ? s.stage : can ? "Ready" : "Dark")); b.onclick = () => { A.start(); A.tap(); level(i); }; box.append(b); });
-  const n = STAGES[next], go = $("#roadGo"); go.hidden = !n; if (n) { go.textContent = `Walk on: ${n.title}`; go.onclick = () => { A.start(); A.tap(); level(next); }; } $("#roadGarden").hidden = !!n; $("#roadGarden").onclick = () => openGarden("table"); $("#roadBox").scrollTop = 0;
+  const n = STAGES[next], go = $("#roadGo"); go.hidden = !n; if (n) { go.textContent = `Walk on: ${n.title}`; go.onclick = () => { A.start(); A.tap(); level(next); }; } $("#roadGarden").hidden = !!n; $("#roadGarden").onclick = () => openGarden("table");
+  $("#onward").hidden = !!n; $("#onwardGo").onclick = () => { A.tap(); save(); window.NoorBridge?.openGame("before-the-bridge"); }; // when the whole road is walked $("#roadBox").scrollTop = 0;
 }
 function ending() { road(-1, false); $("#roadHead").textContent = "You are home"; $("#ask").hidden = false; $("#ask").textContent = `The road ends at a garden gate. It is the garden you have been building. To talk about together: ${STAGES[9].ask}`; }
 const toRoad = () => { A.start(); A.tap(); if (!S.road) return gate(() => intro()); const n = STAGES.findIndex((s) => !S.done.includes(s.id)); road(n); };
