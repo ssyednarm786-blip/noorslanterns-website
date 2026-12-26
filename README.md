@@ -1,7 +1,7 @@
 # noorslanterns.com
 
 The Noor's Lanterns game hub: one explorer, one bag of Noor Gems, many games.
-KanzQuest, Lantern Race and JannahCraft are playable. Sky of Noor, Quran Garden and Ramadan Bazaar are on their way.
+KanzQuest, Lantern Race, JannahCraft and Before the Bridge are playable. Sky of Noor, Quran Garden and Ramadan Bazaar are on their way.
 
 ## The things you will change most
 
@@ -11,6 +11,7 @@ KanzQuest, Lantern Race and JannahCraft are playable. Sky of Noor, Quran Garden 
 | **The tip link** | Paste the live Stripe link into `tip-link.js` | Commit to `main` |
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
+| **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
 | **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
 
 Every change to `main` is tested, built and published by itself. You can edit small things right on

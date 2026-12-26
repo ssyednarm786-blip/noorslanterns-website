@@ -9,6 +9,7 @@ const COVERS: Record<string, [string, string]> = {
   "sky-of-noor": ["#5b3f8c", "#bca5e3"],
   "ramadan-bazaar": ["#8a3a5e", "#e3a0bd"],
   jannahcraft: ["#1f6a78", "#8ccbd6"],
+  "before-the-bridge": ["#3a3350", "#f0c060"],
   new: ["#5c4a3a", "#e0c98a"],
 };
 const HEIGHTS = [250, 222, 236, 212, 244, 216];

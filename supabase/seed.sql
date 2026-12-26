@@ -6,7 +6,8 @@ insert into public.games (slug, title) values
   ('sky-of-noor', 'Sky of Noor'),
   ('quran-garden', 'Quran Garden'),
   ('ramadan-bazaar', 'Ramadan Bazaar'),
-  ('jannahcraft', 'JannahCraft')
+  ('jannahcraft', 'JannahCraft'),
+  ('before-the-bridge', 'Before the Bridge')
 on conflict (slug) do update set title = excluded.title;
 
 insert into public.quests (game_slug, id, name, gems, learns, skill) values
@@ -73,7 +74,23 @@ insert into public.quests (game_slug, id, name, gems, learns, skill) values
   ('jannahcraft', 'thirsty-caravan', 'Path of Light: The Thirsty Caravan', 30, 'Remembering the last person', 'Finding a route'),
   ('jannahcraft', 'bridge-of-lanterns', 'Path of Light: The Bridge of Lanterns', 30, 'Keeping a trust, and family', 'Fitting lengths together'),
   ('jannahcraft', 'the-archway', 'Path of Light: The Archway', 30, 'Making peace', 'Choosing careful words'),
-  ('jannahcraft', 'home', 'Path of Light: Home', 30, 'Bringing people together', 'Matching clues')
+  ('jannahcraft', 'home', 'Path of Light: Home', 30, 'Bringing people together', 'Matching clues'),
+  ('before-the-bridge', 'live-one-day', 'Live one day', 10, 'Honesty, visiting family, and sharing food', 'Choosing'),
+  ('before-the-bridge', 'missed-prayer', 'The Missed Prayer', 10, 'Praying on time', 'Listening for direction'),
+  ('before-the-bridge', 'empty-bowl', 'The Empty Bowl', 10, 'Feeding people who are hungry', 'Balance and timing'),
+  ('before-the-bridge', 'the-crowd', 'The Crowd', 10, 'Leaving talk that mocks', 'Going your own way'),
+  ('before-the-bridge', 'forgotten-day', 'The Forgotten Day', 10, 'Living as if you will be asked', 'Slowing down to read'),
+  ('before-the-bridge', 'the-hoard', 'The Hoard', 10, 'Zakat and giving', 'Letting go'),
+  ('before-the-bridge', 'orphans-box', 'The Orphan''s Box', 10, 'Giving back what is not yours', 'Remembering where things belong'),
+  ('before-the-bridge', 'red-river', 'The Red River', 10, 'Staying away from riba, and patience with people who owe you', 'Letting go'),
+  ('before-the-bridge', 'copper-nails', 'The Copper Nails', 10, 'Protecting people''s honor', 'Quick reactions'),
+  ('before-the-bridge', 'flying-lie', 'The Flying Lie', 10, 'Checking before you share', 'Planning a route'),
+  ('before-the-bridge', 'the-mill', 'The Mill', 10, 'Doing the good you tell others to do', 'Noticing what is not working'),
+  ('before-the-bridge', 'the-spotlight', 'The Spotlight', 10, 'Doing good for Allah, not for praise', 'Timing'),
+  ('before-the-bridge', 'low-door', 'The Low Door', 10, 'Being humble', 'Thinking of another way'),
+  ('before-the-bridge', 'locked-room', 'The Locked Room', 10, 'Kindness to animals', 'Following a sound'),
+  ('before-the-bridge', 'broken-path', 'The Broken Path', 10, 'Keeping family ties', 'Aiming'),
+  ('before-the-bridge', 'list-by-your-bed', 'The list by your bed', 20, 'Choosing one good deed to do today', 'Making a plan')
 on conflict (game_slug, id) do update set name = excluded.name, gems = excluded.gems, learns = excluded.learns, skill = excluded.skill;
 
 insert into public.items (id, slot, name, price) values
