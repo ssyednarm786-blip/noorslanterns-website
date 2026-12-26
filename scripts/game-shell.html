@@ -68,6 +68,67 @@ window.fetch = async (input, init) => {
   return new Response(stream, { headers: { "Content-Type": packed[1] } });
 };
 </script>
+<script>
+/* Windows browsers are slow at preparing the programs that draw a 3D world, and the page is frozen while
+   the game waits for them. Two things keep that short.
+
+   1. Godot also makes a "just in case" version of everything, for lightmaps. Our games have none, so it is
+      never drawn with, yet it is the slowest of all (4 to 5 seconds each). It becomes an empty program here.
+   2. surfaces.bin lists every program the game will ask for. They are prepared in the background, on all cores,
+      while the game downloads. The browser remembers them, so the game finds them ready. */
+const Surfaces = (() => {
+  if (typeof WebGL2RenderingContext === "undefined") return { ready: Promise.resolve() };
+  const gl = WebGL2RenderingContext.prototype, build = gl.shaderSource;
+  const spare = code => code.includes("DISABLE_LIGHTMAP") && !code.includes("#define DISABLE_LIGHTMAP");
+  gl.shaderSource = function (shader, code) {
+    if (spare(code)) code = this.getShaderParameter(shader, this.SHADER_TYPE) === this.VERTEX_SHADER
+      ? "#version 300 es\nvoid main() { gl_Position = vec4(0.0); }"
+      : "#version 300 es\nprecision mediump float;\nout vec4 none;\nvoid main() { none = vec4(0.0); }";
+    return build.call(this, shader, code);
+  };
+  // Only Chrome, Edge and their family keep finished programs for the next one who asks.
+  const keeps = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === "Chromium"));
+  if (!GAME.surfaces || !keeps) return { ready: Promise.resolve() };
+
+  const pause = ms => new Promise(done => setTimeout(done, ms));
+  let first;                                    // settles when the first screen is ready
+  const ready = new Promise(done => { first = done; });
+  (async () => {
+    const g = document.createElement("canvas").getContext("webgl2");
+    const slow = g && g.getExtension("KHR_parallel_shader_compile");
+    if (!slow) return first();
+    const answer = await fetch("surfaces.bin?v=" + GAME.version);
+    if (!answer.ok) return first();
+    const zip = await answer.arrayBuffer();
+    const packed = new Uint8Array(zip)[0] === 0x1f;
+    const data = await new Response(packed ? new Blob([zip]).stream().pipeThrough(new DecompressionStream("gzip")) : zip).json();
+    const text = runs => { const out = []; for (let i = 0; i < runs.length; i += 2) for (let n = 0; n < runs[i + 1]; n++) out.push(data.lines[runs[i] + n]); return out.join("\n"); };
+    const cores = navigator.hardwareConcurrency || 4, most = Math.max(2, Math.min(12, cores - 2));
+    let busy = [], made = 0;
+    for (const [v, f] of data.programs) {
+      while (busy.length >= most) {
+        await pause(8);
+        busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR));
+      }
+      const program = g.createProgram();
+      for (const [kind, runs] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) {
+        const shader = g.createShader(kind);
+        g.shaderSource(shader, text(runs));
+        g.compileShader(shader);
+        g.attachShader(program, shader);
+      }
+      g.linkProgram(program);
+      busy.push(program);
+      if (++made === data.first) first();
+    }
+    while (busy.length) { await pause(50); busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR)); }
+    first();
+    const bye = g.getExtension("WEBGL_lose_context");
+    if (bye) bye.loseContext();
+  })().catch(() => first());                    // without it the game still works, only slower
+  return { ready };
+})();
+</script>
 <script src="{{ENGINE}}"></script>
 <script>
 (() => {
@@ -91,7 +152,8 @@ window.fetch = async (input, init) => {
       $("fill").style.width = part + "%"; $("bar").setAttribute("aria-valuenow", part);
     }
   });
-  Promise.all([engine.init(GAME.name), engine.preloadFile(pck, pck, GAME.pckSize)]).then(() => {
+  Promise.all([engine.init(GAME.name), engine.preloadFile(pck, pck, GAME.pckSize)])
+    .then(() => Promise.race([Surfaces.ready, new Promise(done => setTimeout(done, 6000))])).then(() => {
     $("bar").hidden = true; $("lamp").classList.add("lit");
     show("The lantern is lit", "Press Play to begin.");
     // The press is needed: browsers only allow sound after a tap or click.
