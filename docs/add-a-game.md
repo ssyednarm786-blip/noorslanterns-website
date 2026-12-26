@@ -26,7 +26,7 @@ node scripts/add-game.mjs sky-of-noor "C:\Users\Syeda Syed\Documents\SkyOfNoor\b
 
 The first word is the game's slug: `sky-of-noor`, `quran-garden`, `ramadan-bazaar` or `jannahcraft`.
 
-The tool checks the export, shrinks it (KanzQuest goes from 37 MB to 14 MB), adds the loading
+The tool checks the export, shrinks it (KanzQuest goes from 46 MB to 23 MB), adds the loading
 screen, the mute button link and the gem link, and puts it in `public/games/<slug>/`. If the export
 has a problem, it says what to change and leaves the old build alone. Games that are not made in
 Godot work as well, if the folder has an `index.html`.
