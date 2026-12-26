@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { Game } from "@/data/games";
+import { POLICIES_UPDATED } from "@/data/legal";
 import { SHOW_PLANS } from "@/data/plans";
+import { subscribeLink } from "@/lib/subscribe";
 import { setRoom, useExplorer } from "@/lib/store";
 import { GameIcon } from "./GameBar";
-import { TipJar } from "./TipJar";
 
 const MOVES = [
   "Stand up tall like a palm tree for 20 seconds.",
@@ -79,6 +80,8 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
                 <Link href="/parents/" className="btn">Open the parent dashboard</Link>
                 <Link href="/privacy/" className="btn">Read our privacy policy</Link>
               </div>
+              {/* The policies promise a note here whenever something important in them changes. */}
+              {subscribeLink() && <p className="mt-4 font-medium">Updated {POLICIES_UPDATED}: grown-ups can now subscribe, so our <Link className="underline underline-offset-2" href="/privacy/">privacy policy</Link> and <Link className="underline underline-offset-2" href="/terms/">terms</Link> explain how that works.</p>}
             </section>
           </div>
           <section aria-labelledby="feel">
@@ -87,7 +90,6 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
               {SWITCHES.map(([label, key]) => <button key={key} type="button" role="switch" aria-checked={s[key]} className="switch" onClick={() => setRoom({ [key]: !s[key] })}>{label}<span aria-hidden="true" /></button>)}
             </div>
           </section>
-          <TipJar className="md:col-span-2" />
         </div>
       </div>
     </>
