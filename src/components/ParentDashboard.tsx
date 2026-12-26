@@ -92,7 +92,7 @@ export function ParentDashboard({ tips }: { tips: boolean }) {
 
       <PinPanel hasPin={!!s.pin} />
       <ResetPanel name={explorerName(s)} />
-      {tips && <p className="lg:col-span-2">If your family enjoys KanzQuest, you can <Link className="link" href="/tip/">leave a tip</Link>. It is optional.</p>}
+      {tips && <p className="lg:col-span-2">Want more stories turned into games? You can <Link className="link" href="/tip/">leave a tip</Link>. It is optional.</p>}
       {SHOW_PLANS && <PlansDialog open={plans} onClose={() => setPlans(false)} />}
     </div>
   );
