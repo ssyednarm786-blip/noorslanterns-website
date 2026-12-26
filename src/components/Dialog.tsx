@@ -17,7 +17,7 @@ export function Dialog({ open, onClose, title, wide, children }: { open: boolean
       <div className="p-6 sm:p-9">
         <div className="flex items-start justify-between gap-4">
           <h2 className="pt-1 text-[2rem]">{title}</h2>
-          <button type="button" className="-mr-2 -mt-1 grid size-12 shrink-0 place-items-center rounded-full hover:bg-tint" onClick={() => ref.current?.close()} aria-label="Close"><Close className="size-6" /></button>
+          <button type="button" className="-mr-2 -mt-1 grid size-12 shrink-0 place-items-center hover:bg-tint" onClick={() => ref.current?.close()} aria-label="Close"><Close className="size-6" /></button>
         </div>
         {open && children}
       </div>

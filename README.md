@@ -55,7 +55,7 @@ src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLA
 src/data/explorer.ts     Name words and the ready-made greetings
 
 src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /privacy, /support
-src/components/          The pieces of those pages. QuietNook.tsx is the home page
+src/components/          The pieces of those pages. BlockTown.tsx is the home page
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email

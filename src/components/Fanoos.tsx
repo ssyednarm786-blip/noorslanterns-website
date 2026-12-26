@@ -26,11 +26,11 @@ const TOPICS: Record<Topic, { kind: string; reply: string; next: Step }> = {
 // Kept while the page is open, so closing the window by accident does not lose a half-written note.
 let kept: Chat = { lines: [{ text: HELLO }], step: "start", draft: EMPTY };
 
-/** Fanoos is a lantern. Like Noor and the explorers, it has no face. */
+/** Fanoos is a block lantern. Like Noor and the explorers, it has no face. */
 export const FanoosLamp = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 34 42" className={className} aria-hidden="true">
-    <path d="M8 13Q17 2 26 13ZM8 14h18l2 21H6Z" fill="#c08b32" /><path d="M10 33V21Q17 13 24 21v12Z" fill="#ffe9a8" />
-    <path d="M17 21.500q4 4.500 2.600 7.800a3 3 0 0 1-5.200 0Q13 26 17 21.500Z" fill="#f5c542" /><rect x="4" y="35" width="26" height="5" rx="1.500" fill="#8a5e1c" />
+  <svg viewBox="0 0 38 46" className={className} aria-hidden="true">
+    <path d="M12 0h14v5H12zM7 5h24v7H7z" fill="#a8792a" /><path d="M7 12h24v26H7z" fill="#c08b32" />
+    <path d="M11 15h16v20H11z" fill="#ffe08a" /><path d="M15 21h8v14h-8z" fill="#fff6d6" /><path d="M4 38h30v7H4z" fill="#8a5e1c" />
   </svg>
 );
 
@@ -98,20 +98,20 @@ export function Fanoos({ places }: { places: string[] }) {
 
   return (
     <section ref={box} tabIndex={-1} className="chat" aria-label="Fanoos the helper" onKeyDown={(e) => e.key === "Escape" && setPanel(null)}>
-      <div className="flex items-center gap-3 bg-tint py-3 pl-5 pr-3">
+      <div className="flex items-center gap-3 bg-sky py-2.5 pl-4 pr-2">
         <FanoosLamp className="h-12 w-10" />
-        <div className="flex-1"><h2 className="text-[1.4rem]">Fanoos</h2><p className="text-[.95rem] font-semibold text-soft">Robot helper, not a person</p></div>
-        <button type="button" className="grid size-12 place-items-center rounded-full hover:bg-card" aria-label="Close helper" onClick={() => setPanel(null)}><Close className="size-6" /></button>
+        <div className="flex-1"><h2 className="text-[1.4rem]">Fanoos</h2><p className="text-[.95rem] font-medium">Robot helper, not a person</p></div>
+        <button type="button" className="grid size-12 place-items-center hover:bg-card" aria-label="Close helper" onClick={() => setPanel(null)}><Close className="size-6" /></button>
       </div>
 
       <div ref={log} role="log" className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-4 pb-2 pt-4">
         {lines.map((l, i) => <p key={i} className={l.me ? "bubble bubble-me" : "bubble"}>{l.text}</p>)}
         {step === "review" && (
-          <div className="flex flex-col gap-1 rounded-[22px] border-2 border-dashed border-line px-4 py-3.5 [overflow-wrap:anywhere]">
-            <p className="font-extrabold">{draft.kind}</p>
+          <div className="flex flex-col gap-1 border-2 border-dashed border-line px-4 py-3.5 [overflow-wrap:anywhere]">
+            <p className="font-bold">{draft.kind}</p>
             <p className="text-soft">{draft.place}</p>
             <p>{draft.text}</p>
-            <button type="button" className="btn btn-main mt-2" disabled={sending} onClick={send}>{sending ? "Sending" : problem ? "Try again" : "Send it"}</button>
+            <button type="button" className="btn btn-blue mt-2" disabled={sending} onClick={send}>{sending ? "Sending" : problem ? "Try again" : "Send it"}</button>
             <p role="alert" className="font-bold">{problem}</p>
           </div>
         )}
@@ -122,7 +122,7 @@ export function Fanoos({ places }: { places: string[] }) {
       </div>
       <form onSubmit={hear} className="flex gap-2 px-4 pb-4">
         <input className="field" aria-label="Type to Fanoos" placeholder="Type here" maxLength={600} autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />
-        <button type="submit" className="btn btn-main w-14 shrink-0 px-0" aria-label="Say it">
+        <button type="submit" className="btn btn-blue w-14 shrink-0 px-0" aria-label="Say it">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.8"><path d="M12 20V5M5 12l7-7 7 7" /></svg>
         </button>
       </form>
