@@ -62,7 +62,9 @@ const toast = (t) => { const e = $("#toast"); e.textContent = t; e.hidden = fals
 const HIDE = ["#bag", "#talk", "#panel", "#title", "#tell", "#menu", "#gate", "#road", "#map", "#garden", "#reward", "#levels", "#cards", "#gmenu", "#snap", "#hud"];
 const clean = (cls) => { hush(); busy = 0; waiters = []; path = []; target = null; keys = {}; for (const q of HIDE) $(q).hidden = true; document.body.className = cls; if (garden) { garden.show = false; garden.hold(null); garden.pick(null); garden.raise = 0; } };
 const sky = (a, b, stars) => { const d = document.documentElement.style; d.setProperty("--sky1", a); d.setProperty("--sky2", b); $("#stars").style.opacity = stars; };
+const playing = (on) => { try { window.NoorBridge?.busy(on); } catch {} }; // the site asks before Back leaves
 function scene(lv, i, label, radius) {
+  playing(true);
   const my = ++run, st = STAGES[i], ents = new Map(), dead = () => my !== run; view = "world";
   clean("play"); $("#hud").hidden = false; A.place(label === "The Night of Lanterns" ? "night" : VILLAGE.includes(lv) ? ["well", "baker", "orchard", "harbor", "school"][VILLAGE.indexOf(lv)] : "road");
   W.radius = radius; W.build(lv.map, lv.theme); W.zoom = 1; W.shift = 0;
@@ -74,7 +76,7 @@ function scene(lv, i, label, radius) {
   G = { S, W, ents, i, st, flags: S.flags, hero, noor, done: false,
     say, choose, toast, panel: panels(() => G), speak, tap: () => A.tap(), prints, kite: () => { G.carry(kiteMesh()); }, chime: () => A.chime(), soft: () => A.soft(), burst: (x, z, y = 1) => W.burst(x, y, z), hints: lv.hints || {},
     noorSays: (t) => say("Noor", t),
-    goal(t, id) { $("#goal").textContent = t; G.want = id; hintAt = performance.now(); },
+    goal(t, id) { $("#goal").textContent = t; G.want = id; G.next = false; hintAt = performance.now(); },
     add(e) { const o = { r: 1.05, on: true, y: 1.75, ...e }; if (o.mesh) W.put(o.mesh, o.x, o.z, o.my || 0, o.ry || 0); if (o.solid !== false && o.mesh) W.solid(Math.round(o.x), Math.round(o.z)); ents.set(o.id, o); return o; },
     folk(id, name, x, z, look, use, act = "Talk") { const m = person(look); m.rotation.y = look.ry ?? 0; return G.add({ id, x, z, mesh: m, name, act, use, folk: true }); },
     get: (id) => ents.get(id), off(id) { const e = ents.get(id); if (e) e.on = false; }, on(id) { const e = ents.get(id); if (e) e.on = true; },
@@ -147,7 +149,8 @@ function village(k) {
   lang();   const lv = VILLAGE[k], pl = PLACES[k], dead = scene(lv, 0, pl.name, 7.5); G.village = k; const mk = lv.marks; const acts = activities(() => G); lv.dress(W, mk); warmth(k);
   const lamps = {}; placeDeeds(k).forEach((d, i) => { const [x, z] = mk["jklmnp"[i]]; lamps[d.id] = W.lampPost(x, z, got(d.id)); const look = LOOKS[d.id], [px, pz] = mk[d.at], m = typeof look === "function" ? look() : person(look); if (look.sad || (typeof look !== "function" && !got(d.id) && i % 2)) m.userData.sad = !got(d.id); const e = G.add({ id: d.id, x: px, z: pz, mesh: m, name: d.who, act: d.act, folk: typeof look !== "function", r: typeof look === "function" ? 1.25 : 1.05, y: typeof look === "function" ? 1.15 : 1.75, use: () => talk(d) }); if (typeof look === "function") e.stay = true; if (got(d.id)) { e.quiet = true; e.act = "Say salam"; } });
   G.add({ id: "gate", x: mk.q[0], z: mk.q[1], name: "My Garden", act: "Go in", y: 2.2, mesh: gateMesh(), solid: false, r: 1.3, use: async () => openGarden() });
-  const next = () => { const d = placeDeeds(k).find((q) => !got(q.id)); G.goal(d ? "Somebody needs a hand. Look for a golden light." : "Every lantern is lit", null); };
+  // The nearest person who still needs help gets the big golden light. Anyone else can be helped first.
+  const next = () => { const d = placeDeeds(k).filter((q) => !got(q.id)).map((q) => G.get(q.id)).sort((a, b) => reach(a) - reach(b))[0]; G.goal(d ? "Somebody needs a hand. Look for a golden light." : "Every lantern is lit", d?.id ?? null); G.next = !!d; };
   const talk = async (d) => { const e = G.get(d.id);
     if (G.quest) { if (G.quest === d.id && G.back === 0) { G.back = 1; return; } return G.say("Noor", "One thing at a time. Let's finish this one first."); }
     if (got(d.id)) { const c = await G.choose(d.by || (d.who === "A coin on the ground" ? "Noor" : d.who), "Assalamu alaikum! Would you like to help again?", ["Yes", "Just saying salam"]); if (c) return; } else { await G.noorSays(d.see); await G.say(d.by || d.who, d.ask); }
@@ -177,6 +180,7 @@ function reward(ids, head, sub) { return new Promise((ok) => { const b = $("#rew
 
 // ---- the picture map ----
 function map(k = 0) {
+  playing(false);
   lang(); clean("menu"); A.place("title"); run++; view = "world"; G = null; sky("#101a44", "#5a5a9a", 1); $("#map").hidden = false; const b = $("#places"); b.textContent = "";
   PLACES.forEach((p, i) => { const can = openPlace(i), q = el("button", `stop big${whole(i) ? " done" : ""}${i === k ? " next" : ""}`); q.disabled = !can; const im = el("img"); im.src = personPic("p" + i, [LOOKS["dates-at-the-well"], LOOKS["bread-before-sunset"], LOOKS["the-little-lost-goat"], LOOKS["patch-the-boat"], LOOKS["books-up-the-hill"]][i]); im.alt = ""; const d = el("span", "lamps6"); for (let n = 0; n < 6; n++) d.append(el("i", n < lit(i) ? "on" : "")); d.setAttribute("aria-label", `${lit(i)} of 6 lanterns lit`); q.append(im, el("span", "name", p.name), el("span", "sub", can ? p.about : `Opens when ${PLACES[i - 1].name} is lit`), d); q.onclick = () => { A.start(); A.tap(); village(i); }; b.append(q); });
   $("#mapNight").hidden = !S.night; $("#mapNight").onclick = () => night(); $("#mapHome").onclick = () => title(); $("#mapGarden").onclick = () => openGarden(); $("#mapBox").scrollTop = 0;
@@ -184,6 +188,7 @@ function map(k = 0) {
 
 // ---- Path of Light: the night road that a grown-up opens ----
 function road(next, after) {
+  playing(false);
   lang(); clean("menu"); A.place("road"); run++; view = "world"; G = null; sky("#0a1030", "#1d2a5c", 1); $("#road").hidden = false;
   const box = $("#stops"); box.textContent = ""; $("#roadHead").textContent = after ? "Your light is wider now" : "Path of Light";
   $("#ask").hidden = !after; if (after) $("#ask").textContent = `To talk about together: ${STAGES[next - 1].ask}`; $("#break").hidden = !(after && next % 2 === 0);
@@ -196,6 +201,7 @@ const toRoad = () => { A.start(); A.tap(); if (!S.road) return gate(() => intro(
 
 // ---- the front page ----
 function title(first) {
+  playing(false);
   lang(); layout(); clean("menu"); A.place("title"); run++; G = null; view = "garden"; sky("#8fc3dc", "#f7dca6", 0); $("#title").hidden = false; const own = S.gardens[S.g].p; garden.resize(W.w, W.h); garden.load(own.length > 40 ? own : sample(), own.length > 40 ? half() : 8, S.flowers); garden.leave(); garden.gateM.visible = false; garden.show = !calm(); garden.yaw = garden.yawTo = -0.25; garden.pitch = 0.5; garden.want.set(0, 1, 0); garden.focus.copy(garden.want); { let r = 8, x = 0, z = 0; if (own.length > 40) { const X = own.map((p) => p[1]), Z = own.map((p) => p[3]), mm = (a) => [Math.min(...a), Math.max(...a) + 1], [a, b] = mm(X), [c, d] = mm(Z); r = Math.max(6, (b - a) / 2, (d - c) / 2); x = (a + b) / 2; z = (c + d) / 2; } garden.want.set(x, 1, z); garden.focus.copy(garden.want); garden.dist = garden.distTo = r * 2.9; } garden.raise = W.w / W.h < 0.8 ? 3.4 : 0;
   const cards = [["#goVillage", itemPic("well"), () => (S.band === null ? levels(() => village(0)) : PLACES.some((_, i) => lit(i)) ? map(Math.max(0, PLACES.findIndex((_, i) => !whole(i)))) : village(0))], ["#goGarden", piecePic("pearldome"), () => (S.band === null ? levels(() => openGarden()) : openGarden())], ["#goRoad", piecePic("lantern"), toRoad]]; for (const [id, pic, go] of cards) { const q = $(id); q.querySelector("img").src = pic; q.onclick = () => { A.start(); A.tap(); go(); }; }
   $("#goRoad small").textContent = S.road ? `${S.done.length} of 10 chapters` : "Open it with a grown-up"; $("#goVillage small").textContent = S.deeds.length ? `${S.deeds.length} of 30 good deeds` : "Help somebody, and light a lantern"; $("#goGarden small").textContent = own.length ? `${pcs(own.length)} in ${S.gardens[S.g].n}` : "Build anything you like";
@@ -225,12 +231,13 @@ function homeCards() { sheet("Take it home", "One small thing for real life afte
 // The child's own book: cards and stories they have earned
 function book() { const have = owned(), cs = Object.keys(CARDS).filter((id) => have.has(id)); sheet("My card book", cs.length || PLACES.some((p, k) => p.story && whole(k)) ? "Things we were told about Jannah, and stories Noor has told you." : "Your cards will collect here when you earn a piece the Quran or the Prophet ﷺ told us about.", (L) => { put($("#bookNote"), $("#bookNote").textContent); const told = PLACES.filter((p, k) => p.story && (whole(k) || S.stories.includes(p.story))).map((p) => p.story); if (told.length) { L.append(el("h3", "", "Stories")); const r = el("div", "row"); told.forEach((id) => { const q = el("button", "quiet", STORIES[id].title); q.onclick = () => { $("#book").hidden = true; const t = $("#title").hidden; $("#title").hidden = true; story(id).then(() => { if (!t) $("#title").hidden = false; }); }; r.append(q); }); L.append(r); } if (cs.length) { const u = el("ul"); L.append(el("h3", "", "Jannah cards"), u); cs.forEach((id) => li(u, CARDS[id][0], CARDS[id][1], piecePic(id), true)); } }); }
 $("#home").onclick = () => (G?.village !== undefined ? map(G.village) : title()); $("#roadHome").onclick = () => title(); $("#hudGrown").onclick = () => gate(() => parents());
-$("#hint").onclick = () => { if (!G || busy) return; const e = G.want && G.ents.get(G.want); if (G.village !== undefined && !G.want) { const n = [...G.ents.values()].filter((q) => q.on && !q.quiet && q.id !== "gate").sort((a, b) => reach(a) - reach(b))[0]; if (!n) return say("Noor", "Everyone here is smiling. The gate to your garden is at the end of the lane."); G.want = n.id; return say("Noor", `I think ${n.name === "A coin on the ground" ? "something is on the ground" : /^(A |Two |Stuck|Thirsty)/.test(n.name) ? n.name.toLowerCase().replace(/^(stuck|thirsty)/, "the $1") + " could use some help" : n.name + " could use some help"}. Look for the golden light.`); } say("Noor", G.hints[G.want] || (e?.name ? `Look for the golden light above ${/^(the|your|a) /i.test(e.name) ? e.name.toLowerCase() : e.name}.` : $("#goal").textContent + ".")); };
+$("#hint").onclick = () => { if (!G || busy) return; const e = G.want && G.ents.get(G.want); if (G.village !== undefined && (!G.want || G.next)) { const n = [...G.ents.values()].filter((q) => q.on && !q.quiet && q.id !== "gate").sort((a, b) => reach(a) - reach(b))[0]; if (!n) return say("Noor", "Everyone here is smiling. The gate to your garden is at the end of the lane."); G.want = n.id; return say("Noor", `I think ${n.name === "A coin on the ground" ? "something is on the ground" : /^(A |Two |Stuck|Thirsty)/.test(n.name) ? n.name.toLowerCase().replace(/^(stuck|thirsty)/, "the $1") + " could use some help" : n.name + " could use some help"}. Look for the golden light.`); } say("Noor", G.hints[G.want] || (e?.name ? `Look for the golden light above ${/^(the|your|a) /i.test(e.name) ? e.name.toLowerCase() : e.name}.` : $("#goal").textContent + ".")); };
 
 // ---- My Garden ----
 let hand = null, turn = 0, pat = 0, fam = 0, mirror = false, wipe = 0, moving = null, tidy = 0;
 const store = () => { clearTimeout(store.t); store.t = setTimeout(() => { S.gardens[S.g].p = garden.save(); save(); }, 350); };
 function openGarden(piece, finale) {
+  playing(true);
   const from = S.gardens[S.g]; lang(); clean("garden"); A.place("garden"); run++; G = null; view = "garden"; sky("#9fd0e2", "#f8dfa8", 0); $("#garden").hidden = false; garden.resize(W.w, W.h); garden.load(from.p, half(), S.flowers); garden.leave(); if (garden.hero) garden.hero.userData.in = 0; garden.yaw = garden.yawTo = 0.35; garden.pitch = 0.74; garden.want.set(0, 0, 1); garden.focus.copy(garden.want); garden.dist = 30; garden.distTo = 19; hand = null; moving = null; turn = 0; mirror = false; if (piece) fam = PIECE[piece].fam; bars(); if (piece) take(piece);
   if (finale) { $("#garden").classList.add("quietui"); garden.show = true; garden.distTo = garden.half * 2.2; setTimeout(async () => { await say("Noor", "What you built is beautiful."); await say("Noor", "What you did was better."); $("#garden").classList.remove("quietui"); garden.show = false; }, 2600); return; }
   if (!S.seen.includes("g")) { S.seen.push("g"); save(); setTimeout(async () => { await say("Noor", "Salam. This is your garden. You can build anything here."); await say("Noor", "Tap a piece below. Then tap the grass. Nothing you make can break."); }, 500); } else toast("Salam. Your garden is just as you left it.");
@@ -297,7 +304,7 @@ let touch = 0, offered = -1; const wet = () => { const k = garden.uid + ":" + ga
 for (const k of ["pointerdown", "keydown"]) addEventListener(k, () => { touch = performance.now(); document.querySelectorAll(".offer").forEach((e) => e.classList.remove("offer")); }, true);
 function offer() {
   const wait = [10000, 20000][S.band ?? 2]; if (!wait || offered === touch || paused || view !== "world" || G?.village === undefined || performance.now() - touch < wait) return; const help = $("#panelHelp");
-  if (!$("#panel").hidden && !help.hidden) { help.classList.add("offer"); const t = "Stuck? Noor can show you a step."; if (!$("#panelMsg").textContent) $("#panelMsg").textContent = t; speak(t); } else if (!busy && !G.acting && !path.length && !$("#hud").hidden && $("#gate").hidden && $("#menu").hidden) { $("#hint").classList.add("offer"); toast('Noor can help. Tap "Ask Noor".'); speak('Noor can help. Tap "Ask Noor".'); } else return; offered = touch;
+  if (!$("#panel").hidden && !help.hidden) { help.classList.add("offer"); const t = "Stuck? Noor can show you a step."; if (!$("#panelMsg").textContent) $("#panelMsg").textContent = t; speak(t); } else if (!busy && !G.acting && !path.length && !$("#hud").hidden && $("#gate").hidden && $("#menu").hidden) { $("#hint").classList.add("offer"); toast('Noor can help. Tap "Hint".'); speak('Noor can help. Tap "Hint".'); } else return; offered = touch;
 }
 // Every word can be heard: tap it, or tap the small speaker beside a line that moves on when it is tapped.
 $("#game").addEventListener("click", (e) => { if (e.target.closest("button,a,input,label,#talk,#view,#pins,#printed")) return; const q = e.target.closest("p,h1,h2,h3,li,b,figcaption,legend,small,span"), t = q?.textContent.trim(); if (t && q.id !== "gateQ") utter(t); });
@@ -330,7 +337,7 @@ function frame(dt) {
     waiters = waiters.filter((w) => { if (!busy && !G.acting && w.f()) { w.ok(); return false; } return true; });
     const near = !busy && !G.acting && !paused && nearest(), b = $("#act"); b.hidden = !near; if (near) { const s = `${near.act}${near.name ? `: ${near.name}` : ""}`; if (b._s !== s) { b._s = s; b.textContent = s; } }
     // golden pins over things you can use
-    const box = $("#pins"), show = !$("#hud").hidden && !busy, seen = new Set(); if (show) for (const e of G.ents.values()) { if (!e.on || e.gone || e.quiet) continue; const d = reach(e), want = e.id === G.want; if (d > W.radiusNow + 1.2 && !want) continue; const q = W.project(e.x, e.y, e.z); if (!q.on) continue; let u = pins.get(e.id); if (!u) { u = el("div", "pin"); u._s = e.name || ""; u.append(el("i"), el("b", "", u._s)); box.append(u); pins.set(e.id, u); } u.className = `pin${want ? " want" : ""}${d < 3 || want ? " near" : ""}`; u.style.transform = `translate(${q.x}px,${q.y}px)`; if (u._s !== (e.name || "")) { u._s = e.name || ""; u.lastChild.textContent = u._s; } seen.add(e.id); }
+    const box = $("#pins"), show = !$("#hud").hidden && !busy, seen = new Set(); if (show) for (const e of G.ents.values()) { if (!e.on || e.gone || e.quiet) continue; const d = reach(e), want = e.id === G.want; if (d > W.radiusNow + 1.2 && !want) continue; const q = W.project(e.x, e.y, e.z); let far = 0; if (want) { const x = Math.max(86, Math.min(W.w - 86, q.x)), y = Math.max(128, Math.min(W.h - 96, q.y)); if (x !== q.x || y !== q.y) { far = Math.atan2(q.y - y, q.x - x) || 0.001; q.x = x; q.y = y; } } else if (!q.on) continue; let u = pins.get(e.id); if (!u) { u = el("div", "pin"); u._s = e.name || ""; u.append(el("i"), el("s"), el("b", "", u._s)); box.append(u); pins.set(e.id, u); } u.className = `pin${want ? " want" : ""}${d < 3 || want ? " near" : ""}${far ? " far" : ""}${q.y < 190 ? " under" : ""}`; if (far) u.children[1].style.transform = `rotate(${far}rad)`; u.style.transform = `translate(${q.x}px,${q.y}px)`; if (u._s !== (e.name || "")) { u._s = e.name || ""; u.lastChild.textContent = u._s; } seen.add(e.id); }
     for (const [id, u] of pins) if (!seen.has(id)) { u.remove(); pins.delete(id); }
   }
   W.tick(dt);
