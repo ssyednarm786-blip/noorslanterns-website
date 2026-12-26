@@ -21,7 +21,7 @@ The rest of this page is for the **other** games.
 In a terminal in the website folder, with quotes around the path because it has a space:
 
 ```
-node scripts/add-game.mjs sky-of-noor "C:\Users\Syeda Syed\Documents\SkyOfNoor\build\web"
+node scripts/add-game.mjs sky-of-noor "C:\Users\YourName\Documents\SkyOfNoor\build\web"
 ```
 
 The first word is the game's slug: `sky-of-noor`, `quran-garden`, `ramadan-bazaar` or `jannahcraft`.
