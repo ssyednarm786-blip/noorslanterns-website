@@ -47,6 +47,8 @@ export type Game = {
   opensLinks?: boolean;
   /** Lets the game save a file and open the print window (a picture of the garden, a page of cards for parents). */
   savesFiles?: boolean;
+  /** The game has a pause menu of its own, so the site does not add a second Pause button. */
+  ownPause?: boolean;
   /** Made to be played on a phone held upright, so the player gives it more height there. */
   upright?: boolean;
 };
@@ -64,7 +66,7 @@ export const GAMES: Game[] = [
     difficulty: 2,
     difficultyNote: "Pick easy, medium or tricky puzzles in the game.",
     categories: ["adventure", "stories", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [
       "Press Play and wait for the lantern to light. The first visit takes the longest.",
       "Click or tap the ground to walk. The arrow keys work too.",
@@ -127,11 +129,11 @@ export const GAMES: Game[] = [
     difficulty: 2,
     difficultyNote: "Five levels, from easy to very hard. Answer by tapping or by typing.",
     categories: ["quran", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     upright: true,
     howToPlay: [
-      "Choose a place: Courtyard is the easiest and World is the hardest.",
-      "Pick tapping or typing, then start the race.",
+      "Start in the Courtyard, the easiest place. Win a race there to open the next place, all the way to the World.",
+      "Pick tapping or typing, then start the race. Need a break? Press Pause.",
       "Find the hidden answers before your rival does. Harder answers give more points.",
       "Spelling does not have to be perfect, and names work in Arabic or English.",
       "Beat three rivals to light a place.",
@@ -171,7 +173,7 @@ export const GAMES: Game[] = [
     difficulty: 3,
     difficultyNote: "Jumping and logic puzzles that get harder as you climb.",
     categories: ["adventure", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [],
     goals: ["Patience (sabr): some puzzles reward waiting and trying again.", "Gratitude (shukr): noticing and naming good things.", "Logic, timing and number patterns."],
     quests: [],
@@ -188,7 +190,7 @@ export const GAMES: Game[] = [
     difficulty: 1,
     difficultyNote: "Cozy and unhurried. There is no timer.",
     categories: ["quran"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [],
     goals: ["Short surahs, a few words at a time.", "Everyday duas and when to say them.", "Coming back a little each day."],
     quests: [],
@@ -222,7 +224,7 @@ export const GAMES: Game[] = [
     difficulty: 1,
     difficultyNote: "Pick easy, medium or tricky puzzles in the game. Nobody can lose.",
     categories: ["adventure", "puzzles"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     howToPlay: [
       "Choose The Village, then tap the ground to walk. The arrow keys work too.",
       "Tap anybody with a golden light above them to help. In a puzzle, press Show me a step whenever you like.",
@@ -300,15 +302,16 @@ export const GAMES: Game[] = [
     difficulty: 3,
     difficultyNote: "Trials get easier each time you try again. Pause has a gentle mode and a less movement setting.",
     categories: ["adventure"],
-    waiting: "Being built",
+    waiting: "Coming soon",
     upright: true,
+    ownPause: true,
     howToPlay: [
       "A grown-up answers one question to open the game on this device.",
       "On the street, choose what to do. Your choices change how the bridge feels.",
       "On the bridge, move left and right, and hold Shield when the wind comes.",
       "After the bridge, walk with W A S D or the arrow keys, and drag to look. On a phone, drag on the left to walk and on the right to look.",
       "Hold Space, or the round button, when it appears.",
-      "The game saves after every trial. Choose a part opens any part you like.",
+      "The game saves your place. Choose a part goes back to any part you have reached, and a grown-up can open them all.",
     ],
     goals: [
       "Fourteen reasons the Quran and hadith give for people being in the Fire, and a good deed to do instead of each one.",

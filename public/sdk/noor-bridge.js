@@ -4,9 +4,12 @@
      NoorBridge.completeQuest("first-trickle")   tell the site a quest is finished
      NoorBridge.explorerName()                   "Kind Falcon", or "" outside the site
      NoorBridge.openGame("before-the-bridge")    go to another game on the site
+     NoorBridge.busy(true)                       a race or a story is under way, so Back asks before it leaves
      NoorBridge.onMessage(function (type, a, b) {})
          "reward", questId, gems                 the site paid gems for a quest
-         "pause",  true or false                 rest time started or ended
+         "pause",  true or false                 Pause was pressed, or rest time started or ended
+
+   A game that cannot pause itself: load this file with data-hold, and its pictures and sound stop while it is paused.
 
    The game only says WHICH quest is finished. The site decides what it is worth and pays
    it once. Opened on its own, outside the site, every call does nothing and is safe. */
@@ -67,6 +70,29 @@
     if (value && window.speechSynthesis) speechSynthesis.cancel();
   }
 
+  // ---- Pause, for games that do not know about it (data-hold) ----
+  if (self && self.hasAttribute("data-hold")) {
+    var held = false, waiting = [], nextFrame = window.requestAnimationFrame, stopped = [];
+    window.requestAnimationFrame = function (draw) {
+      if (!held) return nextFrame.call(window, draw);
+      waiting.push(draw);
+      return 0;
+    };
+    listeners.push(function (type, on) {
+      if (type !== "pause" || on === held) return;
+      held = on;
+      if (on) {
+        stopped = volumes.map(function (gain) { return gain.context; }).filter(function (c) { return c.state === "running"; });
+        stopped.forEach(function (c) { c.suspend(); });
+        if (window.speechSynthesis) speechSynthesis.pause();
+      } else {
+        stopped.forEach(function (c) { c.resume(); });
+        if (window.speechSynthesis) speechSynthesis.resume();
+        waiting.splice(0).forEach(function (draw) { nextFrame.call(window, draw); });
+      }
+    });
+  }
+
   window.addEventListener("message", function (event) {
     if (event.source !== window.parent || event.origin !== site || !event.data || event.data.noor !== 1) return;
     var m = event.data;
@@ -95,6 +121,8 @@
       if (inSite) post({ type: "open", game: String(slug) });
       else location.href = "/play/" + encodeURIComponent(slug) + "/";
     },
+    /** While a game is busy, the browser's Back button asks before it leaves. */
+    busy: function (on) { post({ type: "busy", busy: !!on }); },
     onMessage: function (listener) { listeners.push(listener); },
     /** Called by the loading page when the child presses Play. */
     started: function () { post({ type: "started" }); }

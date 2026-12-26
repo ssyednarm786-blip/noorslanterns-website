@@ -41,7 +41,7 @@ button:focus-visible{outline:4px solid #1e2b3a;outline-offset:3px}
   <button id="play" hidden>Play</button>
 </div></main>
 <noscript>This game needs JavaScript. Please turn it on and reload the page.</noscript>
-<script src="/sdk/noor-bridge.js"></script>
+<script src="/sdk/noor-bridge.js" data-hold></script>
 <script src="/tip-link.js"></script>
 <script>
 /* engine.bin and game.bin are the .wasm and .pck files, gzipped. Unpacking them here keeps the
@@ -161,7 +161,7 @@ const Surfaces = (() => {
     $("play").onclick = () => {
       $("play").hidden = true; show("Opening the game", "Almost there.");
       engine.start({ args: ["--main-pack", pck] }).then(
-        () => { $("start").hidden = true; $("canvas").focus(); NoorBridge.started(); },
+        () => { $("start").hidden = true; $("canvas").focus(); NoorBridge.started(); NoorBridge.busy(true); },
         e => fail("The game could not start", "Close other tabs, then reload this page. If it still will not open, try another computer.", e));
     };
   }, e => fail("The game did not finish loading", "Check your internet connection, then reload the page.", e));
