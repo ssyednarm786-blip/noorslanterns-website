@@ -41,6 +41,9 @@ export const Expand = ({ className }: P) => (
 export const Shrink = ({ className }: P) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" {...line} /></svg>
 );
+export const Pause = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true"><path d="M6.5 4.500h4v15h-4zM13.500 4.500h4v15h-4z" fill="currentColor" /></svg>
+);
 export const Question = ({ className }: P) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3" {...line} /><circle cx="12" cy="18.5" r="1.5" fill="currentColor" /></svg>
 );

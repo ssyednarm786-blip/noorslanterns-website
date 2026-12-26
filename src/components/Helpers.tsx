@@ -19,17 +19,20 @@ export function Helpers({ games }: { games: { slug: string; title: string }[] })
     document.documentElement.toggleAttribute("data-big", big);
   }, [ready, dim, big]);
 
-  // Nothing floats over a game, or over the unlock bar on the explorer page. The footer has a report button there.
+  // On a computer Fanoos has a button in the side rail, so nothing covers the page. The small lantern in the corner is for
+  // phones only, and it never floats over a game, or over the unlock bar on the explorer page.
   const floating = !path.startsWith("/play/") && !path.startsWith("/avatar/");
   const places = [...games.map((g) => g.title), "The website", "Not sure"];
 
   return (
     <>
-      <div className="corner" hidden={!floating}>
+      <div className="corner">
         {panel === "fanoos" && <Fanoos places={places} />}
-        <button type="button" className="ask" aria-expanded={panel === "fanoos"} onClick={() => setPanel(panel === "fanoos" ? null : "fanoos")}>
-          <FanoosLamp className="h-[46px] w-[38px]" />Ask Fanoos
-        </button>
+        {floating && (
+          <button type="button" className="ask" aria-label="Ask Fanoos" aria-expanded={panel === "fanoos"} onClick={() => setPanel(panel === "fanoos" ? null : "fanoos")}>
+            <FanoosLamp className="h-[40px] w-[33px]" />
+          </button>
+        )}
       </div>
       <ReportDialog places={places} here={games.findIndex((g) => path.startsWith(`/play/${g.slug}/`))} />
       <LogInDialog />

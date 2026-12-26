@@ -37,7 +37,7 @@ will stop and tell you so.
 ## 3. Look at it
 
 `npm run dev`, then open http://localhost:3000/play/sky-of-noor/. The card on the homepage changes
-from "Being built" to "Play now" by itself, because the site looks for the folder.
+from "Coming soon" to "Play now" by itself, because the site looks for the folder.
 
 ## Pay gems for quests
 
@@ -62,6 +62,15 @@ On phones and in the editor the call does nothing, so the same project works eve
 Also there if you want them: `NoorBridge.explorer_name()`, and the signal
 `NoorBridge.gems_earned(quest_id, gems)` for a celebration. When play time runs out, the bridge
 pauses the game's scene tree and starts it again if a parent gives more time.
+
+### Pause, and leaving by accident
+
+The site has a Pause button under every game. It covers the game and sends it `pause`. A game made with `add-game.mjs`
+stops by itself. Other games listen: `NoorBridge.onMessage(function (type, on) { if (type === "pause") ... })`.
+If a game has a pause menu of its own, set `ownPause: true` in `games.ts`.
+
+Call `NoorBridge.busy(true)` when a race, a story or a walk starts, and `NoorBridge.busy(false)` when it ends. While a
+game is busy, the browser's Back button asks before it leaves.
 
 ### KanzQuest pays gems already
 

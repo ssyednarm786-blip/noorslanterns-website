@@ -16,7 +16,7 @@ export const SAVED: { key: string; where: string; keeps: string }[] = [
   { key: "noors-lanterns", where: "This website", keeps: "The explorer’s two-word name and look, Noor Gems, finished quests, minutes played on the last 14 days, the daily time limit, a scrambled copy of the family PIN, and the switches for dim lights, bigger words and quiet games." },
   { key: "/userfs", where: "KanzQuest", keeps: "Finished puzzles and stories, stickers, settings and play time." },
   { key: "jannahcraft-1", where: "JannahCraft", keeps: "The village, the gardens, finished deeds and settings. Two spare copies end in b and c, and older games may have one called path-of-light-1." },
-  { key: "lantern-race", where: "Lantern Race", keeps: "Levels, scores and settings." },
+  { key: "lantern-race", where: "Lantern Race", keeps: "Levels, scores, settings, and a race you have not finished yet." },
   { key: "btb", where: "Before the Bridge", keeps: "How far you have come, and settings." },
   { key: "KanzQuest-qa-login", where: "The invited testers’ page", keeps: "The testers’ username and password, so testers do not have to type them again." },
 ];
