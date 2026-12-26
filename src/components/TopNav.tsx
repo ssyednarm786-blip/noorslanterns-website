@@ -9,16 +9,16 @@ import { Gem } from "./icons";
 export function TopNav() {
   const s = useExplorer();
   return (
-    <header className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 max-sm:py-3 short:py-2">
+    <header className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 max-sm:gap-x-2 max-sm:py-3 short:py-2">
       <Link href="/" className="whitespace-nowrap font-display text-[1.65rem] font-bold leading-tight max-sm:text-[1.35rem]">Noor&rsquo;s Lanterns</Link>
       <div className="flex items-center gap-3 max-sm:gap-2">
-        <Link href="/avatar/" className="btn max-sm:px-3" title="Noor Gems, earned by finishing quests"><Gem className="size-6" /><span className="tabular-nums">{s.gems.balance}</span><span className="max-sm:sr-only">Noor Gems</span></Link>
+        <Link href="/avatar/" className="btn max-sm:gap-1.5 max-sm:px-2.5" title="Noor Gems, earned by finishing quests"><Gem className="size-6" /><span className="tabular-nums">{s.gems.balance}</span><span className="max-sm:sr-only">Noor Gems</span></Link>
         {s.name ? (
           <button type="button" className="btn btn-blue pl-2 max-sm:pr-2" onClick={() => setPanel("login")}>
             <span className="size-9 bg-sky"><Avatar look={s.look} view="head" className="size-full" /></span><span className="max-sm:sr-only">{explorerName(s)}</span>
           </button>
         ) : (
-          <button type="button" className="btn btn-blue max-sm:px-4" onClick={() => setPanel("login")}>Log in</button>
+          <button type="button" className="btn btn-blue max-sm:px-3.5" onClick={() => setPanel("login")}>Log in</button>
         )}
       </div>
     </header>
