@@ -27,7 +27,7 @@ export default function Subscribe() {
       <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[7fr_5fr]">
         <div className="max-w-[42rem]">
           <h1>Want more stories turned into games?</h1>
-          <p className="mt-5 text-[1.25rem] text-pretty">I&rsquo;m one person making this site, with a flying lantern who still refuses to learn typing. Your subscription keeps the games updated and helps me keep adding new ones for your family to play.</p>
+          <p className="mt-5 text-[1.25rem] text-pretty">I&rsquo;m the founder, director and designer of Noor&rsquo;s Lanterns. The rest of the team is a flying lantern who still refuses to learn typing. Your subscription keeps the games updated and helps me keep adding new ones for your family to play.</p>
           {link ? (
             <>
               <div className="mt-7"><SubscribeButton link={link} /></div>
