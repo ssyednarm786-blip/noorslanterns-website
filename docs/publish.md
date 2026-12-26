@@ -45,7 +45,7 @@ parent PIN and the testers' page only work on the secure address.
 - [ ] Solve First Trickle and see 20 Noor Gems arrive.
 - [ ] Play on a real iPhone, an iPad and an Android phone. So far only desktop Chrome and phone-sized screens were tested.
 - [ ] Your scholar has checked the learning goals in `src/data/games.ts`.
-- [ ] When you have a live Stripe link, paste it into `tip-link.js`. The tip button then appears in both places.
+- [ ] When you have a live monthly Stripe link, paste it into `checkoutUrl` of `pass-monthly` in `src/data/plans.ts`. The Subscribe page then opens, with a link in the footer and on the parent dashboard.
 
 ## The testers' page
 

@@ -1,10 +1,11 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { GAMES } from "@/data/games";
 import { dayKey, explorerName, giveExtraTime, removePin, resetExplorer, secondsLeft, setLimit, setPin, useExplorer } from "@/lib/store";
-import { SHOW_PLANS } from "@/data/plans";
+import { PLANS, SHOW_PLANS } from "@/data/plans";
+import { subscribeLink } from "@/lib/subscribe";
 import { PlansDialog } from "./PlansDialog";
-import { TipJar } from "./TipJar";
 
 const LIMITS: { value: number | null; label: string }[] = [
   { value: 15, label: "15 min" }, { value: 30, label: "30 min" }, { value: 45, label: "45 min" }, { value: 60, label: "1 hour" }, { value: 90, label: "1½ hours" }, { value: null, label: "No limit" },
@@ -77,7 +78,7 @@ export function ParentDashboard() {
         {next && <p className="mt-5 bg-field p-4"><span className="font-bold">Up next: </span>{next.name} in {next.game}. It is about {next.learns.charAt(0).toLowerCase() + next.learns.slice(1)}.</p>}
       </section>
 
-      {SHOW_PLANS ? (
+      {SHOW_PLANS && (
         <section className="card lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
@@ -87,8 +88,18 @@ export function ParentDashboard() {
             <button type="button" className="btn btn-blue" onClick={() => setPlans(true)}>See plans</button>
           </div>
         </section>
-      ) : (
-        <TipJar className="lg:col-span-2" />
+      )}
+
+      {subscribeLink() && (
+        <section className="card lg:col-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-5">
+            <div>
+              <h2>Keep new games coming</h2>
+              <p className="mt-1.5">Subscribe for {PLANS["pass-monthly"].price} {PLANS["pass-monthly"].period} to keep the games updated and help more stories become games.</p>
+            </div>
+            <Link href="/subscribe/" className="btn btn-blue">See how it helps</Link>
+          </div>
+        </section>
       )}
 
       <PinPanel hasPin={!!s.pin} />

@@ -1,5 +1,5 @@
-// While this is false, no plan or price shows anywhere, and the parent dashboard offers the tip
-// instead (when tip-link.js holds a live link). Turn it on for the version with the Family Pass.
+// While this is false, no plan or price shows anywhere. While it is true, the Subscribe page closes, because the
+// Family Pass is offered with the other plans. Turn it on for the version with the Family Pass.
 export const SHOW_PLANS = false;
 
 // Prices parents see. Leave checkoutUrl empty until buying really works from end to end
@@ -49,7 +49,7 @@ export const PLANS: Record<Plan["id"], Plan> = {
     period: "a month",
     note: "Renews each month until you cancel.",
     includes: ["Every chapter of KanzQuest", "A new quest every month", "A movement challenge and a printable with each quest"],
-    checkoutUrl: "",
+    checkoutUrl: "https://buy.stripe.com/eVqaEWgDmfu5adp3re2go02",
   },
 };
 

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
@@ -6,7 +7,7 @@ import { seed } from "../scripts/make-seed.mjs";
 import { NAME_FIRST, NAME_SECOND } from "../src/data/explorer.ts";
 import { CATEGORIES, GAMES } from "../src/data/games.ts";
 import { ITEMS, SLOTS } from "../src/data/shop.ts";
-import { usableTipLink } from "../src/lib/tip.ts";
+import { usableLink } from "../src/lib/subscribe.ts";
 import { gemsForLevel, levelFor } from "../src/lib/level.ts";
 
 const root = new URL("../", import.meta.url);
@@ -30,6 +31,19 @@ test("every KanzQuest story pays gems, and is really in the game", () => {
   // The game's own list of stories is stored as plain text inside the packed build.
   const game = gunzipSync(readFileSync(new URL("KanzQuest/game.bin", root))).toString("latin1");
   for (const q of stories) assert.match(game, new RegExp(`"id":\\s*"${q.id.slice(6)}"`), `${q.id} is not a story in the game`);
+});
+
+test("the list of surfaces belongs to this KanzQuest build", () => {
+  // Without the right list, a story takes up to a minute to open in Chrome or Edge on Windows.
+  const game = gunzipSync(readFileSync(new URL("KanzQuest/game.bin", root)));
+  const list = JSON.parse(gunzipSync(readFileSync(new URL("KanzQuest/surfaces.bin", root))).toString());
+  assert.equal(list.game, createHash("sha256").update(game).digest("hex"), "surfaces.bin is from another build. Make it again with tools/web/collect.mjs in the game project");
+  assert.ok(list.first > 0 && list.first <= list.programs.length);
+  const code = (runs) => runs.flatMap((at, i) => (i % 2 ? [] : list.lines.slice(at, at + runs[i + 1]))).join("\n");
+  for (const [vertex, fragment] of list.programs) {
+    assert.match(code(vertex), /void main/);
+    assert.match(code(fragment), /void main/);
+  }
 });
 
 test("no game shows an age", () => {
@@ -56,7 +70,11 @@ test("the database seed and name lists match the site", () => {
   for (const list of [NAME_FIRST, NAME_SECOND]) assert.ok(schema.includes(list.map((n) => `'${n}'`).join(", ")), "The names in schema.sql and explorer.ts are different");
 });
 
-test("the tip button only works with a live link", () => {
-  assert.equal(usableTipLink("https://buy.stripe.com/abc123"), "https://buy.stripe.com/abc123");
-  for (const bad of ["", undefined, "https://buy.stripe.com/test_abc123", "http://buy.stripe.com/abc", "javascript:alert(1)"]) assert.equal(usableTipLink(bad), null);
+test("subscribing only works with a live link", () => {
+  assert.equal(usableLink("https://buy.stripe.com/abc123"), "https://buy.stripe.com/abc123");
+  for (const bad of ["", undefined, "https://buy.stripe.com/test_abc123", "http://buy.stripe.com/abc", "javascript:alert(1)"]) assert.equal(usableLink(bad), null);
+});
+
+test("a game is never given a payment link", () => {
+  assert.ok(!/tip-link|stripe|checkout/i.test(readFileSync(new URL("scripts/game-shell.html", root), "utf8")));
 });

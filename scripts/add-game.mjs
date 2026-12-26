@@ -59,6 +59,10 @@ if (isGodot) {
   const out = { "engine.bin": pack(wasmRaw), "game.bin": pack(pckRaw) };
   for (const f of files) if (f === name + ".js" || /\.worklet\.js$/.test(f)) out[f] = read(f);
 
+  // The list of drawing programs to prepare in the background (tools/web/collect.mjs in the game project).
+  const surfaces = find((f) => f === "surfaces.bin" || f === "surfaces.json");
+  if (surfaces) out["surfaces.bin"] = pack(read(surfaces));
+
   const adapterFile = join(root, "scripts", "adapters", slug + ".js");
   if (existsSync(adapterFile)) out["adapter.js"] = readFileSync(adapterFile);
 
@@ -69,7 +73,7 @@ if (isGodot) {
   const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const fill = {
     TITLE: escape(game.title),
-    CONFIG: JSON.stringify({ name, version, wasmSize: wasm.length, pckSize: pck.length }),
+    CONFIG: JSON.stringify({ name, version, wasmSize: wasm.length, pckSize: pck.length, surfaces: !!surfaces }),
     ENGINE: `${encodeURI(name)}.js?v=${version}`,
     ADAPTER: out["adapter.js"] ? `<script src="adapter.js?v=${version}"></script>` : "",
   };

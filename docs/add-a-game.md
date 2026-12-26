@@ -2,8 +2,10 @@
 
 ## A new version of KanzQuest
 
-Nothing changes in how you release it. Put the new `engine.bin`, `game.bin` and `index.js` in the
-`KanzQuest` folder in this repository and commit to `main`. Before every build, the site picks them up
+Put the new `engine.bin`, `game.bin`, `index.js` and `surfaces.bin` in the `KanzQuest` folder in this
+repository and commit to `main`. `surfaces.bin` (gzipped `surfaces.json`, made by `tools/web/collect.mjs` in the
+game project) lists what the browser should prepare while the game downloads. It must come from the same build
+as `game.bin`, and `npm test` checks that. Without it, a story can take a minute to open on Windows. Before every build, the site picks them up
 and adds its own loading screen, mute button and gem link. `noorslanterns.com/KanzQuest` opens it.
 
 `KanzQuest/index.html` is not used on the site any more. The site makes its own from
@@ -21,7 +23,7 @@ The rest of this page is for the **other** games.
 In a terminal in the website folder, with quotes around the path because it has a space:
 
 ```
-node scripts/add-game.mjs sky-of-noor "C:\Users\Syeda Syed\Documents\SkyOfNoor\build\web"
+node scripts/add-game.mjs sky-of-noor "C:\Users\YourName\Documents\SkyOfNoor\build\web"
 ```
 
 The first word is the game's slug: `sky-of-noor`, `quran-garden`, `ramadan-bazaar` or `jannahcraft`.

@@ -1,5 +1,6 @@
 # Read by Cloudflare Pages. GitHub Pages ignores this file, and the site works without it.
-# 'unsafe-eval' is there because KanzQuest reads tip-link.js through Godot's JavaScriptBridge.eval.
+# 'unsafe-eval' is there because KanzQuest looks for an old tip link through Godot's
+# JavaScriptBridge.eval. The site does not give it one.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://formsubmit.co; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
   X-Content-Type-Options: nosniff
