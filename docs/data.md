@@ -61,7 +61,7 @@ the privacy page must change before launch.
 ## Payments
 
 Plans and prices are hidden for now: `SHOW_PLANS` is `false` in `src/data/plans.ts`, and only the
-optional tip can show. KanzQuest on the site is the open version from the game's `main` (since Dec 25, 2026), with nothing to buy. When you release the `demolive`
+optional tip page can show. KanzQuest on the site is the open version from the game's `main` (since Dec 25, 2026), with nothing to buy. When you release the `demolive`
 version, set `SHOW_PLANS` to `true`.
 
 The plan buttons say "Not on sale yet" until you fill in `checkoutUrl` in `src/data/plans.ts`. A Stripe

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/data/plans";
+import { tipLink } from "@/lib/tip";
 import { ReportButton } from "./ReportButton";
 
 export function Footer() {
@@ -10,6 +11,8 @@ export function Footer() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 font-medium *:underline *:underline-offset-4">
           <Link href="/privacy/">Privacy policy</Link>
           <Link href="/support/">Support</Link>
+          {/* A plain link, so this short page always opens at the top, even on a tall screen. */}
+          {tipLink() && <a href="/tip/">Leave a tip</a>}
           <ReportButton />
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </nav>

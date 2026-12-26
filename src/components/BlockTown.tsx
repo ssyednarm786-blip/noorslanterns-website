@@ -5,7 +5,6 @@ import type { Game } from "@/data/games";
 import { SHOW_PLANS } from "@/data/plans";
 import { setRoom, useExplorer } from "@/lib/store";
 import { GameIcon } from "./GameBar";
-import { TipJar } from "./TipJar";
 
 const MOVES = [
   "Stand up tall like a palm tree for 20 seconds.",
@@ -83,7 +82,6 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
               {SWITCHES.map(([label, key]) => <button key={key} type="button" role="switch" aria-checked={s[key]} className="switch" onClick={() => setRoom({ [key]: !s[key] })}>{label}<span aria-hidden="true" /></button>)}
             </div>
           </section>
-          <TipJar className="md:col-span-2" />
         </div>
       </div>
     </>

@@ -1,5 +1,5 @@
-// While this is false, no plan or price shows anywhere, and the parent dashboard offers the tip
-// instead (when tip-link.js holds a live link). Turn it on for the version with the Family Pass.
+// While this is false, no plan or price shows anywhere. While it is true, the tip page closes, so nobody is asked
+// for a tip next to a price. Turn it on for the version with the Family Pass.
 export const SHOW_PLANS = false;
 
 // Prices parents see. Leave checkoutUrl empty until buying really works from end to end
