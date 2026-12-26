@@ -71,7 +71,7 @@ export function AvatarStudio() {
           ))}
         </div>
 
-        <ul id="wardrobe" role="tabpanel" aria-labelledby={`tab-${slot}`} className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-3 xl:grid-cols-4">
+        <div id="wardrobe" role="tabpanel" aria-labelledby={`tab-${slot}`}><ul className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-3 xl:grid-cols-4">
           {ITEMS.filter((i) => i.slot === slot).map((i) => {
             const mine = owns(s, i.id);
             const wearing = s.look[i.slot] === i.id;
@@ -89,7 +89,7 @@ export function AvatarStudio() {
               </li>
             );
           })}
-        </ul>
+        </ul></div>
 
         <div className="mt-9 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           <Swatches label="Outfit color" options={OUTFIT_COLORS.map((c) => ({ value: c.id, hex: c.hex, name: c.name }))} value={s.look.outfit} onPick={(outfit) => setLook({ outfit })} />

@@ -1,42 +1,87 @@
 import type { Metadata } from "next";
+import { Contact, Policy } from "@/components/Policy";
 import { CONTACT_EMAIL } from "@/data/plans";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+export const metadata: Metadata = { title: "Privacy policy", description: "What Noor’s Lanterns and KanzQuest collect, why, and how long it is kept." };
 
 // If you add accounts, payments, analytics or a new web host, change this page BEFORE it goes live.
+// Everything here is a promise. Keep the deletion times under "How long we keep it".
 export default function Privacy() {
+  const mail = <a href={`mailto:${CONTACT_EMAIL}`}>email us</a>;
   return (
-    <div className="sheet">
-      <h1>Privacy policy</h1>
-      <p>Last updated: December 25, 2026</p>
-      <p>KanzQuest and the games on this website are for children, and are made by NoorKanz. We built them so that families do not have to share anything to play. This policy covers the KanzQuest game on phones and tablets, the games you can play in a browser, and this website.</p>
-      <h2>What we collect</h2>
-      <p>Nothing from the games. The games and this website do not collect, send, sell or share personal information from children or adults. There are no accounts, ads, chat, analytics or tracking. There are two exceptions, both explained below: a note that somebody chooses to send us, and an optional tip from a grown-up.</p>
-      <h2>What stays on your device</h2>
-      <p>This website saves your child&rsquo;s explorer in your browser only: the two-word name they pick from a list, how the explorer looks, the switches for dim lights, bigger words and quiet games, Noor Gems, finished quests, minutes played each day, and the time limit and PIN you set. We never ask for a real name, age or email address, and we cannot see any of this.</p>
-      <p>Each game also saves its own progress, settings and play time on your device only. When you play in a browser, they are saved in that browser. If a grown-up uses the Photo button in the Builder&rsquo;s Garden, a picture of the garden made in the game is saved on the device. It is not a photo from the camera.</p>
-      <h2>Permissions</h2>
-      <p>The game can make the device vibrate. This version does not use the camera, microphone, location or contacts.</p>
-      <h2>Read aloud</h2>
-      <p>If a parent turns on read aloud, the game uses the voice built into your device. Your device maker&rsquo;s or voice provider&rsquo;s own policy applies to that voice.</p>
-      <h2>This website</h2>
-      <p>We do not use cookies on this website. It is hosted by GitHub Pages. Like any web host, GitHub receives the internet address (IP address) of each visitor&rsquo;s device, and it keeps it for security. We do not receive it. GitHub explains this in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
-      <h2>If somebody sends us a note</h2>
-      <p>This website has a Report a problem form, and a robot helper called Fanoos. Nothing is sent until somebody presses Send. Fanoos answers with replies we wrote ourselves, and what is typed does not go to an AI service.</p>
-      <p>A note holds what was typed, which game it is about, the page it was sent from, and the kind of device, browser and screen size. We ask children to leave out their name, phone number and address, and the website takes out email addresses, phone numbers and links before the note is sent. Only a grown-up who asks for a reply is asked for an email address.</p>
-      <p>A service called <a href="https://formsubmit.co/">FormSubmit</a> passes the note to our email, and keeps a copy for up to 30 days. We use notes only to fix problems, make the games better and reply. To have a note deleted, email us.</p>
-      <h2>If a grown-up leaves a tip</h2>
-      <p>Tips are optional. They are paid on a page run by Stripe, not on this website, and a grown-up answers a question before it opens. Stripe collects the payer&rsquo;s email address and payment details to take the payment. We never see the full card number. We can see the payer&rsquo;s email address, the amount and basic payment details, and we use them only to keep our records and answer questions. Stripe explains how it uses information in its <a href="https://stripe.com/privacy">privacy policy</a>.</p>
-      <h2>App stores</h2>
-      <p>Apple&rsquo;s App Store and Google Play provide the app downloads, and may process information under their own privacy policies.</p>
-      <h2>Deleting information</h2>
-      <p>On this website, open <a href="/parents/">the parent dashboard</a> and choose Clear progress. In KanzQuest, a parent can choose Reset progress in the Parent Zone, or uninstall the game. Clearing this website&rsquo;s data in the browser&rsquo;s settings deletes everything saved here.</p>
-      <h2>If you email us</h2>
-      <p>If you write to us, we use your email address and message only to reply to you.</p>
+    <Policy title="Privacy policy">
+      <p>This policy covers the KanzQuest game on phones and tablets, the games you can play in a browser, and this website. They are made for children and families, so we built them to need as little information as possible.</p>
+
+      <h2>The short version</h2>
+      <ul className="mt-3 list-disc space-y-1.5 pl-6">
+        <li>No ads, no tracking, no analytics, no open chat and no accounts.</li>
+        <li>Progress is saved on your own device. We cannot see it.</li>
+        <li>We only receive what somebody chooses to send us: a note, an email, or a payment from a grown-up.</li>
+        <li>A parent can ask us at any time to show or delete what we have.</li>
+      </ul>
+
+      <h2>What we collect from children</h2>
+      <p>We never ask a child for a name, age, email address, phone number, photo, voice or location. Explorer names are picked from two lists of words, so nobody can type a real one.</p>
+      <p>There is one thing a child can send us: <strong>a note</strong>, with the Report a problem form or a robot helper called Fanoos. Nothing is sent until somebody presses Send. A note holds what was typed, which game it is about, the page it was sent from, and the kind of device, browser and screen size. We ask children to leave out their name, phone number and address, and the website takes out email addresses, phone numbers and links before the note is sent. We cannot tell who is a child, so we treat every note as if a child wrote it. Notes are never shown to other visitors.</p>
+      <p>Fanoos answers with replies we wrote ourselves. What is typed does not go to an AI service.</p>
+
+      <h2>What we collect from grown-ups</h2>
+      <ul className="mt-3 list-disc space-y-1.5 pl-6">
+        <li><strong>If you ask for a reply to a note,</strong> we receive the email address you type.</li>
+        <li><strong>If you email us,</strong> we receive your address and message.</li>
+        <li><strong>If you pay for something,</strong> you pay on a page run by Stripe, not on this website, after a grown-up question. We can see your email address, the amount and basic payment details. We never see your full card number.</li>
+      </ul>
+
+      <h2>Internet addresses</h2>
+      <p>Every website has to receive an internet address (IP address) to send a page back. Here, GitHub receives it because it hosts the website, and FormSubmit receives it when somebody sends a note. It is used only to show the pages, deliver notes, keep the site safe and stop spam. We do not use it to contact anybody, show ads, build a profile or follow anybody across websites, and we have added no tool that does.</p>
+
+      <h2>How we use it</h2>
+      <p>We use notes and emails only to fix problems, make the games better, reply to grown-ups and help keep children safe. We use payment details only to run what you paid for, answer questions and keep the records the law asks for. We do not sell personal information, and we do not share it for advertising or to train AI.</p>
+
+      <h2>Who helps us</h2>
+      <p>These companies handle information for us, only so the site can work:</p>
+      <ul className="mt-3 list-disc space-y-1.5 pl-6">
+        <li><strong>GitHub</strong> hosts the website. (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub&rsquo;s privacy statement</a>)</li>
+        <li><strong>FormSubmit</strong> passes notes to our email. (<a href="https://formsubmit.co/">FormSubmit</a>)</li>
+        <li><strong>Google</strong> runs our email. (<a href="https://policies.google.com/privacy">Google&rsquo;s privacy policy</a>)</li>
+        <li><strong>Stripe</strong> takes payments from grown-ups. (<a href="https://stripe.com/privacy">Stripe&rsquo;s privacy policy</a>)</li>
+      </ul>
+      <p>Apple&rsquo;s App Store and Google Play provide the app downloads, and may process information under their own privacy policies. We may also share information if the law requires it, or to protect somebody from harm.</p>
+
+      <h2 id="how-long">How long we keep it</h2>
+      <p>We keep information only while we need it, and never forever.</p>
+      <table className="policy-table">
+        <thead><tr><th scope="col">What, and why we need it</th><th scope="col">When it is deleted</th></tr></thead>
+        <tbody>
+          <tr><td><strong className="block">Notes</strong>To fix problems and keep children safe</td><td>From our email, within 90 days. FormSubmit deletes its copy after 30 days.</td></tr>
+          <tr><td><strong className="block">Emails from grown-ups</strong>To reply and remember what was agreed</td><td>Within 12 months of the last message</td></tr>
+          <tr><td><strong className="block">Payment records</strong>For tax and accounting</td><td>When tax law no longer asks us to keep them</td></tr>
+          <tr><td><strong className="block">Saved progress</strong>So your child can carry on playing</td><td>It is only on your device, until you clear it</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Your choices as a parent</h2>
+      <p>You can ask us to show you what we have from your child, delete it, or not keep anything more from them. You can do the same for your own information, or ask us to correct it. Just {mail}. We may ask a question to be sure it is you, and we will answer within 30 days. We never ask for more information than a game needs before your child can play.</p>
+      <p>To clear what is saved on your device, open <a href="/parents/">the parent dashboard</a> and choose Clear progress. In KanzQuest, a parent can choose Reset progress in the Parent Zone, or uninstall the game. Clearing this website&rsquo;s data in the browser&rsquo;s settings deletes everything saved here. The <a href="/cookies/">cookies policy</a> lists what is saved.</p>
+      <p>We give every family these choices, wherever they live. We work in the United States, so information you send us is handled there.</p>
+
+      <h2>Do Not Track</h2>
+      <p>We do not track anybody, so the site works the same whether or not your browser sends a Do Not Track or Global Privacy Control signal.</p>
+
+      <h2>The games on your device</h2>
+      <p><strong>Permissions.</strong> The game can make the device vibrate. This version does not use the camera, microphone, location or contacts.</p>
+      <p><strong>Read aloud.</strong> If read aloud is turned on, the game uses the voice built into your device or browser. Its maker&rsquo;s own policy applies to that voice. The games never record anybody&rsquo;s voice.</p>
+      <p><strong>Pictures.</strong> Some games can save a picture of something your child built. It is a picture of the game, not a photo from the camera, and it stays on the device.</p>
+
+      <h2>Keeping it safe</h2>
+      <p>The best protection is collecting very little. Notes and payments travel over an encrypted connection. No system is perfect, so if something ever goes wrong with your information, we will tell you as the law requires.</p>
+
       <h2>Changes</h2>
-      <p>If a later version adds something that uses data or the camera, we will update this page before that version is released.</p>
-      <h2>Contact</h2>
-      <p>Questions from parents are welcome: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-    </div>
+      <p>If we change this policy, we will change the date at the top. If a change means collecting anything new, we will update this page before it starts, put a note on the home page, and ask parents first when the law says we should.</p>
+
+      <h2>Who we are</h2>
+      <Contact />
+      <p>Questions from parents are always welcome.</p>
+    </Policy>
   );
 }
