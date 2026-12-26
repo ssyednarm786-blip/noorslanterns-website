@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/data/plans";
 
-const description = "Why Syeda, a mother and the founder of Noor’s Lanterns, built KanzQuest and a safe home for Islamic games.";
+const description = "Why a mother, the founder of Noor’s Lanterns, built KanzQuest and a safe home for Islamic games.";
 export const metadata: Metadata = {
   title: "About",
   description,
@@ -28,7 +28,7 @@ export default function About() {
   return (
     <article className="sheet">
       <h1>The games I built after bedtime</h1>
-      <p>Assalamu alaikum. I’m Syeda, the founder, director and designer of Noor’s Lanterns. I’m also a mother, which is the job with the longest hours.</p>
+      <p>Assalamu alaikum. I’m the founder, director and designer of Noor’s Lanterns. I’m also a mother, which is the job with the longest hours.</p>
       <p>Most of this website was made at night. I would wait for my little one to fall asleep, then open my laptop and start. Every mother knows how this goes. The child who could barely keep their eyes open suddenly needs water, then one more story, then a serious talk about dinosaurs. In the day I carried the ideas around with me. At night I built them.</p>
 
       <h2>Why I started</h2>
