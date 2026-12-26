@@ -6,11 +6,9 @@ export const metadata: Metadata = { title: "For parents", description: "Set play
 
 export default function ParentsPage() {
   return (
-    <section className="min-h-[75vh] bg-[#0e2a40] pb-20 pt-8">
-      <div className="wrap">
-        <h1 className="text-[clamp(2.3rem,5vw,3.4rem)]">Parent dashboard</h1>
-        <GrownUpGate reason="This part is for grown-ups. Please answer first."><ParentDashboard /></GrownUpGate>
-      </div>
-    </section>
+    <div className="wrap min-h-[75vh] pb-16 pt-6">
+      <h1>Parent dashboard</h1>
+      <GrownUpGate reason="This part is for grown-ups. Please answer first."><ParentDashboard /></GrownUpGate>
+    </div>
   );
 }

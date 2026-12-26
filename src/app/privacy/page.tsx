@@ -13,7 +13,7 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <p>Nothing from the games. The games and this website do not collect, send, sell or share personal information from children or adults. There are no accounts, ads, chat, analytics or tracking. There are two exceptions, both explained below: a note that somebody chooses to send us, and an optional tip from a grown-up.</p>
       <h2>What stays on your device</h2>
-      <p>This website saves your child&rsquo;s explorer in your browser only: the two-word name they pick from a list, how the explorer looks, Noor Gems, finished quests, minutes played each day, and the time limit and PIN you set. We never ask for a real name, age or email address, and we cannot see any of this.</p>
+      <p>This website saves your child&rsquo;s explorer in your browser only: the two-word name they pick from a list, how the explorer looks, the room switches (dim lights, bigger words and quiet games), Noor Gems, finished quests, minutes played each day, and the time limit and PIN you set. We never ask for a real name, age or email address, and we cannot see any of this.</p>
       <p>Each game also saves its own progress, settings and play time on your device only. When you play in a browser, they are saved in that browser. If a grown-up uses the Photo button in the Builder&rsquo;s Garden, a picture of the garden made in the game is saved on the device. It is not a photo from the camera.</p>
       <h2>Permissions</h2>
       <p>The game can make the device vibrate. This version does not use the camera, microphone, location or contacts.</p>
