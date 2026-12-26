@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Game } from "@/data/games";
-import { addPlayTime, completeQuest, explorerName, giveExtraTime, secondsLeft, setMuted, useExplorer, useReady } from "@/lib/store";
+import { getGame, type Game } from "@/data/games";
+import { addPlayTime, completeQuest, explorerName, giveExtraTime, secondsLeft, setRoom, useExplorer, useReady } from "@/lib/store";
 import { Dialog } from "./Dialog";
 import { GrownUpGate } from "./GrownUpGate";
 import { Expand, Gem, Question, Shrink, SoundOff, SoundOn } from "./icons";
@@ -37,6 +37,10 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
       if (e.source !== frame.current?.contentWindow || e.origin !== location.origin || e.data?.noor !== 1) return;
       if (e.data.type === "hello") send({ type: "welcome", name, muted });
       if (e.data.type === "started") setPlaying(true);
+      if (e.data.type === "open") {
+        const next = getGame(String(e.data.game));
+        if (next) location.assign(`/play/${next.slug}/`);
+      }
       if (e.data.type === "quest") {
         const paid = completeQuest(game.slug, String(e.data.quest));
         send({ type: "got", quest: e.data.quest });
@@ -87,28 +91,28 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
   const minutes = left === null ? null : Math.ceil(left / 60);
 
   return (
-    <section className="sky pb-8 pt-2 sm:pt-4">
-      <div ref={stage} className={`flex flex-col bg-[#050f1d] ${full === "window" ? "fixed inset-0 z-50" : full === "screen" ? "h-full w-full" : "wrap max-w-[1320px] overflow-hidden rounded-[22px] border-[3px] border-copper max-sm:w-full max-sm:rounded-none max-sm:border-x-0"}`}>
+    <section className="pb-8 pt-1">
+      <div ref={stage} className={`flex flex-col bg-[#0b1522] ${full === "window" ? "fixed inset-0 z-50" : full === "screen" ? "h-full w-full" : "wrap overflow-hidden border-[8px] border-frame max-sm:w-full max-sm:border-x-0 max-sm:border-y-[6px]"}`}>
         <div className={`relative ${full ? "min-h-0 flex-1" : `aspect-video max-h-[calc(100dvh-150px)] min-h-[min(420px,64dvh)] w-full ${game.upright ? "max-sm:portrait:aspect-auto max-sm:portrait:h-[calc(100dvh-170px)] max-sm:portrait:max-h-none" : ""}`}`}>
           {playable ? (
             // These are our own games. The sandbox is only here to stop surprise pop-ups and page changes.
             <iframe ref={frame} src={`/games/${game.slug}/index.html`} title={game.title} allow="autoplay; fullscreen; gamepad; clipboard-write" className="absolute inset-0 h-full w-full border-0" inert={resting}
-              sandbox={`allow-scripts allow-same-origin allow-pointer-lock${game.opensLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}`} />
+              sandbox={`allow-scripts allow-same-origin allow-pointer-lock${game.opensLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}${game.savesFiles ? " allow-downloads allow-modals" : ""}`} />
           ) : (
             <NotBuiltYet game={game} />
           )}
 
           {resting && playable && (
-            <div className="absolute inset-0 z-20 overflow-auto bg-[radial-gradient(circle_at_50%_30%,#17435a,#0a1c33_70%)] p-6 text-center">
+            <div className="absolute inset-0 z-20 overflow-auto bg-wall p-6 text-center">
               <div className="grid min-h-full place-content-center justify-items-center">
-                <img src="/images/lamp.svg" alt="" width={56} height={114} className="opacity-70 grayscale" />
-                <h2 className="mt-4 text-[2.2rem]">Time to rest your lantern</h2>
+                <img src="/images/lamp.svg" alt="" width={56} height={114} className="opacity-60 grayscale" />
+                <h2 className="mt-4 text-[2.3rem]">Time to rest your lantern</h2>
                 <p className="mt-2 max-w-[28em]">You have played enough for today, MashaAllah! Your progress is saved. Come back tomorrow, in sha Allah.</p>
                 <details className="mt-6 max-w-[30rem] text-left">
                   <summary className="link cursor-pointer text-center">I am a grown-up</summary>
                   <GrownUpGate reason="Give more play time today?">
                     <div className="mt-4 flex flex-wrap justify-center gap-3">
-                      <button type="button" className="btn btn-gold" onClick={() => giveExtraTime(15)}>15 more minutes</button>
+                      <button type="button" className="btn btn-blue" onClick={() => giveExtraTime(15)}>15 more minutes</button>
                       <Link href="/parents/" className="btn">Change the limit</Link>
                     </div>
                   </GrownUpGate>
@@ -119,24 +123,24 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
 
           <div aria-live="polite" className="pointer-events-none absolute inset-x-0 top-4 z-10 grid justify-items-center gap-2 px-4">
             {rewards.map((r) => (
-              <p key={r.key} className="rise flex items-center gap-3 rounded-2xl border-[3px] border-[#fff0c4] bg-gold px-5 pb-2 pt-3 font-display text-[1.25rem] font-extrabold leading-none text-ink shadow-[0_0_40px_rgba(255,207,92,.5)]">
-                <Gem className="-mt-1 size-7" /> {r.gems} Noor Gems for {r.name}!
+              <p key={r.key} className="rise flex items-center gap-3 border-4 border-[#1e2b3a] bg-sun px-6 py-2.5 text-[1.25rem] font-bold leading-tight text-[#1e2b3a]">
+                <Gem className="size-7 shrink-0" /> {r.gems} Noor Gems for {r.name}!
               </p>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t-[3px] border-copper bg-panel px-3 py-2.5 sm:px-5 short:py-1">
-          <h1 className="text-[1.4rem] leading-none"><span className="block pt-1.5">{game.title}</span></h1>
-          {playable && ready && minutes !== null && !resting && <p className={`text-[1.0625rem] ${minutes <= 5 ? "font-bold text-gold" : "text-mist"}`}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} left today</p>}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 frame bg-card px-3 py-2.5 sm:px-5 short:py-1">
+          <h1 className="text-[1.6rem]">{game.title}</h1>
+          {playable && ready && minutes !== null && !resting && <p className={minutes <= 5 ? "font-bold" : "text-soft"}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} left today</p>}
           {playable && (
             <div className="ml-auto flex gap-2">
-              <button type="button" className="btn !px-3 !pb-2 !pt-2.5 short:!py-1" onClick={() => { setMuted(!s.muted); backToGame(); }} aria-pressed={s.muted}>
-                {s.muted ? <SoundOff className="-mt-0.5 size-6" /> : <SoundOn className="-mt-0.5 size-6" />}<span className="max-sm:sr-only short:sr-only">{s.muted ? "Sound is off" : "Sound is on"}</span>
+              <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => { setRoom({ muted: !s.muted }); backToGame(); }} aria-pressed={s.muted}>
+                {s.muted ? <SoundOff className="size-6" /> : <SoundOn className="size-6" />}<span className="max-sm:sr-only short:sr-only">{s.muted ? "Sound is off" : "Sound is on"}</span>
               </button>
-              {game.howToPlay.length > 0 && <button type="button" className="btn !px-3 !pb-2 !pt-2.5 short:!py-1" onClick={() => setHelp(true)}><Question className="-mt-0.5 size-6" /><span className="max-sm:sr-only short:sr-only">How to play</span></button>}
-              <button type="button" className="btn btn-gold !px-3 !pb-2 !pt-2.5 short:!py-1" onClick={toggleFull}>
-                {full ? <Shrink className="-mt-0.5 size-6" /> : <Expand className="-mt-0.5 size-6" />}<span className="max-sm:sr-only short:sr-only">{full ? "Leave full screen" : "Full screen"}</span>
+              {game.howToPlay.length > 0 && <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => setHelp(true)}><Question className="size-6" /><span className="max-sm:sr-only short:sr-only">How to play</span></button>}
+              <button type="button" className="btn btn-blue px-3.5 short:min-h-10 short:py-0" onClick={toggleFull}>
+                {full ? <Shrink className="size-6" /> : <Expand className="size-6" />}<span className="max-sm:sr-only short:sr-only">{full ? "Leave full screen" : "Full screen"}</span>
               </button>
             </div>
           )}
@@ -144,26 +148,26 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
 
         {/* Inside the stage, so it also shows in full screen */}
         <Dialog open={help} onClose={() => { setHelp(false); backToGame(); }} title={`How to play ${game.title}`}>
-          <ol className="mt-4 grid list-decimal gap-3 pl-7 marker:font-display marker:font-extrabold marker:text-gold">
+          <ol className="mt-4 grid list-decimal gap-3 pl-7 marker:font-bold marker:text-link">
             {game.howToPlay.map((step) => <li key={step} className="pl-1">{step}</li>)}
           </ol>
-          <button type="button" className="btn btn-gold mt-7" onClick={() => setHelp(false)}>Got it</button>
+          <button type="button" className="btn btn-blue mt-7" onClick={() => setHelp(false)}>Got it</button>
         </Dialog>
       </div>
-      {playable && !full && !game.upright && <p className="wrap mt-3 text-center text-mist sm:hidden">Turn your phone sideways and press full screen for a bigger view.</p>}
+      {playable && !full && !game.upright && <p className="wrap mt-3 text-center text-soft sm:hidden">Turn your phone sideways and press full screen for a bigger view.</p>}
     </section>
   );
 }
 
 function NotBuiltYet({ game }: { game: Game }) {
   return (
-    <div className="absolute inset-0 grid place-items-center overflow-hidden">
-      <img src={game.image} alt="" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-35 blur-[2px]" />
+    <div className="absolute inset-0 grid place-items-center overflow-auto bg-wall">
+      <img src={game.image} alt="" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-15" />
       <div className="relative max-w-[34rem] p-6 text-center">
-        <img src="/images/lamp.svg" alt="" width={56} height={114} className="mx-auto brightness-75 grayscale" />
-        <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.6rem)]">This lantern is not lit yet</h2>
-        <p className="mt-2">{game.title} is still being made. KanzQuest is ready to play now.</p>
-        <Link href="/play/kanzquest/" className="btn btn-gold mt-6">Play KanzQuest</Link>
+        <img src="/images/lamp.svg" alt="" width={56} height={114} className="mx-auto opacity-60 grayscale" />
+        <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.6rem)]">This world is still being built</h2>
+        <p className="mt-2">{game.title} is on its way. KanzQuest is ready to play now.</p>
+        <Link href="/play/kanzquest/" className="btn btn-green mt-6">Play KanzQuest</Link>
       </div>
     </div>
   );

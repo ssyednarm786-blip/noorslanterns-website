@@ -8,12 +8,12 @@ export default function Privacy() {
   return (
     <div className="sheet">
       <h1>Privacy policy</h1>
-      <p>Last updated: December 23, 2026</p>
+      <p>Last updated: December 25, 2026</p>
       <p>KanzQuest and the games on this website are for children, and are made by NoorKanz. We built them so that families do not have to share anything to play. This policy covers the KanzQuest game on phones and tablets, the games you can play in a browser, and this website.</p>
       <h2>What we collect</h2>
-      <p>Nothing from the games. The games and this website do not collect, send, sell or share personal information from children or adults. There are no accounts, ads, chat, analytics or tracking. The one exception is an optional tip from a grown-up, explained below.</p>
+      <p>Nothing from the games. The games and this website do not collect, send, sell or share personal information from children or adults. There are no accounts, ads, chat, analytics or tracking. There are two exceptions, both explained below: a note that somebody chooses to send us, and an optional tip from a grown-up.</p>
       <h2>What stays on your device</h2>
-      <p>This website saves your child&rsquo;s explorer in your browser only: the two-word name they pick from a list, how the explorer looks, Noor Gems, finished quests, minutes played each day, and the time limit and PIN you set. We never ask for a real name, age or email address, and we cannot see any of this.</p>
+      <p>This website saves your child&rsquo;s explorer in your browser only: the two-word name they pick from a list, how the explorer looks, the switches for dim lights, bigger words and quiet games, Noor Gems, finished quests, minutes played each day, and the time limit and PIN you set. We never ask for a real name, age or email address, and we cannot see any of this.</p>
       <p>Each game also saves its own progress, settings and play time on your device only. When you play in a browser, they are saved in that browser. If a grown-up uses the Photo button in the Builder&rsquo;s Garden, a picture of the garden made in the game is saved on the device. It is not a photo from the camera.</p>
       <h2>Permissions</h2>
       <p>The game can make the device vibrate. This version does not use the camera, microphone, location or contacts.</p>
@@ -21,6 +21,10 @@ export default function Privacy() {
       <p>If a parent turns on read aloud, the game uses the voice built into your device. Your device maker&rsquo;s or voice provider&rsquo;s own policy applies to that voice.</p>
       <h2>This website</h2>
       <p>We do not use cookies on this website. It is hosted by GitHub Pages. Like any web host, GitHub receives the internet address (IP address) of each visitor&rsquo;s device, and it keeps it for security. We do not receive it. GitHub explains this in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
+      <h2>If somebody sends us a note</h2>
+      <p>This website has a Report a problem form, and a robot helper called Fanoos. Nothing is sent until somebody presses Send. Fanoos answers with replies we wrote ourselves, and what is typed does not go to an AI service.</p>
+      <p>A note holds what was typed, which game it is about, the page it was sent from, and the kind of device, browser and screen size. We ask children to leave out their name, phone number and address, and the website takes out email addresses, phone numbers and links before the note is sent. Only a grown-up who asks for a reply is asked for an email address.</p>
+      <p>A service called <a href="https://formsubmit.co/">FormSubmit</a> passes the note to our email, and keeps a copy for up to 30 days. We use notes only to fix problems, make the games better and reply. To have a note deleted, email us.</p>
       <h2>If a grown-up leaves a tip</h2>
       <p>Tips are optional. They are paid on a page run by Stripe, not on this website, and a grown-up answers a question before it opens. Stripe collects the payer&rsquo;s email address and payment details to take the payment. We never see the full card number. We can see the payer&rsquo;s email address, the amount and basic payment details, and we use them only to keep our records and answer questions. Stripe explains how it uses information in its <a href="https://stripe.com/privacy">privacy policy</a>.</p>
       <h2>App stores</h2>

@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/data/plans";
+import { ReportButton } from "./ReportButton";
 
 export function Footer() {
   return (
-    <footer className="bg-[#081728] py-8 text-[1.0625rem]">
+    <footer className="grass turf flex-1 pb-28 pt-10 text-[1.0625rem]">
       <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3">
         <p>Noor&rsquo;s Lanterns and KanzQuest are made by NoorKanz.</p>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link className="link" href="/privacy/">Privacy policy</Link>
-          <Link className="link" href="/support/">Support</Link>
-          <a className="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 font-medium *:underline *:underline-offset-4">
+          <Link href="/privacy/">Privacy policy</Link>
+          <Link href="/support/">Support</Link>
+          <ReportButton />
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </nav>
       </div>
     </footer>

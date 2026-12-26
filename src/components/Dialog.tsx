@@ -12,12 +12,12 @@ export function Dialog({ open, onClose, title, wide, children }: { open: boolean
   }, [open]);
 
   return (
-    <dialog ref={ref} className="dialog" style={wide ? { width: "min(1040px, 100% - 28px)" } : undefined} aria-label={title} onClose={onClose}
+    <dialog ref={ref} className={`dialog ${wide ? "dialog-wide" : ""}`} aria-label={title} onClose={onClose}
       onClick={(e) => e.target === ref.current && ref.current?.close()}>
-      <div className="p-6 sm:p-8">
+      <div className="p-6 sm:p-9">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="pt-1 text-[1.9rem]">{title}</h2>
-          <button type="button" className="-mr-2 -mt-1 rounded-full p-2 hover:bg-night" onClick={() => ref.current?.close()} aria-label="Close"><Close className="size-6" /></button>
+          <h2 className="pt-1 text-[2rem]">{title}</h2>
+          <button type="button" className="-mr-2 -mt-1 grid size-12 shrink-0 place-items-center hover:bg-tint" onClick={() => ref.current?.close()} aria-label="Close"><Close className="size-6" /></button>
         </div>
         {open && children}
       </div>

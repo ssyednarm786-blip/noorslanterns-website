@@ -1,59 +1,25 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { levelFor } from "@/lib/level";
+import { setPanel } from "@/lib/panel";
 import { explorerName, useExplorer } from "@/lib/store";
 import { Avatar } from "./Avatar";
-import { Gem, LanternMeter } from "./icons";
+import { Gem } from "./icons";
 
-const LINKS = [
-  { href: "/", label: "Games", match: ["/", "/play"] },
-  { href: "/avatar/", label: "My explorer", match: ["/avatar"] },
-  { href: "/parents/", label: "For parents", match: ["/parents"] },
-];
-
+/** The name of the site, the gems and log in, at the top of every page. */
 export function TopNav() {
   const s = useExplorer();
-  const path = usePathname();
-  const { level, into, needed, progress } = levelFor(s.gems.lifetime);
-  const name = explorerName(s);
-
   return (
-    <header className="relative z-20 bg-night">
-      <div className="wrap flex flex-wrap items-center gap-x-7 gap-y-1 py-3">
-        <Link href="/" className="flex items-center gap-2.5 font-display text-[1.4rem] font-extrabold leading-none text-lamplight">
-          <img src="/images/lantern.svg" alt="" width={50} height={50} />
-          <span className="pt-1 max-sm:sr-only">Noor&rsquo;s Lanterns</span>
-        </Link>
-
-        <nav aria-label="Main" className="flex gap-1 max-md:order-3 max-md:w-full max-md:justify-between">
-          {LINKS.map((l) => {
-            const here = l.match.some((m) => (m === "/" ? path === "/" : path.startsWith(m)));
-            return (
-              <Link key={l.href} href={l.href} aria-current={here ? "page" : undefined}
-                className={`rounded-lg px-3 pb-1.5 pt-2.5 font-display text-[1.05rem] font-semibold leading-none ${here ? "text-gold" : "text-linen hover:bg-panel"}`}>
-                {l.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-4 font-display font-bold leading-none sm:gap-5">
-          <span className="flex items-center gap-1.5 text-[1.2rem]" title="Noor Gems, earned by finishing quests">
-            <Gem className="size-6" />
-            <span className="pt-1 tabular-nums">{s.gems.balance}<span className="sr-only"> Noor Gems</span></span>
-          </span>
-          <span className="flex items-center gap-1.5 text-[1.05rem]" title={`${needed - into} more gems to level ${level + 1}`}>
-            <LanternMeter fill={progress} className="h-8 w-auto" />
-            <span className="pt-1"><span className="max-sm:sr-only">Lantern </span>Level {level}</span>
-          </span>
-          <Link href="/avatar/" className="group flex items-center gap-2.5" aria-label={`${name}: change how your explorer looks`}>
-            <span className="size-12 overflow-hidden rounded-full border-2 border-copper bg-dusk group-hover:border-gold">
-              <Avatar look={s.look} view="head" className="size-full" />
-            </span>
-            <span className="pt-1 text-[1.05rem] max-lg:sr-only">{name}</span>
-          </Link>
-        </div>
+    <header className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 max-sm:gap-x-2 max-sm:py-3 short:py-2">
+      <Link href="/" className="whitespace-nowrap font-display text-[1.65rem] font-bold leading-tight max-sm:text-[1.35rem]">Noor&rsquo;s Lanterns</Link>
+      <div className="flex items-center gap-3 max-sm:gap-2">
+        <Link href="/avatar/" className="btn max-sm:gap-1.5 max-sm:px-2.5" title="Noor Gems, earned by finishing quests"><Gem className="size-6" /><span className="tabular-nums">{s.gems.balance}</span><span className="max-sm:sr-only">Noor Gems</span></Link>
+        {s.name ? (
+          <button type="button" className="btn btn-blue pl-2 max-sm:pr-2" onClick={() => setPanel("login")}>
+            <span className="size-9 bg-sky"><Avatar look={s.look} view="head" className="size-full" /></span><span className="max-sm:sr-only">{explorerName(s)}</span>
+          </button>
+        ) : (
+          <button type="button" className="btn btn-blue max-sm:px-3.5" onClick={() => setPanel("login")}>Log in</button>
+        )}
       </div>
     </header>
   );

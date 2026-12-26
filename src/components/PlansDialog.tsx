@@ -8,24 +8,24 @@ import { Check } from "./icons";
 function PlanColumn({ plan, featured, children }: { plan: Plan; featured?: boolean; children?: React.ReactNode }) {
   const ask = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Tell me when the ${plan.name} opens`)}`;
   return (
-    <div className={`flex flex-col rounded-[18px] p-5 ${featured ? "border-[3px] border-gold bg-[#17435a]" : "border-2 border-[#2b4a63] bg-night/50"}`}>
+    <div className={`flex flex-col border-[3px] p-5 ${featured ? "border-green bg-tint" : "border-transparent bg-field"}`}>
       <h3 className="text-[1.45rem]">{plan.name}</h3>
       {children}
-      <p className="mt-3 font-display leading-none"><span className="text-[2.6rem] font-extrabold text-linen">{plan.price}</span> <span className="text-[1.15rem] font-semibold text-mist">{plan.period}</span></p>
-      <p className="mt-1 text-[1.0625rem] leading-snug text-mist">{plan.note}</p>
+      <p className="mt-3 leading-none"><span className="text-[2.6rem] font-bold">{plan.price}</span> <span className="text-[1.15rem] font-bold text-soft">{plan.period}</span></p>
+      <p className="mt-1 text-[1.0625rem] leading-snug text-soft">{plan.note}</p>
       <ul className="mb-6 mt-4 grid gap-2">
         {plan.includes.map((line) => (
-          <li key={line} className="flex gap-2 leading-snug"><Check className="mt-0.5 size-5 shrink-0 text-gold" />{line}</li>
+          <li key={line} className="flex gap-2 leading-snug"><Check className="mt-0.5 size-5 shrink-0 text-link" />{line}</li>
         ))}
       </ul>
       <div className="mt-auto">
         {plan.id === "free" ? (
-          <p className="font-display text-[1.1rem] font-bold text-lamplight">Yours already</p>
+          <p className="text-[1.1rem] font-bold">Yours already</p>
         ) : plan.checkoutUrl ? (
-          <a href={plan.checkoutUrl} className={`btn w-full ${featured ? "btn-gold" : ""}`}>Continue to checkout</a>
+          <a href={plan.checkoutUrl} className={`btn w-full ${featured ? "btn-blue" : ""}`}>Continue to checkout</a>
         ) : (
           <>
-            <p className="font-display text-[1.1rem] font-bold text-lamplight">Not on sale yet</p>
+            <p className="text-[1.1rem] font-bold">Not on sale yet</p>
             <a href={ask} className="link text-[1.0625rem]">Email us to hear when it opens</a>
           </>
         )}
@@ -45,14 +45,14 @@ export function PlansDialog({ open, onClose }: { open: boolean; onClose: () => v
           <PlanColumn plan={PLANS.free} />
           <PlanColumn plan={PLANS.story} />
           <PlanColumn plan={pass} featured>
-            <div role="group" aria-label="How often to pay" className="mt-3 grid grid-cols-2 rounded-full bg-night p-1 font-display text-[1rem] font-bold leading-none">
+            <div role="group" aria-label="How often to pay" className="mt-3 grid grid-cols-2 bg-card p-1 font-bold leading-none">
               {([["Yearly", true], ["Monthly", false]] as const).map(([label, value]) => (
-                <button key={label} type="button" aria-pressed={yearly === value} onClick={() => setYearly(value)} className={`rounded-full pb-2 pt-2.5 ${yearly === value ? "bg-gold text-ink" : "text-linen hover:bg-panel"}`}>{label}</button>
+                <button key={label} type="button" aria-pressed={yearly === value} onClick={() => setYearly(value)} className={` py-2.5 ${yearly === value ? "bg-green text-white" : "hover:bg-tint"}`}>{label}</button>
               ))}
             </div>
           </PlanColumn>
         </div>
-        <p className="mt-5 text-[1.0625rem] text-mist">Prices are in US dollars. No plan has ads, loot boxes or gem packs. Noor Gems can only be earned.</p>
+        <p className="mt-5 text-[1.0625rem] text-soft">Prices are in US dollars. No plan has ads, loot boxes or gem packs. Noor Gems can only be earned.</p>
       </GrownUpGate>
     </Dialog>
   );

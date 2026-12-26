@@ -261,7 +261,7 @@ window.LANTERN_BOARDS = [
     ask: "Which six colors are named in the Quran?",
     wrong: [
       { say: "Orange", why: "The Quran does not name the color orange." },
-      { say: "Brown", why: "The Quran does not name the color brown." },
+      { say: "Purple", why: "The Quran does not name the color purple." },
       { say: "Gray", why: "The Quran does not name the color gray." },
       { say: "Turquoise", why: "The Quran does not name the color turquoise." },
       { say: "Beige", why: "The Quran does not name the color beige." },
@@ -663,7 +663,7 @@ window.LANTERN_BOARDS = [
     id: "be-brothers", level: 3, topic: "hadith", find: 6,
     ask: "The Prophet ﷺ told us to be like brothers. What did he say to stay away from?",
     wrong: [
-      { say: "Racing each other", why: "Friendly races are fine." },
+      { say: "Helping each other", why: "Allah helps us for as long as we help our brother (Muslim 2699)." },
       { say: "Asking questions", why: "Asking is how we learn." },
       { say: "Lending money", why: "Lending to someone in need is kind." },
       { say: "Giving advice", why: "Good advice is something we owe each other (Muslim 2162)." },

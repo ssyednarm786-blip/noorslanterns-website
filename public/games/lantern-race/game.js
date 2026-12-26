@@ -9,11 +9,11 @@
   // ---- The five levels of competition ------------------------------------------------------
   // time: seconds for a board. type and tap: how many seconds a rival needs for one answer.
   var LEVELS = [
-    { id: "courtyard", name: "Courtyard", ages: "Ages 5+", time: 90, type: 15, tap: 8.5, right: 0.72 },
-    { id: "school", name: "School", ages: "Ages 7+", time: 80, type: 12, tap: 7, right: 0.78 },
-    { id: "city", name: "City", ages: "Ages 9+", time: 75, type: 10, tap: 5.8, right: 0.84 },
-    { id: "country", name: "Country", ages: "Ages 11+", time: 70, type: 8.5, tap: 4.8, right: 0.88 },
-    { id: "world", name: "World", ages: "Ages 13+ and adults", time: 65, type: 7, tap: 4, right: 0.92 }
+    { id: "courtyard", name: "Courtyard", how: "Easiest", time: 90, type: 15, tap: 8.5, right: 0.72 },
+    { id: "school", name: "School", how: "Easy", time: 80, type: 12, tap: 7, right: 0.78 },
+    { id: "city", name: "City", how: "Medium", time: 75, type: 10, tap: 5.8, right: 0.84 },
+    { id: "country", name: "Country", how: "Tricky", time: 70, type: 8.5, tap: 4.8, right: 0.88 },
+    { id: "world", name: "World", how: "Hardest", time: 65, type: 7, tap: 4, right: 0.92 }
   ];
   // Three rivals in every place. The second and third are a little faster.
   var RIVALS = [
@@ -28,7 +28,7 @@
   var GREETINGS = ["MashaAllah, good race!", "BarakAllahu feek! That was fun.", "Alhamdulillah, what a race!"];
   var LIVES = 3, TURN = 25;
   // Today's race: two sizes, the same boards for everybody on the same day.
-  var BANDS = { young: { name: "Ages 5 to 8", level: 0, time: 90 }, older: { name: "Ages 9 and up", level: 2, time: 75 } };
+  var BANDS = { young: { name: "Easier", level: 0, time: 90 }, older: { name: "Harder", level: 2, time: 75 } };
   var FIRST_DAY = Date.UTC(2026, 11, 25) / 864e5; // Day 1 is December 25, 2026
   var LINK = "noorslanterns.com/play/lantern-race";
 
@@ -174,7 +174,7 @@
         var wins = save.wins[i] || 0;
         return '<li><button type="button" class="place" data-do="place" data-level="' + i + '"><span class="arch"><img src="' + ART.place(i) + '" alt="">' +
           '<svg class="edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z" fill="none" stroke="#0a1c33" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M0 1V.4C0 .22 .2 .14 .5 0C.8 .14 1 .22 1 .4V1Z" fill="none" stroke="#d79a55" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></span>' +
-          "<b>" + l.name + "</b><small>" + l.ages + '</small><span class="wins" role="img" aria-label="' + wins + ' of 3 rivals beaten">' + [0, 1, 2].map(function (n) { return "<span" + (n < wins ? ' class="lit"' : "") + ">" + ART.LAMP + "</span>"; }).join("") + "</span></button></li>";
+          "<b>" + l.name + "</b><small>" + l.how + '</small><span class="wins" role="img" aria-label="' + wins + ' of 3 rivals beaten">' + [0, 1, 2].map(function (n) { return "<span" + (n < wins ? ' class="lit"' : "") + ">" + ART.LAMP + "</span>"; }).join("") + "</span></button></li>";
       }).join("") + '</ol><div class="foot"><span>Beat three rivals to light a place.' + (waiting ? " " + plural(waiting, "answer") + " you missed will come back in later races." : "") + '</span><button type="button" class="link" data-do="sources">All questions and sources</button>' +
       (SITE && SITE.inSite ? "" : '<button type="button" class="link" data-do="mute">' + (save.mute ? "Turn sound on" : "Turn sound off") + "</button>") + "</div></div>");
   }
