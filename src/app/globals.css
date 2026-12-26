@@ -103,6 +103,11 @@ html[data-big] { font-size: 122%; }
   .turf { box-shadow: inset 0 10px 0 var(--turf); }
   main:has(.grass) + .turf { box-shadow: none; }
 
+  /* The picture of the game you picked, standing on a block of grass */
+  .plot { position: absolute; inset: 3% 12.5% 4%; display: flex; flex-direction: column; }
+  .plot > img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border: 8px solid #1e2b3a; border-bottom: 0; background: var(--color-sky); }
+  .plot::after { content: ""; height: 9%; margin-inline: -7%; background: linear-gradient(#a3dd85 0 16%, #7cc65a 16% 48%, #9a6239 48%); box-shadow: inset -10px 0 0 rgb(30 43 58 / .16); }
+
   /* The games, like the blocks you carry */
   .bar { padding: 12px; background: var(--color-frame); display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #7f95a9 var(--color-frame); }
   .bar > * { position: relative; flex: 1 0 142px; min-height: 128px; padding: 12px 8px; border: 5px solid #55708c; background: #b9c9d6; color: #1e2b3a; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }

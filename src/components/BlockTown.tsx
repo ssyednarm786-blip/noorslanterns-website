@@ -19,19 +19,23 @@ const SWITCHES = [["Dim the lights", "dim"], ["Bigger words", "big"], ["Quiet ga
 export function BlockTown({ games, playable }: { games: Game[]; playable: string[] }) {
   const s = useExplorer();
   const [game, setGame] = useState(games[0]);
+  const [picked, setPicked] = useState(false); // The island is the first thing you see. After that, the picture is the game you picked.
   const [move, setMove] = useState(0);
   const card = useRef<HTMLDivElement>(null);
   const ready = playable.includes(game.slug);
 
   function pick(g: Game) {
     setGame(g);
+    setPicked(true);
     card.current?.scrollIntoView({ block: "nearest" }); // On a phone the card is above the bar, out of sight.
   }
 
+  const loadPictures = () => games.forEach((g) => { new Image().src = g.image; });
+
   return (
     <>
-      <div className="wrap grid items-center gap-x-6 gap-y-3 lg:grid-cols-[5fr_7fr]">
-        <div>
+      <div className="wrap grid items-start gap-x-6 gap-y-3 lg:grid-cols-[5fr_7fr]">
+        <div className="lg:pt-9">
           <h1 className="text-[clamp(2.9rem,6vw,5.2rem)] leading-[.98]">Pick a block and jump in.</h1>
           <div ref={card} aria-live="polite" className="card mt-6">
             <h2>{game.title}</h2>
@@ -41,11 +45,19 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
             <Link href={`/play/${game.slug}/`} className={`btn mt-4 ${ready ? "btn-green btn-big" : ""}`}>{ready ? "Play" : "Take a peek"}</Link>
           </div>
         </div>
-        <img src="/images/block-town.svg" alt="A floating block island with a small masjid, houses, palm trees and a river" width={760} height={600} className="h-auto w-full [[data-dim]_&]:brightness-[.72]" />
+        <div className="relative aspect-[760/600] w-full">
+          {picked ? (
+            <div key={game.slug} className="rise plot">
+              <img src={game.image} alt={game.imageAlt} width={720} height={720} />
+            </div>
+          ) : (
+            <img src="/images/block-town.svg" alt="A floating block island with a small masjid, houses, palm trees and a river" width={760} height={600} className="size-full [[data-dim]_&]:brightness-[.72]" />
+          )}
+        </div>
       </div>
 
       <section id="games" aria-label="Games" className="wrap pb-7 pt-2">
-        <div className="bar">
+        <div className="bar" onPointerEnter={loadPictures} onFocus={loadPictures}>
           {games.map((g) => <button key={g.slug} type="button" aria-pressed={g === game} onClick={() => pick(g)}><GameIcon slug={g.slug} />{g.title}</button>)}
         </div>
       </section>
