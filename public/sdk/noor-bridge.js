@@ -11,6 +11,10 @@
 
    A game that cannot pause itself: load this file with data-hold, and its pictures and sound stop while it is paused.
 
+   When a computer or phone takes the graphics away from a game, or the game itself breaks down, nothing on the
+   screen can be drawn any more. This file then shows a card with a button that opens the game again. Every 3D game
+   gets it by itself.
+
    The game only says WHICH quest is finished. The site decides what it is worth and pays
    it once. Opened on its own, outside the site, every call does nothing and is safe. */
 (function () {
@@ -93,7 +97,48 @@
     });
   }
 
+  // ---- When the lantern goes out ----
+  var out = false;
+  function lightAgain() {
+    if (out) return;
+    tell("pause", true); // the game saves what it can, and its sound stops
+    out = true;
+    setMuted(true);
+    var css = document.createElement("style");
+    css.textContent =
+      "#noor-out{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;padding:16px;background:#bfe6f5;color:#1e2b3a;font:400 19px/1.45 Rubik,'Trebuchet MS',sans-serif;text-align:center}" +
+      "#noor-out>div{display:grid;justify-items:center;gap:12px;max-width:440px}" +
+      "#noor-out img{width:min(130px,26vh);height:auto;filter:grayscale(1);opacity:.6}" +
+      "#noor-out h2{margin:0;font:700 32px/1.1 Pixelify,Rubik,'Trebuchet MS',sans-serif;color:inherit}" +
+      "#noor-out p{margin:0;color:inherit}" +
+      "#noor-out button{margin-top:6px;padding:16px 36px;border:0;border-radius:0;background:#2e7d32;color:#fff;font:700 23px/1.1 Rubik,'Trebuchet MS',sans-serif;cursor:pointer;box-shadow:inset 5px 5px 0 #66b86a,inset -5px -5px 0 #1b4f1e}" +
+      "#noor-out button:hover{background:#27702b}#noor-out button:focus-visible{outline:4px solid #1e2b3a;outline-offset:3px}" +
+      "@media (max-height:380px){#noor-out img{width:60px}#noor-out h2{font-size:25px}#noor-out{font-size:16px}}";
+    var card = document.createElement("div");
+    card.id = "noor-out";
+    card.setAttribute("role", "alertdialog");
+    card.setAttribute("aria-labelledby", "noor-out-title");
+    card.setAttribute("aria-describedby", "noor-out-text");
+    card.innerHTML = '<div><img src="/images/lantern.svg" alt=""><h2 id="noor-out-title">The lantern went out</h2>' +
+      '<p id="noor-out-text">The game had to stop, and it was not your fault. What you have finished is saved on this device.</p>' +
+      '<button type="button">Tap to light it again</button></div>';
+    card.querySelector("button").onclick = function () { location.reload(); };
+    document.head.appendChild(css);
+    document.body.appendChild(card);
+    card.querySelector("button").focus({ preventScroll: true });
+  }
+  // Caught on the way down to the game's own canvas. A spare canvas that is not on the page does not count.
+  window.addEventListener("webglcontextlost", function (event) {
+    event.stopImmediatePropagation(); // Godot would call alert(), and the site's frame blocks that
+    lightAgain();
+  }, true);
+  // Only a breakdown of the engine itself. After any other mistake a game can go on.
+  var broken = function (error) { return !!window.WebAssembly && error instanceof WebAssembly.RuntimeError; };
+  window.addEventListener("error", function (event) { if (broken(event.error)) lightAgain(); });
+  window.addEventListener("unhandledrejection", function (event) { if (broken(event.reason)) lightAgain(); });
+
   window.addEventListener("message", function (event) {
+    if (out) return;
     if (event.source !== window.parent || event.origin !== site || !event.data || event.data.noor !== 1) return;
     var m = event.data;
     if (m.type === "welcome") {

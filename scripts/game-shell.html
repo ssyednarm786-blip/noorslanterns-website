@@ -74,7 +74,12 @@ window.fetch = async (input, init) => {
    1. Godot also makes a "just in case" version of everything, for lightmaps. Our games have none, so it is
       never drawn with, yet it is the slowest of all (4 to 5 seconds each). It becomes an empty program here.
    2. surfaces.bin lists every program the game will ask for. They are prepared in the background, on all cores,
-      while the game downloads. The browser remembers them, so the game finds them ready. */
+      while the game downloads. The browser remembers them, so the game finds them ready.
+      It only does so when a program was made in exactly the same way: with the same extensions switched on, and
+      for particles with the same list of values they give back. One difference, and all of this work is lost.
+
+   And the game asks after every half of a program whether it is all right, which makes the page wait each time.
+   The answer is always yes here. A real mistake still shows when the two halves are joined. */
 const Surfaces = (() => {
   if (typeof WebGL2RenderingContext === "undefined") return { ready: Promise.resolve() };
   const gl = WebGL2RenderingContext.prototype, build = gl.shaderSource;
@@ -85,6 +90,8 @@ const Surfaces = (() => {
       : "#version 300 es\nprecision mediump float;\nout vec4 none;\nvoid main() { none = vec4(0.0); }";
     return build.call(this, shader, code);
   };
+  const ask = gl.getShaderParameter;
+  gl.getShaderParameter = function (shader, what) { return what === this.COMPILE_STATUS ? true : ask.call(this, shader, what); };
   // Only Chrome, Edge and their family keep finished programs for the next one who asks.
   const keeps = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === "Chromium"));
   if (!GAME.surfaces || !keeps) return { ready: Promise.resolve() };
@@ -103,8 +110,10 @@ const Surfaces = (() => {
     const data = await new Response(packed ? new Blob([zip]).stream().pipeThrough(new DecompressionStream("gzip")) : zip).json();
     const text = runs => { const out = []; for (let i = 0; i < runs.length; i += 2) for (let n = 0; n < runs[i + 1]; n++) out.push(data.lines[runs[i] + n]); return out.join("\n"); };
     const cores = navigator.hardwareConcurrency || 4, most = Math.max(2, Math.min(12, cores - 2));
+    const same = new Set([...(data.extensions || []), ...(GAME.extensions || [])]);
+    for (const name of g.getSupportedExtensions()) if (same.has(name)) g.getExtension(name);
     let busy = [], made = 0;
-    for (const [v, f] of data.programs) {
+    for (const [v, f, gives] of data.programs) {
       while (busy.length >= most) {
         await pause(8);
         busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR));
@@ -116,9 +125,14 @@ const Surfaces = (() => {
         g.compileShader(shader);
         g.attachShader(program, shader);
       }
+      if (gives) g.transformFeedbackVaryings(program, gives, g.INTERLEAVED_ATTRIBS);
       g.linkProgram(program);
       busy.push(program);
-      if (++made === data.first) first();
+      if (++made === data.first) {
+        // Finished, not only begun: the first screen needs all of these at once.
+        while (busy.length) { await pause(8); busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR)); }
+        first();
+      }
     }
     while (busy.length) { await pause(50); busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR)); }
     first();
@@ -152,7 +166,7 @@ const Surfaces = (() => {
     }
   });
   Promise.all([engine.init(GAME.name), engine.preloadFile(pck, pck, GAME.pckSize)])
-    .then(() => Promise.race([Surfaces.ready, new Promise(done => setTimeout(done, 6000))])).then(() => {
+    .then(() => Promise.race([Surfaces.ready, new Promise(done => setTimeout(done, 10000))])).then(() => {
     $("bar").hidden = true; $("lamp").classList.add("lit");
     show("The lantern is lit", "Press Play to begin.");
     // The press is needed: browsers only allow sound after a tap or click.
@@ -160,7 +174,15 @@ const Surfaces = (() => {
     $("play").onclick = () => {
       $("play").hidden = true; show("Opening the game", "Almost there.");
       engine.start({ args: ["--main-pack", pck] }).then(
-        () => { $("start").hidden = true; $("canvas").focus(); NoorBridge.started(); NoorBridge.busy(true); },
+        async () => {
+          // The game may still be building its world, a little at a time. It says so with window.noorWait, how far
+          // it is with window.noorPart (0 to 1), and window.noorReady when there is something to see.
+          for (const until = performance.now() + 30000; window.noorWait && !window.noorReady && performance.now() < until;) {
+            $("bar").hidden = false; $("fill").style.width = Math.round(100 * (window.noorPart || 0)) + "%";
+            await new Promise(done => setTimeout(done, 100));
+          }
+          $("start").hidden = true; $("canvas").focus(); NoorBridge.started(); NoorBridge.busy(true);
+        },
         e => fail("The game could not start", "Close other tabs, then reload this page. If it still will not open, try another computer.", e));
     };
   }, e => fail("The game did not finish loading", "Check your internet connection, then reload the page.", e));

@@ -63,6 +63,11 @@ if (isGodot) {
   const surfaces = find((f) => f === "surfaces.bin" || f === "surfaces.json");
   if (surfaces) out["surfaces.bin"] = pack(read(surfaces));
 
+  // The extensions the engine switches on. The shell has to switch on the same ones (see game-shell.html).
+  const known = read(name + ".js").toString().match(/getEmscriptenSupportedExtensions=\w+=>\{var supportedExtensions=(\[[^\]]*\])/);
+  if (surfaces && !known) stop("The list of extensions was not found in the engine .js file, so stories would freeze while they open. Look for getEmscriptenSupportedExtensions in it.");
+  const extensions = known ? JSON.parse(known[1]).filter((e) => !/lose_context|debug/.test(e)) : [];
+
   const adapterFile = join(root, "scripts", "adapters", slug + ".js");
   if (existsSync(adapterFile)) out["adapter.js"] = readFileSync(adapterFile);
 
@@ -73,7 +78,7 @@ if (isGodot) {
   const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const fill = {
     TITLE: escape(game.title),
-    CONFIG: JSON.stringify({ name, version, wasmSize: wasm.length, pckSize: pck.length, surfaces: !!surfaces }),
+    CONFIG: JSON.stringify({ name, version, wasmSize: wasm.length, pckSize: pck.length, surfaces: !!surfaces, extensions: surfaces ? extensions : undefined }),
     ENGINE: `${encodeURI(name)}.js?v=${version}`,
     ADAPTER: out["adapter.js"] ? `<script src="adapter.js?v=${version}"></script>` : "",
   };
