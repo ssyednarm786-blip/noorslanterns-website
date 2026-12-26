@@ -12,6 +12,7 @@ KanzQuest, Lantern Race, JannahCraft and Before the Bridge are playable. Sky of 
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
 | **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
+| **Your story, on the About page** | `src/app/about/page.tsx` | Commit to `main` |
 | **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
 
 Every change to `main` is tested, built and published by itself. You can edit small things right on
