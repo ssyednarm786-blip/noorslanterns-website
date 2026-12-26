@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Contact, Policy } from "@/components/Policy";
-import { CONTACT_EMAIL } from "@/data/plans";
+import { CONTACT_EMAIL, PLANS } from "@/data/plans";
 import { OPERATOR } from "@/data/legal";
+import { subscribeLink } from "@/lib/subscribe";
 
 export const metadata: Metadata = { title: "Terms and conditions", description: "The rules for using Noor’s Lanterns and its games." };
 
@@ -36,7 +37,15 @@ export default function Terms() {
       <p>Noor Gems and the things you unlock with them are part of the game. They are earned by playing, and never sold. They have no money value and cannot be exchanged. Because progress is saved on your device, we cannot bring it back if it is cleared.</p>
 
       <h2>Paying for things</h2>
-      <p>Everything on this website is free to play today. If a grown-up is ever asked to pay for something here, we will show the price, whether it renews and how to cancel before you pay. Payments are taken by Stripe, or by the app store you use, and their terms apply too.</p>
+      {subscribeLink() ? (
+        <>
+          <p>A grown-up can subscribe for {PLANS["pass-monthly"].price} {PLANS["pass-monthly"].period}, plus any sales tax. It helps us keep the games updated and make new ones. <strong>It renews every month, and your card is charged each time, until you cancel.</strong></p>
+          <p><strong>To cancel,</strong> go to <a href="https://link.com">link.com</a>, or {mail} and we will do it for you. You will not be charged again after that. If you were charged by mistake or forgot to cancel, tell us within 30 days of the charge and we will refund it.</p>
+          <p>If we change the price, we will email you at least 30 days before, so you can cancel first. Payments are taken by Stripe, or by the app store you use, and their terms apply too.</p>
+        </>
+      ) : (
+        <p>Everything on this website is free to play today. If a grown-up is ever asked to pay for something here, we will show the price, whether it renews and how to cancel before you pay. Payments are taken by Stripe, or by the app store you use, and their terms apply too.</p>
+      )}
 
       <h2>Your ideas</h2>
       <p>We love hearing ideas. If you send us one, you let us use it in our games without paying you, and you keep the right to use it yourself. Please send only what you are happy to share.</p>

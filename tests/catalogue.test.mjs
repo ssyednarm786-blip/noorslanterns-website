@@ -6,7 +6,7 @@ import { seed } from "../scripts/make-seed.mjs";
 import { NAME_FIRST, NAME_SECOND } from "../src/data/explorer.ts";
 import { CATEGORIES, GAMES } from "../src/data/games.ts";
 import { ITEMS, SLOTS } from "../src/data/shop.ts";
-import { usableTipLink } from "../src/lib/tip.ts";
+import { usableLink } from "../src/lib/subscribe.ts";
 import { gemsForLevel, levelFor } from "../src/lib/level.ts";
 
 const root = new URL("../", import.meta.url);
@@ -56,7 +56,11 @@ test("the database seed and name lists match the site", () => {
   for (const list of [NAME_FIRST, NAME_SECOND]) assert.ok(schema.includes(list.map((n) => `'${n}'`).join(", ")), "The names in schema.sql and explorer.ts are different");
 });
 
-test("the tip button only works with a live link", () => {
-  assert.equal(usableTipLink("https://buy.stripe.com/abc123"), "https://buy.stripe.com/abc123");
-  for (const bad of ["", undefined, "https://buy.stripe.com/test_abc123", "http://buy.stripe.com/abc", "javascript:alert(1)"]) assert.equal(usableTipLink(bad), null);
+test("subscribing only works with a live link", () => {
+  assert.equal(usableLink("https://buy.stripe.com/abc123"), "https://buy.stripe.com/abc123");
+  for (const bad of ["", undefined, "https://buy.stripe.com/test_abc123", "http://buy.stripe.com/abc", "javascript:alert(1)"]) assert.equal(usableLink(bad), null);
+});
+
+test("a game is never given a payment link", () => {
+  assert.ok(!/tip-link|stripe|checkout/i.test(readFileSync(new URL("scripts/game-shell.html", root), "utf8")));
 });
