@@ -74,7 +74,10 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
               <h2>For parents</h2>
               <p className="mt-2 font-medium">No ads, no tracking and no open chat. Noor Gems are earned by playing and never sold. The prophets are never shown, and the people in the games have no faces.</p>
               {SHOW_PLANS && <p className="mt-2 font-medium">Paid plans appear only on the parent dashboard, behind a grown-up check.</p>}
-              <Link href="/parents/" className="btn mt-4">Open the parent dashboard</Link>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link href="/parents/" className="btn">Open the parent dashboard</Link>
+                <Link href="/privacy/" className="btn">Read our privacy policy</Link>
+              </div>
             </section>
           </div>
           <section aria-labelledby="feel">
