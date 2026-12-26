@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { GAMES } from "@/data/games";
 import { dayKey, explorerName, giveExtraTime, removePin, resetExplorer, secondsLeft, setLimit, setPin, useExplorer } from "@/lib/store";
-import { SHOW_PLANS } from "@/data/plans";
+import { PLANS, SHOW_PLANS } from "@/data/plans";
+import { subscribeLink } from "@/lib/subscribe";
 import { PlansDialog } from "./PlansDialog";
 
 const LIMITS: { value: number | null; label: string }[] = [
@@ -12,8 +13,7 @@ const LIMITS: { value: number | null; label: string }[] = [
 const mins = (seconds: number) => Math.round(seconds / 60);
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
-/** tips: whether the tip page is open, so it can be linked. */
-export function ParentDashboard({ tips }: { tips: boolean }) {
+export function ParentDashboard() {
   const s = useExplorer();
   const [plans, setPlans] = useState(false);
 
@@ -90,9 +90,20 @@ export function ParentDashboard({ tips }: { tips: boolean }) {
         </section>
       )}
 
+      {subscribeLink() && (
+        <section className="card lg:col-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-5">
+            <div>
+              <h2>Keep new games coming</h2>
+              <p className="mt-1.5">Subscribe for {PLANS["pass-monthly"].price} {PLANS["pass-monthly"].period} to keep the games updated and help more stories become games.</p>
+            </div>
+            <Link href="/subscribe/" className="btn btn-blue">See how it helps</Link>
+          </div>
+        </section>
+      )}
+
       <PinPanel hasPin={!!s.pin} />
       <ResetPanel name={explorerName(s)} />
-      {tips && <p className="lg:col-span-2">Want more stories turned into games? You can <Link className="link" href="/tip/">leave a tip</Link>. It is optional.</p>}
       {SHOW_PLANS && <PlansDialog open={plans} onClose={() => setPlans(false)} />}
     </div>
   );

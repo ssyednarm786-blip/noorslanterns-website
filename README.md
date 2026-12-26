@@ -8,7 +8,7 @@ KanzQuest, Lantern Race, JannahCraft and Before the Bridge are playable. Sky of 
 | To change | Edit | Then |
 |---|---|---|
 | **KanzQuest itself** | Put the new build in the `KanzQuest` folder, the same way as before | Commit to `main` |
-| **The tip link** | Paste the live Stripe link into `tip-link.js` | Commit to `main` |
+| **The Subscribe link** | Paste the live monthly Stripe link into `checkoutUrl` of `pass-monthly` in `src/data/plans.ts` | Commit to `main` |
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
 | **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
@@ -62,7 +62,6 @@ src/lib/notes.ts         Notes from the report form and Fanoos, sent to your ema
 
 KanzQuest/               The released KanzQuest build, as the game project delivers it
 kanzquestqa/             The locked testers' page, at /play/kanzquestqa/ (made by scripts/lock-qa.mjs)
-tip-link.js              The Stripe tip link, for the tip page (/tip/). The games never get it
 public/games/<slug>/     Builds of the other games. A game opens as soon as its folder is here
 public/sdk/              noor-bridge.js, the link between a game and the site
 public/images, fonts/    Artwork and fonts
@@ -86,7 +85,7 @@ supabase/                Database for later, when you add parent accounts
 - No ads, no tracking, no free chat, no gem sales, no loot boxes.
 - Fanoos, the helper, uses set replies, not an AI service. Notes are sent only when somebody presses Send,
   and email addresses, phone numbers and links are taken out first.
-- Nothing is for sale. The tip is optional, has its own page and sits behind a grown-up question. When plans open, they
+- The subscription is optional, has its own page and sits behind a grown-up question. It never shows on a game page. When plans open, they
   appear only on the parent dashboard, never during play.
 - Children pick a name from two lists, so nobody can enter a real one.
 

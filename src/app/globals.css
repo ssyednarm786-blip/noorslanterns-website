@@ -88,13 +88,13 @@ html[data-big] { font-size: 122%; }
   .btn-green:hover:not(:disabled) { background: #27702b; }
   .btn-big { min-height: 58px; padding-inline: 2.2rem; font-size: 1.2em; }
 
-  /* The gold lantern button on the tip page. The lantern lights up when you point at it. */
-  .tip-btn { display: inline-flex; align-items: center; gap: 1.1rem; max-width: 100%; padding: 1rem 2rem 1rem 1.1rem; background: #f7c548; color: #1e2b3a; font-weight: 700; text-align: left; box-shadow: inset 5px 5px 0 #ffe596, inset -5px -5px 0 #b87e12, 0 0 0 4px #1e2b3a; }
-  .tip-btn:hover { background: #ffd25c; }
-  .tip-btn:active { box-shadow: inset 5px 5px 0 #b87e12, inset -5px -5px 0 #ffe596, 0 0 0 4px #1e2b3a; }
-  .tip-btn:focus-visible { outline-color: var(--color-link); outline-offset: 8px; }
-  .tip-lamp { flex-shrink: 0; padding: 8px 12px; background: #1e2b3a; transition: background .2s ease-out; }
-  .tip-btn:is(:hover, :focus-visible) .tip-lamp { background: radial-gradient(circle, #ffe08a, #b87e12 60%, #1e2b3a); }
+  /* The gold lantern button on the Subscribe page. The lantern lights up when you point at it. */
+  .gold-btn { display: inline-flex; align-items: center; gap: 1.1rem; max-width: 100%; padding: 1rem 2rem 1rem 1.1rem; background: #f7c548; color: #1e2b3a; font-weight: 700; text-align: left; box-shadow: inset 5px 5px 0 #ffe596, inset -5px -5px 0 #b87e12, 0 0 0 4px #1e2b3a; }
+  .gold-btn:hover { background: #ffd25c; }
+  .gold-btn:active { box-shadow: inset 5px 5px 0 #b87e12, inset -5px -5px 0 #ffe596, 0 0 0 4px #1e2b3a; }
+  .gold-btn:focus-visible { outline-color: var(--color-link); outline-offset: 8px; }
+  .gold-lamp { flex-shrink: 0; padding: 8px 12px; background: #1e2b3a; transition: background .2s ease-out; }
+  .gold-btn:is(:hover, :focus-visible) .gold-lamp { background: radial-gradient(circle, #ffe08a, #b87e12 60%, #1e2b3a); }
 
   .chip { min-height: 46px; padding: .25rem 1rem; border: 2px solid var(--color-line); background: var(--color-card); font-weight: 500; line-height: 1.2; }
   .chip:hover { background: var(--color-tint); }
@@ -175,5 +175,5 @@ html[data-big] { font-size: 122%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise { animation: none; }
-  .switch > span::before, .tip-lamp { transition: none; }
+  .switch > span::before, .gold-lamp { transition: none; }
 }
