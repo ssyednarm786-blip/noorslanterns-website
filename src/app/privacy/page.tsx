@@ -51,12 +51,12 @@ export default function Privacy() {
       <h2 id="how-long">How long we keep it</h2>
       <p>We keep information only while we need it, and never forever.</p>
       <table className="policy-table">
-        <thead><tr><th scope="col">What</th><th scope="col">Why we need it</th><th scope="col">When it is deleted</th></tr></thead>
+        <thead><tr><th scope="col">What, and why we need it</th><th scope="col">When it is deleted</th></tr></thead>
         <tbody>
-          <tr><td>Notes</td><td>To fix problems and keep children safe</td><td>From our email, within 90 days. FormSubmit deletes its copy after 30 days.</td></tr>
-          <tr><td>Emails from grown-ups</td><td>To reply and remember what was agreed</td><td>Within 12 months of the last message</td></tr>
-          <tr><td>Payment records</td><td>For tax and accounting</td><td>When tax law no longer asks us to keep them</td></tr>
-          <tr><td>Saved progress</td><td>So your child can carry on playing</td><td>It is only on your device, until you clear it</td></tr>
+          <tr><td><strong className="block">Notes</strong>To fix problems and keep children safe</td><td>From our email, within 90 days. FormSubmit deletes its copy after 30 days.</td></tr>
+          <tr><td><strong className="block">Emails from grown-ups</strong>To reply and remember what was agreed</td><td>Within 12 months of the last message</td></tr>
+          <tr><td><strong className="block">Payment records</strong>For tax and accounting</td><td>When tax law no longer asks us to keep them</td></tr>
+          <tr><td><strong className="block">Saved progress</strong>So your child can carry on playing</td><td>It is only on your device, until you clear it</td></tr>
         </tbody>
       </table>
 

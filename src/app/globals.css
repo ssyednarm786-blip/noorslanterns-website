@@ -151,7 +151,7 @@ html[data-big] { font-size: 122%; }
     .town { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
     .rail > nav { position: static; flex-direction: row; gap: 6px; padding: 8px; }
     .rail nav > * { flex: 1 1 0; min-width: 0; height: 62px; gap: 2px; font-size: 13px; }
-    .policy-table { font-size: 1rem; overflow-wrap: anywhere; }
+    .policy-table { font-size: 1rem; }
     .rail nav > .rail-home { display: none; } /* On a phone the name at the top goes home. */
     .rail svg { width: 24px; height: 24px; }
     .corner { right: 12px; bottom: 12px; }
