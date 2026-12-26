@@ -4,7 +4,7 @@ import { useState } from "react";
 import { GREETINGS, NAME_FIRST, NAME_SECOND } from "@/data/explorer";
 import { ITEMS, OUTFIT_COLORS, SKIN_TONES, SLOTS, type Item, type Slot } from "@/data/shop";
 import { levelFor } from "@/lib/level";
-import { explorerName, owns, setLook, setName, unlockItem, useExplorer, wearItem } from "@/lib/store";
+import { explorerName, owns, setLook, setName, unlockItem, useExplorer, useReady, wearItem } from "@/lib/store";
 import { Avatar } from "./Avatar";
 import { Check, Gem, LanternMeter, Lock } from "./icons";
 
@@ -12,6 +12,7 @@ const VIEW: Record<Slot, "head" | "body" | "lantern" | "pet" | "full"> = { head:
 
 export function AvatarStudio() {
   const s = useExplorer();
+  const ready = useReady();
   const [slot, setSlot] = useState<Slot>("head");
   const [trying, setTrying] = useState<Item | null>(null);
   const [saying, setSaying] = useState(GREETINGS[0]);
@@ -49,7 +50,7 @@ export function AvatarStudio() {
           {trying ? (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
               <p className="mr-auto leading-tight"><span className="text-[1.2rem] font-bold">{trying.name}</span><br />
-                {short > 0 ? <>You need {short} more gems. <Link href="/play/kanzquest/" className="link">Earn some in KanzQuest</Link></> : "Trying it on"}</p>
+                {short > 0 ? <>You need {short} more gems. <Link href="/play/kanzquest/" className="link">Earn some in KanzQuest</Link></> : `You have ${s.gems.balance} gems, so you can unlock this. It will leave you with ${-short}.`}</p>
               {short <= 0 && <button type="button" className="btn btn-blue" onClick={unlock}>Unlock for <Gem className="size-5" /> {trying.price}</button>}
               <button type="button" className="btn" onClick={() => setTrying(null)}>Take it off</button>
             </div>
@@ -64,6 +65,7 @@ export function AvatarStudio() {
 
       <div>
         <h1>My explorer</h1>
+        <p className="mt-3 max-w-[38em]">Tap anything to try it on. If you like it, press <strong>Unlock</strong> to swap your Noor Gems for it, and it is yours to keep. Gems come from finishing quests. They are never sold.</p>
 
         <div role="tablist" aria-label="Things to wear" className="mt-5 flex flex-wrap gap-2">
           {SLOTS.map((t) => (
@@ -76,6 +78,7 @@ export function AvatarStudio() {
             const mine = owns(s, i.id);
             const wearing = s.look[i.slot] === i.id;
             const picked = trying ? trying.id === i.id : wearing;
+            const missing = i.price - s.gems.balance;
             return (
               <li key={i.id}>
                 <button type="button" onClick={() => choose(i)} aria-pressed={picked}
@@ -83,8 +86,9 @@ export function AvatarStudio() {
                   <span className="block aspect-square w-full overflow-hidden bg-sky"><Avatar look={{ ...s.look, [i.slot]: i.id }} view={VIEW[i.slot]} className="size-full" /></span>
                   <span className="mt-2 block px-1 font-bold leading-tight">{i.name}</span>
                   <span className="mt-auto flex items-center gap-1 px-1 pb-1 pt-1.5 font-bold leading-none text-soft">
-                    {wearing ? <><Check className="size-5 text-link" /><span className="text-link">Wearing</span></> : mine ? "Yours" : <><Gem className="size-5" /><span className="text-ink">{i.price}</span><Lock className="ml-auto size-4" /></>}
+                    {wearing ? <><Check className="size-5 text-link" /><span className="text-link">Wearing</span></> : mine ? "Yours" : <><Gem className="size-5" /><span className="text-ink">{i.price}</span>{missing > 0 && <Lock className="ml-auto size-4" />}</>}
                   </span>
+                  {ready && !mine && <span className={`mt-1 block px-1 pb-1 text-[.95rem] font-bold leading-tight ${missing > 0 ? "text-soft" : "text-link"}`}>{missing > 0 ? `${missing} more gems to go` : "You can unlock this"}</span>}
                 </button>
               </li>
             );

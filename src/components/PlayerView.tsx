@@ -5,7 +5,8 @@ import { getGame, type Game } from "@/data/games";
 import { addPlayTime, completeQuest, explorerName, giveExtraTime, secondsLeft, setRoom, useExplorer, useReady } from "@/lib/store";
 import { Dialog } from "./Dialog";
 import { GrownUpGate } from "./GrownUpGate";
-import { Expand, Gem, Question, Shrink, SoundOff, SoundOn } from "./icons";
+import { Expand, Gem, Pause, Question, Shrink, SoundOff, SoundOn } from "./icons";
+import { useBackGuard } from "./useBackGuard";
 
 const TICK = 5; // seconds between play-time saves
 
@@ -18,12 +19,19 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
   const [playing, setPlaying] = useState(false);
   const [full, setFull] = useState<false | "screen" | "window">(false);
   const [help, setHelp] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [busy, setBusy] = useState(false); // The game says so: a race, a story or a walk is under way.
+  const [leaving, setLeaving] = useState(false);
   const [rewards, setRewards] = useState<{ key: number; gems: number; name: string }[]>([]);
 
   const left = secondsLeft(s);
   const resting = ready && left === 0;
   const muted = s.muted || resting;
   const name = explorerName(s);
+  const stopped = resting || paused || help || leaving;
+  const address = `/games/${game.slug}/index.html`;
+
+  const guard = useBackGuard(playable && busy, () => setLeaving(true));
 
   const send = useCallback((message: object) => frame.current?.contentWindow?.postMessage({ noor: 1, ...message }, location.origin), []);
 
@@ -35,8 +43,13 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
     if (!playable) return;
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || e.origin !== location.origin || e.data?.noor !== 1) return;
-      if (e.data.type === "hello") send({ type: "welcome", name, muted });
+      if (e.data.type === "hello") {
+        setBusy(false);
+        send({ type: "welcome", name, muted });
+        if (stopped) send({ type: "pause", paused: true });
+      }
       if (e.data.type === "started") setPlaying(true);
+      if (e.data.type === "busy") setBusy(!!e.data.busy);
       if (e.data.type === "open") {
         const next = getGame(String(e.data.game));
         if (next) location.assign(`/play/${next.slug}/`);
@@ -53,18 +66,35 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [playable, game.slug, name, muted, send]);
+  }, [playable, game.slug, name, muted, stopped, send]);
+
+  // After Back or Forward a browser can put the frame of ANOTHER game in here, because it remembers frames by their
+  // place on the page. So look at what was really loaded, and open the right game when it is not this one.
+  useEffect(() => {
+    if (!playable) return;
+    const check = () => {
+      const inside = frame.current?.contentWindow;
+      try {
+        if (inside && inside.location.href !== "about:blank" && !inside.location.pathname.startsWith(`/games/${game.slug}/`)) inside.location.replace(address);
+      } catch { /* The frame is changing right now. Its load event comes next. */ }
+    };
+    const element = frame.current;
+    check();
+    element?.addEventListener("load", check);
+    window.addEventListener("pageshow", check);
+    return () => { element?.removeEventListener("load", check); window.removeEventListener("pageshow", check); };
+  }, [playable, game.slug, address]);
 
   // The game may have loaded before this page was ready, so say hello from this side too.
   useEffect(() => send({ type: "welcome", name, muted }), [name, muted, send]);
-  useEffect(() => send({ type: "pause", paused: resting }), [resting, send]);
+  useEffect(() => send({ type: "pause", paused: stopped }), [stopped, send]);
 
   // Count play time only while the game is running and this tab is in front.
   useEffect(() => {
-    if (!playing || resting) return;
+    if (!playing || stopped) return;
     const timer = setInterval(() => document.visibilityState === "visible" && addPlayTime(TICK), TICK * 1000);
     return () => clearInterval(timer);
-  }, [playing, resting]);
+  }, [playing, stopped]);
 
   useEffect(() => {
     const onChange = () => setFull((f) => (document.fullscreenElement ? "screen" : f === "screen" ? false : f));
@@ -96,7 +126,8 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
         <div className={`relative ${full ? "min-h-0 flex-1" : `aspect-video max-h-[calc(100dvh-150px)] min-h-[min(420px,64dvh)] w-full ${game.upright ? "max-sm:portrait:aspect-auto max-sm:portrait:h-[calc(100dvh-170px)] max-sm:portrait:max-h-none" : ""}`}`}>
           {playable ? (
             // These are our own games. The sandbox is only here to stop surprise pop-ups and page changes.
-            <iframe ref={frame} src={`/games/${game.slug}/index.html`} title={game.title} allow="autoplay; fullscreen; gamepad; clipboard-write" className="absolute inset-0 h-full w-full border-0" inert={resting}
+            // The name keeps each game's frame apart in the browser's Back and Forward list.
+            <iframe key={game.slug} name={`game-${game.slug}`} ref={frame} src={address} title={game.title} allow="autoplay; fullscreen; gamepad; clipboard-write" className="absolute inset-0 h-full w-full border-0" inert={stopped}
               sandbox={`allow-scripts allow-same-origin allow-pointer-lock${game.opensLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}${game.savesFiles ? " allow-downloads allow-modals" : ""}`} />
           ) : (
             <NotBuiltYet game={game} />
@@ -121,6 +152,14 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
             </div>
           )}
 
+          {paused && !resting && (
+            <div className="absolute inset-0 z-20 grid place-content-center justify-items-center gap-5 overflow-auto bg-wall p-6 text-center">
+              <h2 className="text-[2.3rem]">Paused</h2>
+              <p>{game.title} is waiting for you.</p>
+              <button type="button" autoFocus className="btn btn-green btn-big" onClick={() => { setPaused(false); backToGame(); }}>Carry on</button>
+            </div>
+          )}
+
           <div aria-live="polite" className="pointer-events-none absolute inset-x-0 top-4 z-10 grid justify-items-center gap-2 px-4">
             {rewards.map((r) => (
               <p key={r.key} className="rise flex items-center gap-3 border-4 border-[#1e2b3a] bg-sun px-6 py-2.5 text-[1.25rem] font-bold leading-tight text-[#1e2b3a]">
@@ -135,6 +174,9 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
           {playable && ready && minutes !== null && !resting && <p className={minutes <= 5 ? "font-bold" : "text-soft"}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} left today</p>}
           {playable && (
             <div className="ml-auto flex gap-2">
+              {!game.ownPause && <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" disabled={resting} aria-pressed={paused} onClick={() => { setPaused(!paused); if (paused) backToGame(); }}>
+                <Pause className="size-6" /><span className="max-sm:sr-only short:sr-only">{paused ? "Carry on" : "Pause"}</span>
+              </button>}
               <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => { setRoom({ muted: !s.muted }); backToGame(); }} aria-pressed={s.muted}>
                 {s.muted ? <SoundOff className="size-6" /> : <SoundOn className="size-6" />}<span className="max-sm:sr-only short:sr-only">{s.muted ? "Sound is off" : "Sound is on"}</span>
               </button>
@@ -153,6 +195,13 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
           </ol>
           <button type="button" className="btn btn-blue mt-7" onClick={() => setHelp(false)}>Got it</button>
         </Dialog>
+        <Dialog open={leaving} onClose={() => { setLeaving(false); guard.stay(); backToGame(); }} title="Leave the game?">
+          <p className="mt-4">What you have finished in {game.title} is saved on this device.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <button type="button" className="btn btn-blue" onClick={() => setLeaving(false)}>Keep playing</button>
+            <button type="button" className="btn" onClick={guard.leave}>Leave</button>
+          </div>
+        </Dialog>
       </div>
       {playable && !full && !game.upright && <p className="wrap mt-3 text-center text-soft sm:hidden">Turn your phone sideways and press full screen for a bigger view.</p>}
     </section>
@@ -161,14 +210,14 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
 
 function NotBuiltYet({ game }: { game: Game }) {
   return (
-    <div className="absolute inset-0 grid place-items-center overflow-auto bg-wall">
-      <img src={game.image} alt="" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-15" />
-      <div className="relative max-w-[34rem] p-6 text-center">
-        <img src="/images/lamp.svg" alt="" width={56} height={114} className="mx-auto opacity-60 grayscale" />
-        <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.6rem)]">This world is still being built</h2>
-        <p className="mt-2">{game.title} is on its way. KanzQuest is ready to play now.</p>
+    <div className="absolute inset-0 bg-wall">
+      <img src={game.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-15" />
+      <div className="absolute inset-0 grid place-items-center overflow-auto [scrollbar-width:none]"><div className="relative max-w-[34rem] p-6 text-center">
+        <img src="/images/lamp.svg" alt="" width={56} height={114} className="mx-auto opacity-60 grayscale [@media(max-height:560px)]:hidden" />
+        <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.6rem)]">{game.waiting}</h2>
+        <p className="mt-2">{game.title} is still being built. KanzQuest is ready to play now.</p>
         <Link href="/play/kanzquest/" className="btn btn-green mt-6">Play KanzQuest</Link>
-      </div>
+      </div></div>
     </div>
   );
 }

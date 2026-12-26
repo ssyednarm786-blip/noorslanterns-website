@@ -11,9 +11,10 @@
 </head>
 <body>
 <canvas id="view" aria-label="3D view of the game"></canvas>
-<div id="edge"></div><div id="veil"></div>
+<div id="edge"></div><div id="safe"></div><div id="veil"></div>
 <div id="sub" aria-live="polite"><p></p></div>
-<div id="hud" hidden><button class="btn" id="snd" aria-pressed="true">Sound on</button><button class="btn" id="pz">Pause</button></div>
+<div id="way" hidden aria-hidden="true"><b></b><i></i></div>
+<div id="hud" hidden><button class="btn" id="skipW" hidden></button><button class="btn" id="snd" aria-pressed="true">Sound on</button><button class="btn" id="pz">Pause</button></div>
 <button class="btn" id="shield" hidden>Shield<small id="skey">hold</small></button>
 <div id="top"><div id="why" hidden aria-live="polite"><p></p><small></small></div><div id="goal" hidden aria-live="polite"></div><div id="cue" hidden><i><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 22 22 13 17 4 22Z" fill="#ffc862"/></svg></i><span></span></div></div>
 <div id="bar" hidden><span></span><b></b></div>
@@ -25,11 +26,11 @@
 <section class="screen sheet" id="gate" hidden><div><h2>A grown-up opens this game</h2>
 <p>Before the Bridge is a serious 3D story, and it can feel heavy. Please try it first, then decide who plays. The player lives one day, then crosses the bridge over the Fire. A fall leads through 14 trials in Jahannam, a way out by Allah’s mercy, and Jannah.</p>
 <p>There is no gore. People have no faces. Allah, the prophets and the angels are never shown or voiced. Every account has its source, and what the game adds is listed under Sources.</p>
-<label for="gateIn" id="gateQ"></label><input id="gateIn" inputmode="numeric" autocomplete="off" maxlength="4"><p id="gateMsg" role="alert"></p>
+<label for="gateIn" id="gateQ"></label><input id="gateIn" class="num" inputmode="numeric" autocomplete="off" maxlength="4"><p id="gateMsg" role="alert"></p>
 <div class="row"><button class="btn go" id="gateGo">Open the game</button></div></div></section>
 <main class="screen" id="title"><div><h1>Before the Bridge</h1><p>Live one day, carry your light across, and see what waits on both sides. Best with sound.</p><div id="did" hidden><p></p><div class="row"><button class="btn" id="didY">Yes, alhamdulillah</button><button class="btn" id="didN">Not yet</button></div></div><div class="row"><button class="btn go" id="begin" disabled>Loading…</button><button class="btn" id="cont" hidden></button><button class="btn" id="skip">Choose a part</button><button class="btn" id="srcA">Sources</button><claude-share hidden><button class="btn">Share</button></claude-share></div></div></main>
 <section class="screen" id="ask" hidden aria-live="polite"><div><p></p><div class="row"><button class="btn" id="yes"></button><button class="btn" id="no"></button></div></div></section>
-<section class="screen sheet" id="test" hidden><div><h2>How did the day go?</h2><p>These choices change how the bridge feels, and who is waiting for you after it.</p><div class="pick"></div><div class="row"><button class="btn go" id="goLights">Start at the lights</button><button class="btn" id="goBridge">Start on the bridge</button><button class="btn" id="tBack">Back</button></div><h2>After the bridge</h2><p>Go straight to any part.</p><div id="parts"></div></div></section>
+<section class="screen sheet" id="test" hidden><div><h2>How did the day go?</h2><p>These choices change how the bridge feels, and who is waiting for you after it.</p><div class="pick"></div><div class="row"><button class="btn go" id="goLights">Start at the lights</button><button class="btn" id="goBridge">Start on the bridge</button><button class="btn" id="tBack">Back</button></div><h2>After the bridge</h2><p id="partsP"></p><div id="parts"></div><div id="grown"><button class="btn" id="grownB">Grown-ups: open every part</button><div id="grownQ" hidden><label for="grownIn" id="grownL"></label><div class="row"><input id="grownIn" class="num" inputmode="numeric" autocomplete="off" maxlength="4"><button class="btn go" id="grownGo">Open</button></div><p id="grownMsg" role="alert"></p></div></div></div></section>
 <section class="screen sheet" id="pause" hidden><div><h2>Paused</h2><p id="ctl"></p><p class="mercy">“Do not lose hope in Allah’s mercy, for Allah forgives all sins.” <a href="https://quran.com/39/53" target="_blank" rel="noopener">Quran 39:53</a></p><div class="opts"><button class="btn" id="oG" aria-pressed="false">Gentle mode</button><button class="btn" id="oS" aria-pressed="false">Less movement</button><button class="btn" id="oC" aria-pressed="true">Sound captions</button></div><p>Gentle mode is brighter and softer, with more time. Less movement turns off falling and shaking.</p><div class="row"><button class="btn go" id="resume">Carry on</button><button class="btn" id="quit">Back to the start</button></div></div></section>
 <section class="screen sheet" id="src" hidden><div><h2>Sources</h2><p>Given by meaning, in plain words. Tap a source to read the full text.</p><ul id="refs"></ul><p>Ask a scholar to check this before it is released. The order of these events is not set out in one single text.</p><div class="row"><button class="btn go" id="srcX">Close</button></div></div></section>
 <script src="three.min.js"></script>
