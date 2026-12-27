@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {NOISE,F,uT} from './kit.js';
+import {NOISE,F,uT,uN} from './kit.js';
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const tri=new T.BufferGeometry();tri.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));tri.setAttribute('uv',new T.Float32BufferAttribute([0,0,2,0,0,2],2));
 const cam=new T.OrthographicCamera(-1,1,1,-1,0,1),sc=new T.Scene(),q=new T.Mesh(tri);q.frustumCulled=false;sc.add(q);
@@ -36,6 +36,8 @@ export function makePost(r,samples){
  const pass=(m,to)=>{q.material=m;r.setRenderTarget(to);r.render(sc,cam)};
  let W=0,Hh=0;
  return{A,B,uFo,dof,
+  // Everything the glow and blur need, prepared without freezing the page
+  prepare(){return Promise.all([copy,pre,dof,down,upm,fin].map(m=>{q.material=m;r.setRenderTarget(m==fin?null:B);return r.compileAsync(sc,cam)}))},
   size(w,h){W=w;Hh=h;A.setSize(w,h);B.setSize(w,h);const a=w>>1,b=h>>1;H1.setSize(a,b);H2.setSize(a,b);dn.forEach((t,i)=>t.setSize(Math.max(2,w>>i+1),Math.max(2,h>>i+1)));up.forEach((t,i)=>t.setSize(Math.max(2,w>>i+1),Math.max(2,h>>i+1)));G.uRes.value.set(w,h);fin.uniforms.uAsp.value=w/h;dof.uniforms.uR.value=Math.max(5,h/2*.03)},
   render(scene,fx,camera){
    r.setRenderTarget(A);r.clear();r.render(scene,camera);
@@ -49,7 +51,7 @@ export function makePost(r,samples){
 }
 export function water(min,max){
  const s=new T.Vector3().subVectors(max,min),g=new T.BoxGeometry(s.x,s.y,s.z);
- const m=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...G,uT,uF6:F[6],uF7:F[7],uMin:v(min),uMax:v(max)},
+ const m=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{...G,uT,uN,uF6:F[6],uF7:F[7],uMin:v(min),uMax:v(max)},
  vertexShader:'varying vec3 vP,vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:`varying vec3 vP,vN;uniform float uT,uF6,uF7,uLampI;uniform vec3 uMin,uMax,uLamp,uKey;${DEPTH}${NOISE}
  float wv(vec2 p){return vn(vec3(p*2.1+vec2(uT*.28,0.),uT*.35))*.62+vn(vec3(p*5.3-vec2(uT*.2,uT*.1),uT*.5))*.28+vn(vec3(p*12.,uT*.8))*.07;}
@@ -76,7 +78,7 @@ export function water(min,max){
 }
 export function steam(min,max,o={}){
  const s=new T.Vector3().subVectors(max,min),g=new T.BoxGeometry(s.x,s.y,s.z);
- const m=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,defines:{N:o.steps??22},uniforms:{...G,uT,uF8:F[8],uF7:F[7],uMin:v(min),uMax:v(max),uS:v(new T.Vector4(o.scale??2.2,o.speed??.55,o.wind??.18,o.amt??1)),uW:v(new T.Vector4(...(o.warm??[0,1,-2,1])))},
+ const m=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,defines:{N:o.steps??22},uniforms:{...G,uT,uN,uF8:F[8],uF7:F[7],uMin:v(min),uMax:v(max),uS:v(new T.Vector4(o.scale??2.2,o.speed??.55,o.wind??.18,o.amt??1)),uW:v(new T.Vector4(...(o.warm??[0,1,-2,1])))},
  vertexShader:'varying vec3 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:`varying vec3 vP;uniform float uT,uF8,uF7,uLampI;uniform vec3 uMin,uMax,uLamp;uniform vec4 uS,uW;${DEPTH}${NOISE}
  float den(vec3 p){vec3 l=(p-uMin)/(uMax-uMin);float h=l.y;vec2 c=l.xz-.5;c.x-=uS.z*h*h;c+=vec2(sin(h*6.-uT*.7),cos(h*5.-uT*.5))*.05*h;float r=length(c)/mix(.1,.4,pow(h,.7));float m=smoothstep(1.,.1,r)*smoothstep(0.,.05,h)*smoothstep(1.,.35,h);if(m<.01)return 0.;float n=fbm(vec3(p.x,p.y-uT*uS.y,p.z)*uS.x);return m*smoothstep(.3,.72,n+m*.2-h*.06);}

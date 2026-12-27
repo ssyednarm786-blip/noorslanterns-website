@@ -71,16 +71,18 @@ export function build(r,lite){
  mesh(mergeGeometries(wires),M.dark,0,0,0,scene);const bulbM=glow(5,2.7,.9);inst(new T.SphereGeometry(.052,10,8),bulbM,bulbs,scene,{cast:false,recv:false});
  // moss: 32,600 clumps
  const mg=lite?new T.OctahedronGeometry(1.12,0):new T.IcosahedronGeometry(1,0);{const p=mg.attributes.position,c=[];for(let i=0;i<p.count;i++){const y=p.getY(i);p.setY(i,y*.72+.25);const k=.35+.65*(y+1)/2;c.push(k,k,k)}mg.setAttribute('color',new T.Float32BufferAttribute(c,3));mg.computeVertexNormals()}
- const list=[],green=()=>{const c=new T.Color(),k=R();c.setHSL(.235+R()*.1,.3+R()*.24,.10+k*k*.17);return c},put=(x,y,z,s)=>list.push([x,y,z,[R()*.5,R()*6.3,R()*.5],[s*(.8+R()*.5),s*(.7+R()*.6),s*(.8+R()*.5)],green()]);
+ const moss=new T.InstancedMesh(mg,new T.MeshLambertMaterial({vertexColors:true}),MOSS);moss.instanceColor=new T.InstancedBufferAttribute(new Float32Array(MOSS*3),3);moss.receiveShadow=true;moss.frustumCulled=false;scene.add(moss);
+ // Each clump goes to a random place in the list, so "How it's made" grows moss everywhere at once
+ const at=new Uint16Array(MOSS).map((_,i)=>i);for(let i=MOSS-1;i>0;i--){const j=R()*(i+1)|0,t=at[i];at[i]=at[j];at[j]=t}
+ let n=0;const d=new T.Object3D(),gc=new T.Color(),put=(x,y,z,s)=>{if(n>=MOSS)return;const i=at[n++],k=R();d.position.set(x,y,z);d.rotation.set(R()*.5,R()*6.3,R()*.5);d.scale.set(s*(.8+R()*.5),s*(.7+R()*.6),s*(.8+R()*.5));d.updateMatrix();d.matrix.toArray(moss.instanceMatrix.array,i*16);gc.setHSL(.235+R()*.1,.3+R()*.24,.10+k*k*.17).toArray(moss.instanceColor.array,i*3)};
  const shopClear=(x,z)=>Math.abs(x)<2.72&&z<-2.6;
  for(const [x,z,rad] of[[-1.0,-2.25,.36],[1.0,-2.25,.36],[-5.9,-3.7,.42],[5.9,-3.7,.42]])for(let i=0;i<900;i++){const u=R()*2-1,a=R()*6.283,q=Math.sqrt(1-u*u);put(x+q*Math.cos(a)*rad,.74+rad*.3+u*rad*1.15,z+q*Math.sin(a)*rad,.03+R()*.03)}
- let guard=0;while(list.length<MOSS&&guard++<4e6){const k=R();
+ let guard=0;while(n<MOSS&&guard++<4e6){const k=R();
   if(k<.62){const t=rects[R()*rects.length|0],e=R()*4|0,a=R();let x=t[0],z=t[1];if(e<2){x+=e?t[2]:0;z+=a*t[3]}else{x+=a*t[2];z+=e==3?t[3]:0}if(shopClear(x,z))continue;const d=f2(x*.85+3,z*.85+9),edge=Math.max(0,1-(2.5-z)/1.1)*.35+Math.max(0,Math.abs(x)-5.2)*.25;const m=d+edge;if(R()>Math.pow(Math.max(0,m-.3)*1.9,2))continue;const sp=.02+Math.max(0,m-.5)*.4;put(x+(R()-.5)*sp*2,.015+R()*.06+(sp>.07?.06:0),z+(R()-.5)*sp*2,.022+R()*R()*.062*(.6+m))}
   else if(k<.76){const x=-6.5+R()*13;const m=f2(x*1.1,4);if(R()>m*1.25-.2)continue;const y=.04-Math.pow(R(),1.8)*.5*m;put(x,y,2.51+R()*.05,.024+R()*R()*.062)}
   else if(k<.84){const s=R()<.5?-1:1,z=-5+R()*7.5;if(R()>f2(z*1.1,s*7)*1.2-.15)continue;put(s*(6.5+R()*.04),.06-Math.pow(R(),1.7)*.7,z,.024+R()*R()*.062)}
   else if(k<.93){const s=R();let x,z;if(s<.7){x=-2.74+R()*5.48;z=-2.52+R()*R()*.35;if(Math.abs(x)<.9)continue}else{x=(R()<.5?-1:1)*(2.74+R()*R()*.3);z=-4.7+R()*2.1}put(x,.08+R()*R()*.35,z,.03+R()*.05)}
   else{const x=-2.75+R()*5.5,t=R()*R()*.75;if(R()>f2(x*1.4+20,t*3)*1.5-.35)continue;put(x,2.74+1.34*t,-3.72+1.32*(1-t)+.03,.025+R()*.045)}}
- const mossM=new T.MeshLambertMaterial({vertexColors:true});const moss=inst(mg,mossM,list.sort(()=>R()-.5).slice(0,MOSS),scene,{cast:false});
  // plot discs and light channels
  const plots=PLOTS.map(([x,z],i)=>{const g=new T.Group();g.position.set(x,.1,z);scene.add(g);const big=i<4,rr=i==4?.78:.62;mesh(cyl(big?.98:rr,big?1.04:rr+.04,.12,40),M.tile,0,.04,0,g);const ring=new T.MeshStandardMaterial({color:'#b98d44',metalness:.8,roughness:.35,emissive:'#f4a23a',emissiveIntensity:0});mesh(new T.TorusGeometry(big?.86:rr-.1,.035,8,48),ring,0,.1,0,g,{r:[Math.PI/2,0,0]});return{g,ring}});
  const chan=PLOTS.map(([x,z],i)=>{const a=i==5?new T.Vector2(...PLOTS[2]):new T.Vector2(0,-.15),b=new T.Vector2(x,z),d=b.clone().sub(a),len=d.length(),r0=i==5?.98:.88,r1=i<4?.98:i==4?.78:.62,l=len-r0-r1;d.normalize();const m=new T.ShaderMaterial({uniforms:{p:{value:0},uT},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float p,uT;void main(){float on=smoothstep(p,p-.06,u.x)*step(.001,p);float e=smoothstep(.0,.18,u.y)*smoothstep(1.,.82,u.y);float f=.75+.35*sin(u.x*16.-uT*7.);vec3 c=mix(vec3(.05,.035,.018),vec3(.02,.03,.04),e);c=mix(c,vec3(5.2,2.7,.75)*f*e+vec3(.4,.25,.08)*(1.-e),on);gl_FragColor=vec4(c,1.);}'});
@@ -91,7 +93,7 @@ export function build(r,lite){
  const pl=(c,i,d,x,y,z)=>{const p=new T.PointLight(c,i,d,2);p.position.set(x,y,z);scene.add(p);return p};
  const wins=[pl('#ff9d45',9,6,-1.65,1.25,-2.05),pl('#ff9d45',9,6,1.65,1.25,-2.05),pl('#ff9d45',7,5,3.4,1.4,-3.7)],lampL=pl('#ffb055',20,14,0,2.9,-.15);
  // steam
- const steams=[steam(new T.Vector3(.75,4.85,-5.1),new T.Vector3(2.75,8.1,-3.0),{warm:[1.75,4.6,-3.2,.5],steps:lite?14:24,scale:1.7,speed:.7,wind:.3,amt:1.15}),steam(new T.Vector3(-2.9,.05,-1.9),new T.Vector3(-1.3,2.5,-.3),{warm:[-1.65,1.2,-2.2,1.3],steps:lite?12:20,scale:2.6,speed:.6,wind:-.2,amt:.95})];steams.forEach(s=>fx.add(s));
+ const steams=[steam(new T.Vector3(.75,4.85,-5.1),new T.Vector3(2.75,8.1,-3.0),{warm:[1.75,4.6,-3.2,.5],steps:lite?12:20,scale:1.7,speed:.7,wind:.3,amt:1.15}),steam(new T.Vector3(-2.9,.05,-1.9),new T.Vector3(-1.3,2.5,-.3),{warm:[-1.65,1.2,-2.2,1.3],steps:lite?12:20,scale:2.6,speed:.6,wind:-.2,amt:.95})];steams.forEach(s=>fx.add(s));
  mesh(cyl(.3,.32,.05,20),M.dark,-2.1,.1,-1.1,scene);for(let i=-2;i<3;i++)mesh(box(.045,.05,.52),M.brass,-2.1+i*.1,.125,-1.1,scene);
 
  // ---------- the problems ----------
@@ -120,7 +122,7 @@ export function build(r,lite){
   tw.push(bx(p.lv[0],-.38,.6,.05,.5,.34,.44,.1),bx(p.lv[0],-.34,.94,.08,.4,.28,.36,-.25));tw.push(bx(p.lv[1],-.4,1.22,.05,.46,.36,.4,.3),bx(p.lv[1],-.36,1.58,.06,.34,.26,.32,-.1),bx(p.lv[1],.66,0,.82,.5,.42,.44,.4));
   tw.push(bx(p.lv[2],-.38,1.84,.04,.42,.32,.38,.5),bx(p.lv[2],-.33,2.16,.06,.3,.24,.3,-.3),bx(p.lv[2],-.72,0,.8,.56,.46,.5,-.2),bx(p.lv[2],-.68,.46,.78,.42,.34,.4,.25),bx(p.lv[2],.68,.42,.8,.38,.3,.36,-.3));
   const kt=new T.Group();kt.position.set(.38,.6,.16);d.add(kt);mesh(new T.SphereGeometry(.2,20,14),M.brass,0,.17,0,kt,{s:[1,.85,1]});mesh(new T.ConeGeometry(.05,.24,10),M.brass,.22,.2,0,kt,{r:[0,0,-.9]});mesh(new T.TorusGeometry(.13,.022,8,18,Math.PI),M.brass,0,.31,0,kt);
-  const w=plots[3].g.position,ks=steam(new T.Vector3(w.x-.05,1.05,w.z-.3),new T.Vector3(w.x+.95,2.7,w.z+.7),{warm:[w.x-1.2,1.6,w.z-1,.8],steps:lite?10:16,scale:3.6,speed:.7,wind:-.15,amt:1.1});fx.add(ks);p.ks=ks;
+  const w=plots[3].g.position,ks=steam(new T.Vector3(w.x-.05,1.05,w.z-.3),new T.Vector3(w.x+.95,2.7,w.z+.7),{warm:[w.x-1.2,1.6,w.z-1,.8],steps:lite?12:20,scale:3.6,speed:.7,wind:-.15,amt:1.1});fx.add(ks);p.ks=ks;
   p.upd=(t,q)=>{ks.visible=p.s[0]>.6;const a=(1-p.calm)*q*.02*p.level;tw.forEach((b,i)=>{b.rotation.z=Math.sin(t*(3+i*.2)+i*.35)*a*(1+b.position.y*.6);b.position.x+=(0)});p.lv[1].scale.multiplyScalar(1-p.calm*.999);p.lv[2].scale.multiplyScalar(1-p.calm*.999);p.top=1.3+p.level*.62*(1-p.calm)}}
  {// 4 building a game
   const p=piece(4);const scr=canvasTex(128,112,(g,w,h)=>{g.fillStyle='#0d1238';g.fillRect(0,0,w,h);g.fillStyle='#1d6a72';for(const [x,y,a] of[[0,92,128],[8,64,40],[66,52,44],[90,76,30]])g.fillRect(x,y,a,9);g.fillStyle='#f4b84a';for(const [x,y] of[[22,50],[80,38],[104,62],[60,80]]){g.fillRect(x,y,8,8)}g.fillStyle='#ff8a63';g.fillRect(36,76,12,16);g.fillStyle='#ffe9b8';g.fillRect(38,79,8,7);g.fillStyle='#e9e4f2';g.fillRect(8,8,46,5);g.fillRect(96,8,24,5)});const sm=new T.MeshBasicMaterial({map:scr});

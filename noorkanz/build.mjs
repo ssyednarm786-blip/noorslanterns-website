@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { SESSION } from "../src/data/market.ts";
 import { CONTACT_EMAIL } from "../src/data/plans.ts";
 import { HOURS, PER_WEEK } from "../server/times.ts";
+import { BENCHES, ISSUES, card } from "./src/words.js";
 
 const testing = process.argv[2] && resolve(process.argv[2]);
 process.chdir(import.meta.dirname);
@@ -15,6 +16,10 @@ mkdirSync(join(out, "fonts"), { recursive: true });
 
 // The price, the hours and the email come from the same places the Shop uses, so they can never disagree.
 const FACTS = { EMAIL: CONTACT_EMAIL, PRICE: `$${SESSION.price / 100}`, MINUTES: SESSION.minutes, HOURS: HOURS.join(" or ").replace(/$/, " am"), WEEK: PER_WEEK };
+// The first screen is complete before any script runs: the problem cards and the first workbench are part of the page.
+FACTS.CARDS = ISSUES.slice(0, 5).map((x, i) => card(x, i, i ? 0 : 1)).join("");
+FACTS.OWN = card(ISSUES[5], 5, 0);
+BENCHES[0].forEach((words, i) => { FACTS["B" + i] = words; });
 const body = readFileSync("src/body.html", "utf8").replace(/\{\{(\w+)\}\}/g, (_, name) => { if (!(name in FACTS)) throw new Error("Unknown fact: " + name); return FACTS[name]; });
 
 const FONTS = [["Atkinson Hyperlegible", 400, "atkinson-hyperlegible"], ["Atkinson Hyperlegible", 700, "atkinson-hyperlegible"], ["Reem Kufi", 600, "reem-kufi"]];
@@ -27,7 +32,9 @@ await build({ entryPoints: ["src/app.js"], bundle: true, minify: true, format: "
 writeFileSync(join(out, "style.css"), faces + "\n" + readFileSync("src/style.css", "utf8"));
 writeFileSync(join(out, "LICENSES.txt"), ["This page uses these open works.", ...[["three.js", "three/LICENSE"], ["Atkinson Hyperlegible", "@fontsource/atkinson-hyperlegible/LICENSE"], ["Reem Kufi", "@fontsource/reem-kufi/LICENSE"]].map(([name, file]) => `=== ${name} ===\n${readFileSync("node_modules/" + file, "utf8").trim()}`)].join("\n\n") + "\n");
 
-const title = "NoorKanz Workflow AI", about = "What’s eating your day? Build it in a tiny moonlit shop, work the rush, then light the lantern. AI workflows, bots and games for small businesses.";
+for (const picture of ["shop.webp", "shop-phone.webp"]) copyFileSync("pictures/" + picture, join(out, picture));
+
+const title = "NoorKanz Workflow AI", about = "AI workflows, custom bots and games for small businesses. Build your busy day in a tiny moonlit shop, and see where some help could begin.";
 writeFileSync(join(out, "index.html"), `<!doctype html>
 <html lang="en">
 <head>

@@ -1,4 +1,5 @@
 <div id="stage" data-mode="build">
+<picture><source media="(max-width: 619px)" srcset="shop-phone.webp" width="1061" height="826"><img id="still" src="shop.webp" width="1389" height="851" alt="" fetchpriority="high"></picture>
 <canvas id="view" role="img" aria-label="A tiny moonlit shop on a mossy stone courtyard beside a canal, with lit windows, steam and a street lantern. The problems you pick appear around it."></canvas>
 <header>
 <a class="brand" href="#stage"><svg aria-hidden="true" width="24" height="36" viewBox="0 0 26 40"><path d="M12 0h2v6h-2z" fill="#c9a35c"/><path d="M5 15Q13 1 21 15Z" fill="#c9a35c"/><path d="M4 16H22L24 29L20 35H6L2 29Z" fill="#f4b84a"/><path d="M6 35H20V39H6Z" fill="#c9a35c"/></svg><b>NoorKanz Workflow AI</b></a>
@@ -8,40 +9,51 @@
 <button type="button" id="mk">How it's made</button>
 <div id="toks"></div><div id="toast" aria-hidden="true"></div>
 <main id="panel">
-<section id="build"><h1>What's eating your day?</h1><p>That phone has been ringing since you got here. Tap the problems you have, and tap again if they're worse than that.</p><div id="cards"></div><button type="button" class="card" id="p5" hidden></button><form id="own"><input id="ownIn" maxlength="40" autocomplete="off" aria-label="Something else? Name it" placeholder="Something else? Name it"><button class="line">Add it</button></form><button type="button" class="gold" id="go">Open the shop</button><a class="skip" href="#services">Skip the game</a></section>
+<section id="build"><h1>What's eating your day?</h1><p>Choose what slows your business down, and it will appear in the shop. Tap again if it happens often.</p><div id="cards">{{CARDS}}</div>{{OWN}}<form id="own"><input id="ownIn" maxlength="40" autocomplete="off" aria-label="Something else? Name it" placeholder="Something else? Name it"><button class="line">Add it</button></form><button type="button" class="gold" id="go">Open the shop</button><a class="skip" href="#services">Skip the game</a></section>
 <section id="rush" hidden><p id="hint"></p><div id="track"><div id="bar"></div></div><div><span class="big" id="nH">0</span><small id="hL">Handled</small></div><div><span class="big" id="nM">0</span><small id="mL">Floated away</small></div><button type="button" class="line" id="skip">Skip</button></section>
 <section id="after" hidden><h2 id="aH"></h2><p id="aP"></p><button type="button" class="gold" id="lit">Light the lantern</button></section>
-<section id="plan" hidden><h2>Here's where I'd start</h2><div id="first"><b id="fN"></b><span id="fT"></span></div><div class="row"><a class="gold" id="book" href="#price">Pick a time</a><a class="line mailto" href="mailto:{{EMAIL}}">Email my build</a><button type="button" class="line" id="copy" data-t="">Copy my build</button><button type="button" class="line" id="again">Play again</button></div><p class="fine at">Or write to <a class="mailto" href="mailto:{{EMAIL}}">{{EMAIL}}</a></p><p id="moreH">Then these</p><ul id="more"></ul><p class="fine">The lantern run is a demonstration. What a real one handles depends on what we build together.</p></section>
+<section id="plan" hidden><h2>Where I would start</h2><div id="first"><b id="fN"></b><span id="fT"></span></div><div class="row"><a class="gold" id="book" href="#price">Pick a time</a><a class="line mailto" href="mailto:{{EMAIL}}">Email my build</a><button type="button" class="line" id="copy" data-t="">Copy my build</button><button type="button" class="line" id="again">Play again</button></div><p class="fine at">Or write to <a class="mailto" href="mailto:{{EMAIL}}">{{EMAIL}}</a></p><p id="moreH">What could come next</p><ul id="more"></ul><p class="fine">The lantern run is a demonstration. What a real one does depends on what we build together.</p></section>
 <section id="made" hidden><p id="lyN"></p><p class="big" id="lyT" aria-live="polite"></p><input type="range" id="ly" min="0" max="10" step="1" value="10" aria-label="Layers of the picture"><div class="row"><button type="button" class="line" id="prev">Back</button><button type="button" class="line" id="nxt">Next</button><button type="button" class="line" id="replay">Play from bare</button><button type="button" class="gold" id="close">Done</button></div></section>
 </main>
+<script>
+// Works out where the shop goes: beside the words on a wide screen, above them on a phone. The still picture is placed
+// before the page is first drawn, and game.js puts the live shop in exactly the same spot.
+window.nkFree=function(){var s=document.getElementById("stage"),m=s.dataset.mode,a=s.getBoundingClientRect(),p=document.getElementById("panel").getBoundingClientRect(),
+t=s.querySelector("header").getBoundingClientRect().bottom-a.top,W=s.clientWidth,H=s.clientHeight,f;
+if(matchMedia("(min-width:960px) and (min-aspect-ratio:21/20)").matches){var x=m=="rush"||m=="light"?0:p.right-a.left+44;f={x:x,y:t-20,w:W-x,h:H-t+20}}
+else f={x:0,y:t-6,w:W,h:Math.max(160,p.top-a.top-t+6)};
+var n=f.w<620,phone=matchMedia("(max-width:619px)").matches,i=document.getElementById("still"),k;f.hw=n?6.55:7.35;f.hh=n?4.3:4.5;
+k=Math.min(f.w/f.hw,f.h/f.hh);var w=k*(phone?8.84:9.92),h=k*(phone?6.88:6.08);
+i.style.cssText="width:"+w+"px;height:"+h+"px;left:"+(f.x+f.w/2-w/2)+"px;top:"+(f.y+f.h/2-h/2)+"px";return f};nkFree();
+</script>
 </div>
 
 <section id="services" class="band teal beam"><div class="in">
-<div class="head"><h2>Four workbenches, one light switch</h2><p>Tap a machine to switch it on and see what it takes off your plate.</p></div>
+<div class="head"><h2>What I can help with</h2><p>Each machine on the workbench is one kind of work. Choose one to see an example.</p></div>
 <div id="benches">
 <button type="button" class="bench" aria-pressed="true"><svg viewBox="0 0 200 180" aria-hidden="true"><circle class="halo" cx="100" cy="96" r="84"/><g stroke="#C9A35C" stroke-width="3" stroke-linejoin="round"><path d="M56 20H144L118 62H82Z" fill="#9C7A3C"/><rect x="46" y="62" width="108" height="86" rx="6" fill="#1B1F4A"/><path d="M154 122H196" fill="none" stroke-width="6"/><path d="M58 148V180M142 148V180" stroke-width="8"/></g><g class="gear" fill="none"><circle cx="82" cy="106" r="19" stroke-width="9" stroke-dasharray="7.4 4.5"/><circle cx="82" cy="106" r="13" stroke-width="5"/><circle cx="122" cy="100" r="13" stroke-width="8" stroke-dasharray="6 4.2"/></g><path d="M74 4L104 0L110 30L82 34Z" fill="#E9E4F2"/><rect x="162" y="100" width="28" height="19" fill="#E9E4F2"/></svg><b>AI workflows</b></button>
 <button type="button" class="bench" aria-pressed="false"><svg viewBox="0 0 200 180" aria-hidden="true"><circle class="halo" cx="100" cy="96" r="84"/><path d="M98 128V166" stroke="#9C7A3C" stroke-width="7"/><rect x="66" y="164" width="66" height="16" rx="3" fill="#9C7A3C"/><path d="M28 146L48 100C52 66 92 58 118 72C124 46 160 46 164 72L186 80L163 88C158 122 122 138 88 130Z" fill="#C9A35C"/><path class="glass" d="M62 104C78 82 112 84 122 104C106 122 78 122 62 104Z" stroke="#7D6233" stroke-width="3"/><path d="M76 104H112M84 96L104 112" stroke="#7D6233" stroke-width="2.5"/><circle cx="146" cy="70" r="5" fill="#1B1F4A"/><path d="M84 66V44" stroke="#9C7A3C" stroke-width="5"/><path d="M84 44C62 44 62 22 76 26C82 28 84 36 84 44C84 36 86 28 92 26C106 22 106 44 84 44Z" fill="none" stroke="#C9A35C" stroke-width="5"/><rect x="164" y="92" width="34" height="23" fill="#E9E4F2"/><path d="M164 92L181 106L198 92" fill="none" stroke="#1B1F4A" stroke-width="2"/></svg><b>Custom bots</b></button>
 <button type="button" class="bench" aria-pressed="false"><svg viewBox="0 0 200 180" aria-hidden="true"><circle class="halo" cx="100" cy="96" r="84"/><path d="M70 140L54 177M116 140L132 177M93 140V180" stroke="#9C7A3C" stroke-width="7"/><rect x="40" y="90" width="104" height="54" rx="6" fill="#1B1F4A" stroke="#C9A35C" stroke-width="3"/><path d="M144 104L172 92V140L144 128Z" fill="#C9A35C"/><circle cx="62" cy="54" r="34" fill="#9C7A3C" stroke="#C9A35C" stroke-width="3"/><circle cx="126" cy="62" r="26" fill="#9C7A3C" stroke="#C9A35C" stroke-width="3"/><g fill="#12464E"><circle cx="62" cy="38" r="7"/><circle cx="76" cy="62" r="7"/><circle cx="48" cy="62" r="7"/><circle cx="126" cy="50" r="5.5"/><circle cx="136" cy="68" r="5.5"/><circle cx="116" cy="68" r="5.5"/></g><circle class="glass" cx="68" cy="117" r="13"/><path d="M94 110H130M94 122H118" stroke="#C9A35C" stroke-width="4"/></svg><b>Social media with AI</b></button>
 <button type="button" class="bench" aria-pressed="false"><svg viewBox="0 0 200 180" aria-hidden="true"><circle class="halo" cx="100" cy="96" r="84"/><path d="M54 180V60L72 14H142V62L154 104V180Z" fill="#5B3F38" stroke="#C9A35C" stroke-width="3" stroke-linejoin="round"/><rect x="74" y="20" width="62" height="17" fill="#9C7A3C"/><rect class="glass" x="70" y="44" width="68" height="48" rx="4" stroke="#21171C" stroke-width="4"/><path d="M104 52L109 63L121 64L112 72L115 84L104 77L93 84L96 72L87 64L99 63Z" fill="#1B1F4A"/><path d="M58 106H152" stroke="#C9A35C" stroke-width="5"/><path d="M80 106V94" stroke="#E9E4F2" stroke-width="4"/><circle cx="80" cy="92" r="6" fill="#E9E4F2"/><circle cx="112" cy="104" r="5" fill="#E9E4F2"/><circle cx="130" cy="104" r="5" fill="#E9E4F2"/><rect x="78" y="128" width="52" height="34" rx="3" fill="#3F2D30"/><path d="M104 136V150" stroke="#C9A35C" stroke-width="4"/></svg><b>Game development</b></button>
 </div>
-<div id="bench" aria-live="polite"><div><h3>AI workflows</h3><p>Repeated tasks that run themselves.</p></div><div><h4>Before</h4><p>You copy every website request into a spreadsheet by hand, usually on Sunday night.</p></div><div><h4 class="lit">After</h4><p>Each request is logged, sorted and answered while you eat dinner.</p></div></div>
-<p class="fine">Examples, not promises. What yours does depends on what we build.</p>
+<div id="bench" aria-live="polite"><div><h3>{{B0}}</h3><p>{{B1}}</p></div><div><h4>Before</h4><p>{{B2}}</p></div><div><h4 class="lit">After</h4><p>{{B3}}</p></div></div>
+<p class="fine">These are examples. What yours does depends on what we build together.</p>
 </div></section>
 
 <section id="how" class="band deep beam"><div class="in two">
-<div class="lead"><h2>The quest log</h2><p>Five steps from "I do this by hand" to "wait, it's already done?" No dragons. One spreadsheet, usually.</p>
+<div class="lead"><h2>How it works</h2><p>Five steps, one at a time. Think of it as a quest log, without the dragons.</p>
 <svg class="book" aria-hidden="true" viewBox="0 0 360 230"><path d="M8 30H352V218H8Z" fill="#5B3F38"/><path d="M180 34C140 14 70 12 20 22V200C70 190 140 192 180 212Z" fill="#E9E4F2"/><path d="M180 34C220 14 290 12 340 22V200C290 190 220 192 180 212Z" fill="#D5CDE4"/><path d="M180 34V212" stroke="#9C7A3C" stroke-width="4"/><g fill="none" stroke="#1B1F4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 56L47 64L60 47M40 94L47 102L60 85M40 132L47 140L60 123"/><path d="M76 54C104 53 132 55 156 61M76 92C104 91 126 92 144 96M76 130C104 129 132 131 156 137M204 61C228 55 256 53 284 54M204 99C228 93 268 91 300 92" stroke="#8E88B4"/></g><path d="M262 148C262 132 276 124 284 112C292 124 306 132 306 148V180H262Z" fill="#12464E"/><path d="M284 136L288 146L298 150L288 154L284 164L280 154L270 150L280 146Z" fill="#9C7A3C"/><path d="M8 30H34L8 56ZM352 30V56L326 30ZM8 218V192L34 218ZM352 218H326L352 192Z" fill="#C9A35C"/></svg></div>
 <ol class="quest">
-<li><h3>Talk</h3><p>One session about your week and the part you dread.</p><p class="get"><strong>You get</strong> a clear answer on what to automate first, and a one-page action plan by email.</p></li>
-<li><h3>Map</h3><p>I draw the task step by step, including the weird bit.</p><p class="get"><strong>You get</strong> the work and the price in writing, before anything starts.</p></li>
-<li><h3>Build</h3><p>I build it in small pieces you can see and try.</p><p class="get"><strong>You get</strong> a working first version.</p></li>
-<li><h3>Test</h3><p>I try hard to break it. This used to be my whole job.</p><p class="get"><strong>You get</strong> a list of what was tried and fixed.</p></li>
-<li><h3>Hand over</h3><p>I show you how to run it, pause it and change it.</p><p class="get"><strong>You get</strong> a guide you will actually read.</p></li>
+<li><h3>Talk</h3><p>We talk about your week and the task that takes the most time.</p><p class="get"><strong>You get</strong> a clear answer on what to automate first, and a one-page action plan by email.</p></li>
+<li><h3>Map</h3><p>I write down how the task works today, step by step.</p><p class="get"><strong>You get</strong> the work and the price in writing, before anything starts.</p></li>
+<li><h3>Build</h3><p>I build it in small pieces, so you can try each one.</p><p class="get"><strong>You get</strong> a first version that works.</p></li>
+<li><h3>Test</h3><p>I test it carefully before you rely on it. Testing is my background.</p><p class="get"><strong>You get</strong> a list of what was tested and fixed.</p></li>
+<li><h3>Hand over</h3><p>I show you how to use it, pause it and change it.</p><p class="get"><strong>You get</strong> a short guide in plain words.</p></li>
 </ol>
 </div></section>
 
 <section id="games" class="band pine beam"><div class="in">
-<div class="head"><h2>Proof you can play</h2><p>These are my own games. I direct and design them, and AI helps write the code. Go on, it counts as research.</p></div>
+<div class="head"><h2>Games I have made</h2><p>I direct and design these games, and AI helps write the code. You are welcome to try them.</p></div>
 <div class="arcade">
 <a class="top" href="/play/kanzquest/"><img src="/images/kanzquest-hero.webp" width="1680" height="1400" loading="lazy" alt="Noor, the winged lantern, above a courtyard of domes and lanterns in KanzQuest"><h3>KanzQuest</h3><p>A story and puzzle adventure through the lives of the prophets (peace be upon them), and my flagship game.</p></a>
 <div>
@@ -52,17 +64,17 @@
 </div></section>
 
 <section id="teaching" class="band indigo beam"><div class="in two even">
-<div class="slate"><p>Today's lesson</p><p class="chalk">Your Monday, minus the boring half.</p></div>
-<div><h2>Book me to teach</h2><p>I teach people to use AI without the jargon. If a word needs its own footnote, it gets sent home.</p>
-<ul class="rows"><li><strong>Classes</strong> for complete beginners</li><li><strong>Sessions and workshops</strong> for business owners and teams</li><li><strong>Conference talks</strong> with actual jokes</li></ul>
+<div class="slate"><p>Today's lesson</p><p class="chalk">Start small.<br>Check the answers.<br>Ask questions.</p></div>
+<div><h2>Book me to teach</h2><p>I teach people how to use AI in plain language. Beginners are welcome, and so is every question.</p>
+<ul class="rows"><li><strong>Classes</strong> for complete beginners</li><li><strong>Sessions and workshops</strong> for business owners and teams</li><li><strong>Conference talks</strong> for events and community groups</li></ul>
 <a class="line" href="/work-with-me/#teach">Ask about a date</a></div>
 </div></section>
 
 <section id="price" class="band day"><div class="in two even">
-<div><h2>Morning. The front desk is open.</h2><p>Just the two of us on a private video call, with the task that annoys you most. Bring the messy version. I have seen worse, and I probably made it.</p><p class="cost">{{PRICE}}<span> for {{MINUTES}} minutes</span></p></div>
+<div><h2>Book a session</h2><p>A private video call, just the two of us, about the task that takes up the most time. There is no need to tidy anything up first.</p><p class="cost">{{PRICE}}<span> for {{MINUTES}} minutes</span></p></div>
 <div class="desk">
 <div class="keys" role="img" aria-label="Three brass keys on hooks, one for each session this week"><svg viewBox="0 0 74 168"><path d="M37 0V20" stroke="#E9E4F2" stroke-width="5"/><circle cx="37" cy="42" r="21" fill="none" stroke="#C9A35C" stroke-width="9"/><path d="M37 64V156M37 128H57M37 148H53" stroke="#C9A35C" stroke-width="9"/></svg><svg viewBox="0 0 74 168"><path d="M37 0V20" stroke="#E9E4F2" stroke-width="5"/><circle cx="37" cy="42" r="21" fill="none" stroke="#C9A35C" stroke-width="9"/><path d="M37 64V156M37 128H57M37 148H53" stroke="#C9A35C" stroke-width="9"/></svg><svg viewBox="0 0 74 168"><path d="M37 0V20" stroke="#E9E4F2" stroke-width="5"/><circle cx="37" cy="42" r="21" fill="none" stroke="#C9A35C" stroke-width="9"/><path d="M37 64V156M37 128H57M37 148H53" stroke="#C9A35C" stroke-width="9"/></svg></div>
-<dl><dt>When</dt><dd>Weekday mornings, starting at {{HOURS}} Central</dd><dt>How many</dt><dd>{{WEEK}} sessions a week, so {{WEEK}} keys</dd><dt>What</dt><dd>1-to-1 AI automation consulting</dd></dl>
+<dl><dt>When</dt><dd>Weekday mornings, starting at {{HOURS}} Central</dd><dt>How many</dt><dd>{{WEEK}} sessions a week, so everyone gets my full attention</dd><dt>What</dt><dd>1-to-1 AI automation consulting</dd></dl>
 <p id="deskSay" role="status" hidden></p>
 <button type="button" class="gold" id="pay" hidden>Pay {{PRICE}} and pick a time</button>
 <div id="byHand"><a class="gold" id="invite" href="https://calendar.google.com/" target="_blank" rel="noopener">Suggest a time in Google Calendar</a><a class="line mailto" href="mailto:{{EMAIL}}">Email me instead</a></div>
@@ -71,16 +83,16 @@
 </div></section>
 
 <section class="band day2"><div class="in two">
-<div><h2>Who holds the lantern</h2><p>I am the founder, director and designer of NoorKanz. I spent years in test automation and helped ship games, which means I was paid to break things politely.</p><p>Then I became a mother and wanted better games for bedtime, so I built them with AI. Now I build for small businesses too. Your invoices are easier to please than a child at 8pm.</p></div>
+<div><h2>About me</h2><p>I am the founder, director and designer of NoorKanz. My background is in test automation, including work on games, so I care about things working the way they should.</p><p>After I became a mother, I wanted better games for bedtime, and I learned to build them with AI. Now I would be glad to help small businesses in the same way. If AI is not the right answer for your task, I will tell you.</p></div>
 <div class="faq"><h2>Questions people ask</h2>
 <details open><summary>What does it cost?</summary><p>A session is {{PRICE}}. If you want something built after that, you see the work and the price in writing before anything starts.</p></details>
-<details><summary>How long does a build take?</summary><p>It depends on the job, so we agree on it in writing first.</p></details>
+<details><summary>How long does a build take?</summary><p>It depends on the job. We agree on it in writing before anything starts.</p></details>
 <details><summary>What happens to what I send you?</summary><p>It comes to my email, and I use it to answer you. Please leave out passwords and your customers' private details. The <a href="/privacy/">privacy policy</a> says who handles it and how long it is kept.</p></details>
-<details><summary>I'm not technical. Is that a problem?</summary><p>No. If you can send an email, you can run what I build.</p></details>
+<details><summary>I'm not technical. Is that a problem?</summary><p>Not at all. I explain things in plain words, and you get a short guide to keep.</p></details>
 </div>
 </div></section>
 
 <footer id="contact" class="band deep beam"><div class="in">
-<div class="bye"><div><h2>Tell me what eats your week.</h2><p><a class="mailto mailbig" href="mailto:{{EMAIL}}">{{EMAIL}}</a></p><p>Prefer a form? <a href="/work-with-me/#ai-project">Tell me about your business</a>.</p></div><a class="gold" href="#price">Book a session</a></div>
-<p class="fine foot">NoorKanz Workflow AI. No inboxes were harmed. Several were emptied. <span><a href="/privacy/">Privacy policy</a> <a href="/terms/">Terms</a> <a href="/shop/refunds/">Refunds</a> <a href="LICENSES.txt">Open source used here</a> <a href="/">Noor's Lanterns, my games for children</a></span></p>
+<div class="bye"><div><h2>Tell me about your week.</h2><p><a class="mailto mailbig" href="mailto:{{EMAIL}}">{{EMAIL}}</a></p><p>Prefer a form? <a href="/work-with-me/#ai-project">Tell me about your business</a>.</p></div><a class="gold" href="#price">Book a session</a></div>
+<p class="fine foot">NoorKanz Workflow AI. Thank you for stopping by the shop. <span><a href="/privacy/">Privacy policy</a> <a href="/terms/">Terms</a> <a href="/shop/refunds/">Refunds</a> <a href="LICENSES.txt">Open source used here</a> <a href="/">Noor's Lanterns, my games for children</a></span></p>
 </div></footer>

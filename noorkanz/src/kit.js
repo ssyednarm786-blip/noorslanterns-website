@@ -1,13 +1,16 @@
 import * as T from 'three';
 export const NOISE=/*glsl*/`
+uniform sampler2D uN;
 float h31(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
-float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 r=textureLod(uN,(i.xy+vec2(37.,17.)*i.z+f.xy+.5)/256.,0.).rg;return mix(r.r,r.g,f.z);}
 float fbm(vec3 p){return vn(p)*.55+vn(p*2.13+7.)*.28+vn(p*4.41+3.)*.17;}
 `;
 // one switch per technique, 1..10 (index 0 unused)
 export const F=Array.from({length:11},()=>({value:1}));
 export const uT={value:0};
+// The noise is worked out once, when the page opens. Reading it back is far quicker than working it out for every dot on the screen.
+export const uN={value:null};
+const HT=new Float32Array(65536);{const r=rng(7);for(let i=0;i<65536;i++)HT[i]=r();const d=new Uint16Array(131072),h=T.DataUtils.toHalfFloat;for(let y=0;y<256;y++)for(let x=0;x<256;x++){const k=(y<<8|x)*2;d[k]=h(HT[y<<8|x]);d[k+1]=h(HT[(y+17&255)<<8|x+37&255])}const t=new T.DataTexture(d,256,256,T.RGFormat,T.HalfFloatType);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;uN.value=t}
 const C=(h)=>new T.Color(h);
 
 // Softbox shadows: search for the blocker, then widen the blur with its distance
@@ -33,7 +36,7 @@ export function rough(a,b,c,o={}){
  const m=new T.MeshStandardMaterial({color:'#fff',roughness:o.rough??.86,metalness:o.metal??0});
  const uA={value:C(a)},uB={value:C(b)},uC={value:C(c)},uK={value:new T.Vector4(o.bump??1,o.oil??0,o.freq??3.2,o.wet??0)},uBl={value:new T.Vector3(...(o.block??[0,0,0]))};
  m.onBeforeCompile=s=>{
-  Object.assign(s.uniforms,{uA,uB,uC,uK,uBl,uF1:F[1],uF3:F[3],uF5:F[5]});
+  Object.assign(s.uniforms,{uN,uA,uB,uC,uK,uBl,uF1:F[1],uF3:F[3],uF5:F[5]});
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying float vId;')
   .replace('#include <project_vertex>',/*glsl*/`vec4 wq=vec4(transformed,1.);
 #ifdef USE_INSTANCING
@@ -73,7 +76,7 @@ export const plain=(color,roughness=.6,metalness=0,x={})=>new T.MeshStandardMate
 export const glow=(r,g,b)=>new T.MeshBasicMaterial({color:new T.Color(r,g,b)});
 
 export function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const hs=(x,y)=>HT[(y&255)<<8|x&255];
 export const n2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const m=(a,b,t)=>a+(b-a)*t;return m(m(hs(i,j),hs(i+1,j),f),m(hs(i,j+1),hs(i+1,j+1),f),g)};
 export const f2=(x,y)=>n2(x,y)*.6+n2(x*2.3+5,y*2.3)*.4;
 
