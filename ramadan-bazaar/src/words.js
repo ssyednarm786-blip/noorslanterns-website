@@ -1,83 +1,57 @@
 // Every word in the game. Change them here.
-// Before you change a "keep" line, read REVIEW.md: each one retells a hadith and has its source beside it.
+// Before you change a line in KEEP, read REVIEW.md: each one retells a hadith and has its source beside it.
 
 export const TITLE = "Ramadan Bazaar";
-export const EVENINGS = [
-  {
-    quest: "first-stall", name: "First Stall", who: "Auntie Salma", kind: "salma",
-    ask: "My palm trees gave so many dates this year! I would love to share them all. Could you build me a stall?",
-    start: "Tap a stall, then tap the ground. Food goes on top.",
-    show: ["The first stall is open, and nobody has to pay.", "One date for you, and one for the road."],
-    keep: "The Prophet Muhammad ﷺ broke his fast with fresh dates before he prayed. If there were none he had dry dates, and if there were none of those, a few sips of water.", from: [["Abu Dawud 2356", "https://sunnah.com/abudawud:2356"]],
-    today: "Offer somebody the first date tonight.",
-  },
-  {
-    quest: "lanterns-on-the-lane", name: "Lanterns on the Lane", who: "Tariq", kind: "tariq",
-    ask: "The old lane is very dark. Last night I said salam to a flower pot. Can you light the way for everybody?",
-    start: "The blue marks are the dark places. Hang and stand lanterns until they are gone.",
-    show: ["From the gate to the far arch, the whole lane is shining.", "Nobody will trip tonight, and the flower pot can rest."],
-    keep: "The Prophet Muhammad ﷺ taught that clearing something harmful from the road is an act of charity.", from: [["Bukhari 2989", "https://sunnah.com/bukhari:2989"]],
-    today: "Pick up one thing somebody could trip over.",
-  },
-  {
-    quest: "soup-for-the-table", name: "Soup for the Table", who: "Karim the baker", kind: "karim",
-    ask: "Nine neighbors are coming, and I am a baker, not a counter. Each pot fills four bowls, and each stack of bread feeds four. How many do we need?",
-    start: "Put out a table, then set soup and bread on tables, stalls or a cart.",
-    show: ["Nine bowls, nine smiles, and a little left for whoever comes late.", "Karim counted them twice. He is very proud."],
-    keep: "The Prophet Muhammad ﷺ told his friend Abu Dharr to add water when he made broth, and to give some to his neighbors.", from: [["Muslim 2625", "https://sunnah.com/muslim:2625b"]],
-    today: "Help carry something to the table.",
-  },
-  {
-    quest: "a-seat-for-elders", name: "A Seat for Elders", who: "Grandmother Huda", kind: "huda",
-    ask: "I have walked this square for seventy years, and my knees remember every stone. A shady place to sit would be a gift, with a smooth path to it.",
-    start: "Make shade with a cloth or a tree. Then lay paving from the old lane to the seats.",
-    show: ["The path is smooth, the shade is cool and the cushions are very soft.", "Grandmother Huda has begun a story. Nobody wants to leave."],
-    keep: "The Prophet Muhammad ﷺ taught that being gentle with the young and honoring our elders is part of who we are.", from: [["Tirmidhi 1920", "https://sunnah.com/tirmidhi:1920"]],
-    today: "Ask an older person to tell you a story.",
-  },
-  {
-    quest: "water-for-travelers", name: "Water for Travelers", who: "Grandfather Hamza", kind: "hamza",
-    ask: "Travelers reach our gate thirsty, and so do their donkeys. Let us give them clean water, where they can find it even at night.",
-    start: "Build the fountain, set out two stands of water jars, and light the water.",
-    show: ["Cool water for the travelers, and for the donkey, who went first.", "Even the birds have found it."],
-    keep: "The Prophet Muhammad ﷺ told of a man who climbed down a well to bring water to a thirsty dog. Allah thanked him and forgave him. There is a reward for kindness to every living thing.", from: [["Bukhari 2363", "https://sunnah.com/bukhari:2363"]],
-    today: "Put out some water for a bird or a cat.",
-  },
-  {
-    quest: "the-long-table", name: "The Long Table", who: "Everybody", kind: "child",
-    ask: "Tonight everybody is coming! Can we all sit together, at one long table, with nobody left out?",
-    start: "Tables that touch become one table. Cushions, benches and rugs are all good seats.",
-    show: ["One table, one market, and room for one more.", "You built all of this. Alhamdulillah."],
-    keep: "The Prophet Muhammad ﷺ said that the food of two people is enough for three, and the food of three is enough for four. He also said that whoever feeds a fasting person earns the same reward, and the fasting person loses nothing.", from: [["Bukhari 5392", "https://sunnah.com/bukhari:5392"], ["Tirmidhi 807", "https://sunnah.com/tirmidhi:807"]],
-    today: "Invite somebody to eat with you.",
-  },
+export const OPENING = ["Tonight is the first night of Ramadan.", "Your stall opens before the sun does."];
+export const RUSH = {
+  sehri: { name: "Sehri", prayer: "Fajr", start: "Serve everybody before Fajr!", end: "It is time for Fajr. Everybody goes to pray.", early: "All served, with time to spare before Fajr!", line: "The stars are still out, and people are hungry." },
+  iftari: { name: "Iftari", prayer: "Maghrib", start: "Every plate has to be ready before Maghrib!", end: "The sun has set. Bismillah.", line: "Nobody eats yet. They take their plates to the mats and wait together." },
+  after: { name: "After iftari", prayer: "Taraweeh", start: "Maghrib is over and everybody is hungry!", end: "It is time for Taraweeh. The pots can rest.", early: "All served, with time to walk to Taraweeh!", line: "This is the biggest crowd of the day." },
+  eid: { name: "Eid morning", prayer: "", start: "Eid Mubarak! Sheer khurma for everybody!", end: "The whole bazaar has eaten. Eid Mubarak!", line: "No clock today, and nothing to pay." },
+};
+/** Short things people say when they get their food. */
+export const THANKS = ["Shukran!", "JazakAllah khair!", "Still hot!", "Just like my mother's!", "MashaAllah!", "You are quick!", "Smells wonderful!", "For my whole family!"];
+export const LINES = {
+  gift: "I have no money today.", giftThanks: "They paid with a smile, and the whole line feels lighter.", muezzin: "Quickly please, I call the adhan!", elder: "Elders first", elderThanks: "May Allah reward you, child.", miss: "Auntie Salma gave them dates.", late: "Everybody left gets dates to take along.",
+  burn: ["Too crispy! Chutney the goat says yes please.", "Chutney calls it extra crunchy.", "The goat has never eaten so well."], cousin: "Zaid saved it!", full: "Every pan is full.", no: "Nobody is asking for that right now.", tasting: ["No tasting! You are fasting too.", "It smells good. That is allowed."],
+  quick: (n) => `Quick hands! ${n} in a row`, almost: (p) => `${p} is close!`, empty: "Empty! Tap it to fill it again.",
+};
+export const TEACH = { paratha: "Somebody wants a paratha. Tap the dough!", flip: "Flip it!", ready: "It's golden. Tap it to serve!", chai: "Tap the kettle to pour chai.", scoop: "Tap it, and it goes to whoever is waiting.", pot: "Tap the pot to serve a plate.", pan: "Tap it to start cooking.", chop: "Tap three times to chop!", elder: "Let the elder go first. Tap them!" };
+export const NEW = {
+  egg: "Eggs share the tawa with the parathas, so watch the space.", yogurt: "Yogurt is ready at once.", lassi: "Lassi takes a little longer to pour.", water: "Water is ready at once.", samosa: "Samosas and pakoras share one karahi. Take turns!", sharbat: "Rose sharbat is cold, sweet and very pink.", chaat: "Tap the fruit three times to chop it.", jalebi: "Jalebis fry fast, and burn fast too.", kebab: "Kebabs go on the grill. Turn them once.", haleem: "Haleem cooks all day. The pot holds five plates.",
+  shorba: "Hot lentil soup, with lemon. One pot fills six bowls.", halwa: "Sweet halwa keeps people going until sunset.", kunafa: "One tray of kunafa makes six slices. Then tap for a new tray.", ful: "Ful is slow-cooked beans with warm bread.", mint: "Mint lemonade is what everybody wants after a hot day.", dolma: "Vine leaf rolls are ready at once.", gulab: "Gulab jamun is ready at once, and very hard to stop eating.",
+};
+/** Special days: [day + rush]. The rules are in rush.js. */
+export const TODAY = {
+  "7after": "A caravan has arrived, and every traveler wants chai.", "11iftari": "The whole school is here, and children love rose sharbat!", "16sehri": "It is a cold morning. Everybody wants hot parathas.", "18after": "Many elders are out tonight. Let them go first!", "20iftari": "Tonight many people have no money. Everybody eats at your stall!",
+  "22sehri": "The hens have been busy. Eggs for everybody!", "24after": "People smelled your grill from the next village.", "27after": "This is the biggest crowd you have ever seen!", "29sehri": "Everybody is up early today!", "30after": "Eid is tomorrow, and the whole town is out!",
+};
+/** Retellings, shown now and then after a rush: [day, rush]. */
+export const KEEP = [
+  { at: [1, "sehri"], text: "The Prophet Muhammad ﷺ told people to eat sehri, because there is blessing in it.", from: ["Bukhari 1923", "https://sunnah.com/bukhari/30/32"] },
+  { at: [1, "iftari"], text: "The Prophet Muhammad ﷺ broke his fast with fresh dates before he prayed. If there were none he had dry dates, and if there were none of those, a few sips of water.", from: ["Abu Dawud 2356", "https://sunnah.com/abudawud:2356"] },
+  { at: [2, "iftari"], text: "The Prophet Muhammad ﷺ said that whoever feeds a fasting person earns the same reward, and the fasting person loses nothing.", from: ["Tirmidhi 807", "https://sunnah.com/tirmidhi:807"] },
+  { at: [3, "after"], text: "The Prophet Muhammad ﷺ said that the food of two people is enough for three, and the food of three is enough for four.", from: ["Bukhari 5392", "https://sunnah.com/bukhari:5392"] },
+  { at: [5, "sehri"], text: "The Prophet Muhammad ﷺ taught that being gentle with the young and honoring our elders is part of who we are.", from: ["Tirmidhi 1920", "https://sunnah.com/tirmidhi:1920"] },
+  { at: [7, "after"], text: "The Prophet Muhammad ﷺ told his friend Abu Dharr to add water when he made broth, and to give some to his neighbors.", from: ["Muslim 2625", "https://sunnah.com/muslim:2625b"] },
+  { at: [10, "iftari"], text: "The Prophet Muhammad ﷺ told of a man who climbed down a well to bring water to a thirsty dog. Allah thanked him and forgave him. There is a reward for kindness to every living thing.", from: ["Bukhari 2363", "https://sunnah.com/bukhari:2363"] },
+  { at: [14, "sehri"], text: "The Prophet Muhammad ﷺ taught that clearing something harmful from the road is an act of charity.", from: ["Bukhari 2989", "https://sunnah.com/bukhari:2989"] },
 ];
-export const OPENING = ["Tonight is the first night of Ramadan.", "Dates, bread and fruit are on their way to the old square.", "All they need is a market."];
-export const SUNSET = ["The sun has set.", "Bismillah."];
 
 export const SAY = {
-  begin: "Begin", go: "Carry on", evenings: "Six evenings", free: "Free building", settings: "Settings", home: "Front page",
-  intro: "Build a night market, block by block, and get it ready for iftar. Everything here is given away.",
-  ready: "Ready for iftar", readyNo: "Not quite yet. Look at the stars that are still empty.",
-  next: "Next evening", stay: "Stay a while", again: "Build more", photo: "Take a picture", keep: "A light to keep", today: "Something to try", source: "Where this comes from",
-  done: "All six evenings are finished", doneText: "The whole square is yours now. Free building has every piece open.",
-  markets: ["The first market", "The second market", "The third market"], empty: "Empty. Start something new.", pieces: (n) => (n === 1 ? "1 piece" : n + " pieces"), clear: "Clear this market", clearSure: "Clear everything here? Undo can bring it back.", yes: "Yes, clear it", no: "Keep it",
-  needsTable: "Food and table lanterns need a stall, a cart or a table to sit on.", full: "There is no room there. Try the next square.", most: "This market is full to the brim! Take something away to add more.",
-  moved: "Now tap its new place.", taken: "Put away. Undo brings it back.", undo: "Undo", redo: "Do it again", turn: "Turn", move: "Move", away: "Put away", close: "Close", hint: "Ask Noor", light: "Time of day", hours: ["Afternoon", "Sunset", "Night"],
-  sound: "Sounds", voice: "Read aloud", calm: "Less movement", looks: "Picture quality", look: { auto: "Best for this device", low: "Fast", medium: "Good", high: "Beautiful" }, reload: "The game opens again to change this. Your market is saved.",
-  photoTip: "Turn and zoom to find a good view. Then press the button.", blur: "Make it look tiny", save: "Save the picture", another: "Another one", skip: "Tap to skip", noSave: "This browser is not letting the game save. You can still play, but your market will be gone when you close it.",
-  help: ["Drag to look around. On a phone, drag with one finger to move along the square, and turn it with two.", "Pinch or scroll to come closer.", "Tap a piece, then tap a square to put it down.", "Tap something you have built to turn it, move it or put it away.", "Keyboard: arrow keys move, Enter places, R turns, M moves, Delete puts away, Q and E look around, Ctrl and Z undoes."],
+  intro: "Cook, pour and serve the line before the call to prayer. Then get ready for the crowd after iftari!",
+  open: (d, r) => (d > 30 ? "Eid morning" : `Day ${d}: ${r}`), first: "Open the stall", days: "All days", stall: "My stall", bazaar: "My bazaar", settings: "Settings", home: "Front page", close: "Close", back: "Back",
+  next: (r) => `Next: ${r}`, again: "Play again", nextDay: (d) => `Day ${d}`, eidNext: "Eid morning!", go: "Start cooking", newFood: "New on the menu", special: "Today is special", keep: "A light to keep", source: "Where this comes from",
+  served: (a, b) => `${a} of ${b} people served`, coins: "Coins", quickBest: (n) => `Best streak: ${n} in a row`, crispy: (n) => (n === 1 ? "1 treat for Chutney the goat" : `${n} treats for Chutney the goat`), stars: ["Everybody ate. Tomorrow will go faster!", "The line is very happy with you.", "Nobody left hungry. What a cook!"],
+  buy: "Buy", have: "You have this", shopText: "Coins come only from cooking. Nothing here costs real money.", shop: { pans: "Bigger pans", kettle: "A better kettle", fire: "A hotter fire", counter: "A longer counter", cousin: "Cousin Zaid", cloth: "New roof cloth" },
+  speed: "Speed", speeds: { calm: "Calm", busy: "Busy", rush: "Rush" }, speedText: { calm: "People wait a long time, and the food they want lights up.", busy: "A proper bazaar.", rush: "Very fast hands only." }, day: (d) => `Day ${d}`, eid: "Eid", locked: "Not yet", pause: "The stall is paused", carry: "Carry on", stop: "Close the stall", stopText: "This rush will start again from the beginning.",
+  comfort: (n) => `Your bazaar makes people ${n}% more patient.`, eidDone: "Thirty days and ninety rushes, and the whole bazaar is fed. Eid Mubarak!", tilSky: (p) => `Until ${p}`,
+  markets: ["The first bazaar", "The second bazaar", "The third bazaar"], marketText: "The first bazaar is the one behind your stall. Lanterns, plants, water, seats and shade make people more patient.", empty: "Empty. Start something new.", pieces: (n) => (n === 1 ? "1 piece" : n + " pieces"), clear: "Clear this bazaar", clearSure: "Clear everything here? Undo can bring it back.", yes: "Yes, clear it", no: "Keep it",
+  needsTable: "Food and table lanterns need a stall, a cart or a table to sit on.", full: "There is no room there. Try the next square.", most: "This bazaar is full to the brim! Take something away to add more.",
+  moved: "Now tap its new place.", taken: "Put away. Undo brings it back.", undo: "Undo", redo: "Do it again", turn: "Turn", move: "Move", away: "Put away", photo: "Take a picture", hours: ["Afternoon", "Sunset", "Night"],
+  sound: "Sounds", voice: "Read aloud", calm: "Less movement", looks: "Picture quality", look: { auto: "Best for this device", low: "Fast", medium: "Good", high: "Beautiful" }, reload: "The game opens again to change this. Everything is saved.",
+  photoTip: "Turn and zoom to find a good view. Then press the button.", blur: "Make it look tiny", save: "Save the picture", another: "Another one", skip: "Tap to skip", noSave: "This browser is not letting the game save. You can still play, but your stall will be gone when you close it.",
+  help: ["Tap the food on your counter to cook it, pour it or serve it. It goes to the person who has waited longest.", "On a keyboard, the number keys tap the food, and Space turns or lifts whatever is ready.", "In My bazaar, drag to look around. On a phone, one finger moves along the square and two turn it."],
   no3d: "This browser cannot show 3D pictures. Try another browser, or update this one.",
 };
-export const GOALS = {
-  stall: "A stall in the square", dates: "Dates for everybody", dishes: (n) => `${n} kinds of food on stalls`, lane: "The old lane is bright", paper: "Paper lanterns or banners over the lane",
-  table: "A table to sit around", soup: (n) => `Soup for ${n}`, bread: (n) => `Bread for ${n}`, shade: (n) => `${n} seats in the shade`, path: "A smooth path from the lane", fountain: "The fountain", jars: (n) => `${n} stands of water jars`, wet: "Light beside the water",
-  long: (n) => `${n} tables joined into one`, round: (n) => `Seats beside it for ${n}`, meal: "Dates, water and soup on it", glow: "Light over the table",
-};
-export const HINTS = {
-  stall: "Open Stalls and choose any color you like.", dates: "Open Food, choose Dates, then tap the top of a stall.", dishes: "A stall has room for three dishes. Try something different beside the dates.", lane: "I am over a dark place. A lantern close by will light it.", paper: "Paper lanterns and banners are in Lights. They hang above the lane, so people can walk under them.",
-  table: "The long table is in Stalls.", soup: "Count by fours: four bowls, eight bowls, twelve bowls.", bread: "Each stack feeds four. Two stacks feed eight. Is that enough for nine?", shade: "Hang a shade cloth over the seats, or put them next to a date palm or an olive tree.", path: "Lay paving square by square, from the lane until it touches a seat.",
-  fountain: "The fountain is in Plants and water. It needs three squares each way.", jars: "Water jars are in Plants and water.", wet: "Put a lantern next to the fountain.", long: "Move tables until their ends touch.", round: "Put seats right next to the long table.", meal: "Dates, water and soup all go on the long table.", glow: "Stand a table lantern on it, or hang a string of lanterns above.",
-  all: "Everything is ready. Press Ready for iftar when you like!",
-};
-export const FREE_HINTS = ["Try a path of star tiles around the fountain.", "Paper lanterns look lovely close together.", "Press Time of day to see your market at night.", "An archway makes a good front door for a market.", "Leave a cushion free. Biscuit the cat will find it."];
+export const FREE_HINTS = ["Try a path of star tiles around the fountain.", "Paper lanterns look lovely close together.", "Press Night to see your bazaar with the lanterns lit.", "An archway makes a good front door for a bazaar.", "Leave a cushion free. Biscuit the cat will find it."];

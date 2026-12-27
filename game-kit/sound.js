@@ -16,6 +16,15 @@ export class Sound {
   no() { this.tone(300, 0.14, 0.06, { to: 280 }); }
   bell(loud = 0.12, k = 0) { const f = [784, 880, 988, 1175, 1319][k % 5]; for (const [m, l, d] of [[1, 1, 1.5], [2.01, 0.4, 0.9], [2.98, 0.22, 0.6], [4.2, 0.1, 0.35]]) this.tone(f * m, d, loud * l, { soft: 0.003 }); }
   glad() { [0, 2, 3, 4].forEach((k, i) => setTimeout(() => this.bell(0.1, k), i * 170)); }
+  // the kitchen
+  plate() { this.tone(1650, 0.05, 0.05, { to: 1500 }); this.tone(620, 0.07, 0.07, { type: "triangle" }); }
+  ding(k = 0) { const f = [880, 1175, 1320][k]; this.tone(f, 0.35, 0.09); this.tone(f * 2, 0.2, 0.03); }
+  coin(k = 1) { const f = 1100 * Math.pow(1.06, Math.min(10, k)); this.tone(f, 0.08, 0.07, { type: "triangle" }); this.tone(f * 1.5, 0.26, 0.07, { at: 0.07, type: "triangle" }); }
+  chop() { this.hiss(1400, 1.2, 0.04, 0.3); this.tone(210, 0.05, 0.16, { to: 120, type: "triangle" }); }
+  pour(long) { const c = this.c; if (!c || !this.on) return; for (let t = 0; t < long; t += 0.045) this.tone(500 + (t / long) * 700 + Math.random() * 160, 0.05, 0.025, { at: t, to: 900 + (t / long) * 700 }); this.hiss(2400, 0.7, long, 0.05); }
+  drum() { for (const [t, f, l] of [[0, 110, 0.4], [0.24, 170, 0.2], [0.36, 170, 0.2], [0.6, 110, 0.4], [0.84, 170, 0.24]]) { this.tone(f, 0.2, l, { to: f * 0.55, at: t }); this.hiss(f * 12, 0.8, 0.05, l * 0.3, t); } }
+  bleat() { const c = this.c; if (!c || !this.on) return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain(), v = c.createOscillator(), a = c.createGain(), b = c.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(430, t); o.frequency.linearRampToValueAtTime(350, t + 0.6); v.frequency.value = 11; a.gain.value = 45; v.connect(a).connect(o.frequency); b.type = "bandpass"; b.frequency.value = 1100; b.Q.value = 1.4; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62); o.connect(b).connect(g).connect(this.out); o.start(t); v.start(t); o.stop(t + 0.7); v.stop(t + 0.7); for (let i = 0; i < 4; i++) this.hiss(3000, 1, 0.05, 0.12, 0.75 + i * 0.16); }
+  sizzle(n) { this.bed("pan", Math.min(1, n * 0.3)); }
   hoof() { this.tone(190, 0.05, 0.16, { to: 110, type: "triangle" }); this.hiss(900, 1.5, 0.04, 0.12); }
 
   /** Sounds that go on: day, night, water, people. `loud` is 0 to 1. */
@@ -27,9 +36,10 @@ export class Sound {
       if (name === "water") { loop("bandpass", 1500, 0.5, 0.1); loop("highpass", 5200, 0.4, 0.025); b.beat = () => this.tone(700 + Math.random() * 900, 0.05, 0.016 * b.loud, { to: 1700 }); b.every = 0.16; }
       if (name === "day") { const [k] = loop("lowpass", 420, 0.3, 0.05); void k; b.beat = () => { const f = 2300 + Math.random() * 1500, n = 2 + ((Math.random() * 4) | 0); for (let i = 0; i < n; i++) this.tone(f * (1 + 0.12 * Math.random()), 0.09, 0.018 * b.loud, { to: f * 1.25, at: i * 0.13 }); }; b.every = 3.4; }
       if (name === "night") { loop("lowpass", 300, 0.3, 0.04); b.beat = () => { for (let i = 0; i < 5; i++) this.tone(4300, 0.03, 0.009 * b.loud, { at: i * 0.055, type: "triangle" }); }; b.every = 0.95; }
+      if (name === "pan") { loop("bandpass", 5200, 0.35, 0.085); loop("bandpass", 2600, 0.6, 0.03); b.beat = () => this.hiss(4000 + Math.random() * 3500, 2, 0.03, 0.07 * b.loud); b.every = 0.09; }
       if (name === "people") { for (const [f, q] of [[230, 3], [430, 3.5], [760, 3]]) { const [, e] = loop("bandpass", f, q, 0.13); const o = c.createOscillator(), a = c.createGain(); o.frequency.value = 1.7 + Math.random() * 2.2; a.gain.value = 0.07; o.connect(a).connect(e.gain); o.start(); } }
     }
-    b.loud = loud; b.g.gain.setTargetAtTime(loud, c.currentTime, 0.9);
+    b.loud = loud; b.g.gain.setTargetAtTime(loud, c.currentTime, name === "pan" ? 0.12 : 0.9);
   }
   beat(dt) { if (!this.c || !this.on || this.held) return; for (const k in this.beds) { const b = this.beds[k]; if (!b.beat || !b.loud) continue; b.t = (b.t ?? 1) - dt; if (b.t <= 0) { b.t = b.every * (0.5 + Math.random()); b.beat(); } } }
 }

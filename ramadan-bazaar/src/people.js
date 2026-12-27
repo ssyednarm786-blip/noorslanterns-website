@@ -9,7 +9,7 @@ const col = (h) => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, 
 
 /** One person. `sit` folds the legs. Colors: robe, over-robe or shawl, head covering, skin. */
 function person({ robe, over, head, skin, wrap = "turban", tall = 1, wide = 1, staff = false }, sit) {
-  const s = new Shape(), R = col(robe), O = col(over), H = col(head), K = col(skin), h = sit ? 0.34 : 0.86, hs = 0.052 / 1.0; // h: height of the hips
+  const s = new Shape(), big = Shape.detail < 1 ? 1.35 : 1, R = col(robe), O = col(over), H = col(head), K = col(skin), h = sit ? 0.34 : 0.86, hs = 0.052 * big; // h: height of the hips
   const cone = (x, y, z) => { const t = clamp(y / (h + 0.5)), a = Math.atan2(z, x), r = (mix(0.27, 0.165, smooth(0, 0.85, t)) + 0.014 * Math.sin(a * 7 + y * 2) * (1 - t)) * wide; return Math.max(Math.hypot(x, z / 0.82) - r, y - (h + 0.5), 0.015 - y); };
   const legs = (x, y, z) => blend(egg(x, y - 0.12, z - 0.14, 0.4 * wide, 0.13, 0.25), egg(x, y - 0.17, z + 0.02, 0.25, 0.17, 0.24), 0.12);
   const body = (x, y, z) => { let d = sit ? blend(legs(x, y, z), stick(x, y, z / 0.85, [0, 0.2, 0], [0, h + 0.36, 0], 0.17 * wide, 0.15), 0.12) : cone(x, y, z); d = blend(d, stick(x, y, z, [-0.13 * wide, h + 0.43, 0], [0.13 * wide, h + 0.43, 0], 0.085), 0.1); return d; };
@@ -17,11 +17,11 @@ function person({ robe, over, head, skin, wrap = "turban", tall = 1, wide = 1, s
   s.paint("cloth", robe).soft((x, y, z) => blend(body(x, y, z), arms(x, y, z), 0.04), [-0.46, -0.03, -0.42], [0.46, h + 0.56, 0.46], hs, { color: (x, y, z) => { const front = z > 0 && y > (sit ? 0.3 : 0.03) ? 1 - smooth(0.045, 0.085, Math.abs(x)) : 0, low = sit ? 1 - smooth(0.24, 0.3, y) : 1 - smooth(0.09, 0.14, y); return O.clone().lerp(R, Math.max(front, low)); }, ao: (x, y) => mix(0.7, 1, smooth(0, 0.4, y)) });
   s.paint("skin", skin, { rough: 0.75 }); for (const k of [-1, 1]) s.turn(k * 0.055, hand[1] - 0.035, hand[2] + 0.035, [[0, 0], [0.034, 0.015], [0.036, 0.04], [0, 0.065]], 7);
   const y0 = h + 0.665, face = (x, y, z) => egg(x, y - y0, z - 0.012, 0.092, 0.122, 0.1);
-  s.soft((x, y, z) => blend(face(x, y, z), stick(x, y, z, [0, h + 0.48, 0], [0, y0 - 0.05, 0], 0.045), 0.04), [-0.12, h + 0.45, -0.13], [0.12, y0 + 0.15, 0.14], 0.034, { color: () => K });
-  if (wrap === "turban") { s.paint("cloth", head); for (let i = 0; i < 4; i++) s.place(0, y0 + 0.055 + i * 0.026, -0.01, () => s.rope(Array.from({ length: 13 }, (_, k) => { const a = (k / 12) * TAU, r = 0.104 - Math.abs(i - 1) * 0.012; return [Math.cos(a) * r, 0.012 * Math.sin(a * 2 + i), Math.sin(a) * r]; }), 0.028, 6), { rx: 0.16 * (i % 2 ? 1 : -1), ry: i }); s.turn(0, y0 + 0.09, -0.01, [[0.1, 0], [0.07, 0.07], [0, 0.09]], 10); }
+  s.soft((x, y, z) => blend(face(x, y, z), stick(x, y, z, [0, h + 0.48, 0], [0, y0 - 0.05, 0], 0.045), 0.04), [-0.12, h + 0.45, -0.13], [0.12, y0 + 0.15, 0.14], 0.034 * (big > 1 ? 1.2 : 1), { color: () => K });
+  if (wrap === "turban") { s.paint("cloth", head); for (let i = 0; i < 4; i++) s.place(0, y0 + 0.055 + i * 0.026, -0.01, () => s.rope(Array.from({ length: big > 1 ? 9 : 13 }, (_, k) => { const a = (k / (big > 1 ? 8 : 12)) * TAU, r = 0.104 - Math.abs(i - 1) * 0.012; return [Math.cos(a) * r, 0.012 * Math.sin(a * 2 + i), Math.sin(a) * r]; }), 0.028, 6), { rx: 0.16 * (i % 2 ? 1 : -1), ry: i }); s.turn(0, y0 + 0.09, -0.01, [[0.1, 0], [0.07, 0.07], [0, 0.09]], 10); }
   else if (wrap === "kufi") s.paint("cloth", head).turn(0, y0 + 0.035, -0.008, [[0.103, 0], [0.106, 0.05], [0.088, 0.1], [0.04, 0.115], [0, 0.116]], 14);
   else { // a scarf that covers the hair and falls over the shoulders
-    s.paint("cloth", head).soft((x, y, z) => { const hood = egg(x, y - y0 - 0.012, z + 0.022, 0.128, 0.152, 0.132), cape = stick(x, y, z * 1.05, [0, h + 0.36, -0.01], [0, y0 - 0.05, -0.015], 0.215 * wide, 0.1); return Math.max(blend(hood, cape, 0.09), -egg(x, y - y0 + 0.002, z - 0.135, 0.072, 0.096, 0.09)); }, [-0.26, h + 0.12, -0.26], [0.26, y0 + 0.18, 0.24], 0.042, { color: () => H }); }
+    s.paint("cloth", head).soft((x, y, z) => { const hood = egg(x, y - y0 - 0.012, z + 0.022, 0.128, 0.152, 0.132), cape = stick(x, y, z * 1.05, [0, h + 0.36, -0.01], [0, y0 - 0.05, -0.015], 0.215 * wide, 0.1); return Math.max(blend(hood, cape, 0.09), -egg(x, y - y0 + 0.002, z - 0.135, 0.072, 0.096, 0.09)); }, [-0.26, h + 0.12, -0.26], [0.26, y0 + 0.18, 0.24], 0.042 * (big > 1 ? 1.25 : 1), { color: () => H }); }
   if (staff) s.paint("plank", C.pale).rope([[0.27, 0, 0.18], [0.255, 0.6, 0.16], [0.26, 1.15, 0.14], [0.3, 1.24, 0.13], [0.36, 1.2, 0.13]], 0.016, 6);
   const g = s.geometry(); g.scale(tall, tall, tall); return g;
 }
@@ -33,8 +33,14 @@ const KINDS = [
   { id: "huda", wrap: "scarf", robe: "#d9c39c", over: "#6d5a3a", head: "#f0e6d0", skin: "#9c6a44", tall: 0.93, staff: true },
   { id: "hamza", wrap: "turban", robe: "#e6dcc6", over: "#5c6b3c", head: "#c9a04a", skin: "#7d4f31", tall: 0.95, staff: true },
   { id: "child", wrap: "kufi", robe: "#e7b04a", over: "#2b8076", head: "#e9e0cb", skin: "#a87449", tall: 0.68 },
+  { id: "nadia", wrap: "scarf", robe: "#f0dcae", over: "#a8352f", head: "#f2e3c4", skin: "#c0885c" },
+  { id: "bakr", wrap: "kufi", robe: "#d8ccb0", over: "#3f5a4c", head: "#2b4b46", skin: "#5f3b25" },
+  { id: "amna", wrap: "scarf", robe: "#c9d8c4", over: "#d08a2c", head: "#1f5f6b", skin: "#8c5b3a", tall: 0.97 },
+  { id: "girl", wrap: "scarf", robe: "#f3d9a4", over: "#c8503a", head: "#f0b64c", skin: "#b57e52", tall: 0.66 },
+  { id: "muezzin", wrap: "turban", robe: "#f7f1e2", over: "#f4ecd8", head: "#fffaf0", skin: "#94623e", tall: 1.04 },
+  { id: "traveler", wrap: "turban", robe: "#cbb489", over: "#7a4a2c", head: "#b5472f", skin: "#76492d" },
 ];
-export const NEIGHBORS = KINDS.map((k) => k.id);
+export const NEIGHBORS = KINDS.map((k) => k.id), ELDERS = ["huda", "hamza"], CROWD = NEIGHBORS.filter((k) => !["huda", "hamza", "muezzin"].includes(k));
 
 export function donkeyShape() {
   const s = new Shape(), grey = col("#8b7f73"), pale = col("#d8cdb8"), dark = col("#4a4038");
@@ -58,8 +64,9 @@ export function noorShapes() { const body = new Shape(); lantern(body, 0, -0.22,
 
 export class People {
   constructor(world) {
-    this.world = world; const { scene } = world.stage, mat = world.mat; this.list = []; this.meshes = [];
-    KINDS.forEach((k, i) => { for (const sit of [0, 1]) { const m = instanced(person(k, sit), mat, 8); m.castShadow = m.receiveShadow = true; scene.add(m); (this.meshes[i] ||= [])[sit] = m; } });
+    this.world = world; const { scene } = world.stage, mat = world.mat; this.list = []; this.meshes = []; const small = world.q.name === "low";
+    if (small) { const s = new Shape(); s.turn(0, 0, 0, [[0.27, 0], [0.2, 0.7], [0.24, 1.28], [0.1, 1.42], [0.13, 1.62], [0, 1.72]], 6); this.shadows = new THREE.InstancedMesh(s.geometry(), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), 60); this.shadows.castShadow = true; this.shadows.count = 0; this.shadows.frustumCulled = false; scene.add(this.shadows); } // on phones a simple shape casts everybody's shadow
+    KINDS.forEach((k, i) => { for (const sit of [0, 1]) { const m = instanced(person(k, sit), mat, 8); m.castShadow = !small; m.receiveShadow = true; scene.add(m); (this.meshes[i] ||= [])[sit] = m; } });
     const d = donkeyShape(); this.donkey = new THREE.Group(); const body = new THREE.Mesh(d.body.geometry(), mat); this.legs = [[0.36, 0.1], [0.36, -0.1], [-0.36, 0.1], [-0.36, -0.1]].map(([x, z]) => { const l = new THREE.Mesh(d.leg.geometry(), mat); l.position.set(x, 0.66, z); this.donkey.add(l); return l; }); this.donkey.add(body);
     const cart = new Shape(); cartBody(cart); cart.paint("plank", C.pale); for (const z of [-0.3, 0.3]) cart.rope([[0.7, 0.45, z], [1.2, 0.5, z], [1.75, 0.62, z * 0.9]], 0.026, 6); const load = (id, x, y, z, k) => { const f = new Shape(); PIECE[id].make(f); cart.add(f, x, y, z, { k }); }; cart.place(0, 0.46, 0, () => crate(cart, -0.42, 0.02, 0.9, 0.1)); load("fruit", -0.42, 0.66, 0.02, 0.95); load("dates", 0.05, 0.46, 0.12, 1.1); load("bread", 0.45, 0.46, -0.05, 1); load("dates", 0, 0.46, -0.2, 0.9); this.cart = new THREE.Mesh(cart.geometry(), mat);
     this.cat = new THREE.Mesh(catShape().geometry(), mat); const n = noorShapes(); this.noor = new THREE.Group(); this.noor.add(new THREE.Mesh(n.body.geometry(), mat), (this.left = new THREE.Mesh(n.left.geometry(), mat)), (this.right = new THREE.Mesh(n.right.geometry(), mat)));
@@ -80,8 +87,8 @@ export class People {
     return moved;
   }
   show(moved = true) {
-    const n = this.meshes.map(() => [0, 0]), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), breathe = this.world.time;
-    for (const p of this.list) { const s = p.sit ? 1 : 0, mesh = this.meshes[p.k][s], i = n[p.k][s]++; if (i >= 8) continue; const walking = p.path && !(p.wait > 0), b = walking ? Math.abs(Math.sin(p.phase)) * 0.035 : Math.sin(breathe * 1.6 + p.phase) * 0.004; e.set(walking ? 0.05 : 0, p.face, walking ? Math.sin(p.phase) * 0.045 : 0, "YXZ"); mesh.setMatrixAt(i, m.compose(V(p.x, p.y + b, p.z), q.setFromEuler(e), V(1, 1, 1))); }
+    const n = this.meshes.map(() => [0, 0]), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), breathe = this.world.time; let all = 0;
+    for (const p of this.list) { const s = p.sit ? 1 : 0, mesh = this.meshes[p.k][s], i = n[p.k][s]++; if (i >= 8) continue; const walking = p.path && !(p.wait > 0), b = walking ? Math.abs(Math.sin(p.phase)) * 0.035 : Math.sin(breathe * 1.6 + p.phase) * 0.004; e.set(walking ? 0.05 : 0, p.face, walking ? Math.sin(p.phase) * 0.045 : 0, "YXZ"); mesh.setMatrixAt(i, m.compose(V(p.x, p.y + b, p.z), q.setFromEuler(e), V(1, 1, 1))); if (this.shadows && all < 60) { const t = KINDS[p.k].tall || 1; this.shadows.setMatrixAt(all++, m.compose(V(p.x, p.y, p.z), q, V(s ? 1.5 : 1, t * (s ? 0.68 : 1), s ? 1.3 : 1))); } } if (this.shadows) { this.shadows.count = all; this.shadows.instanceMatrix.needsUpdate = true; }
     this.meshes.forEach((k, a) => k.forEach((mesh, s) => { mesh.count = n[a][s]; mesh.instanceMatrix.needsUpdate = true; })); if (moved) this.world.shade(true);
   }
   /** The farm cart: t is how far it has walked, in steps. */

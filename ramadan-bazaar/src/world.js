@@ -6,11 +6,13 @@ import { Shape, clamp, mix, smooth, TAU } from "../../game-kit/shapes.js";
 import { PIECES, PIECE, POOL } from "./pieces.js";
 import { buildTown, makeSky, W, D } from "./town.js";
 
-const HOURS = [ // late afternoon, sunset, night
-  { key: "#ffd9a6", power: 3.9, dir: [-0.6, 0.62, 0.46], fill: "#c9d6d6", under: "#94775a", soft: 0.62, top: "#4f8fa1", low: "#ecdab4", sun: "#ffdca4", env: 0.5, light: 1.08, lit: 0.06, glow: 0, fog: "#dfd0ae", from: 62, to: 190 },
-  { key: "#ff9c4e", power: 2.5, dir: [-0.86, 0.27, 0.36], fill: "#93b2b4", under: "#7b5a3e", soft: 0.5, top: "#24596b", low: "#f0ab62", sun: "#ffb260", env: 0.42, light: 1.06, lit: 0.55, glow: 0.4, fog: "#cf9a68", from: 48, to: 175 },
-  { key: "#93b9dc", power: 0.62, dir: [-0.42, 0.72, 0.5], fill: "#437590", under: "#2c3239", soft: 0.46, top: "#0a2431", low: "#1f4f5c", sun: "#7fa8b8", env: 0.46, light: 1.22, lit: 1, glow: 1, fog: "#183a45", from: 40, to: 165 },
-];
+const SKIES = {
+  day: { key: "#ffd9a6", power: 3.9, dir: [-0.6, 0.62, 0.46], fill: "#c9d6d6", under: "#94775a", soft: 0.62, top: "#4f8fa1", low: "#ecdab4", sun: "#ffdca4", env: 0.5, light: 1.08, lit: 0.06, glow: 0, fog: "#dfd0ae", from: 62, to: 190, at: [-1, 0.42, -0.42], night: 0 },
+  sunset: { key: "#ff9c4e", power: 2.5, dir: [-0.86, 0.27, 0.36], fill: "#93b2b4", under: "#7b5a3e", soft: 0.5, top: "#24596b", low: "#f0ab62", sun: "#ffb260", env: 0.42, light: 1.06, lit: 0.55, glow: 0.4, fog: "#cf9a68", from: 48, to: 175, at: [-0.8, 0.03, -0.75], night: 0.1 },
+  night: { key: "#93b9dc", power: 0.62, dir: [-0.42, 0.72, 0.5], fill: "#437590", under: "#2c3239", soft: 0.46, top: "#0a2431", low: "#1f4f5c", sun: "#7fa8b8", env: 0.46, light: 1.22, lit: 1, glow: 1, fog: "#183a45", from: 40, to: 165, at: [-0.8, -0.05, -0.75], night: 1 },
+  dawn: { key: "#ffd0a0", power: 1.35, dir: [0.7, 0.36, 0.42], fill: "#8fb4bd", under: "#5f5648", soft: 0.6, top: "#1f5a6d", low: "#f3cf98", sun: "#ffd9a0", env: 0.46, light: 1.12, lit: 0.6, glow: 0.7, fog: "#a9b39c", from: 44, to: 170, at: [0.75, 0.04, -0.8], night: 0.25 },
+};
+const HOURS = ["day", "sunset", "night"];
 const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 export const angle = (r) => (-r * Math.PI) / 2;
 /** Squares a piece covers when it is turned r quarter turns. */
@@ -25,10 +27,10 @@ export class World {
     this.mat = kitMaterial({}, { detail: this.q.name === "high" }); this.ghostMat = kitMaterial({ transparent: true, opacity: 0.62, depthWrite: false }, { detail: false, bump: false });
     this.sky = makeSky(); this.sky.userData.tN.value = shared.uNoise.value; scene.add(this.sky); scene.fog = new THREE.Fog("#dfd0ae", 60, 190);
     const t = buildTown(this.q); this.town = t;
-    for (const k of ["near", "back", "out"]) { const m = new THREE.Mesh(t[k], this.mat); m.castShadow = k !== "out" || this.q.name !== "low"; m.receiveShadow = true; scene.add(m); this["town_" + k] = m; }
-    scene.add(t.clumps);
+    for (const k of ["near", "back", "out", "west"]) { const m = new THREE.Mesh(t[k], this.mat); m.castShadow = !t.cast; m.receiveShadow = true; scene.add(m); this["town_" + k] = m; }
+    scene.add(t.clumps); if (t.cast) { const m = new THREE.Mesh(t.cast, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); m.castShadow = true; scene.add(m); }
     this.field = new LampField(-20, -16, 40, 32, this.q.name === "low" ? 2.5 : 4);
-    this.shapes = {}; this.items = []; this.lamps = []; this.day = HOURS.map((h) => reflections(r, { top: new THREE.Color(h.top).lerp(new THREE.Color("#d8c8a4"), 0.45), middle: h.low, low: h.under, sun: h.key, power: h.power * 1.1 }));
+    this.shapes = {}; this.items = []; this.lamps = []; this.day = Object.fromEntries(Object.entries(SKIES).map(([k, h]) => [k, reflections(r, { top: new THREE.Color(h.top).lerp(new THREE.Color("#d8c8a4"), 0.45), middle: h.low, low: h.under, sun: h.key, power: h.power * 1.1 })]));
     // water, steam and glows
     const pool = new THREE.CircleGeometry(POOL.r + 0.07, 48); pool.rotateX(-Math.PI / 2); const u = pool.attributes.uv, p = pool.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, p.getX(i) / POOL.r, p.getZ(i) / POOL.r);
     const many = (g, m, n, order) => { const k = new THREE.InstancedMesh(g, m, n); k.count = 0; k.frustumCulled = false; k.renderOrder = order; after.add(k); return k; };
@@ -46,13 +48,16 @@ export class World {
     this.arrange([]);
   }
 
-  setHour(h) {
-    h = clamp(h, 0, 1); if (h === this.hour) return; this.hour = h; const s = this.stage, k = h * 2, i = Math.min(1, Math.floor(k)), t = k - i, a = HOURS[i], b = HOURS[i + 1], c = (n) => new THREE.Color(a[n]).lerp(new THREE.Color(b[n]), t), f = (n) => mix(a[n], b[n], t);
+  /** 0 is late afternoon, 0.5 is sunset and 1 is night. */
+  setHour(h) { h = clamp(h, 0, 1); if (h === this.hour) return; const k = h * 2, i = Math.min(1, Math.floor(k)); this.setSky(HOURS[i], HOURS[i + 1], k - i); this.hour = h; }
+  /** Any two skies, mixed. The sky is the clock of every rush. */
+  setSky(from, to, t) {
+    this.hour = -1; const s = this.stage, a = SKIES[from], b = SKIES[to], c = (n) => new THREE.Color(a[n]).lerp(new THREE.Color(b[n]), t), f = (n) => mix(a[n], b[n], t), h = f("glow"); this.now = [from, to, t];
     s.key.color.copy(c("key")); s.key.intensity = f("power"); this.dir = V(...a.dir).lerp(V(...b.dir), t).normalize(); s.fill.color.copy(c("fill")); s.fill.groundColor.copy(c("under")); s.fill.intensity = f("soft") * 1.15;
-    const e = Math.round(k); s.scene.environment = this.day[e]; s.scene.environmentIntensity = f("env") * (0.72 + 0.56 * Math.abs(k - Math.floor(k) - 0.5)); s.scene.environmentRotation.y = 0;
-    const u = this.sky.userData; u.top.value.copy(c("top")); u.low.value.copy(c("low")); u.sun.value.copy(c("sun")); u.dir.value.set(-1, mix(0.42, -0.02, smooth(0, 0.62, h)), -0.42); u.night.value = smooth(0.55, 1, h);
+    s.scene.environment = this.day[t < 0.5 ? from : to]; s.scene.environmentIntensity = f("env") * (0.72 + 0.56 * Math.abs(t - 0.5));
+    const u = this.sky.userData; u.top.value.copy(c("top")); u.low.value.copy(c("low")); u.sun.value.copy(c("sun")); u.dir.value.set(...a.at).lerp(V(...b.at), t); u.night.value = f("night");
     s.scene.fog.color.copy(c("fog")); s.scene.fog.near = f("from"); s.scene.fog.far = f("to"); grade.kExposure.value = f("light") * 0.94 * (this.q.post ? 1 : 1 - 0.13 * h);
-    shared.uLit.value = f("lit"); shared.uGlow.value = f("glow"); sky.uSky.value.copy(c("fill")).multiplyScalar(f("soft") * 1.1); sky.uKey.value.copy(c("key")).multiplyScalar(f("power") * 0.7); sky.uKeyDir.value.copy(this.dir); s.bloom = mix(0.7, 1.05, h); this.shade();
+    shared.uLit.value = f("lit"); shared.uGlow.value = h; sky.uSky.value.copy(c("fill")).multiplyScalar(f("soft") * 1.1); sky.uKey.value.copy(c("key")).multiplyScalar(f("power") * 0.7); sky.uKeyDir.value.copy(this.dir); s.bloom = mix(0.7, 1.05, h); this.shade();
   }
   /** Draw the shadows again. Only when something moved. */
   shade(small) { if (small && !this.q.post && (this.beat = (this.beat || 0) + 1) % 4) return; this.stage.r.shadowMap.needsUpdate = true; }
@@ -60,14 +65,14 @@ export class World {
   shape(id) { // the mesh for one kind of piece, with room for more
     const n = this.items.filter((i) => i.id === id).length, was = this.shapes[id]; if (was && was.room >= n) return was;
     const g = was?.mesh.geometry || (() => { const s = new Shape(); PIECE[id].make(s); return s.geometry(); })(); const room = Math.max(8, Math.ceil(n * 1.6)); if (was) { this.stage.scene.remove(was.mesh); was.mesh.dispose(); }
-    const mesh = instanced(g, this.mat, room); mesh.castShadow = PIECE[id].layer !== "ground" && PIECE[id].layer !== "rug"; mesh.receiveShadow = true; this.stage.scene.add(mesh); return (this.shapes[id] = { mesh, room });
+    const mesh = instanced(g, this.mat, room); const flat = this.q.name === "low" ? ["ground", "rug", "over", "top"] : ["ground", "rug"]; mesh.castShadow = !flat.includes(PIECE[id].layer); mesh.receiveShadow = true; this.stage.scene.add(mesh); return (this.shapes[id] = { mesh, room });
   }
 
   /** Shows these pieces. Call it again after any change. */
   arrange(items) {
     this.items = items; const used = new Set(items.map((i) => i.id)); for (const id in this.shapes) if (!used.has(id)) this.shapes[id].mesh.count = 0;
     for (const id of used) this.shape(id); this.pose();
-    this.lamps = this.town.lamps.map((l) => ({ ...l })); const steam = [], pools = [], shine = [];
+    this.lamps = [...this.town.lamps, ...(this.extra || [])].map((l) => ({ ...l })); const steam = [], pools = [], shine = [];
     for (const it of items) {
       const p = PIECE[it.id]; for (const l of p.lamps) { const [x, y, z] = onPiece(it, l); this.lamps.push({ x, y, z, power: l[3], reach: 3.2 + l[3] * 2.4, item: it }); }
       if (p.steam) { const [x, y, z] = onPiece(it, p.steam); steam.push([x, y, z, p.steam[3], p.steam[4]]); } if (p.water) pools.push(onPiece(it, [0, POOL.y, 0])); if (p.food) { const [x, , z] = onPiece(it, [0, 0, 0]); shine.push({ x, z: z + 0.5, r: 1.5 }); } if (p.water) { const [x, , z] = onPiece(it, [0, 0, 0]); shine.push({ x, z, r: 2.6 }); }
@@ -75,7 +80,7 @@ export class World {
     const walls = new Set(); for (const it of items) if (it.id === "wall") walls.add(it.x + "," + it.z);
     this.field.light(this.lamps, walls.size && ((x, z) => walls.has(Math.floor(x + W / 2) + "," + Math.floor(z + D / 2)))); this.field.shine(shine);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(); this.water.count = Math.min(6, pools.length); pools.slice(0, 6).forEach((a, i) => this.water.setMatrixAt(i, m.makeTranslation(...a))); this.water.instanceMatrix.needsUpdate = true; this.beads.visible = pools.length > 0; if (pools[0]) this.beads.material.uniforms.at.value.set(pools[0][0], 0, pools[0][2]);
-    this.warm = steam; this.lamps.slice(0, 420).forEach((l, i) => { this.glow.setMatrixAt(i, m.compose(V(l.x, l.y, l.z), q, V(1, 1, 1).multiplyScalar(1.25 * Math.sqrt(l.power)))); this.glow.geometry.attributes.iTint.setXYZ(i, 1, 0.6, 0.24); this.glow.geometry.attributes.iLit.setX(i, l.lit ?? 1); }); this.glow.count = Math.min(420, this.lamps.length); this.glow.instanceMatrix.needsUpdate = true; this.glow.geometry.attributes.iTint.needsUpdate = this.glow.geometry.attributes.iLit.needsUpdate = true; this.shade();
+    this.warm = steam; this.lamps.slice(0, 420).forEach((l, i) => { this.glow.setMatrixAt(i, m.compose(V(l.x, l.y, l.z), q, V(1, 1, 1).multiplyScalar(1.25 * Math.sqrt(l.power)))); this.glow.geometry.attributes.iTint.setXYZ(i, 1, 0.6, 0.24); this.glow.geometry.attributes.iLit.setX(i, l.glow ?? l.lit ?? 1); }); this.glow.count = Math.min(420, this.lamps.length); this.glow.instanceMatrix.needsUpdate = true; this.glow.geometry.attributes.iTint.needsUpdate = this.glow.geometry.attributes.iLit.needsUpdate = true; this.shade();
   }
   /** Puts every piece where it belongs, with a small hop for new ones. */
   pose() {
@@ -100,17 +105,17 @@ export class World {
   touch(u, v) { this.ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), this.stage.cam); const list = Object.entries(this.shapes).filter(([, s]) => s.mesh.count).map(([id, s]) => { s.mesh.userData.id = id; s.mesh.boundingSphere = null; return s.mesh; }); const hit = this.ray.intersectObjects(list, false)[0]; if (!hit) return null; const same = this.items.filter((i) => i.id === hit.object.userData.id); return same[hit.instanceId] || null; }
 
   /** A small picture of one piece, drawn into a 2D canvas. */
-  thumb(id, canvas) {
-    const { r, scene } = this.stage, p = PIECE[id]; this.shape(id); if (!this.items.some((i) => i.id === id)) this.shapes[id].mesh.count = 0; const mesh = new THREE.Mesh(this.shapes[id].mesh.geometry, this.mat), px = canvas.width, py = canvas.height; const seen = scene.children.filter((c) => c.visible && !c.isLight); seen.forEach((c) => (c.visible = false)); scene.add(mesh); mesh.position.set(0, 0, 400);
-    const was = [this.hour, scene.background, scene.fog.near, scene.fog.far, r.shadowMap.needsUpdate, shared.uLit.value]; this.setHour(0); shared.uGlow.value = 1; shared.uLit.value = 0; r.shadowMap.needsUpdate = false; scene.background = new THREE.Color("#0e323c").convertLinearToSRGB().convertSRGBToLinear(); scene.fog.near = 900; scene.fog.far = 1000; const post = this.q.post, k = this.stage.key.intensity, f = this.stage.fill.intensity; if (post) { this.stage.key.intensity *= 0.42; this.stage.fill.intensity *= 0.6; } this.stage.pool.forEach((l) => (l.intensity = 0));
-    const b = mesh.geometry.boundingBox, c = b.getCenter(V(0, 0, 0)), R = b.getSize(V(0, 0, 0)).length() / 2, cam = new THREE.PerspectiveCamera(24, px / py, 0.1, 60), dist = (R * (p.size[0] > 2 ? 0.86 : 0.98)) / Math.sin((12 * Math.PI) / 180); cam.position.set(c.x + dist * 0.34, c.y + dist * (p.layer === "ground" || p.layer === "rug" ? 0.75 : 0.42), 400 + c.z + dist * 0.8); cam.lookAt(c.x, c.y, 400 + c.z); cam.updateMatrixWorld();
+  thumb(id, canvas, other) {
+    const { r, scene } = this.stage, p = other ? { size: [1, 1], layer: other.layer } : PIECE[id]; if (!other) { this.shape(id); if (!this.items.some((i) => i.id === id)) this.shapes[id].mesh.count = 0; } const mesh = new THREE.Mesh(other ? other.geometry : this.shapes[id].mesh.geometry, this.mat), px = canvas.width, py = canvas.height; const seen = scene.children.filter((c) => c.visible && !c.isLight); seen.forEach((c) => (c.visible = false)); scene.add(mesh); mesh.position.set(0, 0, 400);
+    const was = [this.now, scene.background, scene.fog.near, scene.fog.far, r.shadowMap.needsUpdate, shared.uLit.value]; this.setHour(0); shared.uGlow.value = 1; shared.uLit.value = 0; r.shadowMap.needsUpdate = false; scene.background = new THREE.Color(other?.back || "#0e323c"); scene.fog.near = 900; scene.fog.far = 1000; const post = this.q.post, k = this.stage.key.intensity, f = this.stage.fill.intensity; if (post) { this.stage.key.intensity *= 0.42; this.stage.fill.intensity *= 0.6; } this.stage.pool.forEach((l) => (l.intensity = 0));
+    const b = mesh.geometry.boundingBox, c = b.getCenter(V(0, 0, 0)), R = b.getSize(V(0, 0, 0)).length() / 2, cam = new THREE.PerspectiveCamera(24, px / py, 0.1, 60), Z = b.getSize(V(0, 0, 0)), dist = p.layer === "plate" ? (Math.max((Z.x / 2) * (py / px), Z.y * 0.5 + Z.x * 0.24) * 1.06) / Math.tan((12 * Math.PI) / 180) : (R * (p.size[0] > 2 ? 0.86 : 0.98)) / Math.sin((12 * Math.PI) / 180); cam.position.set(c.x + dist * 0.34, c.y + dist * (p.layer === "ground" || p.layer === "rug" ? 0.75 : p.layer === "plate" ? 0.62 : 0.42), 400 + c.z + dist * 0.8); cam.lookAt(c.x, c.y, 400 + c.z); cam.updateMatrixWorld();
     const ratio = r.getPixelRatio(), full = [this.stage.w, this.stage.h]; r.setRenderTarget(null); r.setViewport(0, 0, px / ratio, py / ratio); r.setScissor(0, 0, px / ratio, py / ratio); r.setScissorTest(true); r.clear(); r.render(scene, cam); r.setScissorTest(false); r.setViewport(0, 0, ...full); canvas.getContext("2d").drawImage(r.domElement, 0, r.domElement.height - py, px, py, 0, 0, px, py);
-    scene.remove(mesh); seen.forEach((c) => (c.visible = true)); if (post) { this.stage.key.intensity = k; this.stage.fill.intensity = f; } [, scene.background, scene.fog.near, scene.fog.far] = was; this.hour = -1; this.setHour(was[0]); r.shadowMap.needsUpdate = true;
+    scene.remove(mesh); seen.forEach((c) => (c.visible = true)); if (post) { this.stage.key.intensity = k; this.stage.fill.intensity = f; } [, scene.background, scene.fog.near, scene.fog.far] = was; const h = was[0]; this.setSky(...h); if (h[0] !== "dawn" && h[1] !== "dawn") this.hour = (HOURS.indexOf(h[0]) + h[2]) / 2; r.shadowMap.needsUpdate = true;
   }
 
   /** Moves the picture up, so the trays do not cover the middle of the square. */
   lift(px) { this.up = px; const { cam, w, h } = this.stage; if (px) cam.setViewOffset(w, h, 0, px, w, h); else cam.clearViewOffset(); }
-  resize(w, h) { this.stage.size(w, h, this.ratio); this.tallScreen = w < h; this.stage.cam.fov = w < h ? 46 : w / h < 1.3 ? 36 : 30; this.lift(this.up || 0); this.stage.cam.updateProjectionMatrix(); }
+  resize(w, h) { this.stage.size(w, h, this.ratio); this.tallScreen = w < h; this.stage.cam.fov = this.fov || (w < h ? 46 : w / h < 1.3 ? 36 : 30); this.lift(this.up || 0); this.stage.cam.updateProjectionMatrix(); }
   /** From a point on the screen (0 to 1) to the ground, at height y. */
   pick(u, v, y = 0) { this.ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), this.stage.cam); this.floor.constant = -y; const p = this.ray.ray.intersectPlane(this.floor, V(0, 0, 0)); return p && [p.x, p.z]; }
   screen(x, y, z) { const p = V(x, y, z).project(this.stage.cam); return [(p.x + 1) / 2, (1 - p.y) / 2, p.z]; }
@@ -120,10 +125,10 @@ export class World {
     if (this.moving || this.items.some((i) => this.time - (i.born ?? -9) < 0.5)) this.pose();
     if (this.path) this.path(dt); else { const k = 1 - Math.exp(-dt * 7); for (const n in v) v[n] += ((w[n] ?? v[n]) - v[n]) * k; const c = Math.cos(v.p), r = Math.sin(v.p) * v.d; s.cam.position.set(v.x + Math.sin(v.a) * r, v.y + c * v.d, v.z + Math.cos(v.a) * r); s.cam.lookAt(v.x, v.y, v.z); s.focus = v.d; this.center = V(v.x, 0, v.z); }
     this.sky.position.copy(s.cam.position); const c = this.center || V(0, 0, 0), at = V(Math.round(c.x / 2) * 2, 0, Math.round(c.z / 2) * 2); if (Math.abs(c.x) < 9) at.set(0, 0, 0); if (!this.keyAt || this.keyAt.distanceTo(at) > 0.1 || !this.keyDir || this.keyDir.distanceTo(this.dir) > 0.002) { this.keyAt = at; this.keyDir = this.dir; s.key.target.position.copy(at); s.key.target.updateMatrixWorld(); this.shade(); } s.key.position.copy(at).addScaledVector(this.dir, 42);
-    s.lend(this.lamps.filter((l) => (l.lit ?? 1) > 0.4), c, shared.uLit.value * 4.4);
+    s.lend(this.lamps.filter((l) => (l.lit ?? 1) > 0.4 && !l.soft), c, shared.uLit.value * 4.4);
     // steam: the warm pots nearest the camera
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), near = (this.warm || []).map((a) => [a, (a[0] - c.x) ** 2 + (a[2] - c.z) ** 2]).sort((a, b) => a[1] - b[1]).slice(0, this.q.steam); near.sort((a, b) => a[0][2] - b[0][2]).forEach(([a], i) => this.steam.setMatrixAt(i, m.compose(V(a[0], a[1] + a[4] / 2, a[2]), q, V(a[3], a[4], a[3])))); this.steam.count = near.length; this.steam.instanceMatrix.needsUpdate = true;
     s.draw();
   }
 }
-export { W, D, TAU, HOURS, PIECES };
+export { W, D, TAU, PIECES };
