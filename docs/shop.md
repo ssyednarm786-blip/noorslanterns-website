@@ -11,7 +11,7 @@
 | To change | Edit |
 |---|---|
 | Things on sale, prices and bundles | `src/data/market.ts` |
-| The jokes, and the words that must stay plain | `src/data/market-words.ts` |
+| The lighter lines, and the words that must stay plain | `src/data/market-words.ts` |
 | Your hours, and how many sessions a week | `server/times.ts` |
 | Refunds and license | `src/app/shop/refunds/page.tsx`, `src/app/shop/license/page.tsx` |
 | Stall pictures and book covers | `scripts/shop-art.mjs`, then run it |

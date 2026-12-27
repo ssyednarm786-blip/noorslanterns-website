@@ -96,9 +96,9 @@ test("the monthly Subscribe payments on the same Stripe account are left alone",
   const w = world(); assert.equal(await w.stripeSays("checkout.session.completed", { id: "cs_sub", mode: "subscription", payment_status: "paid", metadata: {}, customer_details: { email: "x@y.co" } }), 200); assert.equal(w.mails.length, 0);
 });
 
-test("the thank-you email is warm for worship items and funny for the rest", async () => {
-  const w = world(); await w.buy("kit", "tracker"); assert.match(w.mails.at(-1).text, /JazakAllah khair/); assert.doesNotMatch(w.mails.at(-1).text, /tape/);
-  await w.buy("stickers"); assert.match(w.mails.at(-1).text, /You did it! Now go find the tape/);
+test("the thank-you email is warm for worship items and friendly for the rest", async () => {
+  const w = world(); await w.buy("kit", "tracker"); assert.match(w.mails.at(-1).text, /JazakAllah khair/); assert.doesNotMatch(w.mails.at(-1).text, /enjoy making it together/);
+  await w.buy("stickers"); assert.match(w.mails.at(-1).text, /Thank you\. We hope you enjoy making it together/);
 });
 
 test("resending never says whether an address is known, and never floods it", async () => {

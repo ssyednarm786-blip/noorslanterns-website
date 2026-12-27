@@ -21,7 +21,7 @@ export const FORMS: Record<RequestKind, Form> = {
   project: {
     subject: "AI project",
     choice: "AI for my business",
-    about: "Tell me what eats up your day. I can advise you, set up an AI bot, or set it up and look after it.",
+    about: "Tell me what takes up your day. I can advise you, set up an AI bot, or set it up and look after it.",
     title: "Tell me about your business",
     hash: "ai-project",
     questions: [
@@ -39,7 +39,7 @@ export const FORMS: Record<RequestKind, Form> = {
   teaching: {
     subject: "Teaching request",
     choice: "Teach or speak",
-    about: "Book me for a class, a session or a conference talk about AI. Complete beginners are welcome.",
+    about: "I teach classes and workshops and give conference talks about AI. Complete beginners are welcome.",
     title: "Tell me about your event",
     hash: "teach",
     questions: [
