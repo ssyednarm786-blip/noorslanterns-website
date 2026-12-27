@@ -169,6 +169,36 @@ export function waterMaterial(q) {
   });
 }
 
+/**
+ * 6. Water that flows over uneven ground. The geometry carries `aFlow`: which way the water runs (x, z), how deep it is,
+ * and how sure we are that this corner is wet (0 to 1).
+ */
+export function streamMaterial(q) {
+  return new THREE.ShaderMaterial({
+    uniforms: { ...shared, ...under, ...sky, deepColor: { value: new THREE.Color("#0d5560") } }, transparent: true, depthWrite: false, depthTest: !q.post,
+    vertexShader: /* glsl */ `attribute vec4 aFlow; varying vec3 vW; varying vec4 vF,vC; varying float vZ; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vF=aFlow; vec4 m=viewMatrix*w; vZ=-m.z; gl_Position=projectionMatrix*m; vC=gl_Position; }`,
+    fragmentShader: /* glsl */ `${q.post ? SEE : ""}${FOG} uniform vec3 uKeyDir,deepColor,uLampColor; uniform sampler2D uNoise,uLamp; uniform vec4 uLampBox; uniform float uTime,uLit;
+      varying vec3 vW; varying vec4 vF,vC; varying float vZ;
+      vec2 slope(vec2 p){ return (texture2D(uNoise,p*.42).gb-.5)+(texture2D(uNoise,p*1.05+.3).gb-.5)*.7; }
+      void main(){
+        if(vF.w<.08) discard; float speed=length(vF.xy); vec2 run=vF.xy/max(speed,.001)*min(speed,1.6);
+        float a=fract(uTime*.8),b=fract(uTime*.8+.5),k=abs(a*2.-1.); vec2 p=vW.xz+vec2(uTime*.02,-uTime*.03); vec2 s=mix(slope(p-run*a*.7),slope(p-run*b*.7+.37),k)*(.35+.55*min(speed,1.));
+        float foam=mix(texture2D(uNoise,(p-run*a*.7)*1.6).a,texture2D(uNoise,(p-run*b*.7)*1.6+.4).a,k);
+        vec3 n=normalize(vec3(-s.x,1.,-s.y)),e=normalize(cameraPosition-vW); float fres=.03+.97*pow(1.-max(dot(n,e),0.),5.);
+        vec3 lamp=uLampColor*pow(texture2D(uLamp,(vW.xz+s-uLampBox.xy)/uLampBox.zw).r,2.)*5.*uLit; vec3 h=normalize(uKeyDir+e); vec3 shine=uKey*pow(max(dot(n,h),0.),180.)*2.4+lamp*(.12+fres);
+        vec3 mirror=mix(uSky*.7,uSky*1.2,n.y)+shine; vec3 white=uSky*.8+uKey*.22+lamp*.3; float rush=smoothstep(.7,1.8,speed)*smoothstep(.52,.74,foam)*.42;
+        ${q.post ? `vec2 uv=vC.xy/vC.w*.5+.5; float d=deepAt(uv); if(d<vZ-.02) discard; float way=d-vZ; vec2 bend=uv+s*clamp(way,0.,.5)*.14; float d2=deepAt(bend); if(d2<vZ){ bend=uv; d2=d; } way=d2-vZ;
+        vec3 c=texture2D(uUnder,bend).rgb; vec3 pass=exp(-way*vec3(5.2,1.7,1.35)); c=c*pass+deepColor*(uKey*.13+uSky*.55+lamp*.35)*(1.-pass);
+        c+=pow(max(0.,1.-abs(texture2D(uNoise,vW.xz*.9+s*.6+uTime*.02).r-.5)*9.),3.)*pass*(uKey*.12+lamp*.10); c=mix(c,mirror,clamp(fres,0.,.85))+shine*.5;
+        c=mix(c,white,clamp(rush,0.,.7)); c=mix(texture2D(uUnder,uv).rgb*.82,c,smoothstep(0.,.075,d-vZ)); gl_FragColor=vec4(c,1.);`
+      : `float deep=smoothstep(0.,.3,vF.z); vec3 c=deepColor*(uKey*.2+uSky*.95+lamp*.4)*vec3(.8,1.2,.95); c=mix(c*1.35,c,deep); c=mix(c,mirror*vec3(.92,1.,.94),clamp(fres*.8+.03,0.,.8)); c=mix(c,white,clamp(rush,0.,.7))+shine*.6;
+        gl_FragColor=vec4(c,clamp(mix(.5,.86,deep)+fres*.4+rush,0.,.96)*smoothstep(.1,.95,vF.w));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>`}
+      }`,
+  });
+}
+
 /** 8. Steam. One box per warm pot. On phones: a few soft layers instead. */
 export function steamMaterial(q) {
   return new THREE.ShaderMaterial({
