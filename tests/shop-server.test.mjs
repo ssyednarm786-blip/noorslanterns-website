@@ -1,8 +1,10 @@
 // Runs the Shop's whole server in memory, with stand-ins for Stripe, the email service, the calendar and the storage.
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
+import { createContext, runInContext } from "node:vm";
 import { crc32 } from "node:zlib";
 import { handle } from "../server/app.ts";
 import { invite } from "../server/sessions.ts";
@@ -141,4 +143,45 @@ test("links can't be changed, and old Stripe notices don't count", async () => {
   const t = await sign({ t: "d", o: "cs_1", f: "all", e: 5 }, "secret"); assert.equal((await open(t, "secret")).o, "cs_1"); assert.equal(await open(t, "other"), null); assert.equal(await open(t.replace(/^./, "x"), "secret"), null); assert.equal(await open("", "secret"), null);
   const at = Math.floor(MONDAY / 1000), mark = createHmac("sha256", "s").update(`${at}.{}`).digest("hex"); assert.equal(await fromStripe("{}", `t=${at},v1=${mark}`, "s", MONDAY), true); assert.equal(await fromStripe("{}", `t=${at},v1=${mark}`, "s", MONDAY + 6e5), false);
   for (const line of invite({ order_id: "cs_test_1", start: MONDAY, name: "é".repeat(80), email: "a@b.co", link: "https://meet.google.com/" + "a".repeat(120), version: 2 }, MONDAY).split("\r\n")) assert.ok(Buffer.byteLength(line) <= 75, line);
+});
+
+/** Runs docs/calendar-script.gs the way Google does, with a small pretend Google Calendar. */
+function google({ also = "", personal = [], shared = true, meet = true } = {}) {
+  const settings = { ALSO_BUSY: also }, events = new Map([["dentist", { id: "dentist", start: { dateTime: "2027-01-07T16:00:00Z" }, end: { dateTime: "2027-01-07T17:00:00Z" } }]]), log = [];
+  const span = (e) => ({ start: e.start.dateTime, end: e.end.dateTime });
+  const context = createContext({
+    console: { log: (m) => log.push(m), error: () => {} }, Date, JSON, Object, String,
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (n) => settings[n] ?? null, setProperty: (n, v) => { settings[n] = v; } }) },
+    Utilities: { getUuid: () => crypto.randomUUID() },
+    ContentService: { MimeType: { JSON: "json" }, createTextOutput: (t) => ({ text: t, setMimeType() { return this; } }) },
+    Calendar: {
+      Freebusy: { query: ({ items }) => ({ calendars: Object.fromEntries(items.map(({ id }) => [id === "primary" ? "shop@example.com" : id, id === "primary" ? { busy: [...events.values()].map(span) } : shared ? { busy: personal } : { errors: [{ reason: "notFound" }] }])) }) },
+      Events: { insert: (e) => { const made = { ...e, id: `e${events.size}`, ...(meet && { hangoutLink: "https://meet.google.com/xyz" }) }; events.set(made.id, made); return made; }, get: (_, id) => events.get(id), patch: (change, _, id) => events.set(id, { ...events.get(id), ...change }), remove: (_, id) => events.delete(id) },
+    },
+  });
+  runInContext(readFileSync(new URL("../docs/calendar-script.gs", import.meta.url), "utf8"), context);
+  return { settings, events, log, setup: () => runInContext("setup()", context), post: (body) => JSON.parse(context.doPost({ postData: { contents: body } }).text) };
+}
+/** Sends the Shop's calendar requests to that script, and everything else where it went before. */
+function connect(w, g) { const before = globalThis.fetch; globalThis.fetch = async (url, init) => (String(url) === "https://script.test/" ? Response.json(g.post(init.body)) : before(url, init)); }
+
+test("the owner's calendar script and the Shop work together, and the personal calendar hides its busy times", async () => {
+  const day = Date.UTC(2027, 0, 6, 16), g = google({ also: "me@example.com", personal: [{ start: "2027-01-06T17:00:00Z", end: "2027-01-06T17:30:00Z" }] });
+  g.setup(); assert.equal(g.events.size, 1, "the test event is gone again"); assert.match(g.log[0], /primary, me@example\.com/); assert.equal(g.settings.KEY.length, 64);
+  const w = world({ CALENDAR_URL: "https://script.test/", CALENDAR_KEY: g.settings.KEY }); connect(w, g);
+  const o = await w.buy("session"), k = (await (await w.get(`order?session_id=${o.id}`)).json()).k, { times } = await w.post("session", { k });
+  assert.ok(times.includes(day)); assert.ok(!times.includes(day + 36e5), "busy in the personal calendar"); assert.ok(!times.includes(day + 864e5), "busy in the shop's calendar");
+  assert.equal((await w.post("book", { k, start: day, ...form })).link, "https://meet.google.com/xyz"); const made = [...g.events.values()].at(-1); assert.equal(Date.parse(made.start.dateTime), day); assert.match(made.summary, /Sara/); assert.equal(made.attendees, undefined, "only the Shop's own email goes to the customer");
+  assert.equal((await w.post("move", { k, start: day + 2 * 864e5 })).status, 200); assert.equal(Date.parse(g.events.get(made.id).start.dateTime), day + 2 * 864e5);
+  await w.post("cancel", { k }); assert.ok(!g.events.has(made.id)); assert.ok(g.events.has("dentist"));
+});
+
+test("the calendar script guards itself, and no answer means no booking", async () => {
+  const g = google(); g.setup(); const key = g.settings.KEY;
+  for (const body of ["not json", "{}", JSON.stringify({ key: "wrong", action: "busy" }), JSON.stringify({ key, action: "erase" }), JSON.stringify({ key, action: "remove", event: "dentist" }), JSON.stringify({ key, action: "move", event: "dentist", start: 1, end: 2 })]) assert.deepEqual(g.post(body), { ok: false }, body);
+  assert.ok(g.events.has("dentist"), "the owner's own events are never touched"); assert.deepEqual(google().post(JSON.stringify({ key: "", action: "busy" })), { ok: false }, "no key yet, no answers");
+  assert.throws(() => google({ also: "me@example.com", shared: false }).setup(), /Share it with this account/);
+  const hidden = google({ also: "me@example.com" }); hidden.setup(); const w = world({ CALENDAR_URL: "https://script.test/", CALENDAR_KEY: hidden.settings.KEY }); const broken = google({ also: "me@example.com", shared: false }); broken.settings.KEY = hidden.settings.KEY; connect(w, broken);
+  assert.equal((await w.post("checkout", { items: ["session"] })).code, "full", "if a calendar can't be seen, no session is sold");
+  const noMeet = google({ meet: false }); noMeet.settings.KEY = "k".repeat(40); assert.equal(noMeet.post(JSON.stringify({ key: noMeet.settings.KEY, action: "add", title: "x", about: "", start: MONDAY, end: MONDAY + 36e5 })).ok, false); assert.equal(noMeet.events.size, 1, "no half-made event is left behind");
 });

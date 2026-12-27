@@ -43,6 +43,11 @@ test("no jokes near worship, and the plain words stay plain", () => {
   assert.equal(WORDS.biscuit.length, 3);
 });
 
+test("every prophet's name is followed by a prayer for peace", () => {
+  for (const p of PROPHETS) assert.match(entry(`book-${p.id}`).name, /\(peace be upon him\)$|ﷺ$/, p.id);
+  assert.match(read("src/components/shop/Cards.tsx"), /replace\("\(peace be upon him\)", "\(AS\)"\)/, "bundle lists use the short form, never nothing");
+});
+
 test("the consulting card promises nothing and names nobody", () => {
   const words = JSON.stringify(SESSION);
   assert.doesNotMatch(words, /syeda|guarantee|earn|save you|double your/i);

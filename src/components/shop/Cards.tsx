@@ -31,7 +31,7 @@ export function BundleCard({ bundle }: { bundle: Bundle }) {
       <p className="goods-line">{bundle.line}</p>
       <div className="goods-has">
         <p className="font-bold">What&rsquo;s inside</p>
-        {many ? <p>All {bundle.items.length} prophet picture books</p> : <ul className="list-disc pl-5">{bundle.items.map((i) => <li key={i}>{product(i)!.name.replace(" (peace be upon him)", "")}</li>)}</ul>}
+        {many ? <p>All {bundle.items.length} prophet picture books</p> : <ul className="list-disc pl-5">{bundle.items.map((i) => <li key={i}>{product(i)!.name.replace("(peace be upon him)", "(AS)")}</li>)}</ul>}
         {waiting.length > 0 && waiting.length < bundle.items.length && <p className="mt-1">{bundle.items.length - waiting.length} of {bundle.items.length} finished</p>}
       </div>
       <p className="price">{money(bundle.price)}</p>

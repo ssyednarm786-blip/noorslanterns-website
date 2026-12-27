@@ -46,14 +46,25 @@ Pay with the test card `4242 4242 4242 4242`. To see a declined card, use `4000 
 
 ## Your calendar
 
-Sessions can't be sold for real until this is connected. It uses your own Google Calendar, so a time disappears whenever you are busy.
+Sessions can't be sold for real until this is connected. The owner chose Google Calendar on December 26, 2026.
 
-1. Go to script.google.com > New project, and paste in `docs/calendar-script.gs`.
-2. Next to **Services**, press **+** and add **Google Calendar API**.
-3. Project Settings > Script properties: add `KEY` with 40 or more random letters and numbers.
-4. Deploy > New deployment > Web app. Execute as: **Me**. Who has access: **Anyone**. (The KEY keeps other people out.) Allow the access Google asks for.
-5. In the Pages project, add two secrets: `CALENDAR_URL` (the web app's address) and `CALENDAR_KEY` (the same random text).
-6. Book a practice session, and check that it appears in your calendar with a Meet link. Then put something else in your calendar, and check that the time disappears.
+**Use the Noor's Lanterns Google account for the script, not your personal one.** Google Meet shows the host's name to
+the customer. The script can still see when your personal calendar is busy.
+
+1. **Share your personal calendar's busy times.** In your personal Google Calendar on a computer: Settings > your calendar > Shared with > Add people. Add the Noor's Lanterns address, and choose **See only free/busy (hide details)**.
+2. **Make the script.** Sign in to the Noor's Lanterns account and open script.google.com > New project. Delete what is there, and paste in `docs/calendar-script.gs`.
+3. Next to **Services**, press **+** and add **Google Calendar API**.
+4. **Project Settings > Script properties:** add `ALSO_BUSY`, with your personal calendar's email address as the value.
+5. **Test it.** Back in the editor, choose the function `setup` at the top and press **Run**. Google asks for permission, and warns that it hasn't checked this app. That is normal for a script you made for yourself: choose Advanced, then Go to the project. When it works, the log ends with your secret key.
+6. **Deploy > New deployment > Web app.** Execute as: **Me**. Who has access: **Anyone**. The secret key is what keeps other people out.
+7. **In Cloudflare,** add two secrets to the Pages project: `CALENDAR_URL` (the web app's address) and `CALENDAR_KEY` (the key from the log). Then retry the deployment.
+8. Book a practice session, and check that it appears in the calendar with a Meet link. Then add something at 10:00 in your personal calendar, and check that the time disappears from the Shop.
+
+Good to know:
+
+- **The calendar only hides what is in it.** Put appointments, holidays and days off there, or those times can be booked.
+- **All-day events don't block anything** until you open them and change **Free** to **Busy**.
+- Start each call from the Noor's Lanterns account, so customers see that name.
 
 ## Going live
 

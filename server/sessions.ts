@@ -174,6 +174,6 @@ async function tell(env: Env, site: string, row: Row, what: "booked" | "moved" |
   const mailed = await send(env, { to: row.email, subject, body: text, files, once }).then(() => true, (error) => { console.error("The customer's email did not go out", error); return false; });
   const mine = when(row.start, ZONE);
   await send(env, { to: CONTACT_EMAIL, subject: `${{ booked: "New session", moved: "Session moved", cancelled: "Session cancelled by the customer", "called-off": "You cancelled a session" }[what]}: ${mine}`, files: off ? undefined : files, once: `owner-${once}`,
-    body: [`${row.name} (${row.email})`, `When: ${mine}`, `Business: ${row.business}`, `Takes the most time: ${row.task}`, ...(off ? [] : [video, "Can’t make it? This page cancels the session and refunds it in full.", { links: [["Cancel and refund this session", owner]] } as Block])] }).catch((error) => console.error("The owner's email did not go out", error));
+    body: [`${row.name} (${row.email})`, `When: ${mine}`, `Business: ${row.business}`, `Takes the most time: ${row.task}`, ...(off ? [] : [video, "Start the call from this same Google account, so the customer sees the Noor’s Lanterns name.", "Can’t make it? This page cancels the session and refunds it in full.", { links: [["Cancel and refund this session", owner]] } as Block])] }).catch((error) => console.error("The owner's email did not go out", error));
   return mailed;
 }
