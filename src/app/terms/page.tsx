@@ -17,7 +17,7 @@ export default function Terms() {
       <p>If you are under 18, please ask a parent or guardian to read this page and agree to it for you. Parents and guardians are responsible for how their children use the games. The daily time limit, the family PIN and the grown-up questions are there to help you. They do not replace your own care.</p>
 
       <h2>Playing safely</h2>
-      <p>Some games suggest moving around, such as stretching or carrying a pretend bucket. Clear some space first, and keep younger children in sight. Take breaks. Stop playing and talk to a doctor if anybody feels dizzy or unwell. Some stories, such as Before the Bridge, are more intense than others, so a grown-up opens those.</p>
+      <p>Some games suggest moving around, such as stretching or carrying a pretend bucket. Clear some space first, and keep younger children in sight. Take breaks. Stop playing and talk to a doctor if anybody feels dizzy or unwell. Some stories are more intense than others, so a grown-up opens those. Before the Bridge is for adults only. Please do not unlock it for a child. No lock on a website is perfect, so save a family PIN on the <a href="/parents/">parent dashboard</a> if children use your device.</p>
 
       <h2>About the religious content</h2>
       <p>We work hard to be accurate, and we show where stories and answers come from. But we are game makers, not scholars, and not every story has been reviewed by a scholar yet. The games are for learning and play. They are not a religious ruling. For a question about your faith, please ask a scholar you trust. If you find a mistake, tell us and we will check it.</p>

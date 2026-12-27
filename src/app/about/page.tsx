@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getGame } from "@/data/games";
 import { CONTACT_EMAIL } from "@/data/plans";
 
 const description = "Why a mother, the founder of Noor’s Lanterns, built KanzQuest and a safe home for Islamic games.";
@@ -58,7 +59,7 @@ export default function About() {
 
       <h2>What you can play today</h2>
       <ul className="mt-3 list-disc space-y-1.5 pl-6">
-        {PLAY.map(([slug, name, what]) => <li key={slug}><strong><Link href={`/play/${slug}/`}>{name}</Link>:</strong> {what}</li>)}
+        {PLAY.map(([slug, name, what]) => <li key={slug}><strong><Link href={`/play/${slug}/`}>{name}</Link>:</strong> {what}{getGame(slug)?.adultsOnly && " This one is for adults only."}</li>)}
       </ul>
 
       <h2>What I’m building next</h2>

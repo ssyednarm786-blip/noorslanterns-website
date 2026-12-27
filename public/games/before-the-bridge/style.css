@@ -80,7 +80,7 @@ a{color:var(--gold);text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #gate{z-index:6}#gate>div{gap:14px;max-width:620px}#gate label{font-family:var(--disp);font-size:1.9rem;color:var(--gold)}
 .num{font:inherit;font-weight:700;font-size:1.4rem;width:7.5rem;padding:8px 14px;border-radius:10px;border:2px solid var(--gold);background:#1d110d;color:var(--ash)}
-#gateMsg{min-height:1.5em;color:var(--gold)}
+#gateMsg{min-height:1.5em;color:var(--gold);font-weight:700}#gate h2{display:flex;align-items:center;gap:12px}#gate h2 svg{flex:none;color:var(--gold)}#gate .ask{display:grid;gap:8px}#yearNote,#gateTip{color:var(--dim)}
 /* where you are on the path */
 #way{position:fixed;z-index:2;left:0;right:0;margin:auto;bottom:max(34px,calc(env(safe-area-inset-bottom,0px) + 10px));width:min(40vw,300px);height:16px;border:2px solid #fff3df;border-radius:99px;background:linear-gradient(90deg,rgb(255 74 18/.85),rgb(10 5 4/.72) 22%,rgb(10 5 4/.72) 78%,rgb(255 74 18/.85));pointer-events:none}
 #way i{position:absolute;top:50%;left:calc(var(--x,.5)*100%);width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle,#fff6d6 25%,var(--gold) 55%,rgb(255 200 98/.2) 72%,transparent)}

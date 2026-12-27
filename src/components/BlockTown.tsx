@@ -6,7 +6,7 @@ import { POLICIES_UPDATED } from "@/data/legal";
 import { SHOW_PLANS } from "@/data/plans";
 import { subscribeLink } from "@/lib/subscribe";
 import { setRoom, useExplorer } from "@/lib/store";
-import { GameIcon } from "./GameBar";
+import { AdultsOnly, GameIcon } from "./GameBar";
 
 const MOVES = [
   "Stand up tall like a palm tree for 20 seconds.",
@@ -40,10 +40,10 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
           <h1 className="text-[clamp(2.9rem,6vw,5.2rem)] leading-[.98]">Pick a block and jump in.</h1>
           <div ref={card} aria-live="polite" className="card mt-6">
             <h2>{game.title}</h2>
-            <p className="mb-2 mt-1 font-bold text-soft">{ready ? "Ready to play" : game.waiting}</p>
+            <p className="mb-2 mt-1 font-bold text-soft">{!ready ? game.waiting : game.adultsOnly ? "Adults only. This game is locked." : "Ready to play"}</p>
             <p>{game.tagline}</p>
             {game === games[0] && <p className="mt-2 font-medium">Kanz means treasure, and the greatest treasure is patience and remembrance of Allah.</p>}
-            <Link href={`/play/${game.slug}/`} className={`btn mt-4 ${ready ? "btn-green btn-big" : ""}`}>{ready ? "Play" : "Take a peek"}</Link>
+            <Link href={`/play/${game.slug}/`} className={`btn mt-4 ${ready ? "btn-green btn-big" : ""}`}>{!ready ? "Take a peek" : game.adultsOnly ? "I am an adult" : "Play"}</Link>
           </div>
         </div>
         <div className="relative aspect-[760/600] w-full">
@@ -59,7 +59,7 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
 
       <section id="games" aria-label="Games" className="wrap pb-7 pt-2">
         <div className="bar" onPointerEnter={loadPictures} onFocus={loadPictures}>
-          {games.map((g) => <button key={g.slug} type="button" aria-pressed={g === game} onClick={() => pick(g)}><GameIcon slug={g.slug} />{g.title}</button>)}
+          {games.map((g) => <button key={g.slug} type="button" aria-pressed={g === game} onClick={() => pick(g)}><GameIcon slug={g.slug} />{g.title}<AdultsOnly game={g} /></button>)}
         </div>
       </section>
 
