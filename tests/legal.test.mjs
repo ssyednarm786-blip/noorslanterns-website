@@ -6,7 +6,7 @@ import { SAVED } from "../src/data/legal.ts";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
-const code = execFileSync("git", ["ls-files", "src", "public/games", "scripts/adapters", "jannahcraft/src", "kanzquestqa/index.html"], { cwd: root, encoding: "utf8" })
+const code = execFileSync("git", ["ls-files", "src", "public/games", "scripts/adapters", "jannahcraft/src", "noorkanz/src", "kanzquestqa/index.html"], { cwd: root, encoding: "utf8" })
   .split("\n").filter((f) => /\.(tsx?|m?js|html)$/.test(f) && !/three\.min\.js$|games\/jannahcraft\/game\.js$/.test(f)).map((f) => [f, read(f)]);
 
 test("the cookies policy is true: no cookies, and everything saved is on the list", () => {

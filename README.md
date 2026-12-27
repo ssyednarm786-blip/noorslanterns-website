@@ -14,6 +14,7 @@ KanzQuest, Lantern Race, JannahCraft and Before the Bridge are playable. Sky of 
 | **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
 | **The Shop: things on sale, prices, jokes** | `src/data/market.ts` and `src/data/market-words.ts` | Follow [docs/shop.md](docs/shop.md) |
 | **The "Work with me" forms** | The questions are in `src/data/work.ts`, and the words around them in `src/app/work-with-me/page.tsx` | Commit to `main` |
+| **The NoorKanz page for businesses, and its game** | `noorkanz/src/`, then build it | Follow `noorkanz/README.md` |
 | **Your story, on the About page** | `src/app/about/page.tsx` | Commit to `main` |
 | **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
 
@@ -70,6 +71,8 @@ src/lib/requests.ts      Checks those forms and sends them to your email
 
 KanzQuest/               The released KanzQuest build, as the game project delivers it
 kanzquestqa/             The locked testers' page, at /play/kanzquestqa/ (made by scripts/lock-qa.mjs)
+noorkanz/                The source of the NoorKanz page for businesses, at /NoorKanzconsultancy/
+public/NoorKanzconsultancy/  That page, built by noorkanz/build.mjs
 public/games/<slug>/     Builds of the other games. A game opens as soon as its folder is here
 public/sdk/              noor-bridge.js, the link between a game and the site
 public/images, fonts/    Artwork and fonts
@@ -97,6 +100,7 @@ supabase/                Database for later, when you add parent accounts
 - The subscription is optional, has its own page and sits behind a grown-up question. It never shows on a game page. When plans open, they
   appear only on the parent dashboard, never during play.
 - The "Work with me" forms ask for a name and an email, so they sit behind a grown-up question and are never linked from a game page.
+- The NoorKanz page is for grown-ups with a business. Its only link is in the footer, behind the grown-up question, and never on a game page.
 - The Shop is on the website only, never inside an app and never on a game page. No jokes near worship, prices or payment problems.
   The files people pay for are never in this project, and previews always carry the strong watermark.
 - Children pick a name from two lists, so nobody can enter a real one.
