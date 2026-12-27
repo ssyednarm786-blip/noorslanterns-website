@@ -1,0 +1,16 @@
+// The bazaar behind the stall. It starts nearly empty and fills with lanterns, stalls and seats as Ramadan goes on.
+import { PIECE } from "./pieces.js";
+
+// [the day it appears, piece, x, z, turn] or, for things on a table: [day, piece, which piece, place, turn, 1]
+const GROW = [
+  [1, "stallgreen", 1, 0, 0], [1, "rug", 1, 4, 0], [1, "rug", 1, 5, 0], [1, "stringlights", 5, 6, 0], [1, "table", 12, 4, 0], [1, "cushions", 12, 3, 2], [1, "cushions", 13, 3, 2], [1, "cushions", 12, 5, 0], [1, "cushions", 13, 5, 0], [1, "lamppost", 4, 2, 0], [1, "stallgold", 12, 0, 0],
+  [2, "paperlanterns", 8, 5, 0], [2, "rug", 3, 4, 0], [2, "palm", 0, 2, 0], [3, "fanous", 11, 2, 0], [3, "stallred", 4, 0, 0], [4, "paperlanterns", 5, 4, 0], [4, "rug", 3, 5, 0], [5, "lamppost", 11, 6, 0], [5, "jasmine", 0, 0, 0], [6, "fountain", 7, 0, 0], [7, "stringlights", 2, 6, 0], [8, "banner", 8, 3, 0], [9, "olive", 15, 2, 0], [10, "paperlanterns", 11, 7, 0], [10, "moonlamp", 0, 6, 0],
+  [12, "table", 14, 4, 0], [12, "cushions", 14, 5, 0], [12, "cushions", 15, 5, 0], [12, "cushions", 14, 3, 2], [13, "paperlanterns", 2, 3, 0], [14, "lemon", 11, 0, 0], [15, "shade", 1, 4, 0], [16, "stringlights", 11, 3, 0], [18, "rose", 6, 1, 0], [18, "rose", 10, 1, 0], [20, "paperlanterns", 5, 2, 0], [21, "fanous", 5, 3, 0], [22, "banner", 5, 5, 0], [24, "paperlanterns", 8, 6, 0], [26, "stringlights", 8, 4, 0], [28, "paperlanterns", 1, 7, 0], [30, "fanous", 10, 3, 0], [30, "banner", 11, 5, 0],
+  ...[[6, 0], [6, 1], [6, 2], [7, 0], [8, 0], [9, 0], [10, 0], [10, 1], [10, 2], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [7, 1], [8, 1], [9, 1], [7, 2], [8, 2], [9, 2]].map(([x, z]) => [6, "startile", x, z, 0]),
+];
+export function grown(day) { const g = GROW.filter((p) => p[0] <= day).map((p) => p.slice(1)); const at = (id, n = 0) => g.filter((p) => !p[4]).map((p, i) => [p[0], i]).filter((p) => p[0] === id)[n]?.[1]; const top = (id, on, slot) => on !== undefined && g.push([id, on, slot, 0, 1]); const s = at("stallgreen"), y = at("stallgold"), t = at("table"); top("dates", s, 0); top("fruit", s, 1); top("bread", s, 2); top("sweets", y, 0); top("tea", y, 1); top("samosas", y, 2); top("bread", t, 0); top("tablelamp", t, 1); top("water", t, 2); return g; }
+/** The line of customers walks here, so nothing may stand in the way during a rush. */
+export const clearWay = (list) => { const keep = [], map = new Map(); list.forEach((s, i) => { if (s[4]) return; const p = PIECE[s[0]]; if (!p) return; const [w, d] = s[3] % 2 ? [p.size[1], p.size[0]] : p.size, hit = p.layer === "stand" && s[1] < 11 && s[1] + w > 5 && s[2] + d > 6; if (!hit && !(p.layer === "over" && s[2] + d > 10)) { map.set(i, keep.length); keep.push(s); } }); return keep.concat(list.filter((s) => s[4] && map.has(s[1])).map((s) => [s[0], map.get(s[1]), s[2], s[3], 1])); };
+/** How much more patient a bazaar makes people, 0 to 0.35. */
+export function comfort(items) { const n = (f, most) => Math.min(most, items.filter((i) => f(PIECE[i.id])).length); return Math.min(0.35, n((p) => p.lamps.length, 8) * 0.018 + n((p) => p.tray === "plants" && !p.water, 5) * 0.014 + n((p) => p.water, 1) * 0.05 + n((p) => p.seats || p.id === "rug", 8) * 0.01 + n((p) => p.shade, 2) * 0.02); }
+export const FRONT = grown(30);

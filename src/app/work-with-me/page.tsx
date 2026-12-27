@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 // Say only what is true today, and never promise income, savings or results. The voice is professional and humble, with a light touch of humor and never about prices.
 const MADE = [
-  ["This website", "I direct and design it, and AI writes the code. It has four games your family can play today."],
+  ["This website", "I direct and design it, and AI writes the code. It has five games your family can play today."],
   ["A reel bot", "One run gives me 10 reels for social media."],
   ["AI workflows", "I run an AI automation agency for small businesses. It covers things like customer support, new leads and office work."],
 ];
