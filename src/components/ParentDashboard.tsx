@@ -27,7 +27,7 @@ export function ParentDashboard() {
 
   const learned = GAMES.flatMap((g) => g.quests.filter((q) => s.quests[g.slug]?.[q.id]).map((q) => ({ ...q, game: g.title, on: s.quests[g.slug][q.id] })))
     .sort((a, b) => b.on.localeCompare(a.on));
-  const next = GAMES.flatMap((g) => g.quests.filter((q) => !s.quests[g.slug]?.[q.id]).map((q) => ({ ...q, game: g.title })))[0];
+  const next = GAMES.filter((g) => !g.adultsOnly).flatMap((g) => g.quests.filter((q) => !s.quests[g.slug]?.[q.id]).map((q) => ({ ...q, game: g.title })))[0];
 
   return (
     <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">

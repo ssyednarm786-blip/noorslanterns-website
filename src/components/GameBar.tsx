@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Game } from "@/data/games";
+import { Lock } from "./icons";
 
 const BLOCK = "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8";
 const ICONS: Record<string, string> = {
@@ -18,11 +19,14 @@ export const Icon = ({ d, className }: { d: string; className: string }) => (
 /** A game's own drawing. A new game gets a block until it has one in ICONS. */
 export const GameIcon = ({ slug }: { slug: string }) => <Icon d={ICONS[slug] ?? BLOCK} className="size-12" />;
 
+/** Under the name of a game that is not for children. */
+export const AdultsOnly = ({ game }: { game: Game }) => game.adultsOnly ? <span className="-mt-1.5 flex items-center gap-1 font-medium"><Lock className="size-4" />Adults only</span> : null;
+
 /** The other games, at the foot of a game's page. The home page has its own bar, where a game is picked first. */
 export const GameBar = ({ games, playable }: { games: Game[]; playable: string[] }) => (
   <nav aria-label="Other games" className="bar">
     {games.map((g) => (
-      <Link key={g.slug} href={`/play/${g.slug}/`}><GameIcon slug={g.slug} />{g.title}{!playable.includes(g.slug) && <span className="sr-only">, {g.waiting.toLowerCase()}</span>}</Link>
+      <Link key={g.slug} href={`/play/${g.slug}/`}><GameIcon slug={g.slug} />{g.title}<AdultsOnly game={g} />{!playable.includes(g.slug) && <span className="sr-only">, {g.waiting.toLowerCase()}</span>}</Link>
     ))}
   </nav>
 );

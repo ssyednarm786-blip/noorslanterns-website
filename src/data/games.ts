@@ -51,6 +51,8 @@ export type Game = {
   ownPause?: boolean;
   /** Made to be played on a phone held upright, so the player gives it more height there. */
   upright?: boolean;
+  /** Not for children. The site marks it "Adults only". The lock itself is inside the game, so it works at every address. */
+  adultsOnly?: boolean;
 };
 
 export const GAMES: Game[] = [
@@ -295,10 +297,11 @@ export const GAMES: Game[] = [
     title: "Before the Bridge",
     tagline: "Live one day, carry your light across the bridge, and see what waits on both sides.",
     description:
-      "A serious 3D story, told from your own eyes. Live one day on a small street, then carry your lantern over the bridge. A fall leads through 14 trials in Jahannam. Each one shows why people are there and what you can still change today. Then comes a way out by Allah's mercy, and Jannah, shown only as a likeness. A grown-up opens the game.",
+      "A serious 3D story, told from your own eyes. Live one day on a small street, then carry your lantern over the bridge. A fall leads through 14 trials in Jahannam. Each one shows why people are there and what you can still change today. Then comes a way out by Allah's mercy, and Jannah, shown only as a likeness. This game is for adults only, and it is locked each time it is opened.",
     image: "/images/before-the-bridge.webp",
     imageAlt: "A hand holding a golden lantern on a stone path, with a white bridge over blue water and eight shining gates beyond it.",
-    players: "1 player",
+    adultsOnly: true,
+    players: "Adults only, 1 player",
     difficulty: 3,
     difficultyNote: "Trials get easier each time you try again. Pause has a gentle mode and a less movement setting.",
     categories: ["adventure"],
@@ -306,12 +309,12 @@ export const GAMES: Game[] = [
     upright: true,
     ownPause: true,
     howToPlay: [
-      "A grown-up answers one question to open the game on this device.",
+      "The game is locked for children. An adult unlocks it each time, with the family PIN or two questions.",
       "On the street, choose what to do. Your choices change how the bridge feels.",
       "On the bridge, move left and right, and hold Shield when the wind comes.",
       "After the bridge, walk with W A S D or the arrow keys, and drag to look. On a phone, drag on the left to walk and on the right to look.",
       "Hold Space, or the round button, when it appears.",
-      "The game saves your place. Choose a part goes back to any part you have reached, and a grown-up can open them all.",
+      "The game saves your place. Choose a part goes back to any part you have reached, and one more question opens them all.",
     ],
     goals: [
       "Fourteen reasons the Quran and hadith give for people being in the Fire, and a good deed to do instead of each one.",

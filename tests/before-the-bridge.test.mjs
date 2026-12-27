@@ -11,10 +11,24 @@ test("Before the Bridge asks the site only for quests it knows, and all of them"
   assert.deepEqual(sent, getGame("before-the-bridge").quests.map((q) => q.id));
 });
 
-test("a grown-up opens Before the Bridge, without a form, because the player's frame blocks them", () => {
-  assert.match(page, /<section[^>]*id="gate"/);
-  assert.match(game, /if\(!AF\.store\.get\(\)\.open\)/);
-  assert.doesNotMatch(page, /<form/);
+test("only adults open Before the Bridge, and it locks again every time", () => {
+  assert.equal(getGame("before-the-bridge").adultsOnly, true);
+  assert.match(page, /<section[^>]*id="gate"[^]*Adults only/);
+  assert.match(game, /show\('title',0\);show\('gate',1\);\s*\}/, "the lock is shown whenever the game loads");
+  assert.doesNotMatch(game, /set\(\{open:/, "an unlocked game must not be remembered");
+  assert.doesNotMatch(page, /<form/, "the player's frame blocks forms");
+});
+
+test("the lock never saves a birth year, and reads the family PIN the way the site saves it", () => {
+  assert.deepEqual([...game.matchAll(/setItem\('btb-wait',([^)]+)\)/g)].map((m) => m[1]), ["until"]);
+  const store = readFileSync(new URL("../src/lib/store.ts", import.meta.url), "utf8");
+  assert.match(store, /const KEY = "noors-lanterns"/);
+  assert.match(store, /digest\("SHA-256", new TextEncoder\(\)\.encode\(salt \+ pin\)\)/);
+  assert.match(game, /digest\('SHA-256',new TextEncoder\(\)\.encode\(p\.salt\+typed\)\)/);
+});
+
+test("the parent dashboard never suggests an adults-only game to a child", () => {
+  assert.match(readFileSync(new URL("../src/components/ParentDashboard.tsx", import.meta.url), "utf8"), /const next = GAMES\.filter\(\(g\) => !g\.adultsOnly\)/);
 });
 
 test("Before the Bridge loads nothing from other websites", () => {
