@@ -30,7 +30,7 @@ export function makePage(g) {
   const keepPlace = (i) => { now.i = i; now.save?.(i); };
 
   function open(item, step, { i = 0, save, done, again } = {}) {
-    now = { item, step, i, save, done, again }; $("#pName").textContent = item.name; $("#pStep").textContent = again ? item.title : `${item.title} · ${SAY.steps[step]}`; box.hidden = false; box.dataset.step = step; [meet, build, say][step](); $("#pBody").focus?.(); foot.querySelector("button:last-child")?.focus({ preventScroll: true });
+    now = { item, step, i, save, done, again }; $("#pName").textContent = item.name; $("#pStep").textContent = again ? item.title : `${item.title} · ${SAY.steps[step]}`; box.hidden = false; box.dataset.step = step; [meet, build, say][step](); (foot.querySelector("button:last-child") || body.querySelector(".piece"))?.focus({ preventScroll: true });
   }
   function shut() { box.hidden = true; now = null; }
 
@@ -52,8 +52,9 @@ export function makePage(g) {
   /** Empty places, and pieces to put in them. A piece in the wrong place simply goes back to where it was. */
   function game(parts, sounds, { start = 0, ghost, rows, seed }, done) {
     const holes = parts.map((t, k) => el("span", { className: "hole", "data-k": k }, ghost && el("b", { className: "faint", "aria-hidden": "true", textContent: t }))), row = el("div", { className: "holes" + (rows ? " rows" : ""), dir: "rtl", lang: "ar" }, ...holes), tray = el("div", { className: "tray" + (rows ? " rows" : ""), dir: "rtl" }), full = parts.map(() => false);
-    const put = (k, b) => { full[k] = true; holes[k].replaceChildren(el("b", { textContent: parts[k] })); holes[k].classList.add("full"); b?.remove(); sound.place(k); if (full.every(Boolean)) setTimeout(done, g.robot ? 0 : 420); };
+    const put = (k, b) => { full[k] = true; holes[k].replaceChildren(el("b", { textContent: parts[k] })); holes[k].classList.add("full"); if (rows) holes.forEach((x, j) => (x.hidden = j > full.indexOf(false) && !full[j])); b?.remove(); sound.place(k); if (full.every(Boolean)) setTimeout(done, g.robot ? 0 : 420); };
     const home = (b) => { b.style.translate = ""; b.classList.remove("held"); }, wrong = (b) => { home(b); b.classList.add("back"); setTimeout(() => b.classList.remove("back"), 500); $("#status").textContent = "Try another piece."; };
+    if (rows) holes.forEach((x, j) => (x.hidden = j > 0)); // whole ayahs are long, so only the next empty place is shown
     for (let k = 0; k < start; k++) put(k); const order = mixUp(parts, seed).filter((k) => k >= start);
     for (const k of order) {
       const b = el("button", { className: "piece", "data-k": k }, el("b", { lang: "ar", textContent: parts[k] }), S.set.letters && el("small", { dir: "ltr", textContent: sounds[k] })); let from = null, moved = false;
@@ -63,7 +64,7 @@ export function makePage(g) {
       b.onpointerup = (e) => { if (!from) return; from = null; if (!moved) return; b.dataset.drag = "1"; setTimeout(() => delete b.dataset.drag, 60); const r = holes.map((h) => h.getBoundingClientRect()), to = r.findIndex((q, j) => !full[j] && e.clientX > q.left - 14 && e.clientX < q.right + 14 && e.clientY > q.top - 18 && e.clientY < q.bottom + 18); if (to < 0) return home(b); parts[to] === parts[k] ? put(to, b) : wrong(b); };
       b.onpointercancel = () => { from = null; home(b); }; b.onclick = () => { if (!b.dataset.drag) tap(); }; tray.append(b);
     }
-    return el("div", { className: "game" }, row, tray);
+    return el("div", { className: "game" + (!rows && parts.length > 6 ? " many" : "") }, row, tray);
   }
 
   // ---- 3. Say it ----

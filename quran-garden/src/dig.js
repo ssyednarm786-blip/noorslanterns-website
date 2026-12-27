@@ -14,7 +14,7 @@ export const toLine = (x, z, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - 
 export const at = (x, z) => clamp(Math.floor(x / CELL), 0, NX - 1) + clamp(Math.floor(z / CELL), 0, NZ - 1) * NX;
 export const place = (i) => [((i % NX) + 0.5) * CELL, (Math.floor(i / NX) + 0.5) * CELL];
 
-const FAST = 2.4, DT = 0.02, PULL = 14, DRAG = 0.1, POUR = 1.2, THIRST = 1;
+const FAST = 3, DT = 0.02, PULL = 14, DRAG = 0.1, POUR = 1.2, THIRST = 1;
 export const RING = [0.4, 0.98], POOL = 0.62;
 
 export class Plot {
