@@ -23,7 +23,7 @@ export default function Support() {
       <h2>I bought something and can&rsquo;t find it</h2>
       <p>Look for an email from Noor&rsquo;s Lanterns, and check the spam folder. You can also <a href="/shop/my-links/">get your links again</a> with the email you paid with.</p>
       <h2>Some places are locked</h2>
-      <p>Everything that is finished in KanzQuest is open: the stories of all 25 prophets (peace be upon them), Hajar&rsquo;s chapter, and the first three places on the World Map. The Dunes of Patience and four of the five lanterns in Women of Wisdom &amp; Courage are still being built, so they stay asleep for now.</p>
+      <p>Everything that is finished in KanzQuest is open: the stories of all 25 prophets (peace be upon them), Hajar&rsquo;s chapter, and all four places on the World Map. Four of the five lanterns in Women of Wisdom &amp; Courage are still being built, so they stay asleep for now.</p>
       <h2>Starting again</h2>
       <p>For the site, open <a href="/parents/">the parent dashboard</a> and choose Clear progress. For KanzQuest, tap the lock at the top right of the courtyard to open the Parent Zone, then choose Reset progress.</p>
       <h2>Privacy</h2>
