@@ -840,8 +840,38 @@ $('refs').innerHTML=[['Everyone is given a light, and the hypocrites\u2019 light
 for(const b of['srcA','srcB'])$(b).onclick=()=>show('src',1);$('srcX').onclick=()=>show('src',0);
 $('skey').textContent=touch?'hold':'hold Space';$('ctl').textContent=KEYS;
 TW.time(0);try{R.compile(town,cam);document.fonts&&document.fonts.load('700 46px "Alegreya Sans"')}catch(e){}home();step(.016);draw();$('begin').textContent='Begin the day';$('begin').disabled=false;requestAnimationFrame(t=>{last=t;loop(t)});
-/* ---- a grown-up opens the game once on each device ---- */
-if(!AF.store.get().open){const a=12+Math.floor(Math.random()*8),b=6+Math.floor(Math.random()*4),go=()=>{if(+$('gateIn').value===a*b){AF.store.set({open:1});show('gate',0);show('title',1)}else{$('gateMsg').textContent='Not quite. Please ask a grown-up.';$('gateIn').select()}};$('gateQ').textContent=`What is ${a} × ${b}?`;$('gateGo').onclick=go;$('gateIn').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();go()}};show('title',0);show('gate',1)}
+/* ---- adults only: the game is locked every time it is opened ----
+   With a family PIN on this device, only the PIN opens it. Without one, it asks for a birth year and a sum.
+   The birth year is looked at once and never saved. After a child's year the lock rests, so trying another year does not work. */
+{
+  const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}};
+  const pin=()=>(read('noors-lanterns')||{}).pin||null;/* saved by the parent dashboard: a salt and a scrambled copy */
+  const fits=async(typed,p)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p.salt+typed));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===p.hash};
+  let until=+read('btb-wait')||0,wrong=0,sum=0,timer=0;
+  const rest=(minutes)=>{until=Date.now()+minutes*60000;try{localStorage.setItem('btb-wait',until)}catch(e){}wrong=0;draw()};
+  const say=t=>{$('gateMsg').textContent=t};
+  const newSum=()=>{const a=12+Math.floor(Math.random()*8),b=6+Math.floor(Math.random()*4);sum=a*b;$('gateQ').textContent=`What is ${a} × ${b}?`;$('gateSum').value=''};
+  const draw=()=>{const left=until-Date.now(),resting=left>0,p=!!pin();
+    show('askPin',!resting&&p);show('askYear',!resting&&!p);show('askSum',!resting&&!p);show('gateGo',!resting);show('gateTip',!resting&&!p);
+    clearTimeout(timer);if(resting){const m=Math.ceil(left/60000);say(`This game is only for adults, so it stays locked. An adult can try again in ${m===1?'1 minute':m+' minutes'}.`);timer=setTimeout(()=>{draw();if(until<=Date.now())say('')},Math.min(left,15000)+50)}};
+  const miss=t=>{if(++wrong>=3)return rest(1);say(t)};
+  const open=()=>{clearTimeout(timer);for(const i of['gatePin','gateYear','gateSum'])$(i).value='';show('gate',0);show('title',1)};
+  const go=async()=>{
+    if(until>Date.now())return draw();
+    const p=pin();
+    if(p){if(await fits($('gatePin').value,p))return open();$('gatePin').value='';return miss('That PIN is not right. Try again.')}
+    const typed=$('gateYear').value.trim(),year=+typed,now=new Date().getFullYear();
+    if(!/^\d{4}$/.test(typed)||year>now||year<now-120){say('Please type the four numbers of the year you were born.');return $('gateYear').focus()}
+    if(now-year<19){$('gateYear').value='';return rest(10)}/* a year alone cannot tell if the birthday has come, so this waits until it surely has */
+    if(+$('gateSum').value!==sum){newSum();miss('Not quite. Here is a new question.');return}
+    open()};
+  $('gateGo').onclick=go;
+  $('gateAway').onclick=()=>{if(window.NoorBridge&&NoorBridge.inSite)NoorBridge.openGame('kanzquest');else location.assign('/play/kanzquest/')};
+  for(const i of['gatePin','gateYear','gateSum'])$(i).onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();go()}};
+  addEventListener('storage',e=>{if(e.key==='noors-lanterns'&&!$('gate').hidden)draw()});/* a PIN was saved in another tab */
+  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});/* Back must not bring back an open game */
+  newSum();draw();show('title',0);show('gate',1);
+}
 if(window.NoorBridge&&NoorBridge.inSite)$('snd').remove();/* the site has a sound button under the game */
 if(window.NoorBridge)NoorBridge.started();
 }
