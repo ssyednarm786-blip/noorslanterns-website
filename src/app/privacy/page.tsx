@@ -22,6 +22,7 @@ export default function Privacy() {
 
       <h2>What we collect from children</h2>
       <p>We never ask a child for a name, age, email address, phone number, photo, voice or location. Explorer names are picked from two lists of words, so nobody can type a real one.</p>
+      <p>One game, Before the Bridge, is for adults only. Its lock asks for the family PIN, or for a birth year when there is no PIN. The answer is checked on the device. It is not saved, and it is never sent to us.</p>
       <p>There is one thing a child can send us: <strong>a note</strong>, with the Report a problem form or a robot helper called Fanoos. Nothing is sent until somebody presses Send. A note holds what was typed, which game it is about, the page it was sent from, and the kind of device, browser and screen size. We ask children to leave out their name, phone number and address, and the website takes out email addresses, phone numbers and links before the note is sent. We cannot tell who is a child, so we treat every note as if a child wrote it. Notes are never shown to other visitors.</p>
       <p>Fanoos answers with replies we wrote ourselves. What is typed does not go to an AI service.</p>
 

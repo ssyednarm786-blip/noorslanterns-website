@@ -82,6 +82,12 @@ If a game has a pause menu of its own, set `ownPause: true` in `games.ts`.
 Call `NoorBridge.busy(true)` when a race, a story or a walk starts, and `NoorBridge.busy(false)` when it ends. While a
 game is busy, the browser's Back button asks before it leaves.
 
+### A game for adults only
+
+Set `adultsOnly: true` in `games.ts`. The home page and the game bar then say "Adults only", and the parent dashboard never
+suggests it as a child's next quest. The lock itself must be inside the game, because anybody can open
+`/games/<slug>/` without the site around it. Copy the one at the end of `public/games/before-the-bridge/game.js`.
+
 ### KanzQuest pays gems already
 
 This build was made before the bridge, so `scripts/adapters/kanzquest.js` reads KanzQuest's own save
