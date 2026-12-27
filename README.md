@@ -12,6 +12,7 @@ KanzQuest, Lantern Race, JannahCraft and Before the Bridge are playable. Sky of 
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
 | **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
+| **The "Work with me" forms** | The questions are in `src/data/work.ts`, and the words around them in `src/app/work-with-me/page.tsx` | Commit to `main` |
 | **Your story, on the About page** | `src/app/about/page.tsx` | Commit to `main` |
 | **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
 
@@ -60,6 +61,8 @@ src/components/          The pieces of those pages. BlockTown.tsx is the home pa
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
+src/data/work.ts         The questions in the two "Work with me" forms
+src/lib/requests.ts      Checks those forms and sends them to your email
 
 KanzQuest/               The released KanzQuest build, as the game project delivers it
 kanzquestqa/             The locked testers' page, at /play/kanzquestqa/ (made by scripts/lock-qa.mjs)
@@ -88,6 +91,7 @@ supabase/                Database for later, when you add parent accounts
   and email addresses, phone numbers and links are taken out first.
 - The subscription is optional, has its own page and sits behind a grown-up question. It never shows on a game page. When plans open, they
   appear only on the parent dashboard, never during play.
+- The "Work with me" forms ask for a name and an email, so they sit behind a grown-up question and are never linked from a game page.
 - Children pick a name from two lists, so nobody can enter a real one.
 - The three policies (`src/app/privacy`, `src/app/terms`, `src/app/cookies`) are promises. Change them before you add
   accounts, payments, analytics or anything new that is saved, and delete notes from the email within 90 days.

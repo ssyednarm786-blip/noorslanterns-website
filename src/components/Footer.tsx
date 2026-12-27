@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL } from "@/data/plans";
 import { ReportButton } from "./ReportButton";
 import { SubscribeLink } from "./SubscribeLink";
+import { WorkLink } from "./WorkLink";
 
 export function Footer() {
   return (
@@ -15,6 +16,7 @@ export function Footer() {
           <Link href="/cookies/">Cookies</Link>
           <Link href="/support/">Support</Link>
           <SubscribeLink />
+          <WorkLink />
           <ReportButton />
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </nav>
