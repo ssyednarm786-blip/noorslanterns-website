@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "robot": "node robot.mjs"
+    "build": "node build.mjs"
   },
   "dependencies": {
     "esbuild": "0.28.2",

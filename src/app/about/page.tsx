@@ -14,12 +14,12 @@ const PLAY = [
   ["lantern-race", "Lantern Race", "race a rival to find hidden answers from the Quran and hadith. You may lose to your own child. Be graceful."],
   ["jannahcraft", "JannahCraft", "do good deeds and build a garden inspired by the gardens of Paradise. Path of Light, a night journey in ten chapters, is inside it for a grown-up to open."],
   ["before-the-bridge", "Before the Bridge", "live one day, carry your light across the bridge and see what waits on both sides."],
+  ["ramadan-bazaar", "Ramadan Bazaar", "run a food stall for thirty days of Ramadan, with biryani, jalebi and one very hungry goat. Samosas included, but only on the screen, sadly."],
 ];
 
 const NEXT = [
   ["Sky of Noor", "climb through starry realms where patience and gratitude open the way."],
   ["Quran Garden", "grow a garden by learning short surahs and daily duas."],
-  ["Ramadan Bazaar", "build your own night market and get it ready for iftar. Samosas not included, sadly."],
   ["Kahf: Four Trials", "an adventure through the events of Surah Al-Kahf."],
 ];
 

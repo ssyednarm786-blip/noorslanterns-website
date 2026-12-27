@@ -21,7 +21,7 @@ const page = (css, js) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ramadan Bazaar</title>
-<meta name="description" content="Build your own night market, block by block, and get it ready for iftar.">
+<meta name="description" content="Run a food stall in Ramadan. Cook, pour and serve the line before the call to prayer.">
 ${css}
 </head>
 <body>

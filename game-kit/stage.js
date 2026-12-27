@@ -14,7 +14,7 @@ import { shared, softenShadows, openLibrary } from "./surfaces.js";
 export const QUALITY = {
   high: { name: "high", ratio: 2, taps: 16, shadow: 2048, lamps: 6, library: 512, post: true, scatter: 1, steps: 14, msaa: 4, blur: 26, ao: 12, steam: 8 },
   medium: { name: "medium", ratio: 1.5, taps: 9, shadow: 1536, lamps: 4, library: 256, post: true, scatter: 0.5, steps: 8, msaa: 2, blur: 16, ao: 7, steam: 6 },
-  low: { name: "low", ratio: 1.5, taps: 5, shadow: 1024, lamps: 2, library: 256, post: false, scatter: 0.184, steps: 0, msaa: 0, blur: 0, ao: 0, steam: 3 },
+  low: { name: "low", ratio: 1.5, taps: 5, shadow: 1024, lamps: 2, library: 256, post: false, scatter: 0.15, steps: 0, msaa: 0, blur: 0, ao: 0, steam: 3 },
 };
 export function guessQuality() {
   const small = Math.min(screen.width, screen.height) < 700, touch = matchMedia("(pointer: coarse)").matches;

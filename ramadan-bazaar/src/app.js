@@ -3,6 +3,7 @@
 import { World, W, D } from "./world.js";
 import { People } from "./people.js";
 import { Market } from "./market.js";
+import { PIECE } from "./pieces.js";
 import { roadZ } from "./town.js";
 import { makeBuilder } from "./builder.js";
 import { makeStall } from "./stall.js";
@@ -92,7 +93,7 @@ function pause() { open(el("h2", { textContent: SAY.pause }), el("div", { classN
 $("#intro").textContent = SAY.intro; for (const [id, text, act] of [["#toStall", SAY.first, () => play(S.day, S.step)], ["#toDays", SAY.days, days], ["#toShop", SAY.stall, () => shop()], ["#toBazaar", SAY.bazaar, bazaars], ["#toSettings", SAY.settings, settings], ["#bHome", "", front], ["#bGear", "", settings], ["#bPause", "", pause]]) { if (text) $(id).textContent = text; $(id).onclick = () => { sound.wake(); sound.tap(); act(); }; }
 $("#skip").onclick = () => film?.end(); $("#film").addEventListener("pointerdown", (e) => { sound.wake(); if (e.target.id !== "skip") film?.end(); }); card.addEventListener("close", hushVoice);
 card.addEventListener("cancel", (e) => { if (g.mode === "stall" && stall.phase !== "run" && stall.phase !== "intro") e.preventDefault(); });
-addEventListener("keydown", (e) => { if (card.open || e.repeat) return; if (film) { if (["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); film.end(); } return; } if (g.mode === "stall") { if (e.key === "Escape" || e.key.toLowerCase() === "p") return pause(); return stall.key(e); } if (g.mode === "build" || g.mode === "photo") builder.key(e); });
+addEventListener("keydown", (e) => { if (card.open || e.repeat) return; if (film) { if (["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); film.end(); } return; } if (g.mode === "stall") { if (e.key === "Escape" || e.key.toLowerCase() === "p") { e.preventDefault(); return pause(); } return stall.key(e); } if (g.mode === "build" || g.mode === "photo") builder.key(e); });
 addEventListener("keydown", (e) => { if (e.repeat && !card.open && g.mode === "build" && /^Arrow|^[qe+-]$/i.test(e.key)) builder.key(e); });
 
 // ---- The clock ----
@@ -113,7 +114,7 @@ function start() {
   const quality = params.get("q") || (S.set.look !== "auto" ? S.set.look : S.set.guess || guessQuality());
   try { g.world = new World(canvas, quality); } catch (e) { console.error(e); $("#front").hidden = false; $("#intro").textContent = SAY.no3d; for (const b of document.querySelectorAll("#front button, #speed")) b.hidden = true; return; }
   if (params.get("r")) g.world.ratio = +params.get("r"); g.people = new People(g.world); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); front();
-  if (robot) window.BAZAAR = { g, S, stall, builder, get world() { return g.world; }, get film() { return film; }, play, front, step(seconds, each = 0.1, draw = 1) { const real = g.world.stage.draw; if (!draw) g.world.stage.draw = () => {}; for (let t = 0; t < seconds - 1e-6; t += each) advance(each); g.world.stage.draw = real; } };
+  if (robot) window.BAZAAR = { g, S, stall, builder, get mode() { return g.mode; }, get market() { return builder.market; }, get hand() { return builder.hand; }, pieceTray: (id) => PIECE[id].tray, get world() { return g.world; }, get film() { return film; }, play, front, step(seconds, each = 0.1, draw = 1) { const real = g.world.stage.draw; if (!draw) g.world.stage.draw = () => {}; for (let t = 0; t < seconds - 1e-6; t += each) advance(each); g.world.stage.draw = real; } };
   requestAnimationFrame((t) => { last = t; tick(t); if (robot) advance(0.016); });
 }
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", start) : start();
