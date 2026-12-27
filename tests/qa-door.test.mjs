@@ -34,12 +34,19 @@ test("the right password opens it, and goes to the page that was asked for", asy
   assert.match(inside.headers.get("X-Robots-Tag"), /noindex/);
 });
 test("a wrong password stays outside, and says so", async () => {
-  for (const guess of ["", "four calm camels", PASSWORD + " ", PASSWORD.toUpperCase()]) {
+  for (const guess of ["", "four calm camels", "fourcalmcamelsnap", PASSWORD.toUpperCase()]) {
     const answer = await knock(guess);
     assert.equal(answer.status, 401);
     assert.equal(answer.headers.get("Set-Cookie"), null);
     assert.match(await answer.text(), /didn’t work/);
   }
+});
+test("a stray space or Enter around the password does no harm", async () => {
+  assert.equal((await knock(" " + PASSWORD + " ")).status, 303);
+  const env = { QA_PASSWORD: PASSWORD + "\n" }, answer = await knock(PASSWORD, "/", env);
+  assert.equal(answer.status, 303);
+  assert.equal(await (await visit(QA + "/", { env, headers: { Accept: "text/html", Cookie: cookie(answer) } })).text(), "the website");
+  assert.equal((await visit(QA + "/", { env: { QA_PASSWORD: "   \n      " } })).status, 503);
 });
 test("a pass runs out, can't be stretched, and ends when the password changes", async () => {
   const mine = cookie(await knock(PASSWORD)), look = (Cookie, more) => visit(QA + "/", { headers: { Accept: "text/html", Cookie }, ...more });
