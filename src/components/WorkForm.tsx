@@ -34,7 +34,7 @@ export function WorkForm() {
       </div>
       <section aria-label={FORMS[kind].choice} className="card mt-5">
         <h2>{FORMS[kind].title}</h2>
-        <GrownUpGate reason="This website is made for children, so grown-ups answer one quick question first. Yes, you may use your fingers.">
+        <GrownUpGate reason="This website is made for children, so grown-ups answer one quick question first.">
           <Questions key={kind} kind={kind} answers={answers} onChange={(change) => setAnswers((a) => ({ ...a, ...change }))} />
         </GrownUpGate>
       </section>
@@ -85,7 +85,7 @@ function Questions({ kind, answers, onChange }: { kind: RequestKind; answers: An
     return (
       <div ref={thanks} tabIndex={-1} role="status" className="mt-4 outline-none">
         <p className="text-[1.25rem] font-bold">Your request is on its way. Thank you!</p>
-        <p className="mt-2 text-pretty">I&rsquo;ll read it myself and reply to <strong className="break-all">{String(answers.email).trim()}</strong>. If you don&rsquo;t see my reply, please check your spam folder. It could be hiding with the lottery you never entered.</p>
+        <p className="mt-2 text-pretty">I&rsquo;ll read it myself and reply to <strong className="break-all">{String(answers.email).trim()}</strong>. If you don&rsquo;t see my reply, please check your spam folder.</p>
       </div>
     );
   }

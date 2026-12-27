@@ -1,24 +1,24 @@
-// The Shop's jokes, in one place. House rules for them:
-// - One joke per screen area. The price and the button are always easier to see than the joke.
+// The Shop's lighter lines, in one place. The voice is calm and kind, with a light touch of humor. House rules:
+// - One light line per screen area. The price and the button are always easier to see.
 // - Prices, refunds, license, privacy, declined cards and payment problems stay plain (see PLAIN).
 // - Nothing funny near the prophets, the Quran, Jannah or worship (gentle items in market.ts).
 // - Biscuit never asks children to buy, never looks sad when somebody leaves, and never makes anybody feel guilty.
 
 export const WORDS = {
-  sign: ["Welcome to the Shop!", "Small prices. Big scissors energy."],
-  biscuit: ["I’m not sleeping. I’m managing.", "We accept cards. We do not accept dogs.", "I tested the boxes. They fit me."],
-  added: "In it goes! Biscuit moved over. Slightly.",
-  removed: "Removed. It took the news well.",
-  empty: "Your basket is empty, so Biscuit is sitting in it.",
-  loading: ["Looking for the good scissors...", "Finding the other shoe..."],
-  soon: "Still being made. Biscuit is supervising with his eyes closed.",
-  grownUp: "Are you a grown-up? Being tall doesn’t count.",
-  difficulty: { 1: "One cup of tea", 2: "Two cups of tea and some tape", 3: "Hide the good scissors first" },
-  lowInk: "Printer out of ink? Of course it is. Print this one.",
-  thanks: "You did it! Now go find the tape. It’s never where you left it.",
-  expired: "This link went to bed early. Tap here for a fresh one.",
+  sign: ["Welcome to the Shop!", "Things to print, read and learn together."],
+  biscuit: ["Welcome. Take your time.", "The boxes here are very comfortable.", "Thank you for stopping by."],
+  added: "Added to your basket. Biscuit made some room.",
+  removed: "Removed from your basket.",
+  empty: "Your basket is empty for now. Biscuit is keeping it warm.",
+  loading: ["Getting your files ready...", "Almost there..."],
+  soon: "Still being made, with care. Biscuit is keeping an eye on it.",
+  grownUp: "This part is for grown-ups. Please answer one quick question first.",
+  difficulty: { 1: "Good for a first try", 2: "Easier with a helper nearby", 3: "Best done together" },
+  lowInk: "Running low on ink? This version is lighter on your printer.",
+  thanks: "Thank you. We hope you enjoy making it together.",
+  expired: "This link has expired. Tap here for a fresh one.",
   notFound: "This page is playing hide and seek. It’s winning.",
-  booked: "You’re booked! No need to clean your office. The camera only sees half of it.",
+  booked: "You’re booked. Thank you, and I look forward to talking with you.",
 } as const;
 
 export const PLAIN = {

@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 // Say only what the money really goes to. Jokes are welcome, but never about the stories, the scholars,
 // the price or how to cancel.
 const HELPS = [
-  { title: "Games stay updated", text: "New chapters, better art and sound, and any bugs shown politely to the door.", icon: "M20 11a8 8 0 1 0-2 6M20 5v6h-6" },
-  { title: "New games to play", text: "More stories become games, and every new game will be ready for you to play here. Handy for the 47th \u201cI\u2019m bored\u201d of the day.", icon: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14" },
+  { title: "Games stay updated", text: "New chapters, better art and sound, and problems fixed as they come up.", icon: "M20 11a8 8 0 1 0-2 6M20 5v6h-6" },
+  { title: "New games to play", text: "More stories become games, and every new game will be ready for you to play here.", icon: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14" },
   { title: "Stories you can trust", text: "It helps me pay scholars to review what children learn here.", icon: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6" },
 ];
 
@@ -27,11 +27,11 @@ export default function Subscribe() {
       <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[7fr_5fr]">
         <div className="max-w-[42rem]">
           <h1>Want more stories turned into games?</h1>
-          <p className="mt-5 text-[1.25rem] text-pretty">I&rsquo;m the founder, director and designer of Noor&rsquo;s Lanterns. The rest of the team is a flying lantern who still refuses to learn typing. Your subscription keeps the games updated and helps me keep adding new ones for your family to play.</p>
+          <p className="mt-5 text-[1.25rem] text-pretty">I&rsquo;m the founder, director and designer of Noor&rsquo;s Lanterns. Your subscription keeps the games updated and helps me keep adding new ones for your family to play.</p>
           {link ? (
             <>
               <div className="mt-7"><SubscribeButton link={link} /></div>
-              <p className="mt-4 text-pretty">That&rsquo;s about one fancy coffee a month, except this one doesn&rsquo;t go cold while you look for a missing shoe.</p>
+              <p className="mt-4 text-pretty">That&rsquo;s about one fancy coffee a month.</p>
               <p className="mt-3 font-medium text-pretty">Renews every month until you cancel. Cancel any time at <a className="link" href="https://link.com">link.com</a>, or <a className="link" href={`mailto:${CONTACT_EMAIL}?subject=Cancel%20my%20subscription`}>email us</a> and we&rsquo;ll do it for you.</p>
               <p className="mt-2 text-pretty">Every game here is open to all families today, so you can keep playing without subscribing.</p>
             </>

@@ -12,7 +12,7 @@ KanzQuest, Lantern Race, JannahCraft and Before the Bridge are playable. Sky of 
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
 | **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
-| **The Shop: things on sale, prices, jokes** | `src/data/market.ts` and `src/data/market-words.ts` | Follow [docs/shop.md](docs/shop.md) |
+| **The Shop: things on sale, prices, wording** | `src/data/market.ts` and `src/data/market-words.ts` | Follow [docs/shop.md](docs/shop.md) |
 | **The "Work with me" forms** | The questions are in `src/data/work.ts`, and the words around them in `src/app/work-with-me/page.tsx` | Commit to `main` |
 | **The NoorKanz page for businesses, and its game** | `noorkanz/src/`, then build it | Follow `noorkanz/README.md` |
 | **Your story, on the About page** | `src/app/about/page.tsx` | Commit to `main` |
@@ -64,7 +64,7 @@ src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
 src/data/work.ts         The questions in the two "Work with me" forms
-src/data/market.ts       The Shop: everything on sale, bundles and prices. market-words.ts has its jokes
+src/data/market.ts       The Shop: everything on sale, bundles and prices. market-words.ts has its lighter lines
 src/components/shop/     The Shop's pieces: stalls, basket, Biscuit the cat, booking
 server/, functions/      The Shop's server: payments, private links, bookings. Only Cloudflare runs it
 src/lib/requests.ts      Checks those forms and sends them to your email
