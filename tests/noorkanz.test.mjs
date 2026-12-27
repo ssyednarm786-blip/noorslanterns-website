@@ -5,6 +5,7 @@ import test from "node:test";
 import { HOURS, PER_WEEK } from "../server/times.ts";
 import { SESSION } from "../src/data/market.ts";
 import { CONTACT_EMAIL } from "../src/data/plans.ts";
+import { BENCHES, HOW, ISSUES } from "../noorkanz/src/words.js";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -21,7 +22,7 @@ test("the built page has today's price, hours and email", () => {
 
 test("the built game is not a testing copy, and matches its source", () => {
   assert.ok(!game.includes("__shop"), "build it without a folder name");
-  for (const line of [...source.matchAll(/fix:'([^']+)'/g)].map((m) => m[1])) assert.ok(game.includes(line), `Build the page again. Missing: ${line}`);
+  for (const line of [...ISSUES.map((x) => x.fix), ...BENCHES.flat()]) assert.ok(game.includes(line), `Build the page again. Missing: ${line}`);
 });
 
 test("every link and picture on the page exists on this site", () => {
@@ -43,10 +44,20 @@ test("the page saves nothing, loads nothing from outside, and contacts nobody el
 
 test("the game says what is true: ten techniques, 32,600 clumps, and a demonstration", () => {
   assert.match(read("noorkanz/src/scene.js"), /MOSS=32600/);
-  const how = source.slice(source.indexOf("const HOW=["), source.indexOf("let layer="));
+  assert.equal(HOW.length, 11);
+  const how = HOW.join(" ");
+  assert.match(how, /32,600 clumps/);
   for (const words of ["Procedural noise", "Softbox key light", "Bump mapping", "Instance scattering", "Roughness variation", "Water refraction", "Practical lights", "Volumetric steam", "Depth of field", "Bloom + colour grade"]) assert.ok(how.includes(words), words);
   assert.match(page, /The lantern run is a demonstration/);
   assert.match(page, /Skip the game/);
+});
+
+test("the first screen is complete before any script runs", () => {
+  for (const x of ISSUES.slice(0, 5)) assert.ok(page.includes(`<b>${x.n}</b>`), x.n);
+  assert.match(page, /<img id="still" src="shop\.webp"/);
+  for (const picture of ["shop.webp", "shop-phone.webp"]) assert.ok(existsSync(new URL("public/NoorKanzconsultancy/" + picture, root)), picture);
+  assert.match(page, /<script src="game\.js" defer>/);
+  assert.match(source, /compileAsync/, "the effects must be prepared in the background");
 });
 
 test("children only reach it through the grown-up question, and never from a game page", () => {

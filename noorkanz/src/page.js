@@ -1,12 +1,8 @@
 // Everything under the game: the four workbenches and the front desk that takes bookings.
+import { BENCHES } from "./words.js";
+
 const $ = (s) => document.querySelector(s);
 
-const BENCHES = [
-  ["AI workflows", "Repeated tasks that run themselves.", "You copy every website request into a spreadsheet by hand, usually on Sunday night.", "Each request is logged, sorted and answered while you eat dinner."],
-  ["Custom bots", "They answer, remind, post and follow up.", "Customers ask for your opening hours. The hours are on the door. They ask again.", "A bot answers and hands you only the tricky ones."],
-  ["Social media with AI", "Ideas, reels and a schedule that holds.", "You post on Monday with great energy, then vanish until March.", "The month is drafted in one sitting, and nothing goes out until you say yes."],
-  ["Game development", "Learning games and branded mini-games.", "Your website has a contact form and a photo of a handshake.", "Visitors stay to play, and they remember your name."],
-];
 const benches = [...document.querySelectorAll(".bench")], words = $("#bench").querySelectorAll("h3, p");
 benches.forEach((b, i) => { b.onclick = () => { benches.forEach((x) => x.setAttribute("aria-pressed", x === b)); words.forEach((w, k) => { w.textContent = BENCHES[i][k]; }); }; });
 
@@ -24,10 +20,10 @@ async function openDesk() {
     const status = await ask("status");
     if (!status.session) return;
     const { next } = await ask("next");
-    if (next === null) return say("Every time is taken for the next few weeks. Suggest one, and I will see what I can do.");
+    if (next === null) return say("Every time is taken for the next few weeks. You are welcome to suggest one below.");
     $("#byHand").hidden = true;
     $("#pay").hidden = false;
-    say(`First open time for you: ${new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(next)}. You pick your time right after you pay.${status.test ? " This is the practice desk: no real money moves here." : ""}`);
+    say(`First open time for you: ${new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(next)}. You pick your time right after you pay.${status.test ? " This is a practice page, so no real money moves." : ""}`);
   } catch { /* No desk on this host. The two ways to write are already on the page. */ }
 }
 $("#pay").onclick = async (e) => {
