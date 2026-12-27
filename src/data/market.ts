@@ -1,0 +1,112 @@
+// The Shop: everything on sale, what is in each pack, and the prices.
+// The website shows these prices, and the server (server/) charges from its own copy of this file, so a
+// price changed in somebody's browser changes nothing. The browser only ever sends the ids.
+//
+// To put an item on sale: 1. finish its files, 2. upload them (docs/shop.md), 3. set ready to true here.
+// Without both, it says "Coming soon" and the server refuses to sell it.
+//
+// Not to be confused with shop.ts, which is the explorer's hats and lanterns, bought with Noor Gems.
+
+import { GAMES } from "./games.ts";
+
+export type StallId = "bundles" | "print" | "books" | "classes" | "grownups";
+export type Difficulty = 1 | 2 | 3;
+export type Product = {
+  id: string;
+  stall: "print" | "books" | "classes";
+  name: string;
+  /** The line under the name. */
+  line: string;
+  /** Anything about worship, the prophets or Jannah is gentle: no jokes anywhere near it, and no Biscuit. */
+  gentle?: boolean;
+  /** In US cents. */
+  price: number;
+  image: string;
+  alt: string;
+  /** What is included: pages and paper size. */
+  includes: string;
+  /** A little more, on the item's own page. */
+  about: string;
+  needs?: string[];
+  difficulty?: Difficulty;
+  /** Watermarked pages to look at first, in public/images/shop/preview. */
+  previews?: { src: string; alt: string }[];
+  /** Stripe's tax code, for when Stripe handles sales tax (SHOP_TAX in docs/shop.md). */
+  tax?: string;
+  ready: boolean;
+  /** Something a grown-up still has to check before this can go on sale. */
+  review?: string;
+};
+export type Bundle = { id: string; name: string; line: string; gentle?: boolean; price: number; image: string; alt: string; items: string[] };
+
+export const STALLS: { id: StallId; name: string; line: string }[] = [
+  { id: "bundles", name: "Bundles", line: "More fun, fewer clicks, same number of children." },
+  { id: "print", name: "Print & Play", line: "Your printer has been waiting for this moment." },
+  { id: "books", name: "Books", line: "Stories to read together, again and again." },
+  { id: "classes", name: "Classes (13+)", line: "For teens who already know everything. Now with proof." },
+  { id: "grownups", name: "For Grown-Ups", line: "Being an adult, but with robots helping." },
+];
+
+const DOWNLOAD = 199;
+const CLASS = 1000;
+const art = (id: string) => `/images/shop/${id}.svg`;
+const SOON = "Printable PDF, US Letter and A4, plus a low-ink version";
+const printed = (pages: string, low = "low-ink") => `${pages}, US Letter and A4, in color and ${low}`;
+const looks = (id: string, ...alts: string[]) => alts.map((alt, i) => ({ src: `/images/shop/preview/${id}-${i + 1}.webp`, alt }));
+
+const PRINT: Product[] = [
+  { id: "map", stall: "print", name: "The I’m-Not-Lost Map", line: "For explorers who refuse to ask for directions.", price: DOWNLOAD, image: art("map"), alt: "A paper map with a water garden, a purple sky island and a green garden", includes: SOON, about: "The KanzQuest world on paper: the Water Gardens, the Sky of Noor and the Quran Garden. Hang it up as a poster, or cut it into a puzzle.", needs: ["Paper or thin card", "Scissors", "Tape"], difficulty: 1, ready: false },
+  { id: "blocks", stall: "print", name: "Blocks That Don’t Hurt When You Step On Them", line: "Parents’ feet everywhere say thank you.", price: DOWNLOAD, image: art("blocks"), alt: "Colored paper blocks stacked on a table", includes: SOON, about: "Blocks from the game to cut out, fold and glue. Build with them, stack them, and step on them with confidence.", needs: ["Thin card", "Scissors", "Glue"], difficulty: 2, ready: false },
+  { id: "planes", stall: "print", name: "Sky of Noor Air Force", line: "Six planes. No pilot’s license needed.", price: DOWNLOAD, image: art("planes"), alt: "Three block airplanes flying over a red and white landing mat", includes: SOON, about: "Six paper airplanes with a landing mat and a scoreboard. Meet The Couch Jumper, The Oops Behind the Fridge and Sir Crash-a-Lot.", needs: ["Paper", "Scissors", "A clear runway"], difficulty: 2, ready: false },
+  { id: "kit", stall: "print", name: "JannahCraft Kit", line: "Cut, color and build a paper palace, a garden and rivers.", gentle: true, price: DOWNLOAD, image: art("kit"), alt: "A palace of cream and gold blocks in a green garden with streams", includes: printed("6 pages", "a coloring version"), about: "A quiet project for an afternoon together. Color the palace, plant the garden and lay the rivers, while you talk about good deeds.", needs: ["Thin card", "Crayons or pencils", "Scissors", "Glue"], difficulty: 2, previews: looks("kit", "Three pages of the kit: the palace, the garden and the trees", "The palace walls and roof, ready to cut and fold", "The garden, with a winding stream and places for the palace and towers", "Thirteen paper trees to stand up"), ready: true },
+  { id: "stickers", stall: "print", name: "“I Did It Without Being Asked” Stickers", line: "For heroes who would like that in writing.", price: DOWNLOAD, image: art("stickers"), alt: "A sheet of nine bright round stickers, with one peeling off", includes: printed("24 stickers on 2 pages") + ", plus 24 PNG pictures with clear backgrounds", about: "Good-deed stickers such as “Shared My Snack (It Was Hard)”, “Shoes Found: Both of Them” and “Salaam Champion”.", needs: ["Sticker paper, or plain paper and glue", "Scissors"], difficulty: 1, previews: looks("stickers", "Two sheets of round stickers", "The first sheet, with stickers such as Shared My Snack, It Was Hard", "The second sheet, with stickers such as Watered a Plant, Not the Floor"), ready: true },
+  { id: "tracker", stall: "print", name: "My Tummy Is Talking", line: "A Ramadan chart for first fasts, part-day fasts and kind deeds.", gentle: true, price: DOWNLOAD, image: art("tracker"), alt: "Thirty small lantern blocks, some of them lit, with a plate of dates and a lantern", includes: printed("4 pages"), about: "A Ramadan chart for children who are learning to fast. Every kind of try counts, and every day has room for a good deed.", needs: ["Paper", "Crayons or pencils"], difficulty: 1, previews: looks("tracker", "Three pages of the Ramadan chart", "The chart, with a lantern and a diamond for each of thirty days", "What is my tummy saying? A page for writing and drawing", "Thirty kind deeds to pick from"), ready: true },
+  { id: "eidi", stall: "print", name: "Eidi Vault: Keep Out, Uncle", line: "Guarded by paper. Feared by uncles.", price: DOWNLOAD, image: art("eidi"), alt: "A gray block safe with a gold lock, next to a gold and a red envelope", includes: printed("4 envelopes and 4 receipts on 5 pages"), about: "Fold-and-glue envelopes for Eid money, with extremely serious security.", needs: ["Paper", "Scissors", "Glue"], difficulty: 1, previews: looks("eidi", "Three envelopes to cut out and fold", "The Eidi Vault envelope and its official receipt", "The Snack Fund envelope and its receipt", "The Eid Mubarak envelope and a thank-you card"), ready: true },
+  { id: "roadtrip", stall: "print", name: "Are We There Yet?", line: "An escape room for the back seat. The answer is still no.", price: DOWNLOAD, image: art("roadtrip"), alt: "An orange block car with a suitcase on the roof, driving past trees", includes: SOON, about: "A road-trip escape room on paper. Solve the puzzles, find the code, and forget to ask how much longer.", needs: ["Paper", "A pencil for each player"], difficulty: 2, ready: false },
+  { id: "coupons", stall: "print", name: "Five More Minutes", line: "Finally, the paperwork that bedtime needed.", price: DOWNLOAD, image: art("coupons"), alt: "Four colored coupons and a red money box on a table", includes: SOON, about: "A coupon book of bedtime, snack and chore passes. Grown-ups sign them, so read the small print together.", needs: ["Paper", "Scissors", "A stapler"], difficulty: 1, ready: false },
+];
+
+const COVERS: Record<string, string> = {
+  adam: "A green garden with trees, flowers and a stream", idris: "An open book, an ink pot and a pen under the stars", nuh: "A wooden ark on the water in the rain", hud: "Tall pillars in the sand with the wind blowing past", salih: "A she-camel standing by a rocky mountain", ibrahim: "A tent in the desert under the moon and stars", lut: "A road leading out of a stone town at sunrise", ismail: "The Kaaba, with a small well beside it", ishaq: "A tent between two trees in the evening", yaqub: "A house with a lantern waiting by the door", yusuf: "A well under the sun, the moon and eleven stars", ayyub: "A spring of cool water running from a rock", shuaib: "Market scales on a stall with a striped roof", musa: "A dry path between two walls of sea", harun: "Tents at the foot of a mountain", dhul_kifl: "A stone gate with a lantern on each side", dawud: "Mountains with birds flying above them", sulaiman: "A palace, with a line of ants walking to their hill", ilyas: "A lantern shining from the top of a green mountain", al_yasa: "A field of crops beside a small house", yunus: "A great whale in the sea at night", zakariya: "A quiet prayer niche with a rug and two lanterns", yahya: "A book in a meadow, with sheep nearby", isa: "A date palm beside a stream", muhammad: "A white masjid with a green dome and palm trees",
+};
+/** One picture book for each prophet's story in KanzQuest, in the same order, and with the same lesson. */
+export const PROPHETS = GAMES[0].quests.filter((q) => q.id.startsWith("story-")).map((q) => ({ id: q.id.slice(6), name: q.name.replace("The story of ", ""), learns: q.learns }));
+const BOOKS: Product[] = [
+  ...PROPHETS.map(({ id, name, learns }): Product => ({
+    id: `book-${id}`, stall: "books", name: name.includes("ﷺ") ? name : `${name} (peace be upon him)`, line: `${learns}.`, gentle: true, price: DOWNLOAD, image: art(`book-${id}`), alt: `Book cover: ${COVERS[id]}`,
+    includes: "Picture book PDF, to print or to read on a screen", about: "A read-aloud picture book with scenes and places from KanzQuest. The prophet is never drawn. Every page shows where its words come from in the Quran or hadith.", needs: ["A screen, or paper and a stapler"], ready: false, review: "needs scholar review",
+  })),
+  { id: "jannah-book", stall: "books", name: "My Jannah Book", line: "What the Quran and authentic hadith tell us about Jannah.", gentle: true, price: DOWNLOAD, image: art("jannah"), alt: "Book cover: a garden with a palace, trees and streams", includes: "Picture and activity book PDF", about: "A picture and activity book about Jannah, with a page for your child’s own good deeds. Every page shows its source.", needs: ["Paper", "Crayons or pencils"], ready: false, review: "needs scholar review" },
+];
+
+const CLASSES: Product[] = [
+  { id: "ai-teens", stall: "classes", name: "AI for Teens: Meet the Robot Brain", line: "It always sounds sure. So does your brother.", price: CLASS, image: art("ai-teens"), alt: "A friendly gray block robot on a desk with books", includes: "Self-paced lessons, a printable workbook and a certificate", about: "What AI is, how it makes mistakes, how to check its answers, privacy, honesty with schoolwork, and using AI for good. For ages 13 and up. A parent buys the class and sets up any accounts.", ready: false },
+  { id: "developers", stall: "classes", name: "Little Developers: Build Your Own Game with AI", line: "Your game. Your rules. Your bugs, too.", price: CLASS, image: art("developers"), alt: "A computer showing a small platform game, with a keyboard and a game controller", includes: "Self-paced lessons, a printable workbook and a certificate", about: "Plan a small game, build it with AI help, test it, fix the bugs and share it with your family. Every student finishes with one working game. For ages 13 and up. A parent buys the class and sets up any accounts.", ready: false },
+];
+
+// Stripe's codes for artwork and books that are downloaded once and kept. The classes need theirs before they go on sale.
+export const PRODUCTS: Product[] = [...PRINT.map((p) => ({ ...p, tax: "txcd_10505001" })), ...BOOKS.map((p) => ({ ...p, tax: "txcd_10302000" })), ...CLASSES];
+
+export const BUNDLES: Bundle[] = [
+  { id: "pack-library", name: "The Full Prophets Library", line: "One shelf. Twenty-five journeys.", gentle: true, price: 1999, image: art("pack-library"), alt: "Six of the twenty-five book covers", items: PROPHETS.map((p) => `book-${p.id}`) },
+  { id: "pack-first-four", name: "First Four Prophets", line: "Four stories to begin with.", gentle: true, price: 599, image: art("pack-first-four"), alt: "The covers of the first four books", items: ["book-adam", "book-nuh", "book-hud", "book-yunus"] },
+  { id: "pack-rainy-day", name: "Rainy Day Rescue Pack", line: "For when someone says “I’m bored” before breakfast.", price: 599, image: art("pack-rainy-day"), alt: "The map, the paper blocks, the airplanes and the stickers", items: ["map", "blocks", "planes", "stickers"] },
+  { id: "pack-ramadan-eid", name: "Ramadan & Eid Pack", line: "For the month of fasting, and for Eid morning.", gentle: true, price: 499, image: art("pack-ramadan-eid"), alt: "The Ramadan chart, the Eid envelopes, the JannahCraft Kit and the stickers", items: ["tracker", "eidi", "kit", "stickers"] },
+  { id: "pack-duo", name: "Little Developers Duo", line: "Two classes. One very proud parent.", price: 1500, image: art("pack-duo"), alt: "A block robot, and a computer showing a small game", items: ["ai-teens", "developers"] },
+];
+
+/** The consulting session. It is never in a basket or a bundle, and never on a page for children. */
+export const SESSION = {
+  id: "session",
+  name: "1-on-1 AI Automation Session",
+  line: "For grown-ups whose to-do list has its own to-do list.",
+  price: 9900,
+  minutes: 60,
+  image: art("consulting"),
+  alt: "A video call on a computer, a checklist, a tall stack of paper and a red mug",
+  who: "For small business owners, creators and busy professionals who want AI to take over repetitive work.",
+  by: "With the founder, director and designer of Noor’s Lanterns and KanzQuest, who builds projects and bots from scratch.",
+  gets: ["A private 60-minute video call", "A clear answer on what to automate first", "A one-page action plan by email afterward"],
+  topics: ["Automating daily tasks", "Customer reply bots", "Social media posting bots", "Planning an app or game built with AI"],
+  ready: true,
+};

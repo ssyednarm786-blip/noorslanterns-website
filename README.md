@@ -12,6 +12,7 @@ KanzQuest, Lantern Race, JannahCraft and Before the Bridge are playable. Sky of 
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
 | **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
+| **The Shop: things on sale, prices, jokes** | `src/data/market.ts` and `src/data/market-words.ts` | Follow [docs/shop.md](docs/shop.md) |
 | **The "Work with me" forms** | The questions are in `src/data/work.ts`, and the words around them in `src/app/work-with-me/page.tsx` | Commit to `main` |
 | **Your story, on the About page** | `src/app/about/page.tsx` | Commit to `main` |
 | **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
@@ -52,7 +53,7 @@ headers that GitHub Pages cannot send, and they cause trouble on iPhones. Your p
 
 ```
 src/data/games.ts        THE GAME CATALOGUE: text, categories, quests, gems
-src/data/shop.ts         Things to wear, and their prices in gems
+src/data/shop.ts         Things to wear (not the Shop), and their prices in gems
 src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLANS is false)
 src/data/explorer.ts     Name words and the ready-made greetings
 
@@ -62,6 +63,9 @@ src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
 src/data/work.ts         The questions in the two "Work with me" forms
+src/data/market.ts       The Shop: everything on sale, bundles and prices. market-words.ts has its jokes
+src/components/shop/     The Shop's pieces: stalls, basket, Biscuit the cat, booking
+server/, functions/      The Shop's server: payments, private links, bookings. Only Cloudflare runs it
 src/lib/requests.ts      Checks those forms and sends them to your email
 
 KanzQuest/               The released KanzQuest build, as the game project delivers it
@@ -82,6 +86,7 @@ supabase/                Database for later, when you add parent accounts
 1. [Add a game](docs/add-a-game.md)
 2. [Publish to noorslanterns.com](docs/publish.md)
 3. [How progress and gems are saved, now and later](docs/data.md)
+4. [The Shop: set it up, test it and go live](docs/shop.md)
 
 ## House rules this site keeps
 
@@ -92,6 +97,8 @@ supabase/                Database for later, when you add parent accounts
 - The subscription is optional, has its own page and sits behind a grown-up question. It never shows on a game page. When plans open, they
   appear only on the parent dashboard, never during play.
 - The "Work with me" forms ask for a name and an email, so they sit behind a grown-up question and are never linked from a game page.
+- The Shop is on the website only, never inside an app and never on a game page. No jokes near worship, prices or payment problems.
+  The files people pay for are never in this project, and previews always carry the strong watermark.
 - Children pick a name from two lists, so nobody can enter a real one.
 - The three policies (`src/app/privacy`, `src/app/terms`, `src/app/cookies`) are promises. Change them before you add
   accounts, payments, analytics or anything new that is saved, and delete notes from the email within 90 days.

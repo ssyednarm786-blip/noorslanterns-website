@@ -9,3 +9,7 @@ out
 # Made by scripts/prepare.mjs from KanzQuest/ and kanzquestqa/
 /public/games/kanzquest
 /public/play/kanzquestqa
+
+# Local practice server
+.wrangler
+.dev.vars

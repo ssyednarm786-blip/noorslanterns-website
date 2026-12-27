@@ -81,7 +81,7 @@ export function BlockTown({ games, playable }: { games: Game[]; playable: string
                 <Link href="/privacy/" className="btn">Read our privacy policy</Link>
               </div>
               {/* The policies promise a note here whenever something important in them changes. */}
-              <p className="mt-4 font-medium">Updated {POLICIES_UPDATED}: grown-ups can now {subscribeLink() && "subscribe or "}send us a <Link className="underline underline-offset-2" href="/work-with-me/">work request</Link>, so our <Link className="underline underline-offset-2" href="/privacy/">privacy policy</Link> and <Link className="underline underline-offset-2" href="/terms/">terms</Link> explain how that works.</p>
+              <p className="mt-4 font-medium">Updated {POLICIES_UPDATED}: grown-ups can now {subscribeLink() && "subscribe, "}<span className="not-in-app">use the <Link className="underline underline-offset-2" href="/shop/">Shop</Link> or </span>send us a <Link className="underline underline-offset-2" href="/work-with-me/">work request</Link>, so our <Link className="underline underline-offset-2" href="/privacy/">privacy policy</Link> and <Link className="underline underline-offset-2" href="/terms/">terms</Link> explain how that works.</p>
             </section>
           </div>
           <section aria-labelledby="feel">

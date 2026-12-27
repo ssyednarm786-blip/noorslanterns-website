@@ -7,6 +7,7 @@ import { SideRail } from "@/components/SideRail";
 import { SvgDefs } from "@/components/SvgDefs";
 import { TopNav } from "@/components/TopNav";
 import { GAMES } from "@/data/games";
+import { APP_FIRST } from "@/lib/in-app";
 import { isPlayable } from "@/lib/playable";
 import { ROOM_FIRST } from "@/lib/room";
 
@@ -30,7 +31,7 @@ export const viewport: Viewport = { themeColor: "#1e2b3a", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${rubik.variable} ${pixelify.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: ROOM_FIRST }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: ROOM_FIRST + APP_FIRST }} /></head>
       <body className="font-sans antialiased">
         <SvgDefs />
         <div className="town">

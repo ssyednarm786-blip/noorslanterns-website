@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { BUNDLES, PRODUCTS, PROPHETS, SESSION, STALLS } from "../src/data/market.ts";
+import { PLAIN, WORDS } from "../src/data/market-words.ts";
+import { allGentle, applySwap, doubles, entry, inside, money, sellable, separately, shared, swapFor, total } from "../src/lib/market.ts";
+
+const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8");
+const all = PRODUCTS.map((p) => p.id);
+
+test("the stalls and the prices are the ones the owner chose", () => {
+  assert.deepEqual(STALLS.map((s) => s.name), ["Bundles", "Print & Play", "Books", "Classes (13+)", "For Grown-Ups"]);
+  for (const p of PRODUCTS) assert.equal(p.price, p.stall === "classes" ? 1000 : 199, p.id);
+  assert.equal(PROPHETS.length, 25);
+  const wanted = { "pack-library": ["$19.99", "$49.75"], "pack-first-four": ["$5.99", "$7.96"], "pack-rainy-day": ["$5.99", "$7.96"], "pack-ramadan-eid": ["$4.99", "$7.96"], "pack-duo": ["$15.00", "$20.00"] };
+  assert.deepEqual(Object.fromEntries(BUNDLES.map((b) => [b.id, [money(b.price), money(separately(b))]])), wanted);
+  assert.equal(SESSION.price, 9900);
+  assert.ok(!BUNDLES.some((b) => b.items.includes(SESSION.id)) && !entry(SESSION.id), "the session stays out of bundles and baskets");
+});
+
+test("every picture is there, and only finished things are ready", () => {
+  for (const e of [...PRODUCTS, ...BUNDLES, SESSION]) assert.ok(existsSync(new URL("public" + e.image, root)), e.image);
+  for (const p of PRODUCTS) {
+    for (const v of p.previews ?? []) assert.ok(existsSync(new URL("public" + v.src, root)), v.src);
+    if (!p.ready) continue;
+    assert.ok(p.previews?.length >= 2, `${p.id} needs two or three preview pages`);
+    assert.ok(!p.review, `${p.id} still needs: ${p.review}`);
+    assert.ok(p.tax, `${p.id} needs a tax code`);
+  }
+  // This project is public, so the files people pay for must never be in it.
+  assert.ok(!readdirSync(new URL("public", root), { recursive: true }).some((f) => /\.(pdf|zip)$/i.test(f)), "a PDF or ZIP is in the public folder");
+});
+
+test("no jokes near worship, and the plain words stay plain", () => {
+  const joke = /biscuit|scissors|tea\b|uncle|brother|printer|sleep|dogs|😂|lol/i;
+  for (const e of [...PRODUCTS, ...BUNDLES].filter((x) => x.gentle)) assert.doesNotMatch(`${e.line} ${e.about ?? ""}`, joke, e.id);
+  for (const id of [...PROPHETS.map((p) => `book-${p.id}`), "jannah-book", "kit", "tracker", "pack-library", "pack-first-four", "pack-ramadan-eid"]) assert.ok(entry(id).gentle, `${id} must be gentle`);
+  assert.doesNotMatch(JSON.stringify(PLAIN), joke);
+  assert.equal(PLAIN.declined, "That card didn’t go through and you were not charged. You can try again or use another card.");
+  assert.equal(PLAIN.thanks, "JazakAllah khair. We hope you enjoy reading and making together.");
+  for (const page of ["refunds", "license"]) assert.doesNotMatch(read(`src/app/shop/${page}/page.tsx`), joke, page);
+  assert.ok(allGentle(["kit", "book-adam"]) && !allGentle(["kit", "stickers"]) && !allGentle([]));
+  assert.equal(WORDS.biscuit.length, 3);
+});
+
+test("the consulting card promises nothing and names nobody", () => {
+  const words = JSON.stringify(SESSION);
+  assert.doesNotMatch(words, /syeda|guarantee|earn|save you|double your/i);
+  assert.match(words, /founder, director and designer of Noor’s Lanterns and KanzQuest/);
+  const street = read("src/components/shop/ShopStreet.tsx");
+  assert.match(street, /<GrownUpGate reason=\{WORDS\.grownUp\}><SessionCard \/><\/GrownUpGate>/, "the card stays behind the grown-up question");
+});
+
+test("the button is on the website only, and never on a game page", () => {
+  const rail = read("src/components/SideRail.tsx");
+  assert.deepEqual([...rail.matchAll(/\{ label: "(\w+)"/g)].map((m) => m[1]), ["Home", "Games", "Explorer", "Move", "Shop", "Parents"]);
+  assert.match(rail, /!APP_BUILD && !path\.startsWith\("\/play\/"\)/);
+});
+
+test("a basket is offered the bundle that saves the most, and only when it saves", () => {
+  assert.equal(swapFor(["stickers", "eidi"], all), null, "$3.98 is less than $4.99");
+  const ready = PRODUCTS.map((p) => [p, p.ready]);
+  try {
+    for (const [p] of ready) p.ready = true;
+    const s = swapFor(["stickers", "eidi", "kit", "map"], all);
+    assert.equal(s.bundle.id, "pack-ramadan-eid"); assert.equal(s.saves, 98); assert.deepEqual(s.extras, ["tracker"]);
+    assert.deepEqual(applySwap(["map", "stickers", "eidi", "kit"], s), ["map", "pack-ramadan-eid"]);
+    assert.equal(swapFor(["map", "blocks", "planes"], all), null, "three for $5.97 is less than $5.99");
+    assert.equal(swapFor(["map", "blocks", "planes", "stickers"], all).saves, 197);
+    const books = PROPHETS.map((p) => `book-${p.id}`);
+    assert.equal(swapFor(["pack-first-four", ...books.filter((b) => !BUNDLES[1].items.includes(b)).slice(0, 8)], all).bundle.id, "pack-library");
+    assert.ok(!sellable("pack-ramadan-eid", all.filter((i) => i !== "kit")), "one missing file closes the bundle");
+  } finally { for (const [p, was] of ready) p.ready = was; }
+});
+
+test("nothing is sold twice", () => {
+  assert.deepEqual(doubles(["pack-ramadan-eid", "stickers"]), [{ id: "stickers", within: "pack-ramadan-eid" }]);
+  assert.deepEqual(doubles(["pack-library", "pack-first-four", "book-adam"]).map((d) => d.id).sort(), ["book-adam", "pack-first-four"]);
+  assert.deepEqual(doubles(["pack-rainy-day", "pack-ramadan-eid"]), []);
+  assert.deepEqual(shared(["pack-rainy-day", "pack-ramadan-eid"]).map((x) => x.item), ["stickers"]);
+  assert.equal(total(["pack-ramadan-eid", "map"]), 698);
+  assert.equal(inside("pack-library").length, 25);
+});
