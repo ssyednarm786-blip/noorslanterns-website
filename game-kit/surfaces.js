@@ -85,6 +85,9 @@ export const shared = {
   uTime: { value: 0 }, uWind: { value: 1 }, uLibrary: { value: null }, uNoise: { value: null },
   uLamp: { value: null }, uLampBox: { value: new THREE.Vector4(-20, -16, 40, 32) }, uLampColor: { value: new THREE.Color("#ffb060") },
   uLit: { value: 1 }, uGlow: { value: 1 }, uHot: { value: 1 }, uOil: { value: null },
+  // Ground that rises in terraces toward the back: where the first one ends (z), how deep each is, how high each step is,
+  // and how many steps there are. All zero means flat ground.
+  uSteps: { value: new THREE.Vector4(0, 1, 0, 0) },
 };
 
 export function openLibrary(size) { const l = library(size); shared.uLibrary.value = l.surfaces; shared.uNoise.value = l.noise; }
@@ -126,12 +129,13 @@ vW=kW.xyz; vS=uv; vM=aM; vAo=aX.x; vLayer=int(aM.x+.5); vId=fract(sin(dot(kO.xz,
 `;
 const FRAGMENT_HEAD = /* glsl */ `
 precision highp sampler2DArray;
-uniform sampler2DArray uLibrary; uniform sampler2D uLamp,uNoise,uOil; uniform vec4 uLampBox; uniform vec3 uLampColor; uniform float uLit,uGlow,uTime,uHot;
+uniform sampler2DArray uLibrary; uniform sampler2D uLamp,uNoise,uOil; uniform vec4 uLampBox; uniform vec3 uLampColor; uniform float uLit,uGlow,uTime,uHot; uniform vec4 uSteps;
 varying vec2 vS; varying vec4 vM; varying vec3 vW; varying float vAo,vLitUp,vId; flat varying int vLayer;
 const float kSize[12]=float[12](${SIZE.map((x) => x.toFixed(2)).join()});
 const float kRough[12]=float[12](${ROUGH.map((x) => x.toFixed(2)).join()});
 const float kShade[12]=float[12](${SHADE.map((x) => x.toFixed(2)).join()});
 vec4 kitS; vec4 kitB; float kitWet;
+float kitUp(){ return vW.y-clamp(ceil((uSteps.x-vW.z)/uSteps.y),0.,uSteps.w)*uSteps.z; }
 `;
 
 /** Changes a three.js material so that it uses the library and the lamp field. */
@@ -152,7 +156,7 @@ export function kitMaterial(options = {}, { bump = true, detail = true, onlyLamp
         float shade=1.+(own-.5)*2.*kShade[vLayer]+(vId-.5)*.07+(kitB.r-.5)*.34;
         diffuseColor.rgb*=shade; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.05,1.,.92),(kitB.a-.5)*1.4+own*.3);
         diffuseColor.rgb*=mix(.56,1.,smoothstep(.04,.45,kitS.r)); }
-      kitWet=texture2D(uOil,(vW.xz-uLampBox.xy)/uLampBox.zw).r*step(vW.y,.35);`);
+      kitWet=texture2D(uOil,(vW.xz-uLampBox.xy)/uLampBox.zw).r*step(kitUp(),.35);`);
     if (!onlyLamps && !m.isMeshLambertMaterial) {
       f = f.replace("#include <roughnessmap_fragment>", /* glsl */ `
         float roughnessFactor=vM.z<0.?kRough[vLayer]:vM.z;
@@ -168,7 +172,7 @@ export function kitMaterial(options = {}, { bump = true, detail = true, onlyLamp
       if(vM.w>0.){ float on=vLitUp*clamp((uGlow*1.08-fract(vM.w))*14.,0.,1.); totalEmissiveRadiance+=vColor.rgb*vColor.rgb*floor(vM.w)*uHot*on*(.93+.07*sin(uTime*6.+vId*40.)); }`);
     f = f.replace("#include <lights_fragment_begin>", /* glsl */ `#include <lights_fragment_begin>
       { vec4 l=texture2D(uLamp,(vW.xz-uLampBox.xy)/uLampBox.zw); float I=l.r*l.r*7.; vec3 nW=inverseTransformDirection(normal,viewMatrix);
-        vec3 to=normalize(vec3(l.g*2.-1.,.55-smoothstep(.6,2.4,vW.y)*.9,l.b*2.-1.)); irradiance+=uLampColor*I*uLit*(.3+.95*max(0.,dot(nW,to)))*exp(-max(0.,vW.y-1.9)*.62)*vAo; }`);
+        float up=kitUp(); vec3 to=normalize(vec3(l.g*2.-1.,.55-smoothstep(.6,2.4,up)*.9,l.b*2.-1.)); irradiance+=uLampColor*I*uLit*(.3+.95*max(0.,dot(nW,to)))*exp(-max(0.,up-1.9)*.62)*vAo; }`);
     f = f.replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse*=vAo*mix(.62,1.,kitS.r); reflectedLight.directDiffuse*=mix(1.,vAo,.45); reflectedLight.indirectSpecular*=vAo;");
     s.fragmentShader = f;
   };
