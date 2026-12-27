@@ -18,7 +18,7 @@ export function ShopFrame({ children, back = true, narrow }: { children: React.R
       <div className="not-in-app wrap pb-16 pt-2">
         <div className={narrow ? "mx-auto max-w-[820px]" : ""}>
           <div className="mb-4 flex items-center justify-between gap-3">
-            {back ? <Link href="/shop/" className="btn whitespace-nowrap max-sm:px-3.5">Back to the Shop</Link> : <span />}
+            {back ? <Link href="/shop/" className="btn min-w-0 max-sm:px-3.5"><Icon d="M14 5l-7 7 7 7" className="size-5 shrink-0 sm:hidden" /><span><span className="max-sm:sr-only">Back to the </span>Shop</span></Link> : <span />}
             <Link href="/shop/basket/" className="btn max-sm:gap-1.5 max-sm:px-3"><Icon d={BASKET_ICON} className="size-7" />Basket<span className="grid min-w-7 place-items-center bg-ink px-1.5 text-card tabular-nums">{basket.length}</span></Link>
           </div>
           {status?.test && <p className="practice"><strong>Practice shop.</strong> No real money moves here. Pay with the test card 4242 4242 4242 4242, any future date and any three numbers.</p>}
