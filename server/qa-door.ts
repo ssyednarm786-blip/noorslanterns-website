@@ -82,7 +82,8 @@ ${wrong ? '<p id="wrong" class="wrong" role="alert">That password didn’t work.
 
 /** Lets a request through to the website, or answers it with the door. */
 export async function door(request: Request, env: DoorEnv, through: () => Promise<Response>, now = Date.now(), wait = 1000): Promise<Response> {
-  const url = new URL(request.url), password = env.QA_PASSWORD ?? "";
+  // Spaces and line breaks around the password are ignored: the box in Cloudflare adds a line when somebody presses Enter.
+  const url = new URL(request.url), password = (env.QA_PASSWORD ?? "").trim();
   // A QA address stays closed until it has a password, so forgetting this step can't leave it open.
   if (!password && !url.hostname.includes("kanzquestqa")) return through();
   // Stripe can't type a password. The Shop checks Stripe's own signature on this one address.
@@ -91,7 +92,7 @@ export async function door(request: Request, env: DoorEnv, through: () => Promis
 
   if (request.method === "POST" && url.pathname === "/qa-door") {
     const form = await request.formData().catch(() => null), next = wanted(String(form?.get("next") ?? "/"), url.origin);
-    if (!same(await seal(password, "try:" + String(form?.get("password") ?? "")), await seal(password, "try:" + password))) {
+    if (!same(await seal(password, "try:" + String(form?.get("password") ?? "").trim()), await seal(password, "try:" + password))) {
       await new Promise((done) => setTimeout(done, wait)); // Makes guessing slow.
       return ask(next.slice(url.origin.length), true);
     }
