@@ -5,11 +5,19 @@
 Put the new `engine.bin`, `game.bin`, `index.js` and `surfaces.bin` in the `KanzQuest` folder in this
 repository and commit to `main`. `surfaces.bin` (gzipped `surfaces.json`, made by `tools/web/collect.mjs` in the
 game project) lists what the browser should prepare while the game downloads. It must come from the same build
-as `game.bin`, and `npm test` checks that. Without it, a story can take a minute to open on Windows. Before every build, the site picks them up
+as `game.bin`, and `npm test` checks that. Without it, a story can take a minute to open on Windows. A browser only
+uses this early work again when it was done in exactly the way the game does it, so the list also says which
+extensions the game switches on. Before every build, the site picks them up
 and adds its own loading screen, mute button and gem link. `noorslanterns.com/KanzQuest` opens it.
 
 `KanzQuest/index.html` is not used on the site any more. The site makes its own from
 `scripts/game-shell.html`, so version numbers and file sizes are worked out for you.
+
+**While the game builds its world**, it can keep the loading page up: it sets `window.noorWait` to true when it starts,
+`window.noorPart` to how far it is (0 to 1), and `window.noorReady` to true when there is something to see.
+
+**When the graphics are lost** or the engine breaks down, `noor-bridge.js` shows a card, "The lantern went out", with a
+button that opens the game again. Every game gets this by itself.
 
 The rest of this page is for the **other** games.
 
