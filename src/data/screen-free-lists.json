@@ -1,0 +1,271 @@
+{
+ "prophets": [
+  {
+   "id": "adam",
+   "name": "Adam",
+   "arabic": "آدم"
+  },
+  {
+   "id": "idris",
+   "name": "Idris",
+   "arabic": "إدريس"
+  },
+  {
+   "id": "nuh",
+   "name": "Nuh (Noah)",
+   "arabic": "نوح"
+  },
+  {
+   "id": "hud",
+   "name": "Hud",
+   "arabic": "هود"
+  },
+  {
+   "id": "salih",
+   "name": "Salih",
+   "arabic": "صالح"
+  },
+  {
+   "id": "ibrahim",
+   "name": "Ibrahim (Abraham)",
+   "arabic": "إبراهيم"
+  },
+  {
+   "id": "lut",
+   "name": "Lut (Lot)",
+   "arabic": "لوط"
+  },
+  {
+   "id": "ismail",
+   "name": "Ismail (Ishmael)",
+   "arabic": "إسماعيل"
+  },
+  {
+   "id": "ishaq",
+   "name": "Ishaq (Isaac)",
+   "arabic": "إسحاق"
+  },
+  {
+   "id": "yaqub",
+   "name": "Yaqub (Jacob)",
+   "arabic": "يعقوب"
+  },
+  {
+   "id": "yusuf",
+   "name": "Yusuf (Joseph)",
+   "arabic": "يوسف"
+  },
+  {
+   "id": "ayyub",
+   "name": "Ayyub (Job)",
+   "arabic": "أيوب"
+  },
+  {
+   "id": "shuaib",
+   "name": "Shuaib",
+   "arabic": "شعيب"
+  },
+  {
+   "id": "musa",
+   "name": "Musa (Moses)",
+   "arabic": "موسى"
+  },
+  {
+   "id": "harun",
+   "name": "Harun (Aaron)",
+   "arabic": "هارون"
+  },
+  {
+   "id": "dhul_kifl",
+   "name": "Dhul-Kifl",
+   "arabic": "ذو الكفل"
+  },
+  {
+   "id": "dawud",
+   "name": "Dawud (David)",
+   "arabic": "داود"
+  },
+  {
+   "id": "sulaiman",
+   "name": "Sulaiman (Solomon)",
+   "arabic": "سليمان"
+  },
+  {
+   "id": "ilyas",
+   "name": "Ilyas (Elijah)",
+   "arabic": "إلياس"
+  },
+  {
+   "id": "al_yasa",
+   "name": "Al-Yasa (Elisha)",
+   "arabic": "اليسع"
+  },
+  {
+   "id": "yunus",
+   "name": "Yunus (Jonah)",
+   "arabic": "يونس"
+  },
+  {
+   "id": "zakariya",
+   "name": "Zakariya (Zechariah)",
+   "arabic": "زكريا"
+  },
+  {
+   "id": "yahya",
+   "name": "Yahya (John)",
+   "arabic": "يحيى"
+  },
+  {
+   "id": "isa",
+   "name": "Isa (Jesus)",
+   "arabic": "عيسى"
+  },
+  {
+   "id": "muhammad",
+   "name": "Muhammad",
+   "arabic": "محمد"
+  }
+ ],
+ "names": [
+  {
+   "n": 1,
+   "arabic": "الرحمن",
+   "latin": "Ar-Rahman",
+   "meaning": "The Most Merciful",
+   "mission": "Be gentle with someone younger than you today."
+  },
+  {
+   "n": 2,
+   "arabic": "الرحيم",
+   "latin": "Ar-Rahim",
+   "meaning": "The Especially Merciful",
+   "mission": "Help someone who is having a hard day."
+  },
+  {
+   "n": 3,
+   "arabic": "الملك",
+   "latin": "Al-Malik",
+   "meaning": "The King of everything",
+   "mission": "Look after something that belongs to you, like your toys or books."
+  },
+  {
+   "n": 4,
+   "arabic": "القدوس",
+   "latin": "Al-Quddus",
+   "meaning": "The Most Pure",
+   "mission": "Make wudu carefully and keep your room clean."
+  },
+  {
+   "n": 5,
+   "arabic": "السلام",
+   "latin": "As-Salam",
+   "meaning": "The Source of Peace",
+   "mission": "Say \"Assalamu alaikum\" to everyone in your home."
+  },
+  {
+   "n": 6,
+   "arabic": "المؤمن",
+   "latin": "Al-Mu'min",
+   "meaning": "The Giver of Safety",
+   "mission": "Help a little one stay safe while playing."
+  },
+  {
+   "n": 7,
+   "arabic": "المهيمن",
+   "latin": "Al-Muhaymin",
+   "meaning": "The Watchful Guardian",
+   "mission": "Do a good deed even when nobody is watching."
+  },
+  {
+   "n": 8,
+   "arabic": "العزيز",
+   "latin": "Al-'Aziz",
+   "meaning": "The Almighty",
+   "mission": "Be brave and tell the truth, even when it's hard."
+  },
+  {
+   "n": 9,
+   "arabic": "الجبار",
+   "latin": "Al-Jabbar",
+   "meaning": "The Compeller, who mends what is broken",
+   "mission": "Help fix something, or cheer up a sad friend."
+  },
+  {
+   "n": 10,
+   "arabic": "المتكبر",
+   "latin": "Al-Mutakabbir",
+   "meaning": "The Supreme in Greatness",
+   "mission": "Don't show off. Say \"Allahu Akbar\" when you feel proud."
+  },
+  {
+   "n": 11,
+   "arabic": "الخالق",
+   "latin": "Al-Khaliq",
+   "meaning": "The Creator",
+   "mission": "Find three things Allah created outside and say SubhanAllah."
+  },
+  {
+   "n": 12,
+   "arabic": "البارئ",
+   "latin": "Al-Bari'",
+   "meaning": "The Maker who brings things into being",
+   "mission": "Thank Allah for your eyes, ears and hands."
+  },
+  {
+   "n": 13,
+   "arabic": "المصور",
+   "latin": "Al-Musawwir",
+   "meaning": "The Shaper of beauty",
+   "mission": "Draw a flower and notice how every petal is shaped."
+  },
+  {
+   "n": 14,
+   "arabic": "الغفار",
+   "latin": "Al-Ghaffar",
+   "meaning": "The Ever-Forgiving",
+   "mission": "Forgive someone who upset you today."
+  },
+  {
+   "n": 15,
+   "arabic": "القهار",
+   "latin": "Al-Qahhar",
+   "meaning": "The All-Prevailing",
+   "mission": "When you feel angry, stop, breathe and say A'udhu billah."
+  },
+  {
+   "n": 16,
+   "arabic": "الوهاب",
+   "latin": "Al-Wahhab",
+   "meaning": "The Giver of gifts",
+   "mission": "Give someone a small gift or share your snack."
+  },
+  {
+   "n": 17,
+   "arabic": "الرزاق",
+   "latin": "Ar-Razzaq",
+   "meaning": "The Provider",
+   "mission": "Say Bismillah before you eat and Alhamdulillah after."
+  },
+  {
+   "n": 18,
+   "arabic": "الفتاح",
+   "latin": "Al-Fattah",
+   "meaning": "The Opener",
+   "mission": "Make dua before starting something new."
+  },
+  {
+   "n": 19,
+   "arabic": "العليم",
+   "latin": "Al-'Alim",
+   "meaning": "The All-Knowing",
+   "mission": "Learn one new thing today and share it with your family."
+  },
+  {
+   "n": 20,
+   "arabic": "القابض",
+   "latin": "Al-Qabid",
+   "meaning": "The Withholder",
+   "mission": "If you don't get something you wanted, say Alhamdulillah anyway."
+  }
+ ]
+}

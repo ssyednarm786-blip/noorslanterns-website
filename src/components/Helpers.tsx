@@ -20,9 +20,9 @@ export function Helpers({ games }: { games: { slug: string; title: string }[] })
   }, [ready, dim, big]);
 
   // On a computer Fanoos has a button in the side rail, so nothing covers the page. The small lantern in the corner is for
-  // phones only, and it never floats over a game, over the unlock bar on the explorer page, or over a price in the Shop.
+  // phones only, and it never floats over a game, over the unlock bar on the explorer page, over a price in the Shop, or on the quiet pages.
   // It waits for ready, because the page for a wrong address is made without knowing the address.
-  const floating = ready && !["/play/", "/avatar/", "/shop/"].some((page) => path.startsWith(page));
+  const floating = ready && !["/play/", "/avatar/", "/shop/", "/screen-free/", "/calm/"].some((page) => path.startsWith(page));
   const places = [...games.map((g) => g.title), "The website", "Not sure"];
 
   return (

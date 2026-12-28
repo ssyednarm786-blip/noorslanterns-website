@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Difficulty } from "@/components/Difficulty";
 import { NextQuests } from "@/components/NextQuests";
 import { PlayerView } from "@/components/PlayerView";
@@ -38,6 +39,7 @@ export default async function PlayPage({ params }: Props) {
           <section className="card">
             <h2>What it teaches, for parents</h2>
             <ul className="mt-3 grid list-disc gap-2 pl-6 marker:text-link">{game.goals.map((g) => <li key={g}>{g}</li>)}</ul>
+            {game.slug === "kanzquest" && <p className="mt-4">Prefer it quieter? <Link className="link" href="/calm/">Calm Mode</Link> has no gems, timers or pop-ups, and the <Link className="link" href="/screen-free/">Screen-Free activities</Link> need no screen.</p>}
           </section>
         </div>
         <QuestList game={game} />

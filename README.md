@@ -17,6 +17,7 @@ KanzQuest, Lantern Race, JannahCraft, Before the Bridge, Ramadan Bazaar and Qura
 | **The Shop: things on sale, prices, wording** | `src/data/market.ts` and `src/data/market-words.ts` | Follow [docs/shop.md](docs/shop.md) |
 | **The "Work with me" forms** | The questions are in `src/data/work.ts`, and the words around them in `src/app/work-with-me/page.tsx` | Commit to `main` |
 | **The NoorKanz page for businesses, and its game** | `noorkanz/src/`, then build it | Follow `noorkanz/README.md` |
+| **The Screen-Free pages: Lantern Trays, read-aloud and bedtime stories** | `src/data/trays.ts` | Run `npm test`. Read [docs/screen-free.md](docs/screen-free.md) first |
 | **Your story, on the About page** | `src/app/about/page.tsx` | Commit to `main` |
 | **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
 
