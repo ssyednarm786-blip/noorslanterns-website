@@ -1,11 +1,12 @@
-// The 36 digging places: three for every surah, one after each step of learning. `npm test` digs and fills all of them.
+// The 60 digging places: three for every surah and every dua, one after each step of learning. `npm test` digs and fills
+// all of them.
 //
 //   s  the spring              t  the tree                 f  three thirsty flowers (extra, for whoever wants them)
 //   rocks  [x, z, size]        walls  [x, z, x, z]         hills  [x, z, size, height]
 //   old    old stone channels: lists of places            pond   [x, z, size], and ducks land on it when it is full
 //   gates  tap to open         tunnel  in at one end and out at the other
 //   wheel  lifts water from the first place to the second step  [x, height]: everything after x is higher
-//   share  a second little tree that wants water too
+//   share  a second little tree that wants water too            rain   it is raining, and every hollow catches a little
 //
 // The plot is 12 wide and 9 deep. Water never climbs, so every way has to go down, or through a wheel.
 const M = {
@@ -72,6 +73,47 @@ const M = {
     { s: [1.3, 4.5], t: [10.5, 6.8], share: [10.2, 2], walls: [[4, 0, 4, 9], [7.6, 0, 7.6, 9]], gates: [[4, 2], [7.6, 4.6]], rocks: [[5.8, 4.4, 0.75]], f: [[2.2, 7.2], [5.8, 6.9], [9, 4.6]] },
     { s: [1.3, 1.9], t: [10.5, 1.9], share: [2.6, 7.2], slope: 0.85, step: [5.6, 0.55], wheel: [[4.6, 6], [6.6, 6]], walls: [[8.4, 0, 8.4, 9]], gates: [[8.4, 3.4]], f: [[4.4, 2.4], [6.9, 2.6], [9.8, 6.4]] },
     { s: [1.3, 4.5], t: [10.5, 6.9], share: [10.3, 2.1], pond: [3.9, 6.8, 1.15], walls: [[5.8, 0, 5.8, 3.6]], step: [5.8, 0.5], wheel: [[4.8, 4.6], [6.8, 4.6]], hills: [[8.6, 4.6, 1.2, 0.3]], f: [[1.6, 7.6], [3.4, 2], [7.6, 7.4]] },
+  ],
+  // ---- The duas. Their places are smaller puzzles, with whatever the terrace has. On some of them the spring is on the right.
+  "waking-up": [
+    { s: [10.7, 4.5], t: [1.5, 4.5], rocks: [[6.2, 4.5, 0.9]], f: [[8.4, 2.6], [5.6, 6.9], [3.6, 2.6]] },
+    { s: [10.7, 1.8], t: [1.5, 7.1], hills: [[6.2, 4.6, 1.9, 0.5]], f: [[9.6, 5], [6.4, 7.8], [3.4, 3]] },
+    { s: [10.7, 7.1], t: [1.5, 2], pond: [6.2, 4.4, 1.25], rocks: [[8.3, 4.1, 0.7], [3.9, 5.9, 0.75], [4, 1.5, 0.6]], f: [[9.8, 3.4], [6.6, 7.4], [2.4, 5.4]] },
+  ],
+  "before-sleeping": [
+    { s: [1.3, 2], t: [10.6, 2.2], rocks: [[5.9, 0.9, 0.75], [6, 2.2, 0.75], [6, 3.5, 0.75]], f: [[3.2, 4.8], [6.1, 5.6], [8.8, 4.6]] },
+    { s: [1.3, 7], t: [10.6, 4.5], old: [[[3.4, 4.6], [5.4, 4.6], [5.4, 6.8], [7.4, 6.8]]], rocks: [[3.6, 7.6, 0.7], [8.2, 4.6, 0.7]], f: [[1.7, 3.6], [6.6, 3], [9.4, 7.6]] },
+    { s: [10.7, 4.5], t: [1.5, 4.5], hills: [[7.2, 2.2, 1.8, 0.5], [4.6, 6.6, 1.9, 0.5]], rocks: [[6, 4.4, 0.6]], f: [[9.4, 7], [7, 6.6], [3.4, 2]] },
+  ],
+  "before-eating": [
+    { s: [10.7, 2.2], t: [1.5, 6.6], walls: [[6, 0, 6, 9]], gates: [[6, 6.4]], f: [[8.6, 6.6], [7.4, 2], [3.6, 3.4]] },
+    { s: [1.3, 6.8], t: [10.6, 6.8], walls: [[6, 0, 6, 9]], tunnel: [[4.9, 2.4], [7.1, 2.4]], rocks: [[3.2, 4.4, 0.75]], f: [[1.6, 3.4], [4.4, 6.6], [9.2, 3.6]] },
+    { s: [1.3, 1.8], t: [10.6, 4.5], pond: [6.1, 6.6, 1.1], walls: [[4.2, 2.8, 4.2, 9], [8, 0, 8, 6.4]], f: [[2.4, 6], [6.1, 2.4], [9.8, 7.4]] },
+  ],
+  "after-eating": [
+    { s: [10.7, 4.5], t: [1.5, 4.5], walls: [[7.8, 0, 7.8, 9], [4.4, 0, 4.4, 9]], gates: [[7.8, 2.2], [4.4, 6.8]], f: [[9.8, 7.2], [6.1, 3], [2.6, 1.8]] },
+    { s: [1.3, 4.5], t: [10.6, 2], walls: [[5.6, 0, 5.6, 9]], gates: [[5.6, 7.2]], hills: [[8.2, 5.4, 1.5, 0.45]], rocks: [[3.4, 6.2, 0.7]], f: [[2.4, 1.8], [7.2, 7.9], [10, 5.4]] },
+    { s: [10.7, 7], t: [1.5, 6.8], pond: [3.2, 2.6, 1.15], walls: [[6.2, 0, 6.2, 9]], tunnel: [[7.3, 2], [5.1, 4.6]], f: [[8.4, 4.6], [5, 7.6], [1.4, 4.2]] },
+  ],
+  "leaving-home": [
+    { s: [1.3, 2], t: [10.6, 7], step: [5.6, 0.55], wheel: [[4.6, 6.6], [6.6, 6.6]], rocks: [[3, 4.4, 0.75]], f: [[1.5, 6.2], [4.6, 2.2], [8.8, 3.4]] },
+    { s: [1.3, 4.5], t: [10.6, 4.5], slope: 0.8, walls: [[3.8, 0, 3.8, 9]], gates: [[3.8, 2]], step: [6.8, 0.55], wheel: [[5.8, 6.8], [7.8, 6.8]], f: [[2.2, 7.2], [5.4, 4.2], [9.4, 2.2]] },
+    { s: [1.3, 7], t: [10.6, 2], pond: [3.9, 3, 1.15], step: [6.4, 0.55], wheel: [[5.4, 5.6], [7.4, 5.6]], rocks: [[3.6, 6.8, 0.6], [9, 4.4, 0.75]], f: [[1.5, 4], [5, 7.6], [9.8, 6.8]] },
+  ],
+  "entering-the-masjid": [
+    { s: [1.3, 6.8], t: [10.6, 4.5], hills: [[3, 4, 1.4, 0.45]], step: [6, 0.55], wheel: [[5, 2.2], [7, 2.2]], f: [[1.6, 2], [4.4, 5.8], [8.8, 6.8]] },
+    { s: [1.3, 1.9], t: [10.6, 6.9], walls: [[3.8, 0, 3.8, 9]], tunnel: [[2.7, 6.6], [4.9, 6.6]], step: [6.8, 0.55], wheel: [[5.8, 3], [7.8, 3]], f: [[2.6, 3.8], [5.4, 4.8], [9.6, 3.6]] },
+    { s: [1.3, 4.5], t: [10.6, 4.5], step: [4.6, 0.55], wheel: [[3.6, 7], [5.6, 7]], walls: [[8, 0, 8, 9]], gates: [[8, 2.2]], rocks: [[6.2, 4.4, 0.7]], f: [[2.4, 1.8], [6.8, 7.8], [9.6, 7.2]] },
+  ],
+  "when-it-rains": [
+    { rain: true, s: [10.6, 4.5], t: [1.6, 2.2], share: [3.6, 7.2], rocks: [[6.6, 4.5, 0.8]], f: [[8.8, 2.4], [6.4, 6.8], [1.6, 5.2]] },
+    { rain: true, s: [1.3, 2], t: [10.5, 6.8], share: [10.2, 1.9], pond: [5.4, 4.6, 1.3], hills: [[8, 4.4, 1.2, 0.4]], f: [[2.2, 5.4], [5.4, 7.6], [7.4, 1.8]] },
+    { rain: true, s: [1.3, 7], t: [10.5, 4.5], share: [4, 2.2], slope: 0.9, walls: [[6.6, 0, 6.6, 9]], gates: [[6.6, 5]], f: [[1.6, 3.6], [4.6, 7.4], [9, 7.2]] },
+  ],
+  "after-a-sneeze": [
+    { s: [1.3, 4.5], t: [10.5, 4.5], share: [3.6, 1.8], rocks: [[3.7, 5.4, 0.7]], step: [6.4, 0.55], wheel: [[5.4, 6.8], [7.4, 6.8]], f: [[1.7, 7.4], [5.2, 3.6], [9.2, 2.2]] },
+    { s: [10.6, 7.1], t: [1.6, 6.9], share: [1.9, 1.9], walls: [[6.4, 0, 6.4, 9]], gates: [[6.4, 4.6]], rocks: [[8.6, 4.6, 0.7], [4, 4.4, 0.6]], f: [[10, 3.4], [7.6, 1.8], [4.4, 7.6]] },
+    { s: [1.3, 4.5], t: [10.5, 2], share: [10.2, 7.2], pond: [3.6, 7, 1.1], step: [6, 0.5], wheel: [[5, 4.5], [7, 4.5]], f: [[2.6, 2], [1.4, 7.2], [8.4, 4.4]] },
   ],
 };
 export const MAPS = M;
