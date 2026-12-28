@@ -12,7 +12,8 @@ const FONTS = [
   ["Salawat", "400 700", "../public/games/before-the-bridge/salawat.woff2", "salawat.woff2", "U+FDFA"],
   ["Alegreya Sans", 400, "fonts/alegreya-sans-letters.woff2", "alegreya-sans-letters.woff2", "U+0100-02FF,U+1E00-1EFF"], // ā, ḥ, ʿ and the other letters of the English spelling
   ["Alegreya Sans", 700, "fonts/alegreya-sans-letters.woff2", "alegreya-sans-letters.woff2", "U+0100-02FF,U+1E00-1EFF"],
-  ["Amiri Quran", 400, "fonts/amiri-quran.woff2", "amiri-quran.woff2"],
+  ["Amiri Quran", 400, "fonts/amiri-quran.woff2", "amiri-quran.woff2"], // the Quran
+  ["Amiri", 400, "fonts/amiri.woff2", "amiri.woff2", "U+0600-06FF,U+200C-200F"], // the duas
 ];
 const single = process.argv.includes("--single");
 if (!single) { rmSync("out", { recursive: true, force: true }); mkdirSync("out", { recursive: true }); for (const [, , from, name] of FONTS) copyFileSync(from, "out/" + name); copyFileSync("LICENSES.txt", "out/LICENSES.txt"); }
@@ -24,7 +25,7 @@ const page = (css, js) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quran Garden</title>
-<meta name="description" content="Grow a garden by learning short surahs. After every step, dig a channel and bring the water to your tree.">
+<meta name="description" content="Grow a garden by learning short surahs and daily duas. After every step, dig a channel and bring the water to your tree.">
 ${css}
 </head>
 <body>
