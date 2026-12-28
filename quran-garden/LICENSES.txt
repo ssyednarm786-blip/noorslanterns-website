@@ -213,7 +213,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-=== Amiri font (only the sign ﷺ) ===
+=== Amiri font (the duas, and the sign ﷺ) ===
 Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -416,3 +416,8 @@ to tanzil.net to enable users to keep track of changes.
 
 Every letter was compared with a second copy, from The Noble Qur'an Encyclopedia, https://quranenc.com, as packed in
 quran-json 3.1.2 by Risan Bagja Pradana, https://github.com/risan/quran-json (Creative Commons Attribution 4.0).
+
+=== The daily duas ===
+The Arabic of the eight duas is from the hadiths named beside them in the game, as collected from sunnah.com in
+https://github.com/AhmedBaset/hadith-json (commit 70b83d6). It was compared with https://github.com/fawazahmed0/hadith-api
+(public domain) and with Fortress of the Muslim, https://github.com/wafaaelmaandy/Hisn-Muslim-Json.

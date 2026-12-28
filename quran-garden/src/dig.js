@@ -73,6 +73,7 @@ export class Plot {
       if (x < NX - 1) { const a = b[i] + w[i], c = b[i + 1] + w[i + 1], h = Math.max(a, c) - Math.max(b[i], b[i + 1]); fx[i] = h > 1e-4 ? (fx[i] + PULL * h * dt * ((a - c) / CELL)) / (1 + (dt * DRAG) / h) : 0; }
       if (j < NZ - 1) { const a = b[i] + w[i], c = b[i + NX] + w[i + NX], h = Math.max(a, c) - Math.max(b[i], b[i + NX]); fz[i] = h > 1e-4 ? (fz[i] + PULL * h * dt * ((a - c) / CELL)) / (1 + (dt * DRAG) / h) : 0; }
     }
+    if (this.map.rain) for (let i = 0; i < N; i++) if ((this.kind[i] === LINED || (this.kind[i] === SOIL && this.dug[i] > 0.12)) && w[i] < 0.12) w[i] += dt * 0.006; // rain, only in hollows
     // nothing can give away more water than it has
     for (let j = 0; j < NZ; j++) for (let x = 0, i = j * NX; x < NX; x++, i++) { const out = Math.max(0, fx[i]) + Math.max(0, fz[i]) + (x ? Math.max(0, -fx[i - 1]) : 0) + (j ? Math.max(0, -fz[i - NX]) : 0); scale[i] = out * k > w[i] ? w[i] / (out * k) : 1; }
     for (let j = 0; j < NZ; j++) for (let x = 0, i = j * NX; x < NX; x++, i++) { if (x < NX - 1 && fx[i]) fx[i] *= fx[i] > 0 ? scale[i] : scale[i + 1]; if (j < NZ - 1 && fz[i]) fz[i] *= fz[i] > 0 ? scale[i] : scale[i + NX]; }

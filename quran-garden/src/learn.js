@@ -1,12 +1,16 @@
-// What grows in the garden: 12 surahs, and later 8 daily duas.
+// What grows in the garden: 12 surahs and 8 daily duas.
 //
-// The Arabic is NOT here. It is in surahs.json, brought in by script (see ../bring-quran.mjs). Never type it by hand.
-// Here are only our own words: what each ayah means, told simply, and how it sounds in English letters.
+// The Arabic is NOT here. It is in surahs.json and duas.json, brought in by scripts (see ../bring-quran.mjs and
+// ../bring-duas.mjs). Never type it by hand.
+// Here are only our own words: what each line means, told simply, and how it sounds in English letters.
 // `sounds` has exactly one word for every Arabic word, so the pieces of "Put it together" can show both.
 // Before you change a line, read REVIEW.md: a scholar and an Arabic reader check everything on this page.
 import TEXT from "./surahs.json" with { type: "json" };
+import DUA from "./duas.json" with { type: "json" };
 
-const S = (id, number, name, title, about, ayahs) => ({ id, number, name, title, about, kind: "surah", quest: "surah-" + id, ayahs: ayahs.map(([sounds, means], i) => ({ text: TEXT[number][i], words: TEXT[number][i].split(" "), sounds, means })) });
+/** One line to learn: an ayah of a surah, or a piece of a dua. `who` says it, when more than one person speaks. */
+const line = (text, [sounds, means, who]) => ({ text, words: text.split(" "), sounds, means, who });
+const S = (id, number, name, title, about, ayahs) => ({ id, number, name, title, about, kind: "surah", quest: "surah-" + id, seed: number, lines: ayahs.map((a, i) => line(TEXT[number][i], a)) });
 
 export const BISMILLAH = { text: TEXT[1][0], sounds: "Bismil lāhir raḥmānir raḥīm", means: "In the name of Allah, the Most Merciful, the Most Kind." };
 
@@ -95,11 +99,40 @@ export const SURAHS = [
   ]),
 ];
 
-/**
- * The daily duas. The founder chooses them, so this list stays empty until she has said yes to the eight in REVIEW.md.
- * A dua has the same shape as a surah, with `kind: "dua"`, a `quest` such as "dua-waking-up", `when`, and `from` (its source).
- */
-export const DUAS = [];
+/** A dua: when to say it, a few words about it, where it comes from (book, number and link), and its lines. */
+const D = (id, name, about, from, lines) => ({ id, name, title: "A daily dua", about, from, kind: "dua", quest: "dua-" + id, seed: id.length, lines: lines.map((a, i) => line(DUA[id][i], a)) });
+
+export const DUAS = [
+  D("waking-up", "Waking Up", "A new morning is a gift from Allah. In this dua, sleep is like a small death, and waking up is life again.", [["Bukhari 6312", "https://sunnah.com/bukhari:6312"]], [
+    ["Al-ḥamdu lillāhil ladhī aḥyānā", "All praise is for Allah, who gave us life"],
+    ["baʿda mā amātanā wa-ilayhin nushūr", "after He had let us die, and to Him is the return."],
+  ]),
+  D("before-sleeping", "Before Sleeping", "We say this in bed. Here “die” means falling asleep, and “live” means waking up again.", [["Bukhari 6312", "https://sunnah.com/bukhari:6312"]], [
+    ["Bismika amūtu wa-aḥyā", "In Your name I die and I live."],
+  ]),
+  D("before-eating", "Before Eating", "We say this before the first bite. Then we eat with the right hand, from what is near us.", [["Bukhari 5376", "https://sunnah.com/bukhari:5376"], ["Tirmidhi 1858", "https://sunnah.com/tirmidhi:1858"]], [
+    ["Bismil lāh", "In the name of Allah."],
+  ]),
+  D("after-eating", "After Eating", "When we have eaten, we remember who gave us the food.", [["Tirmidhi 3458", "https://sunnah.com/tirmidhi:3458"]], [
+    ["Al-ḥamdu lillāhil ladhī aṭʿamanī hādhā warazaqanīhi", "All praise is for Allah, who fed me this and gave it to me"],
+    ["min ghayri ḥawlin minnī walā quwwah", "without any strength or power of my own."],
+  ]),
+  D("leaving-home", "Leaving Home", "We say this when we go out of the house.", [["Abu Dawud 5095", "https://sunnah.com/abudawud:5095"]], [
+    ["Bismil lāhi tawakkaltu ʿalal lāh", "In the name of Allah, I trust in Allah."],
+    ["Lā ḥawla walā quwwata illā billāh", "There is no strength and no power except with Allah."],
+  ]),
+  D("entering-the-masjid", "Entering the Masjid", "We say this when we walk into the masjid.", [["Muslim 713", "https://sunnah.com/muslim:713a"]], [
+    ["Allāhummaf taḥ lī abwāba raḥmatik", "O Allah, open for me the doors of Your mercy."],
+  ]),
+  D("when-it-rains", "When It Rains", "The Prophet Muhammad ﷺ said these words when he saw the rain.", [["Bukhari 1032", "https://sunnah.com/bukhari:1032"]], [
+    ["Ṣayyiban nāfiʿā", "Let it be a rain that brings good."],
+  ]),
+  D("after-a-sneeze", "After a Sneeze", "Three small duas in a row: one from you, one from your friend, and one more from you.", [["Bukhari 6224", "https://sunnah.com/bukhari:6224"]], [
+    ["Al-ḥamdu lillāh", "All praise is for Allah.", "You sneeze, and you say:"],
+    ["Yarḥamukal lāh", "May Allah have mercy on you.", "Your friend answers:"],
+    ["Yahdīkumul lāhu wa-yuṣliḥu bālakum", "May Allah guide you and make things right for you.", "And you say back:"],
+  ]),
+];
 
 /** Three surahs and two duas on each terrace. */
 export const TERRACES = [0, 1, 2, 3].map((t) => ({ surahs: SURAHS.slice(t * 3, t * 3 + 3), duas: DUAS.slice(t * 2, t * 2 + 2) }));

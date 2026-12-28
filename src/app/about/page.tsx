@@ -16,7 +16,7 @@ const PLAY = [
   ["jannahcraft", "JannahCraft", "do good deeds and build a garden inspired by the gardens of Paradise. Path of Light, a night journey in ten chapters, is inside it for a grown-up to open."],
   ["before-the-bridge", "Before the Bridge", "live one day, carry your light across the bridge and see what waits on both sides."],
   ["ramadan-bazaar", "Ramadan Bazaar", "run a food stall for thirty days of Ramadan, with biryani, jalebi and one very hungry goat."],
-  ["quran-garden", "Quran Garden", "learn twelve short surahs, dig channels for the water, and grow a garden with a walk among the treetops."],
+  ["quran-garden", "Quran Garden", "learn twelve short surahs and eight daily duas, dig channels for the water, and grow a garden with a walk among the treetops."],
 ];
 
 const NEXT = [

@@ -2,7 +2,7 @@
 
 Nobody has reviewed this game yet. Please check each part and write “yes” or the correction beside it.
 
-There is no recitation in the game, and no computer voice ever reads the Quran. No prophet, angel or Companion is shown or given a voice. There are no people in it. The animals have no eyes and no mouth.
+There is no recitation in the game, and no computer voice ever reads the Quran or a dua. No prophet, angel or Companion is shown or given a voice. There are no people in it. The animals have no eyes and no mouth.
 
 ## 1. The twelve surahs
 
@@ -170,23 +170,86 @@ Please look twice at these, because they are hard to say simply: Al-Falaq 4 (tho
 
 - It is an imagined garden on a hillside. It is never called Jannah, and nothing in it is described as a reward in the next life.
 - A small open spring house at the top has a green dome with a crescent. Far away on a hill there is a village with a dome and a minaret.
-- Which tree grows for which surah has no meaning. The olive tree happens to belong to Al-Fatihah.
-- Saying a surah again on another day hangs a lantern in its tree.
-- Jokes are only about the ducks, the worms and Jaldi the tortoise. There are none on the Quran page.
+- Which tree grows for which surah or dua has no meaning. The olive tree happens to belong to Al-Fatihah.
+- Saying a surah or a dua again on another day hangs a lantern in its tree.
+- Jokes are only about the ducks, the worms and Jaldi the tortoise. There are none on the pages with the Quran and the duas.
 
-## 4. Eight daily duas, waiting for the founder’s yes
+## 4. The eight daily duas
 
-They are **not in the game yet**. Their beds have a sign that says “Daily dua, soon”.
+- **The Arabic** was copied by a computer program from the hadith named beside each dua, not typed. It was compared with the same hadith in a second collection (both collections come from sunnah.com), and with the book Fortress of the Muslim (Hisn al-Muslim), which other people typed.
+- **Four differences** in Fortress of the Muslim: in “Waking Up” one word has one short vowel less. “Leaving Home” has an extra “and” (wa) before “lā ḥawla”. “Before Sleeping” and “When It Rains” have an extra “Allāhumma”. We follow the hadith whose number is shown, exactly. Is that the best choice for children?
+- “Before Eating” has two sources: Bukhari 5376, where the Prophet ﷺ tells a boy to say Allah’s name, eat with his right hand and eat from what is near him, and Tirmidhi 1858, which has the word “Bismillah” itself.
+- **The meanings** are our own simple words, not a published translation. “Sounds like” follows the way each line is said when you stop at its end.
+- Duas are on the same parchment page as the surahs, in a different font (Amiri), with the source under them. They have no numbers and no Bismillah before them.
+- “When It Rains” has soft rain falling on its digging places.
 
-| Terrace | When | What it says | Source | Grade shown on sunnah.com | Checked |
+### Terrace 1: Waking Up
+
+From [Bukhari 6312](https://sunnah.com/bukhari:6312). Grade shown on sunnah.com: Sahih al-Bukhari. At the top of the first page: “A new morning is a gift from Allah. In this dua, sleep is like a small death, and waking up is life again.”
+
+| Line | Arabic | Sounds like | Our simple meaning | Checked |
+| --- | --- | --- | --- | --- |
+| 1 | الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا | Al-ḥamdu lillāhil ladhī aḥyānā | All praise is for Allah, who gave us life | |
+| 2 | بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ | baʿda mā amātanā wa-ilayhin nushūr | after He had let us die, and to Him is the return. | |
+
+### Terrace 1: Before Sleeping
+
+From [Bukhari 6312](https://sunnah.com/bukhari:6312). Grade shown on sunnah.com: Sahih al-Bukhari. At the top of the first page: “We say this in bed. Here “die” means falling asleep, and “live” means waking up again.”
+
+| Line | Arabic | Sounds like | Our simple meaning | Checked |
+| --- | --- | --- | --- | --- |
+| 1 | بِاسْمِكَ أَمُوتُ وَأَحْيَا | Bismika amūtu wa-aḥyā | In Your name I die and I live. | |
+
+### Terrace 2: Before Eating
+
+From [Bukhari 5376](https://sunnah.com/bukhari:5376) and [Tirmidhi 1858](https://sunnah.com/tirmidhi:1858). Grade shown on sunnah.com: Sahih al-Bukhari, and Sahih (Darussalam) for Tirmidhi 1858. At the top of the first page: “We say this before the first bite. Then we eat with the right hand, from what is near us.”
+
+| Line | Arabic | Sounds like | Our simple meaning | Checked |
+| --- | --- | --- | --- | --- |
+| 1 | بِسْمِ اللَّهِ | Bismil lāh | In the name of Allah. | |
+
+### Terrace 2: After Eating
+
+From [Tirmidhi 3458](https://sunnah.com/tirmidhi:3458). Grade shown on sunnah.com: Hasan (Darussalam). At the top of the first page: “When we have eaten, we remember who gave us the food.”
+
+| Line | Arabic | Sounds like | Our simple meaning | Checked |
+| --- | --- | --- | --- | --- |
+| 1 | الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ | Al-ḥamdu lillāhil ladhī aṭʿamanī hādhā warazaqanīhi | All praise is for Allah, who fed me this and gave it to me | |
+| 2 | مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ | min ghayri ḥawlin minnī walā quwwah | without any strength or power of my own. | |
+
+### Terrace 3: Leaving Home
+
+From [Abu Dawud 5095](https://sunnah.com/abudawud:5095). Grade shown on sunnah.com: Sahih (al-Albani). At the top of the first page: “We say this when we go out of the house.”
+
+| Line | Arabic | Sounds like | Our simple meaning | Checked |
+| --- | --- | --- | --- | --- |
+| 1 | بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ | Bismil lāhi tawakkaltu ʿalal lāh | In the name of Allah, I trust in Allah. | |
+| 2 | لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ | Lā ḥawla walā quwwata illā billāh | There is no strength and no power except with Allah. | |
+
+### Terrace 3: Entering the Masjid
+
+From [Muslim 713](https://sunnah.com/muslim:713a). Grade shown on sunnah.com: Sahih Muslim. At the top of the first page: “We say this when we walk into the masjid.”
+
+| Line | Arabic | Sounds like | Our simple meaning | Checked |
+| --- | --- | --- | --- | --- |
+| 1 | اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ | Allāhummaf taḥ lī abwāba raḥmatik | O Allah, open for me the doors of Your mercy. | |
+
+### Terrace 4: When It Rains
+
+From [Bukhari 1032](https://sunnah.com/bukhari:1032). Grade shown on sunnah.com: Sahih al-Bukhari. At the top of the first page: “The Prophet Muhammad ﷺ said these words when he saw the rain.”
+
+| Line | Arabic | Sounds like | Our simple meaning | Checked |
+| --- | --- | --- | --- | --- |
+| 1 | صَيِّبًا نَافِعًا | Ṣayyiban nāfiʿā | Let it be a rain that brings good. | |
+
+### Terrace 4: After a Sneeze
+
+From [Bukhari 6224](https://sunnah.com/bukhari:6224). Grade shown on sunnah.com: Sahih al-Bukhari. At the top of the first page: “Three small duas in a row: one from you, one from your friend, and one more from you.”
+
+| Line | Who | Arabic | Sounds like | Our simple meaning | Checked |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Waking up | All praise is for Allah, who gave us life after death, and to Him is the return | [Bukhari 6312](https://sunnah.com/bukhari:6312) | Sahih al-Bukhari | |
-| 1 | Before sleeping | In Your name, O Allah, I die and I live | [Bukhari 6312](https://sunnah.com/bukhari:6312) | Sahih al-Bukhari | |
-| 2 | Before eating | Bismillah | [Bukhari 5376](https://sunnah.com/bukhari:5376) | Sahih al-Bukhari | |
-| 2 | After eating | All praise is for Allah, who fed me this and gave it to me without any strength or power of my own | [Tirmidhi 3458](https://sunnah.com/tirmidhi:3458) | Hasan (Darussalam) | |
-| 3 | Leaving home | In the name of Allah, I trust in Allah, and there is no strength and no power except with Allah | [Abu Dawud 5095](https://sunnah.com/abudawud:5095) | Sahih (al-Albani) | |
-| 3 | Entering the masjid | O Allah, open for me the doors of Your mercy | [Muslim 713](https://sunnah.com/muslim:713a) | Sahih Muslim | |
-| 4 | When it rains | O Allah, let it be a rain that brings good | [Bukhari 1032](https://sunnah.com/bukhari:1032) | Sahih al-Bukhari | |
-| 4 | After a sneeze | All praise is for Allah, and what to answer | [Bukhari 6224](https://sunnah.com/bukhari:6224) | Sahih al-Bukhari | |
+| 1 | You sneeze, and you say: | الْحَمْدُ لِلَّهِ | Al-ḥamdu lillāh | All praise is for Allah. | |
+| 2 | Your friend answers: | يَرْحَمُكَ اللَّهُ | Yarḥamukal lāh | May Allah have mercy on you. | |
+| 3 | And you say back: | يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ | Yahdīkumul lāhu wa-yuṣliḥu bālakum | May Allah guide you and make things right for you. | |
 
 The dua for leaving home is also in [Tirmidhi 3426](https://sunnah.com/tirmidhi:3426), where the grade shown is Da‘if (Darussalam), so please look at that one with care.

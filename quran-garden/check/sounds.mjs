@@ -7,6 +7,7 @@ export function heard(text) {
   const plain = [...text.replace(/ٱلَّذ/g, "ٱلذ")]; let out = [];
   for (let i = 0; i < plain.length; i++) { const c = AR[plain[i]]; if (!c) { if (/[\u064b-\u064d\u08f0-\u08f2]/.test(plain[i])) out.push("N"); continue; } let j = i + 1, marks = ""; while (j < plain.length && /\p{M}/u.test(plain[j])) marks += plain[j++]; out.push(c + (marks ? "" : "?") + (marks.includes("\u0651") ? "+" : "")); }
   if (out.at(-1) === "N") out.pop(); // when you stop at the end of an ayah, its last n is not said
+  if (plain.findLast((c) => AR[c]) === "ة" && out.length) out[out.length - 1] = "h"; // and neither is the t of ة
   // a letter with no mark that stands before a doubled one is not heard
   const r = []; out.forEach((c, i) => { const next = out[i + 1] || ""; if (c.includes("?") && next.endsWith("+")) return; if (c === "N" && next.endsWith("+")) return; r.push(c === "N" ? "n" : c[0]); });
   return r.join("").replace(/(.)\1+/g, "$1");
