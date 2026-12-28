@@ -42,3 +42,31 @@ test("all 14 trials have a reason, a reminder and a source", () => {
   assert.equal(trials.length, 14);
   for (const t of trials) assert.match(t, /n:'[^']+',w:'[^']+',s:\[[QH]\(.+\)\],r:'[^']+'/, t.slice(0, 40));
 });
+
+test("a screen taller than the window scrolls, and never hides its top", () => {
+  for (const id of ["title", "ask", "card"]) {
+    const rule = style.match(new RegExp(`#${id}\\{([^}]*)\\}`))[1];
+    assert.doesNotMatch(rule, /justify-content/, `#${id} would push its top off the window, where no scrolling reaches it`);
+    assert.match(style, new RegExp(`#${id}>div\\{margin-(top|block):auto`));
+  }
+});
+
+test("walking always moves you, on a slow computer too", () => {
+  assert.match(game, /Math\.min\(\.25,ms\/1000\);do\{/, "slow pictures must not mean slow steps");
+  const river = game.slice(game.indexOf("/* 7. "), game.indexOf("/* 8. "));
+  const speed = +river.match(/go\(0,0,0,\{sp:([\d.]+)/)[1], coins = +river.match(/let n=(\d)/)[1], pull = +river.match(/W\.ez=n\*([\d.]+)/)[1];
+  assert.ok(speed - coins * pull > 0.5, "the river pulls back harder than the player can swim");
+});
+
+test("the way out of the crowd is a light with an arrow, even with sound captions off", () => {
+  const crowd = game.slice(game.indexOf("/* 3. "), game.indexOf("/* 4. "));
+  assert.match(crowd, /cue\('The way out',0,EX,true\)/);
+  assert.match(crowd, /SET\.door\.clone\(\)/);
+  assert.match(crowd, /This way is closed/);
+});
+
+test("the camera levels itself while walking, and goes around people", () => {
+  const walker = game.slice(game.indexOf("function walker(dt)"), game.indexOf("const mote="));
+  assert.match(walker, /W\.rest>\.6\)W\.pitch=mix\(W\.pitch,0,/);
+  assert.match(walker, /around\(nx,nz,dt\)/);
+});
