@@ -1,55 +1,193 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/sdk/noor-bridge.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
 <title>Ramadan Bazaar</title>
-<meta name="description" content="Run a food stall in Ramadan. Cook, pour and serve the line before the call to prayer.">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#bfe6f5">
+<link rel="icon" href="/images/icon-48.png">
+<!-- Made by scripts/add-game.mjs. Change scripts/game-shell.html and add the game again, not this file. -->
+<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Rubik;font-weight:300 900;src:url(/fonts/rubik-latin.woff2) format("woff2")}
+@font-face{font-family:Pixelify;font-weight:400 700;src:url(/fonts/pixelify-sans-latin.woff2) format("woff2")}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#bfe6f5;color:#1e2b3a;overflow:hidden;font:500 18px/1.45 Rubik,"Trebuchet MS",sans-serif}
+#canvas{display:block;touch-action:none}
+#canvas:focus{outline:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(circle at 50% 36%,#fff3c4 0,#bfe6f5 46%)}
+.box{display:grid;justify-items:center;gap:10px;text-align:center;max-width:460px}
+.box img{width:min(170px,30vh);height:auto;opacity:.35;transition:opacity .4s}
+.box img.lit{opacity:1}
+h1{font:700 37px/1.05 Pixelify,Rubik,monospace;margin:0}
+p{margin:0;text-wrap:balance}
+#bar{width:min(300px,76vw);height:16px;background:#ffffff;border:2px solid #5f7488;overflow:hidden}
+#fill{height:100%;width:0;background:#2e7d32}
+button{font:700 25px/1 Rubik,"Trebuchet MS",sans-serif;cursor:pointer;padding:17px 48px;border:0;background:#2e7d32;color:#fff;margin-top:6px;box-shadow:inset 5px 5px 0 #66b86a,inset -5px -5px 0 #1b4f1e}
+button:hover{background:#27702b}
+button:focus-visible{outline:4px solid #1e2b3a;outline-offset:3px}
+@media (max-height:380px){.box img{width:72px}h1{font-size:25px}body{font-size:16px}}
+</style>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="The market square. Arrow keys move the marker, Enter places a piece, Q and E look around."></canvas>
-<p id="status" class="sr" role="status"></p>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<main id="start"><div class="box">
+  <img id="lamp" src="/images/lantern.svg" alt="" width="190" height="191">
+  <h1 id="title">Lighting the lantern</h1>
+  <p id="msg" role="status">Ramadan Bazaar is loading. The first visit takes the longest.</p>
+  <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+  <button id="play" hidden>Play</button>
+</div></main>
+<noscript>This game needs JavaScript. Please turn it on and reload the page.</noscript>
+<script src="/sdk/noor-bridge.js" data-hold></script>
+<script>
+/* engine.bin and game.bin are the .wasm and .pck files, gzipped. Unpacking them here keeps the
+   download small on every web host, including hosts that do not compress .wasm themselves. */
+const GAME = {"name":"index","version":"2abd543682","wasmSize":32012415,"pckSize":353012,"surfaces":false};
+const realFetch = window.fetch.bind(window);
+window.fetch = async (input, init) => {
+  const name = decodeURIComponent(String(input && input.url || input).split("?")[0].split("/").pop());
+  const packed = name === GAME.name + ".wasm" ? ["engine.bin", "application/wasm"]
+    : name === GAME.name + ".pck" ? ["game.bin", "application/octet-stream"] : null;
+  if (!packed) return realFetch(input, init);
+  const answer = await realFetch(packed[0] + "?v=" + GAME.version, init);
+  if (!answer.ok) return answer;
+  // Some hosts unpack gzip on the way. Look at the first bytes to see whether there is work left.
+  const reader = answer.body.getReader();
+  const first = await reader.read();
+  const zipped = !first.done && first.value[0] === 0x1f && first.value[1] === 0x8b;
+  let stream = new ReadableStream({
+    start(c) { if (first.done) c.close(); else c.enqueue(first.value); },
+    async pull(c) { const r = await reader.read(); if (r.done) c.close(); else c.enqueue(r.value); },
+    cancel(why) { return reader.cancel(why); }
+  });
+  if (zipped) stream = stream.pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream, { headers: { "Content-Type": packed[1] } });
+};
+</script>
+<script>
+/* Windows browsers are slow at preparing the programs that draw a 3D world, and the page is frozen while
+   the game waits for them. Two things keep that short.
 
-<main id="front" hidden>
-  <div class="title"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 37 12 48 9 46 20 57 24 49 32 57 40 46 44 48 55 37 52 32 62 27 52 16 55 18 44 7 40 15 32 7 24 18 20 16 9 27 12z"/></svg><h1>Ramadan Bazaar</h1></div>
-  <p id="intro"></p>
-  <div class="doors"><button id="toStall" class="big gold"></button><div id="speed" class="choice" role="group" aria-label="Speed"></div></div>
-  <nav><button id="toDays" class="plain"></button><button id="toShop" class="plain"></button><button id="toBazaar" class="plain"></button><button id="toSettings" class="plain"></button><span id="purse" hidden><b class="coin"></b></span></nav>
-</main>
+   1. Godot also makes a "just in case" version of everything, for lightmaps. Our games have none, so it is
+      never drawn with, yet it is the slowest of all (4 to 5 seconds each). It becomes an empty program here.
+   2. surfaces.bin lists every program the game will ask for. They are prepared in the background, on all cores,
+      while the game downloads. The browser remembers them, so the game finds them ready.
+      It only does so when a program was made in exactly the same way: with the same extensions switched on, and
+      for particles with the same list of values they give back. One difference, and all of this work is lost.
 
-<div id="stall" hidden>
-  <div id="bubbles"></div>
-  <div id="spots"></div>
-  <div id="pops" aria-hidden="true"></div>
-  <header><span id="coins" title="Coins"><b class="coin">0</b></span>
-    <div id="sky"><i id="sun"></i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 28V16h3v-4l1.5-4L10 12v4h4c0-6 3-9 6-12 3 3 6 6 6 12h4v-4l1.5-4 1.5 4v4h3v12z"/></svg><span id="skyName"></span></div>
-    <span id="people" title="People still to serve"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg><b id="left">0</b></span><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
-  <p id="shout" aria-hidden="true"></p>
-</div>
+   And the game asks after every half of a program whether it is all right, which makes the page wait each time.
+   The answer is always yes here. A real mistake still shows when the two halves are joined. */
+const Surfaces = (() => {
+  if (typeof WebGL2RenderingContext === "undefined") return { ready: Promise.resolve() };
+  const gl = WebGL2RenderingContext.prototype, build = gl.shaderSource;
+  const spare = code => code.includes("DISABLE_LIGHTMAP") && !code.includes("#define DISABLE_LIGHTMAP");
+  gl.shaderSource = function (shader, code) {
+    if (spare(code)) code = this.getShaderParameter(shader, this.SHADER_TYPE) === this.VERTEX_SHADER
+      ? "#version 300 es\nvoid main() { gl_Position = vec4(0.0); }"
+      : "#version 300 es\nprecision mediump float;\nout vec4 none;\nvoid main() { none = vec4(0.0); }";
+    return build.call(this, shader, code);
+  };
+  const ask = gl.getShaderParameter;
+  gl.getShaderParameter = function (shader, what) { return what === this.COMPILE_STATUS ? true : ask.call(this, shader, what); };
+  // Only Chrome, Edge and their family keep finished programs for the next one who asks.
+  const keeps = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === "Chromium"));
+  if (!GAME.surfaces || !keeps) return { ready: Promise.resolve() };
 
-<div id="hud" hidden>
-  <div id="tools">
-    <button id="bHome" title="Front page" aria-label="Front page"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
-    <button id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
-    <button id="bRedo" aria-label="Do it again"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
-    <button id="bHint" aria-label="An idea from Noor"><svg viewBox="0 0 24 24"><path d="M9 5h6l2 4-1 8H8L7 9zM10 3h4M9 20h6M7 11C4 10 3 8 2 6M17 11c3-1 4-3 5-5"/></svg></button>
-    <button id="bPhoto" aria-label="Take a picture"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-    <button id="bGear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg></button>
-  </div>
-  <div id="hours" role="group" aria-label="Time of day"></div>
-  <div id="bar" role="toolbar" aria-label="This piece" hidden><b></b><button data-do="turn"></button><button data-do="move"></button><button data-do="away"></button><button data-do="close"></button></div>
-  <section id="tray" aria-label="Pieces"><div id="tabs" role="tablist"></div><div id="pieces" role="listbox" aria-label="Pieces in this tray"></div></section>
-</div>
+  const pause = ms => new Promise(done => setTimeout(done, ms));
+  let first;                                    // settles when the first screen is ready
+  const ready = new Promise(done => { first = done; });
+  (async () => {
+    const g = document.createElement("canvas").getContext("webgl2");
+    const slow = g && g.getExtension("KHR_parallel_shader_compile");
+    if (!slow) return first();
+    const answer = await fetch("surfaces.bin?v=" + GAME.version);
+    if (!answer.ok) return first();
+    const zip = await answer.arrayBuffer();
+    const packed = new Uint8Array(zip)[0] === 0x1f;
+    const data = await new Response(packed ? new Blob([zip]).stream().pipeThrough(new DecompressionStream("gzip")) : zip).json();
+    const text = runs => { const out = []; for (let i = 0; i < runs.length; i += 2) for (let n = 0; n < runs[i + 1]; n++) out.push(data.lines[runs[i] + n]); return out.join("\n"); };
+    const cores = navigator.hardwareConcurrency || 4, most = Math.max(2, Math.min(12, cores - 2));
+    const same = new Set([...(data.extensions || []), ...(GAME.extensions || [])]);
+    for (const name of g.getSupportedExtensions()) if (same.has(name)) g.getExtension(name);
+    let busy = [], made = 0;
+    for (const [v, f, gives] of data.programs) {
+      while (busy.length >= most) {
+        await pause(8);
+        busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR));
+      }
+      const program = g.createProgram();
+      for (const [kind, runs] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) {
+        const shader = g.createShader(kind);
+        g.shaderSource(shader, text(runs));
+        g.compileShader(shader);
+        g.attachShader(program, shader);
+      }
+      if (gives) g.transformFeedbackVaryings(program, gives, g.INTERLEAVED_ATTRIBS);
+      g.linkProgram(program);
+      busy.push(program);
+      if (++made === data.first) {
+        // Finished, not only begun: the first screen needs all of these at once.
+        while (busy.length) { await pause(8); busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR)); }
+        first();
+      }
+    }
+    while (busy.length) { await pause(50); busy = busy.filter(p => !g.getProgramParameter(p, slow.COMPLETION_STATUS_KHR)); }
+    first();
+    const bye = g.getExtension("WEBGL_lose_context");
+    if (bye) bye.loseContext();
+  })().catch(() => first());                    // without it the game still works, only slower
+  return { ready };
+})();
+</script>
+<script src="index.js?v=2abd543682"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const show = (title, msg) => { $("title").textContent = title; $("msg").textContent = msg; };
+  const fail = (title, msg, err) => {
+    if (err) console.error(err);
+    $("start").hidden = false; $("bar").hidden = true; $("play").hidden = true;
+    $("lamp").classList.remove("lit"); show(title, msg);
+  };
+  const tooOld = "Please update your browser, or open this page in the latest Chrome, Edge, Firefox or Safari.";
+  if (typeof Engine === "undefined") return fail("The game did not load", "Check your internet connection, then reload the page.");
+  if (typeof DecompressionStream === "undefined" || Engine.getMissingFeatures({ threads: false }).length) return fail("This browser cannot run the game", tooOld);
 
-<div id="film" hidden><button id="skip"></button></div>
-<p id="caption" role="status"></p>
-
-<div id="snap" hidden><p></p><div class="row"><div id="snapHours" role="group"></div><button id="snapBlur" aria-pressed="true"></button></div><div class="row"><button id="snapClose" class="plain"></button><button id="shutter" aria-label="Take the picture"><span></span></button></div></div>
-
-<div id="toast" aria-hidden="true"></div>
-<dialog id="card"><div id="cardBody"></div></dialog>
-<script src="game.js" defer></script>
+  const pck = GAME.name + ".pck", wasm = GAME.name + ".wasm";
+  const engine = new Engine({
+    args: [], canvas: $("canvas"), canvasResizePolicy: 2, executable: GAME.name, experimentalVK: false,
+    fileSizes: { [pck]: GAME.pckSize, [wasm]: GAME.wasmSize }, focusCanvas: true, gdextensionLibs: [],
+    onProgress(now, total) {
+      const part = Math.min(100, Math.round(100 * now / (total || GAME.pckSize + GAME.wasmSize)));
+      $("fill").style.width = part + "%"; $("bar").setAttribute("aria-valuenow", part);
+    }
+  });
+  Promise.all([engine.init(GAME.name), engine.preloadFile(pck, pck, GAME.pckSize)])
+    .then(() => Promise.race([Surfaces.ready, new Promise(done => setTimeout(done, 10000))])).then(() => {
+    $("bar").hidden = true; $("lamp").classList.add("lit");
+    show("The lantern is lit", "Press Play to begin.");
+    // The press is needed: browsers only allow sound after a tap or click.
+    $("play").hidden = false; if (document.hasFocus()) $("play").focus({ preventScroll: true });
+    $("play").onclick = () => {
+      $("play").hidden = true; show("Opening the game", "Almost there.");
+      engine.start({ args: ["--main-pack", pck] }).then(
+        async () => {
+          // The game may still be building its world, a little at a time. It says so with window.noorWait, how far
+          // it is with window.noorPart (0 to 1), and window.noorReady when there is something to see.
+          for (const until = performance.now() + 30000; window.noorWait && !window.noorReady && performance.now() < until;) {
+            $("bar").hidden = false; $("fill").style.width = Math.round(100 * (window.noorPart || 0)) + "%";
+            await new Promise(done => setTimeout(done, 100));
+          }
+          $("start").hidden = true; $("canvas").focus(); NoorBridge.started(); NoorBridge.busy(true);
+        },
+        e => fail("The game could not start", "Close other tabs, then reload this page. If it still will not open, try another computer.", e));
+    };
+  }, e => fail("The game did not finish loading", "Check your internet connection, then reload the page.", e));
+})();
+</script>
+<script src="adapter.js?v=2abd543682"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
-# Ramadan Bazaar
+# Ramadan Bazaar, the first version
 
-The source of the game in `public/games/ramadan-bazaar`. You run a food stall for the thirty days of Ramadan. People line up for Sehri, before iftari, and in the big crowd after iftari. Cook, pour and serve before the call to prayer.
+**This version is not on the site any more.** On December 29, 2026 the site moved to the new Ramadan Bazaar, a Godot game with ten nights. Its build is in `public/games/ramadan-bazaar`, and [REVIEW-GODOT.md](REVIEW-GODOT.md) lists what a scholar should check in it. This folder keeps the 30-day stall game, so it can come back: build it as described below, and take its entry in `src/data/games.ts` and its tests from commit `decc3a3`.
+
+The source of the 30-day game. You run a food stall for the thirty days of Ramadan. People line up for Sehri, before iftari, and in the big crowd after iftari. Cook, pour and serve before the call to prayer.
 
 | To change | Edit |
 | --- | --- |
