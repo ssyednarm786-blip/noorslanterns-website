@@ -2,7 +2,7 @@
 
 A 3D climb through a sky full of stars. Each place has a star that is asleep, and some paths open only when you wait (sabr) or give thanks (shukr). It is an imagined sky, and the game never calls it anything else.
 
-**Built so far: two of five places, Mirror Lake and the Ring House.** Still to come: the Quiet Stair, the Bridge of Thanks and the Star Well. The design is in the doc "Build prompt: Sky of Noor, Quran Garden, Ramadan Bazaar".
+**Built so far: three of five places: Mirror Lake, the Ring House and the Quiet Stair.** Still to come: the Bridge of Thanks and the Star Well. The design is in the doc "Build prompt: Sky of Noor, Quran Garden, Ramadan Bazaar".
 
 The game is **not in the site yet**. Its card in `src/data/games.ts` still says "Coming soon", and it stays that way until all five places are finished. Then: add the quests to `games.ts`, run `add-game.mjs`, and update the About page and the README.
 
@@ -52,12 +52,31 @@ Quest: `ring-house`, 30 gems. The game reports it already.
 
 This is not KanzQuest's ring puzzle. There, rings are turned from outside until gems line up. Here the player is inside, and the puzzle is a way through doors. The doors in `src/rings.js` were found by a search. `npm test` proves that nobody can get stuck, so run it after every change to them.
 
-## Both places
+## The Quiet Stair
+
+1. **The foot of the stair.** An old, wide, broken tower stands above the clouds. Two steps are left of its stone stair. When Aksa stands still, more steps appear, made of pale stone and light. When she rushes, they slowly fade.
+2. **Two ways up.** From some landings the steps go left and right. One way ends at a small bell. Whoever waits a little longer sees which one goes on.
+3. **The wide steps.** They are far apart, so she jumps, and stops on every one.
+4. **The open top.** The last steps come one or two at a time, up to the sleeping star. She sits under it, and it wakes. Then the whole stair shows itself, from the bottom to the top.
+
+Quest: `quiet-stair`, 30 gems. The game reports it already.
+
+| | Easy | Medium | Tricky |
+|---|---|---|---|
+| Flights of steps | 4 | 5 | 6 |
+| Landings with two ways | 2 | 3 | 4 |
+| Steps that show at once | 6 | 5 | 5 |
+| They fade in about | 7 s | 4.5 s | 2.6 s |
+| Where the steps stop | she stops too | she can fall | she can fall |
+
+Falling never hurts: a cloud carries her back to where she last stood still. In Tricky one of the ways that end is longer than she can see, so it has to be tried.
+
+## All places
 
 Nobody can lose, and nothing has to be finished first: the child chooses the place on the front page. Everything is saved on the device after every step.
 
 ## The files
 
-Every place has three files: rules, pictures, and what joins them. `src/lake.js` and `src/rings.js` hold the rules and draw nothing, so `npm test` can play both places from start to finish. `src/app.js` lists all the files. For a new place, copy `src/place-rings.js` and add it to `PLACES` and `ORDER` in `src/app.js`. Light, surfaces and sounds come from `game-kit`, which is shared with Ramadan Bazaar and Quran Garden.
+Every place has three files: rules, pictures, and what joins them. `src/lake.js`, `src/rings.js` and `src/stair.js` hold the rules and draw nothing, so `npm test` can play every place from start to finish. `src/app.js` lists all the files. For a new place, copy `src/place-rings.js` and add it to `PLACES` and `ORDER` in `src/app.js`. Light, surfaces and sounds come from `game-kit`, which is shared with Ramadan Bazaar and Quran Garden.
 
 Nobody has reviewed the words yet. [REVIEW.md](REVIEW.md) lists what should be checked.

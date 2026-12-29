@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { BLOCKS, HARD, ISLANDS, LEVELS, Lake, REACH, ROCKS } from "../sky-of-noor/src/lake.js";
 import { RingHouse, LEVELS as RINGS, SLOTS } from "../sky-of-noor/src/rings.js";
-import { makeRingRobot, makeRobot, robot } from "../sky-of-noor/src/robot.js";
+import { makeRingRobot, makeRobot, makeStairRobot, robot } from "../sky-of-noor/src/robot.js";
+import { LEVELS as STAIRS, MID, QuietStair, TOWER, polar } from "../sky-of-noor/src/stair.js";
 import * as words from "../sky-of-noor/src/words.js";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8"), DT = 1 / 60;
@@ -71,10 +72,36 @@ test("every ring star on a ring turns the rings by the same pattern", () => { fo
 test("whoever does nothing in the sky still arrives, and the clouds are soft", () => { for (const level of HARD) { const h = new RingHouse(level); let t = 0, bounced = 0; for (; h.phase === "fly" && t < 60; t += DT) { h.update(DT); bounced += h.events.splice(0).filter((e) => e.type === "bounce").length; } assert.equal(h.phase, "walk"); assert.ok(t < 30); if (level === "tricky") assert.ok(bounced > 0); } });
 test("a ring turns only while somebody stands still on its star", () => { const h = new RingHouse("easy", "bridge"), k = h.stars[0], [x, z] = h.starAt(k); const put = () => { Object.assign(h.me, { x, z, y: 1, vx: 0, vz: 0 }); h.region = 1; h.me.on = h.ground(x, z, 1.2); }; put(); const s = h.s.join(); for (let t = 0; t < 1; t += DT) { put(); h.input.x = 0.5; h.update(DT); } assert.equal(h.s.join(), s); h.input.x = 0; put(); for (let t = 0; t < 1.7; t += DT) h.update(DT); assert.notEqual(h.s.join(), s); });
 
+// ---- The Quiet Stair ----
+const stairUntil = (stair, done, most = 240) => { const go = makeStairRobot(stair), said = []; for (let t = 0; t < most && !done(stair); t += DT) { go(DT); stair.update(DT); said.push(...stair.events.splice(0)); } return said; }, lean = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+for (const level of HARD) test(`Quiet Stair, ${level}: from the foot of the tower to the star, without one fall`, () => {
+  const stair = new QuietStair(level), said = stairUntil(stair, (s) => s.phase === "awake"), n = (type) => said.filter((e) => e.type === type).length; assert.equal(stair.phase, "awake", `stopped at ${stair.node.kind} ${stair.node.f} ${stair.node.n}`); assert.equal(n("fall"), 0); assert.equal(n("end"), 0, "the hint never takes a way that ends"); assert.ok(stair.stops >= STAIRS[level].flights.length * 2);
+});
+test("steps come while she stands still, and fade when she rushes", () => {
+  for (const level of HARD) { const s = new QuietStair(level), there = () => s.nodes.filter((n) => !n.firm && s.solid(n)).length; assert.equal(there(), 0); for (let t = 0; t < 4; t += DT) s.update(DT); const all = there(); assert.ok(all >= 3 && all <= STAIRS[level].reach); for (let t = 0; t < STAIRS[level].fade + 1; t += DT) { s.input.x = Math.sin(t * 9); s.update(DT); } assert.equal(there(), 0, "they are gone"); s.input.x = 0; for (let t = 0; t < 4; t += DT) s.update(DT); assert.equal(there(), all, "and they come back"); }
+});
+test("whoever only rushes gets nowhere, and it never hurts", () => { for (const level of HARD) { const s = new QuietStair(level); let far = 0, falls = 0; for (let t = 0; t < 40; t += DT) { s.input.x = Math.cos(s.th); s.input.z = -Math.sin(s.th); s.update(DT); falls += s.events.splice(0).filter((e) => e.type === "fall").length; far = Math.max(far, s.main.indexOf(s.node)); } assert.ok(far <= 2, `${level}: step ${far}`); assert.equal(falls > 0, level !== "easy", "in Easy she stops where the steps stop"); } });
+test("where the stair forks, one way ends and one goes on, and waiting shows which", () => {
+  for (const level of HARD) { const L = STAIRS[level], s = new QuietStair(level), forks = s.lands.filter((n) => n.fork); assert.equal(forks.length, L.flights.filter((f) => f[3]).length); let long = 0;
+    for (const n of forks) { const f = new QuietStair(level, n.land); for (let t = 0; t < 5; t += DT) f.update(DT); const seen = f.nodes.filter((k) => k.k > 0.9 && k.f === n.land && !k.firm), other = L.flights[n.land][3]; assert.ok(seen.some((k) => k.main) && seen.some((k) => !k.main)); if (other < L.reach) assert.ok(seen.some((k) => k.end), "the end of the other way can be seen from the landing"); else long++; assert.ok(seen.filter((k) => k.main).length > Math.min(other, L.reach - 1)); }
+    assert.equal(long, level === "tricky" ? 1 : 0, "only Tricky has a way that must be tried"); const dirs = new Set(L.flights.filter((f) => f[3]).map((f) => f[0])); assert.ok(level === "tricky" ? dirs.size === 2 : dirs.size >= 1); }
+});
+test("the wide steps can be jumped, and one press never runs past them", () => {
+  for (const [level, least] of [["easy", 0.93], ["medium", 0.93], ["tricky", 0.8]]) { const base = new QuietStair(level); let good = 0, all = 0; for (const a of base.main) { const b = base.main[base.main.indexOf(a) + 1]; if (!b || !(a.hop || b.hop)) continue; const dir = Math.sign(lean(a.a, b.a)), far = Math.abs(lean(a.a, b.a)) * MID - (a.hw + b.hw) * MID; assert.ok(far > 0.4 && far < REACH.jump - 1, `${level}: ${far.toFixed(2)} m`);
+    for (const run of [0.5, 1]) for (const off of [-0.25, 0, 0.25]) for (const hold of [0.25, 0.42, 9]) { const s = new QuietStair(level), A = s.nodes[a.i], B = s.nodes[b.i], th = A.a - dir * 0.6 * A.hw, [x, z] = polar(th, MID); A.k = B.k = 1; Object.assign(s.me, { x, z, y: A.y, on: A }); Object.assign(s, { node: A, th, r: MID, safe: [x, A.y, z], safeNode: A }); s.look(); let since = -1, end = "";
+      for (let t = 0; t < 5 && !end; t += DT) { if (since < 0 && (dir * lean(A.a, s.th)) / A.hw >= -0.6 + run * 1.4) { since = t; s.input.pressed = true; } const lx = dir * Math.cos(off), lz = Math.sin(off), c = Math.cos(s.th), q = Math.sin(s.th); s.input.x = lx * c + lz * q; s.input.z = lz * c - lx * q; s.input.jump = since >= 0 && t - since < hold; s.update(DT); for (const e of s.events.splice(0)) if (e.type === "ground" || e.type === "fall") end = e.type === "ground" && s.nodes[e.i] === B ? "yes" : "no"; }
+      if (end === "yes") { B.k = 1; for (let t = 0; t < 1; t += DT) s.update(DT); assert.equal(s.me.on, B, "she stays on the step while the key is still held"); good++; } all++; } } assert.ok(good / all >= least, `${level}: ${Math.round((100 * good) / all)}%`); }
+});
+test("a child who presses everything never gets stuck on the stair", () => {
+  for (const level of HARD) for (let seed = 1; seed <= 6; seed++) { let q = seed * 7919; const R = () => ((q = (q * 48271) % 2147483647) / 2147483647), s = new QuietStair(level, seed % (STAIRS[level].flights.length + 1)); let left = 0;
+    for (let t = 0; t < 90 && s.phase !== "awake"; t += DT) { if ((left -= DT) < 0) { left = 0.2 + R() * 1.6; const a = R() * 6.28, on = R() < 0.62; s.input.x = on ? Math.sin(a) : 0; s.input.z = on ? Math.cos(a) : 0; s.input.jump = R() < 0.4; s.input.pressed = s.input.jump; if (R() < 0.15) { const n = s.nodes[(R() * s.nodes.length) | 0], [x, z] = s.spot(n); s.input.to = { x, z, y: n.y + 0.01 }; } } s.update(DT); const r = Math.hypot(s.me.x, s.me.z); assert.ok(Number.isFinite(r + s.me.y) && r < 8.5); if (s.phase === "walk" && s.me.on) assert.ok(s.me.on.kind === "floor" || s.me.on.kind === "nest" || s.me.on.turn || r > TOWER || (s.me.on.next === "top"), `inside the wall at ${r.toFixed(2)}`); }
+    Object.assign(s.input, { x: 0, z: 0, jump: false, to: null }); stairUntil(s, (k) => k.phase === "awake"); assert.equal(s.phase, "awake", `${level}, child ${seed}: stopped at ${s.node.kind} ${s.node.f} ${s.node.n} ${s.phase}`); }
+});
+
 test("the game's words keep the house rules", () => {
   const all = JSON.stringify(words) + [words.SAY, words.GOAL].flatMap((o) => Object.values(o)).filter((f) => typeof f === "function").map((f) => f(3)).join(" ");
   assert.doesNotMatch(all, /\bages?\b|years? old|\d\+/i, "no ages"); assert.doesNotMatch(all, /jannah|seven heavens|paradise|\bheavens?\b/i, "this is an imagined sky"); assert.doesNotMatch(all, /[\u0600-\u06ff]/, "no Arabic script is typed by hand here"); assert.doesNotMatch(all, /\blose|lost the|game over|wrong/i, "nobody loses");
-  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), words.SAY.pattern([1, 2, 3])]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
+  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), words.SAY.pattern([1, 2, 3]), words.SAY.steady, words.SAY.stops(12)]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
 });
 
 test("nothing is purple, and nothing comes from another website", () => {

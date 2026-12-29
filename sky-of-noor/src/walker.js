@@ -6,7 +6,7 @@ const RUN = 3.4, FLY = 3.8, UP = 5.7, FALL = 14, SINK = 1.5; export const STEP =
 /** How far a jump goes on level ground, without and with gliding. */
 export const REACH = { jump: 2.75, glide: 4.2 };
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, turnTo = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
-export { SINK, FALL, RUN };
+export { SINK, FALL, RUN, FLY };
 
 export class Walker {
   constructor() { this.events = []; this.t = 0; this.stir = 0; this.calm = 0; this.solids = []; this.me = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, a: Math.PI, on: null, glide: false, air: 0 }; this.input = { x: 0, z: 0, jump: false, to: null }; }

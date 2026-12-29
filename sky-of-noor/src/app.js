@@ -3,12 +3,14 @@
 //   Every place has three files: rules, pictures, and what joins them.
 //     Mirror Lake      lake.js     scene.js       place-lake.js        (ripples.js: the waves)
 //     the Ring House   rings.js    ringscene.js   place-rings.js
+//     the Quiet Stair  stair.js    stairscene.js  place-stair.js
 //   walker.js  running, jumping and gliding, in every place      explorer.js  Aksa, the boat and Noor
 //   world.js   light, camera and what is shown                   water.js     the sky and the mirror
 //   words.js   every word in the game                            robot.js     plays by itself, for the tests
 import { World } from "./world.js";
 import { lakePlace } from "./place-lake.js";
 import { ringPlace } from "./place-rings.js";
+import { stairPlace } from "./place-stair.js";
 import { HOW, SAY } from "./words.js";
 import { guessQuality } from "../../game-kit/stage.js";
 import { Sound, readAloud, hushVoice } from "../../game-kit/sound.js";
@@ -52,7 +54,7 @@ const g = {
     const P = g.place, id = P.id; g.mode = "film"; Bridge.busy(false); g.hourTo = 2; sound.wind(0.05); for (let i = 0; i < 6; i++) setTimeout(() => sound.bell(0.1, i), 300 + i * 420); if (!S.quests.includes(P.quest)) S.quests.push(P.quest); (S.done[id] ||= []).includes(g.rules.level) || S.done[id].push(g.rules.level); delete S.places[id]; keep(); Bridge.completeQuest(P.quest); run(P.waking(), () => { g.mode = "after"; show(null); finished(); });
   },
 };
-const PLACES = {}, ORDER = ["lake", "rings"];
+const PLACES = {}, ORDER = ["lake", "rings", "stair"];
 /** A short film: how long, which words when, and where the camera is. A tap skips it. */
 function run(f, then) { g.mode = "film"; show("#film"); $("#map").hidden = true; $("#skip").textContent = SAY.skip; let said = 0; film = { t: 0, tick(dt) { const t = (this.t += dt); f.tick(clamp(t / f.long), t, dt); if (said < f.lines.length && t > f.lines[said][0]) caption(f.lines[said++][1]); if (t >= f.long) this.end(); }, end() { film = null; caption(""); f.end(); then(); } }; }
 
@@ -75,7 +77,7 @@ const keys = new Set(), stick = { id: null, x: 0, y: 0, dx: 0, dy: 0 }, tap = { 
 /** Up on the stick is always away from the camera. */
 function steer() { const i = g.rules.input; let x = stick.dx, z = stick.dy; for (const k of keys) if (ARROWS[k]) { x += ARROWS[k][0]; z += ARROWS[k][1]; } const l = Math.hypot(x, z); if (l > 1) { x /= l; z /= l; } const y = g.world.yaw || 0, c = Math.cos(y), s = Math.sin(y); i.x = x * c + z * s; i.z = z * c - x * s; if (l > 0.12) i.to = null; }
 function jump(on) { const i = g.rules.input; if (on && !i.jump) i.pressed = true; i.jump = on; $("#jump").classList.toggle("down", on); if (on) g.idle = 0; }
-function aim(e) { const p = g.world.pick(e.clientX / innerWidth, e.clientY / innerHeight, g.rules); if (!p) return; const m = g.rules.me; if (g.rules.phase === "walk" && Math.hypot(p.x - m.x, p.z - m.z) > (g.place.id === "lake" ? 14 : 24)) return; g.rules.input.to = { x: p.x, z: p.z, y: p.y + 0.01 }; g.idle = 0; }
+function aim(e) { const p = g.world.pick(e.clientX / innerWidth, e.clientY / innerHeight, g.rules); if (!p) return; const m = g.rules.me; if (g.rules.phase === "walk" && Math.hypot(p.x - m.x, p.z - m.z) > (g.place.id === "lake" ? 14 : 24)) return; g.rules.input.to = { x: p.x, z: p.z, y: p.y + 0.01, node: p.node }; g.idle = 0; }
 canvas.addEventListener("pointerdown", (e) => {
   sound.wake(); if (g.mode === "photo") return grab(e); if (g.mode !== "play") return; canvas.setPointerCapture?.(e.pointerId); if (e.pointerType === "touch") { document.body.classList.add("touch"); document.body.classList.remove("keys"); }
   if (e.pointerType === "touch" && stick.id === null && (g.rules.phase === "fly" || (e.clientX < innerWidth * 0.5 && e.clientY > innerHeight * 0.3))) { Object.assign(stick, { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, t: performance.now(), far: 0 }); return; } Object.assign(tap, { id: e.pointerId, t: performance.now(), x: e.clientX, y: e.clientY }); aim(e);
@@ -140,8 +142,8 @@ Bridge.onMessage((type, on) => { if (type === "pause") { frozen = on; sound.hold
 function boot() {
   const quality = params.get("q") || (S.set.look !== "auto" ? S.set.look : S.set.guess || guessQuality());
   try { g.world = new World(canvas, quality); } catch (e) { console.error(e); $("#front").hidden = false; $("#intro").textContent = SAY.no3d; for (const b of document.querySelectorAll("#front button")) b.hidden = true; return; }
-  PLACES.lake = lakePlace(g); PLACES.rings = ringPlace(g); g.world.calm = calm(); if (params.get("r")) g.world.ratio = +params.get("r"); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); if (robot && params.get("at")) S.at = params.get("at"); front();
-  if (robot) window.SKY = { g, S, get world() { return g.world; }, start, begin: (id, level, from) => begin(id, level, from), play, front, photo, get lake() { return g.rules; }, get mode() { return g.mode; }, get film() { return film; }, set auto(v) { auto = v ? g.place.robot(g.rules) : null; }, hint, until(test, most = 90) { const w = g.world, f = w.frame, c = new Function("l", "return " + test); w.frame = (dt, r) => { w.time += dt; w.calm = calm(); r.phase && w.scene.tick(dt, r, w.time, calm()); }; let t = 0; while (!c(g.rules) && t < most) { advance(1 / 30); t += 1 / 30; } w.frame = f; return [t.toFixed(1), g.rules.phase, g.rules.region, ...["x", "y", "z"].map((k) => g.rules.me[k].toFixed(1))].join(); }, step(seconds, each = 1 / 30, draw = 0) { const s = g.world.stage, d = s.draw, M = g.world.mirror, m = M.draw; if (!draw) { s.draw = () => {}; M.draw = () => {}; } for (let t = 0; t < seconds - 1e-6; t += each) advance(each); s.draw = d; M.draw = m; advance(1e-4); } };
+  PLACES.lake = lakePlace(g); PLACES.rings = ringPlace(g); PLACES.stair = stairPlace(g); g.world.calm = calm(); if (params.get("r")) g.world.ratio = +params.get("r"); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); if (robot && params.get("at")) S.at = params.get("at"); front();
+  if (robot) window.SKY = { g, S, get world() { return g.world; }, start, begin: (id, level, from) => begin(id, level, from), play, front, photo, get lake() { return g.rules; }, get mode() { return g.mode; }, get film() { return film; }, set auto(v) { auto = v ? g.place.robot(g.rules) : null; }, hint, until(test, most = 90) { const w = g.world, f = w.frame, c = new Function("l", "return " + test); w.frame = (dt, r) => { w.time += dt; w.calm = calm(); r.phase && w.scene.tick(dt, r, w.time, calm()); }; let t = 0; while (!c(g.rules) && t < most) { advance(1 / 30); t += 1 / 30; } w.frame = f; return [t.toFixed(1), g.rules.phase, g.rules.region ?? g.rules.node?.i, ...["x", "y", "z"].map((k) => g.rules.me[k].toFixed(1))].join(); }, step(seconds, each = 1 / 30, draw = 0) { const s = g.world.stage, d = s.draw, M = g.world.mirror, m = M.draw; if (!draw) { s.draw = () => {}; M.draw = () => {}; } for (let t = 0; t < seconds - 1e-6; t += each) advance(each); s.draw = d; M.draw = m; advance(1e-4); } };
   requestAnimationFrame((t) => { last = t; tick(t); if (robot) advance(0.016); });
 }
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", boot) : boot();

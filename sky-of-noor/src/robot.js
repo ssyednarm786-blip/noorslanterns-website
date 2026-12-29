@@ -19,3 +19,8 @@ export function makeRingRobot(house) {
     if (g.star !== undefined && d < 0.45) { i.to = null; return; } if (house.region === 4 || i.to) return; rest -= dt; if (rest > 0 || d < 0.2) return; const key = JSON.stringify([g.x.toFixed(1), g.z.toFixed(1)]); rest = key === last ? 0.4 : 0.08; last = key; i.to = { x: g.x, z: g.z, y: g.y + 0.01, gate: g.gate };
   };
 }
+/** The same for the Quiet Stair: stands still until every step is there, climbs to the last one, and stands still again. */
+export function makeStairRobot(stair) {
+  let rest = 0;
+  return function play(dt) { const i = stair.input; i.x = i.z = 0; if (stair.phase !== "walk" || !stair.me.on || i.to || !stair.ready) return; rest -= dt; if (rest > 0) return; const g = stair.goal(); if (g.wait || g.id === "nest") return; rest = 0.1; i.to = { x: g.x, y: g.y + 0.01, z: g.z, node: g.node }; };
+}
