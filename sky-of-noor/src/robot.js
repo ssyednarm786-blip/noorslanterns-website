@@ -1,0 +1,13 @@
+// A robot player for the rules of Mirror Lake. It taps where Noor's hint points, and waits when the water is stirred.
+// Used by the tests, and in the browser with ?robot to take pictures.
+export function makeRobot(lake) {
+  let last = "", rest = 0;
+  return function play(dt) {
+    const i = lake.input; if (lake.phase === "boat") { i.to = null; const g = lake.goal(), b = lake.boat, dx = g.x - b.x, dz = g.z - b.z, d = Math.hypot(dx, dz) || 1; let x = dx / d, z = dz / d; for (const [rx, rz, r] of robot.rocks) { const ax = b.x - rx, az = b.z - rz, q = Math.hypot(ax, az); if (q < r + 2 && (ax * x + az * z) < 0) { const s = Math.sign(ax * z - az * x) || 1; x += (z * s * (r + 2 - q)) * 0.9; z += (-x * s * (r + 2 - q)) * 0.9; } } const n = Math.hypot(x, z) || 1, k = d < 4.5 ? 0.36 : 1, brake = d < 5 && b.v > lake.L.gentle * 0.9; i.x = brake ? 0 : (x / n) * k; i.z = brake ? 0 : (z / n) * k; return; }
+    i.x = i.z = 0; if (lake.phase !== "walk") return; const m = lake.me; if (!m.on || i.to) return; rest -= dt; if (rest > 0) return; const g = lake.goal();
+    if (g.id === "star" && Math.hypot(g.x - m.x, g.z - m.z) < 0.6) return; // sit still
+    if (g.stone !== undefined && lake.still < 0.9) return; // wait for the lake
+    const key = JSON.stringify([g.x, g.z]); rest = key === last ? 0.5 : 0.12; last = key; i.to = { x: g.x, z: g.z, y: g.y };
+  };
+}
+export const robot = { rocks: [] };
