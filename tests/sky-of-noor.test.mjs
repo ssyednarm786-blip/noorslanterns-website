@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { BLOCKS, HARD, ISLANDS, LEVELS, Lake, REACH, ROCKS } from "../sky-of-noor/src/lake.js";
-import { makeRobot, robot } from "../sky-of-noor/src/robot.js";
+import { RingHouse, LEVELS as RINGS, SLOTS } from "../sky-of-noor/src/rings.js";
+import { makeRingRobot, makeRobot, robot } from "../sky-of-noor/src/robot.js";
 import * as words from "../sky-of-noor/src/words.js";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8"), DT = 1 / 60;
@@ -46,12 +47,36 @@ test("a child who points roughly the right way and holds the button lands on the
   }
 });
 
+// ---- The Ring House ----
+const ringUntil = (house, done, most = 240) => { const go = makeRingRobot(house), said = []; for (let t = 0; t < most && !done(house); t += DT) { go(DT); house.update(DT); said.push(...house.events.splice(0)); } return said; };
+for (const level of HARD) test(`Ring House, ${level}: from the first cloud to the star, through every ring`, () => {
+  const house = new RingHouse(level), said = ringUntil(house, (h) => h.phase === "awake"), n = (type) => said.filter((e) => e.type === type).length; assert.equal(house.phase, "awake", `stopped in region ${house.region}`); assert.equal(n("ring"), 8, "rings of light"); assert.equal(n("bounce"), 0); assert.equal(n("beat"), 3); assert.equal(n("shut"), 0);
+});
+
+/** Every way the rings can stand, and how many turns it still takes to the star. Worked out backwards, apart from the game's own hint. */
+function everyWay(L) {
+  const mod = (v) => ((v % SLOTS) + SLOTS) % SLOTS, meet = (p, a, q, b) => p.some((i) => q.some((j) => mod(i + a) === mod(j + b))), D = L.doors, opens = (r, s) => (r === 1 ? meet(D.Ai, s[0], D.Bo, s[1]) : r === 2 ? meet(D.Bi, s[1], D.Co, s[2]) : meet(D.Ci, s[2], [0], 0)), by = [0, 1, 2].map((r) => L.stars.filter((k) => k[0] === r).map((k) => k[2])), turn = (s, t) => s.map((v, i) => mod(v + t[i])), key = (r, s) => r * 1728 + s[0] * 144 + s[1] * 12 + s[2], far = new Array(4 * 1728).fill(Infinity), all = [];
+  for (let a = 0; a < 12; a++) for (let b = 0; b < 12; b++) for (let c = 0; c < 12; c++) all.push([a, b, c]);
+  for (let more = true; more; ) { more = false; for (const s of all) for (const r of [3, 2, 1]) { const k = key(r, s); let d = far[k]; if (opens(r, s)) d = Math.min(d, r === 3 ? 0 : far[key(r + 1, s)]); if (r > 1 && opens(r - 1, s)) d = Math.min(d, far[key(r - 1, s)]); for (const t of by[r - 1]) d = Math.min(d, 1 + far[key(r, turn(s, t))]); if (d < far[k]) { far[k] = d; more = true; } } }
+  const entries = []; let s = L.start; for (let i = 0; i < 48; i++) { if (D.Ao.some((o) => mod(o + s[0]) === 0)) entries.push(s); s = turn(s, by[0][0]); } return { mod, opens, by, turn, key, far, entries };
+}
+test("nobody can get stuck in the rings, and the hint always knows the shortest way", () => {
+  for (const [level, least, most] of [["easy", 4, 8], ["medium", 7, 13], ["tricky", 7, 11]]) {
+    const L = RINGS[level], w = everyWay(L), seen = new Set(), todo = w.entries.map((s) => [1, s]); assert.ok(todo.length); for (const s of w.entries) { const d = w.far[w.key(1, s)]; assert.ok(d >= least && d <= most, `${level}: ${d} turns`); const h = new RingHouse(level, "bridge", { s }); h.region = 1; const p = h.solve(); assert.ok(p.solved); assert.equal(p.turns, d, `${level}: the hint takes a longer way`); }
+    while (todo.length) { const [r, s] = todo.pop(), k = w.key(r, s); if (seen.has(k)) continue; seen.add(k); assert.ok(w.far[k] < 99, `${level}: stuck in ring ${r} at ${s}`); for (const t of w.by[r - 1]) todo.push([r, w.turn(s, t)]); if (r < 3 && w.opens(r, s)) todo.push([r + 1, s]); if (r > 1 && w.opens(r - 1, s)) todo.push([r - 1, s]); }
+  }
+});
+test("in Tricky, hurrying inward does not work. She has to think first", () => { const L = RINGS.tricky, w = everyWay(L); for (let s of w.entries) { let r = 1; for (let n = 0; n < 40 && r < 3; n++) if (w.opens(r, s)) r++; else s = w.turn(s, w.by[r - 1][0]); assert.equal(r, 3); assert.ok(!w.opens(3, s)); } });
+test("every ring star on a ring turns the rings by the same pattern", () => { for (const L of Object.values(RINGS)) for (const r of [0, 1, 2]) { const t = L.stars.filter((k) => k[0] === r).map((k) => k[2].map(Math.abs).join()); assert.ok(new Set(t).size <= 1); if (t.length) assert.equal(+t[0].split(",")[r], 1, "a ring turns itself by 1"); } });
+test("whoever does nothing in the sky still arrives, and the clouds are soft", () => { for (const level of HARD) { const h = new RingHouse(level); let t = 0, bounced = 0; for (; h.phase === "fly" && t < 60; t += DT) { h.update(DT); bounced += h.events.splice(0).filter((e) => e.type === "bounce").length; } assert.equal(h.phase, "walk"); assert.ok(t < 30); if (level === "tricky") assert.ok(bounced > 0); } });
+test("a ring turns only while somebody stands still on its star", () => { const h = new RingHouse("easy", "bridge"), k = h.stars[0], [x, z] = h.starAt(k); const put = () => { Object.assign(h.me, { x, z, y: 1, vx: 0, vz: 0 }); h.region = 1; h.me.on = h.ground(x, z, 1.2); }; put(); const s = h.s.join(); for (let t = 0; t < 1; t += DT) { put(); h.input.x = 0.5; h.update(DT); } assert.equal(h.s.join(), s); h.input.x = 0; put(); for (let t = 0; t < 1.7; t += DT) h.update(DT); assert.notEqual(h.s.join(), s); });
+
 test("the game's words keep the house rules", () => {
   const all = JSON.stringify(words) + [words.SAY, words.GOAL].flatMap((o) => Object.values(o)).filter((f) => typeof f === "function").map((f) => f(3)).join(" ");
   assert.doesNotMatch(all, /\bages?\b|years? old|\d\+/i, "no ages"); assert.doesNotMatch(all, /jannah|seven heavens|paradise|\bheavens?\b/i, "this is an imagined sky"); assert.doesNotMatch(all, /[\u0600-\u06ff]/, "no Arabic script is typed by hand here"); assert.doesNotMatch(all, /\blose|lost the|game over|wrong/i, "nobody loses");
-  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...words.OPENING, ...words.WAKING]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
+  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), words.SAY.pattern([1, 2, 3])]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
 });
 
 test("nothing is purple, and nothing comes from another website", () => {
-  const files = readdirSync(new URL("sky-of-noor/src/", root)); for (const f of files) { const code = read("sky-of-noor/src/" + f); for (const [hex] of code.matchAll(/#[0-9a-f]{6}\b/gi)) { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); assert.ok(Math.min(r, b) - g < 14, `${f}: ${hex} is purple`); } assert.doesNotMatch(code, /https?:\/\/(?!localhost)/, f); assert.doesNotMatch(code, /getUserMedia|geolocation|fetch\(/, f); }
+  const files = readdirSync(new URL("sky-of-noor/src/", root)); for (const f of files) { const code = read("sky-of-noor/src/" + f); for (const [hex] of code.matchAll(/#[0-9a-f]{6}\b/gi)) { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); assert.ok(Math.min(r, b) - g < 14, `${f}: ${hex} is purple`); } assert.doesNotMatch(code.replace("http://www.w3.org/2000/svg", ""), /https?:\/\/(?!localhost)/, f); assert.doesNotMatch(code, /getUserMedia|geolocation|fetch\(/, f); }
 });

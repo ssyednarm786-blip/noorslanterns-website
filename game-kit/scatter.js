@@ -11,17 +11,17 @@ const petal = () => { const s = new Shape(); s.paint("smooth", "#ffffff"); const
 const tuft = () => { const s = new Shape(); s.paint("smooth", "#ffffff", { rough: 1 }); const n = 5, ring = (r, y, out, turn, ao) => Array.from({ length: n }, (_, i) => { const a = ((i + turn) / n) * 6.283, k = r * (0.88 + hash(i, r * 9) * 0.24); return s.put(Math.cos(a) * k, y, Math.sin(a) * k, Math.cos(a) * out, 0.85, Math.sin(a) * out, Math.cos(a) * r, Math.sin(a) * r, ao); }), a = ring(0.19, -0.05, 0.55, 0, 0.9), b = ring(0.13, 0.075, 0.3, 0.5, 1), t = s.put(0, 0.125, 0, 0, 1, 0, 0, 0); for (let i = 0; i < n; i++) { const j = (i + 1) % n; s.tri(a[i], b[i], a[j]); s.tri(a[j], b[i], b[j]); s.tri(b[i], t, b[j]); } return s.geometry(); };
 export const KINDS = { grass: () => blades(3, 0.2, 0.012, 0.09), wheat: () => blades(4, 0.46, 0.012, 0.11, 2), straw: () => { const g = blades(3, 0.012, 0.004, 0.13, 4); return g; }, moss: cushion, petal, tuft };
 
-/** plan: [{ kind, count, spot(random) → [x, y, z, size, color] or null }]. Returns a group of patches. */
+/** plan: [{ kind, count, spot(random) → [x, y, z, size, color] or null, vary: how much the shades differ }]. Returns a group of patches. */
 export function scatter(plan, share, random, { patch = 10, shadows = false } = {}) {
   const group = new THREE.Group(), material = kitMaterial({ simple: true }, { bump: false, detail: false }), m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color(); let total = 0;
-  for (const { kind, count, spot } of plan) {
+  for (const { kind, count, spot, vary = 0.4 } of plan) {
     const patches = new Map(), want = Math.round(count * share); let made = 0;
     for (let tries = 0; made < want && tries < want * 40; tries++) { const p = spot(random); if (!p) continue; const key = Math.floor(p[0] / patch) + "," + Math.floor(p[2] / patch); (patches.get(key) || patches.set(key, []).get(key)).push(p); made++; }
     const geometry = KINDS[kind](); total += made;
     for (const list of patches.values()) {
       const g = geometry.clone(); g.setAttribute("iLit", new THREE.InstancedBufferAttribute(new Float32Array(list.length).fill(1), 1));
       const mesh = new THREE.InstancedMesh(g, material, list.length); mesh.receiveShadow = true; mesh.castShadow = shadows;
-      list.forEach(([x, y, z, k, color], i) => { m.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(up, random() * 6.283), new THREE.Vector3(k, k * (0.8 + random() * 0.4), k)); mesh.setMatrixAt(i, m); mesh.setColorAt(i, c.set(color).multiplyScalar(0.8 + random() * 0.4)); });
+      list.forEach(([x, y, z, k, color], i) => { m.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(up, random() * 6.283), new THREE.Vector3(k, k * (0.8 + random() * 0.4), k)); mesh.setMatrixAt(i, m); mesh.setColorAt(i, c.set(color).multiplyScalar(1 - vary / 2 + random() * vary)); });
       mesh.computeBoundingSphere(); group.add(mesh);
     }
   }

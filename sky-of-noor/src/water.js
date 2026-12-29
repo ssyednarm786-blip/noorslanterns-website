@@ -16,6 +16,7 @@ float kStars(vec2 q,float k,float share,float r){ vec2 g=q*k,i=floor(g),f=fract(
 vec3 kSky(vec3 d){
   float h=max(d.y,0.); vec3 c=mix(low,mid,smoothstep(0.,.2,h)); c=mix(c,top,smoothstep(.12,.72,h));
   float side=max(0.,dot(normalize(vec3(d.x,0.,d.z)+1e-4),normalize(vec3(-.55,0.,-.83)))); c+=glow*(pow(side,3.)*.55+.1)*exp(-h*9.);
+  c=mix(c,mix(low*.75,mid,.55),smoothstep(-.02,-.4,d.y)); // under the clouds
   vec2 q=d.xz/(1.+abs(d.y)); float band=dot(q,normalize(vec2(.62,.78)))+.1; vec2 along=vec2(dot(q,normalize(vec2(-.78,.62))),band);
   float dust=texture2D(uNoise,along*vec2(.7,1.5)).r*.6+texture2D(uNoise,along*vec2(1.9,3.1)+.3).a*.4; float river=exp(-band*band*22.)*smoothstep(.28,.72,dust)*smoothstep(.02,.35,h);
   c+=(vec3(.10,.25,.29)*river+vec3(.30,.27,.16)*river*river)*bright;
@@ -93,3 +94,5 @@ export function echoMaterial(q) {
 }
 /** A soft round shadow under the player, or a ring of light on the water. It shows where the next step lands. */
 export function markMaterial(q) { return new THREE.ShaderMaterial({ uniforms: { uOn: { value: 1 }, uWet: { value: 0 } }, transparent: true, depthWrite: false, depthTest: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: "varying vec2 p; void main(){ p=position.xz*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: `varying vec2 p; uniform float uOn,uWet; void main(){ float l=length(p); float a=smoothstep(1.,.1,l)*.62*uOn*(1.-uWet),r=smoothstep(.14,0.,abs(l-.72))*.55*uOn*uWet; gl_FragColor=vec4(vec3(.75,.95,.95)*r${q.post ? "*.5" : ""},a); }` }); }
+/** A column of starlight, brighter where dust drifts through it. */
+export function shaftMaterial(q) { return new THREE.ShaderMaterial({ uniforms: { ...shared, ...under, uOn: { value: 0 } }, transparent: true, depthWrite: false, depthTest: !q.post, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false, vertexShader: "varying vec2 u; varying vec4 vC; varying float vZ,vE; void main(){ u=uv; vec4 m=modelViewMatrix*vec4(position,1.); vE=abs(normalize(normalMatrix*normal).z); vZ=-m.z; gl_Position=projectionMatrix*m; vC=gl_Position; }", fragmentShader: `${q.post ? SEE : ""} uniform sampler2D uNoise; uniform float uTime,uOn; varying vec2 u; varying vec4 vC; varying float vZ,vE; void main(){ ${q.post ? "if(deepAt(vC.xy/vC.w*.5+.5)<vZ) discard;" : ""} float n=texture2D(uNoise,vec2(u.x*2.,u.y*.5-uTime*.03)).r; float a=pow(vE,2.2)*smoothstep(0.,.12,u.y)*smoothstep(1.,.7,u.y)*(.35+n)*uOn; gl_FragColor=vec4(vec3(1.,.8,.45)*a*.34,1.); }` }); }

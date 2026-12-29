@@ -11,3 +11,11 @@ export function makeRobot(lake) {
   };
 }
 export const robot = { rocks: [] };
+/** The same for the Ring House: steers to the next ring in the sky, stands on ring stars, and walks through doors that line up. */
+export function makeRingRobot(house) {
+  let last = "", rest = 0;
+  return function play(dt) {
+    const i = house.input, g = house.goal(); i.x = i.z = 0; if (house.phase === "fly") { i.to = { x: g.x, y: g.y + 0.1 }; return; } if (house.phase !== "walk") return; const m = house.me, d = Math.hypot(g.x - m.x, g.z - m.z);
+    if (g.star !== undefined && d < 0.45) { i.to = null; return; } if (house.region === 4 || i.to) return; rest -= dt; if (rest > 0 || d < 0.2) return; const key = JSON.stringify([g.x.toFixed(1), g.z.toFixed(1)]); rest = key === last ? 0.4 : 0.08; last = key; i.to = { x: g.x, z: g.z, y: g.y + 0.01, gate: g.gate };
+  };
+}
