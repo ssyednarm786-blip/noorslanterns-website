@@ -47,7 +47,7 @@ test("the list of surfaces belongs to this KanzQuest build", () => {
 });
 
 test("no game shows an age", () => {
-  const seen = [JSON.stringify(GAMES), ...["public/games/lantern-race/game.js", "public/games/jannahcraft/index.html", "public/games/jannahcraft/game.js", "public/games/before-the-bridge/index.html", "public/games/before-the-bridge/game.js", "public/games/ramadan-bazaar/index.html", "public/games/quran-garden/index.html", "public/games/quran-garden/game.js"].map((f) => readFileSync(new URL(f, root), "utf8"))];
+  const seen = [JSON.stringify(GAMES), ...["public/games/lantern-race/game.js", "public/games/jannahcraft/index.html", "public/games/jannahcraft/game.js", "public/games/before-the-bridge/index.html", "public/games/before-the-bridge/game.js", "public/games/ramadan-bazaar/index.html", "public/games/ramadan-bazaar/game.js", "public/games/quran-garden/index.html", "public/games/quran-garden/game.js"].map((f) => readFileSync(new URL(f, root), "utf8"))];
   for (const text of seen) assert.doesNotMatch(text, /\bages? (of )?\d|\d ?\+ years|\d years old|"\d+\+"/i);
 });
 

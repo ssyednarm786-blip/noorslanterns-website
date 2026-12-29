@@ -11,8 +11,8 @@ KanzQuest, Lantern Race, JannahCraft, Before the Bridge, Ramadan Bazaar and Qura
 | **The Subscribe link** | Paste the live monthly Stripe link into `checkoutUrl` of `pass-monthly` in `src/data/plans.ts` | Commit to `main` |
 | **Lantern Race questions** | `public/games/lantern-race/questions.js` | Run `npm test`, then commit to `main` |
 | **JannahCraft** | `jannahcraft/`, then build it | Follow `jannahcraft/README.md` |
-| **Ramadan Bazaar** | The Godot project, then export it for the web | `node scripts/add-game.mjs ramadan-bazaar "<folder with the export>"`. The first version of the game, the 30-day stall, is kept in `ramadan-bazaar/` and is not on the site |
-| **Quran Garden** | `quran-garden/`, then build it | Follow `quran-garden/README.md`. Never edit the Arabic by hand. `game-kit/` holds the light, stone, cloth and sound tools it is built with |
+| **Ramadan Bazaar** | `ramadan-bazaar/`, then build it | Follow `ramadan-bazaar/README.md`. `game-kit/` holds the light, stone, cloth and sound tools that the 3D games share |
+| **Quran Garden** | `quran-garden/`, then build it | Follow `quran-garden/README.md`. Never edit the Arabic by hand |
 | **Before the Bridge** | `public/games/before-the-bridge/`: the words and scenes are in `game.js` | Run `npm test`, then commit to `main` |
 | **The Shop: things on sale, prices, wording** | `src/data/market.ts` and `src/data/market-words.ts` | Follow [docs/shop.md](docs/shop.md) |
 | **The "Work with me" forms** | The questions are in `src/data/work.ts`, and the words around them in `src/app/work-with-me/page.tsx` | Commit to `main` |

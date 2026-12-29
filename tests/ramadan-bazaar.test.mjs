@@ -1,32 +1,39 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { gunzipSync } from "node:zlib";
+import { DAYS, DAYS_OUT, FOOD, RUSHES, Rush, SHOP, menu, news } from "../ramadan-bazaar/src/rush.js";
+import { KEEP, NEW, SAY, TODAY } from "../ramadan-bazaar/src/words.js";
 import { getGame } from "../src/data/games.ts";
 
-const root = new URL("../", import.meta.url), game = new URL("public/games/ramadan-bazaar/", root);
-const read = (f) => readFileSync(new URL(f, game)), pack = gunzipSync(read("game.bin")).toString("latin1");
+const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8"), game = "public/games/ramadan-bazaar/";
+/** A player who always knows what to tap, once in `every` seconds. */
+const play = (options, every) => { const r = new Rush(options); let next = 1; while (!r.over) { r.update(0.05); assert.ok(r.t < 400, "the rush never ends"); if (r.t >= next) { const id = r.advise(); if (id) r.tap(id); next = r.t + every; } } return r; };
 
-test("Ramadan Bazaar is the Godot game, whole and undamaged", () => {
-  assert.equal(pack.slice(0, 4), "GDPC");
-  assert.equal(gunzipSync(read("engine.bin")).subarray(0, 4).toString("latin1"), "\0asm");
-  for (const f of ["engine.bin", "game.bin"]) assert.ok(read(f).length < 25 * 1024 * 1024, `${f} is too big for Cloudflare Pages`);
-  const page = read("index.html").toString();
-  assert.match(page, /<title>Ramadan Bazaar<\/title>/); assert.match(page, /noor-bridge\.js/); assert.match(page, /adapter\.js/);
-  assert.ok(!existsSync(new URL("game.js", game)), "files of the first version are still here");
+test("Ramadan Bazaar reports only quests the site knows, and all of them", () => {
+  const code = ["app.js", "stall.js", "builder.js"].map((f) => read("ramadan-bazaar/src/" + f)).join("\n"), used = new Set(code.match(/"(first-|after-|my-|quick-|elders-|a-free-|ten-|twenty-|eid-)[a-z-]+"/g).map((q) => q.slice(1, -1)));
+  assert.deepEqual(getGame("ramadan-bazaar").quests.map((q) => q.id).sort(), [...used].sort()); assert.ok(existsSync(new URL(game + "index.html", root)));
 });
 
-test("the card promises what is in the game", () => {
-  const has = (folder) => new Set(pack.match(new RegExp(`data/${folder}/\\w+\\.tres`, "g"))).size, { description, goals } = getGame("ramadan-bazaar");
-  assert.equal(has("levels"), 10); assert.match(description, /^Ten nights/);
-  assert.equal(has("foods"), 17); assert.ok(goals.some((g) => g.startsWith("Seventeen foods")));
+test("every rush of the month can be won at an easy pace, and nobody can lose", () => {
+  for (let day = 1; day <= DAYS; day++) for (const kind of RUSHES) {
+    assert.equal(play({ kind, day, speed: "calm", seed: day }, 0.9).stars, 3, `day ${day} ${kind}, Calm`);
+    const nothing = play({ kind, day, seed: day }, 999); assert.equal(nothing.stars, 1); assert.equal(nothing.happy + nothing.missed, nothing.total);
+  }
+  assert.equal(play({ kind: "eid", day: 31, seed: 1 }, 1).stars, 3);
 });
 
-test("Ramadan Bazaar loads nothing from other sites", () => {
-  assert.doesNotMatch(read("index.html").toString() + read("adapter.js"), /<form|https?:\/\//);
+test("the counter always has room, and every new food is introduced", () => {
+  for (let day = 1; day <= DAYS; day++) for (const kind of RUSHES) { const list = menu(kind, day); assert.ok(list.length >= 2 && list.length <= 6, `day ${day} ${kind}`); for (const f of news(kind, day)) assert.ok(NEW[f], `${f} is new on day ${day} and has no words`); }
+  for (const [day, o] of Object.entries(DAYS_OUT)) { assert.ok(TODAY[day], `${day} has no words`); if (o.food) assert.ok(menu(day.replace(/\d+/, ""), parseInt(day)).includes(o.food), `${o.food} is not on the menu on ${day}`); }
+  for (const s of SHOP) { assert.equal(s.price.length, s.what.length); assert.ok(SAY.shop[s.id]); } for (const f of Object.values(FOOD)) assert.ok(f.name);
 });
 
-test("Ramadan Bazaar lists quests only if the game can pay them", () => {
-  const { quests } = getGame("ramadan-bazaar");
-  if (quests.length) assert.match(pack + read("adapter.js"), /NoorBridge/);
+test("every retelling in Ramadan Bazaar has a source, and is on the review list", () => {
+  const review = read("ramadan-bazaar/REVIEW.md"); assert.equal(KEEP.length, 8);
+  for (const k of KEEP) { assert.match(k.from[0], /^(Bukhari|Muslim|Tirmidhi|Abu Dawud) \d+$/); assert.match(k.from[1], /^https:\/\/sunnah\.com\//); assert.match(k.text, /Prophet Muhammad ﷺ/); assert.ok(review.includes(k.text), `REVIEW.md does not have: ${k.text}`); }
+});
+
+test("Ramadan Bazaar loads nothing from other sites and uses no form", () => {
+  const page = read(game + "index.html") + read(game + "style.css"); assert.doesNotMatch(page, /<form|https?:\/\/(?!www\.w3\.org)/); assert.doesNotMatch(read(game + "game.js"), /fetch\(|XMLHttpRequest|WebSocket|sendBeacon/);
+  assert.ok(read(game + "LICENSES.txt").length > 5000);
 });
