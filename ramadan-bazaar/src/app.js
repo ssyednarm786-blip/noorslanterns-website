@@ -7,9 +7,10 @@ import { PIECE } from "./pieces.js";
 import { roadZ } from "./town.js";
 import { makeBuilder } from "./builder.js";
 import { makeStall } from "./stall.js";
+import { makeKitchen } from "./kitchen.js";
 import { FRONT, grown, comfort } from "./bazaar.js";
 import { FOOD, RUSHES, DAYS, SHOP, SPEEDS, news } from "./rush.js";
-import { OPENING, RUSH, KEEP, NEW, TODAY, SAY } from "./words.js";
+import { OPENING, RUSH, KEEP, NEW, TODAY, SAY, COOK } from "./words.js";
 import { guessQuality } from "../../game-kit/stage.js";
 import { Sound, readAloud, hushVoice } from "../../game-kit/sound.js";
 import { Save } from "../../game-kit/save.js";
@@ -22,7 +23,7 @@ const S = save.data, sound = new Sound(), canvas = $("#view"); sound.on = S.set.
 let film = null, frozen = false;
 
 // ---- What every part of the game shares ----
-let toastTimer, captionTimer; const LAYERS = ["#front", "#hud", "#stall", "#snap", "#film"];
+let toastTimer, captionTimer; const LAYERS = ["#front", "#hud", "#stall", "#kitchen", "#snap", "#film"];
 const g = {
   $, el, sound, S, mode: "front", world: null, people: null, calm: () => S.set.calm, voice: (t) => t && S.set.voice && readAloud(t),
   toast(text, loud = true) { const t = $("#toast"); t.textContent = text; t.classList.add("on"); $("#status").textContent = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2600 + text.length * 42); if (loud) g.voice(text); },
@@ -37,9 +38,9 @@ const g = {
   /** Biscuit sleeps on the first free cushion, or by a door. */
   biscuit(market) { const seat = market.items.find((i) => i.id === "cushions" && hash(i.x, i.z) > 0.4) || market.items.find((i) => i.id === "rug"), c = g.people.cat; c.visible = true; if (seat) { c.position.set(seat.x + 0.5 - W / 2, seat.y + (seat.id === "rug" ? 0.03 : 0.17), seat.z + 0.5 - D / 2 + 0.03); g.people.catSeat = seat; } else { c.position.set(6.6, 0, -6.6); g.people.catSeat = null; } c.rotation.y = 0.6; g.world.shade(); },
   /** Leaves whatever is open now. */
-  go(mode) { if (g.mode === "stall") stall.close(); if (g.mode === "build" || g.mode === "photo") builder.leave(); film = null; g.world.path = null; g.mode = mode; Bridge.busy(mode !== "front"); },
+  go(mode) { if (g.mode === "stall") stall.close(); if (g.mode === "kitchen") kitchen.close(); if (g.mode === "build" || g.mode === "photo") builder.leave(); film = null; g.world.path = null; g.mode = mode; Bridge.busy(mode !== "front"); },
 };
-const { open, shut, button } = g, card = $("#card"), builder = makeBuilder(g), stall = makeStall(g);
+const { open, shut, button } = g, card = $("#card"), builder = makeBuilder(g), stall = makeStall(g), kitchen = makeKitchen(g);
 const starsOf = (day, k) => S.stars[day + k] || 0, rushName = (day, step) => (day > DAYS ? "" : RUSH[RUSHES[step]].name);
 
 // ---- The front page ----
@@ -51,8 +52,20 @@ function speeds(box) { box.replaceChildren(...Object.keys(SPEEDS).map((k) => el(
 
 // ---- A rush, from the first card to the last star ----
 function play(day, step) {
-  shut(); const kind = day > DAYS ? "eid" : RUSHES[step]; if (day === 1 && step === 0 && !S.opened) return opening(() => play(day, step)); const fresh = kind === "eid" ? [] : news(kind, day).filter((f) => NEW[f]), special = TODAY[day + kind]; const go = () => { shut(); stall.start(day, kind, (r) => finished(r, day, step)); };
+  shut(); const kind = day > DAYS ? "eid" : RUSHES[step]; if (day === 1 && step === 0 && !S.opened) return opening(() => play(day, step)); const fresh = kind === "eid" ? [] : news(kind, day).filter((f) => NEW[f]), special = TODAY[day + kind]; const open2 = (cooked) => { shut(); stall.start(day, kind, (r) => finished(r, day, step), cooked); }, go = kind === "after" ? () => who(day, step, open2) : () => open2();
   if ((!fresh.length && !special) || starsOf(day, kind)) return go(); g.go("stall"); g.show("#stall"); $("#spots").replaceChildren(); $("#bubbles").replaceChildren(); open(el("h2", { textContent: fresh.length ? SAY.newFood : SAY.special }), special && el("p", { className: "lead", textContent: special }), ...fresh.map((f) => { const c = stall.icon(f); c.className = "dish"; return el("div", { className: "new" }, c, el("p", {}, el("strong", { textContent: FOOD[f].name }), " ", NEW[f])); }), el("div", { className: "doors" }, button(SAY.go, go, "big gold")));
+}
+/** Before the crowd after iftari: the child can cook the big pot. The first time, Auntie Salma does not offer. */
+function who(day, step, then) {
+  const cookIt = () => cook((stars) => then({ biryani: stars }), day, step); if (!S.pot) return cookIt(); if (g.mode !== "stall") { g.go("stall"); g.show("#stall"); $("#spots").replaceChildren(); $("#bubbles").replaceChildren(); } const c = stall.icon("biryani"); c.className = "dish"; open(el("h2", { textContent: COOK.ask }), el("div", { className: "new" }, c, el("p", { textContent: COOK.askText })), el("div", { className: "doors" }, button(COOK.me, cookIt, "big gold"), button(COOK.salma, () => then())));
+}
+/** Cooking by hand. `then` is what comes after it, or nothing when it was opened from the front page. */
+function cook(then) {
+  shut(); kitchen.start((d) => {
+    const stars = d.stars, m = d.marks; S.pot = Math.max(S.pot || 0, stars); g.keep(); sound.glad(); Bridge.busy(false); const word = (v) => (v >= 0.8 ? 2 : v >= 0.5 ? 1 : 0);
+    open(el("h2", { textContent: COOK.name }), el("div", { className: "big3", role: "img", "aria-label": `${stars} of 3 stars` }, ...[1, 2, 3].map((n) => el("i", { className: n <= stars ? "on" : "" }))), el("p", { textContent: COOK.end[stars - 1] }), el("ul", { className: "marks" }, ...Object.entries(m).map(([k, v]) => el("li", { className: "m" + word(v) }, COOK.marks[k], el("b", { textContent: [COOK.next, COOK.good, COOK.best][word(v)] })))),
+      then ? el("p", {}, el("strong", { textContent: COOK.feeds(FOOD.biryani.plates + 2 * stars) + "." })) : null, el("div", { className: "doors" }, then ? button(SAY.first, () => { shut(); then(stars); }, "big gold") : button(SAY.home, () => { shut(); front(); }, "big gold"), button(COOK.again, () => cook(then))));
+  });
 }
 function finished(r, day, step) {
   const kind = r.kind, best = starsOf(day, kind), first = !best, stars = r.stars; S.coins += r.coins; S.stars[day + kind] = Math.max(best, stars); if (day === S.day && step === S.step) { if (day > DAYS) S.step = 0; else if (++S.step > 2) { S.step = 0; S.day++; } } g.keep();
@@ -87,14 +100,16 @@ function settings() {
   open(el("h2", { textContent: SAY.settings }), el("div", { className: "line" }, el("span", { textContent: SAY.speed }), pace), pair(SAY.sound, "sound", (v) => sound.set(v)), pair(SAY.voice, "voice", (v) => !v && hushVoice()), pair(SAY.calm, "calm"), el("div", { className: "line" }, el("span", { textContent: SAY.looks }), looks), settings.again ? el("p", { textContent: SAY.reload }) : null, el("ul", {}, ...SAY.help.map((t) => el("li", { textContent: t }))),
     g.mode === "build" ? button(SAY.clear, () => open(el("p", { textContent: SAY.clearSure }), el("div", { className: "doors" }, button(SAY.no, shut, "big gold"), button(SAY.yes, () => { builder.clear(); shut(); }))), "plain") : null, el("div", { className: "doors" }, button(settings.again ? SAY.go : SAY.close, () => { if (settings.again) return location.reload(); shut(); if (g.mode === "front") front(); }, "big gold")));
 }
-function pause() { open(el("h2", { textContent: SAY.pause }), el("div", { className: "doors" }, button(SAY.carry, shut, "big gold"), button(SAY.stop, () => { shut(); front(); })), el("p", { textContent: SAY.stopText })); }
+function pause() { const k = g.mode === "kitchen"; if (k && kitchen.over) return; open(el("h2", { textContent: k ? COOK.pause : SAY.pause }), el("div", { className: "doors" }, button(SAY.carry, shut, "big gold"), button(k ? COOK.stop : SAY.stop, () => { shut(); front(); })), el("p", { textContent: k ? COOK.stopText : SAY.stopText })); }
 
 // ---- Buttons and keys ----
-$("#intro").textContent = SAY.intro; for (const [id, text, act] of [["#toStall", SAY.first, () => play(S.day, S.step)], ["#toDays", SAY.days, days], ["#toShop", SAY.stall, () => shop()], ["#toBazaar", SAY.bazaar, bazaars], ["#toSettings", SAY.settings, settings], ["#bHome", "", front], ["#bGear", "", settings], ["#bPause", "", pause]]) { if (text) $(id).textContent = text; $(id).onclick = () => { sound.wake(); sound.tap(); act(); }; }
+$("#intro").textContent = SAY.intro; for (const [id, text, act] of [["#toStall", SAY.first, () => play(S.day, S.step)], ["#toDays", SAY.days, days], ["#toCook", COOK.door, () => cook()], ["#toShop", SAY.stall, () => shop()], ["#toBazaar", SAY.bazaar, bazaars], ["#toSettings", SAY.settings, settings], ["#bHome", "", front], ["#bGear", "", settings], ["#bPause", "", pause], ["#bPauseCook", "", pause]]) { if (text) $(id).textContent = text; $(id).onclick = () => { sound.wake(); sound.tap(); act(); }; }
 $("#skip").onclick = () => film?.end(); $("#film").addEventListener("pointerdown", (e) => { sound.wake(); if (e.target.id !== "skip") film?.end(); }); card.addEventListener("close", hushVoice);
-card.addEventListener("cancel", (e) => { if (g.mode === "stall" && stall.phase !== "run" && stall.phase !== "intro") e.preventDefault(); });
-addEventListener("keydown", (e) => { if (card.open || e.repeat) return; if (film) { if (["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); film.end(); } return; } if (g.mode === "stall") { if (e.key === "Escape" || e.key.toLowerCase() === "p") { e.preventDefault(); return pause(); } return stall.key(e); } if (g.mode === "build" || g.mode === "photo") builder.key(e); });
+card.addEventListener("cancel", (e) => { if (g.mode === "kitchen" && kitchen.over) e.preventDefault(); if (g.mode === "stall" && stall.phase !== "run" && stall.phase !== "intro") e.preventDefault(); });
+addEventListener("keydown", (e) => { if (card.open || e.repeat) return; if (film) { if (["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); film.end(); } return; } if (g.mode === "stall") { if (e.key === "Escape" || e.key.toLowerCase() === "p") { e.preventDefault(); return pause(); } return stall.key(e); } if (g.mode === "kitchen") { if (e.key === "Escape" || e.key.toLowerCase() === "p") { e.preventDefault(); return pause(); } return kitchen.key(e, true); } if (g.mode === "build" || g.mode === "photo") builder.key(e); });
 addEventListener("keydown", (e) => { if (e.repeat && !card.open && g.mode === "build" && /^Arrow|^[qe+-]$/i.test(e.key)) builder.key(e); });
+
+addEventListener("keyup", (e) => g.mode === "kitchen" && kitchen.key(e, false));
 
 // ---- The clock ----
 let last = 0, slow = 0, count = 0, step = 0; const robot = params.has("robot");
@@ -104,17 +119,17 @@ function tick(now) {
     step++; const s = g.world.stage; g.world.ratio = s.ratio * 0.84; g.world.resize(innerWidth, innerHeight); if (step === 2) g.world.q = s.q = { ...s.q, steam: 1 }; if (step === 4 && S.set.look === "auto" && s.q.name !== "low") { S.set.guess = s.q.name === "high" ? "medium" : "low"; g.keep(); } } slow = count = 0; } }
 }
 function advance(dt) {
-  const w = g.world, still = card.open && g.mode === "stall" && ["run", "intro"].includes(stall.phase); if (still) dt = 0; const hands = film || (g.mode === "stall" && stall.rush);
-  if (film) { film.t += dt; film.tick(film.t); } w.path = hands ? () => {} : null; if (g.mode === "front" && !g.calm()) w.want.a = -0.34 + Math.sin(w.time * 0.07) * 0.2; g.people.update(dt); if (g.mode === "stall") stall.tick(dt); builder.tick(dt); w.frame(dt);
+  const w = g.world, still = card.open && ((g.mode === "stall" && ["run", "intro"].includes(stall.phase)) || (g.mode === "kitchen" && !kitchen.over)); if (still) dt = 0; const hands = film || (g.mode === "stall" && stall.rush) || g.mode === "kitchen";
+  if (film) { film.t += dt; film.tick(film.t); } w.path = hands ? () => {} : null; if (g.mode === "front" && !g.calm()) w.want.a = -0.34 + Math.sin(w.time * 0.07) * 0.2; g.people.update(dt); if (g.mode === "stall") stall.tick(dt); if (g.mode === "kitchen") kitchen.tick(dt); builder.tick(dt); w.frame(dt);
 }
-addEventListener("resize", () => { if (!g.world) return; g.world.resize(innerWidth, innerHeight); g.measure(); g.mode === "stall" ? stall.resize() : builder.resize(); });
-Bridge.onMessage((type, on) => { if (type === "pause") { frozen = on; sound.hold(on); if (on) { hushVoice(); g.keep(); } } }); document.addEventListener("visibilitychange", () => { sound.hold(document.hidden || frozen); if (document.hidden && g.mode === "stall" && stall.phase === "run" && !card.open) pause(); });
+addEventListener("resize", () => { if (!g.world) return; g.world.resize(innerWidth, innerHeight); g.measure(); g.mode === "stall" ? stall.resize() : g.mode === "kitchen" ? kitchen.resize() : builder.resize(); });
+Bridge.onMessage((type, on) => { if (type === "pause") { frozen = on; sound.hold(on); if (on) { hushVoice(); g.keep(); } } }); document.addEventListener("visibilitychange", () => { sound.hold(document.hidden || frozen); if (document.hidden && ((g.mode === "stall" && stall.phase === "run") || g.mode === "kitchen") && !card.open) pause(); });
 
 function start() {
   const quality = params.get("q") || (S.set.look !== "auto" ? S.set.look : S.set.guess || guessQuality());
   try { g.world = new World(canvas, quality); } catch (e) { console.error(e); $("#front").hidden = false; $("#intro").textContent = SAY.no3d; for (const b of document.querySelectorAll("#front button, #speed")) b.hidden = true; return; }
   if (params.get("r")) g.world.ratio = +params.get("r"); g.people = new People(g.world); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); front();
-  if (robot) window.BAZAAR = { g, S, stall, builder, get mode() { return g.mode; }, get market() { return builder.market; }, get hand() { return builder.hand; }, pieceTray: (id) => PIECE[id].tray, get world() { return g.world; }, get film() { return film; }, play, front, step(seconds, each = 0.1, draw = 1) { const real = g.world.stage.draw; if (!draw) g.world.stage.draw = () => {}; for (let t = 0; t < seconds - 1e-6; t += each) advance(each); g.world.stage.draw = real; } };
+  if (robot) window.BAZAAR = { g, S, stall, builder, kitchen, cook, get mode() { return g.mode; }, get market() { return builder.market; }, get hand() { return builder.hand; }, pieceTray: (id) => PIECE[id].tray, get world() { return g.world; }, get film() { return film; }, play, front, step(seconds, each = 0.1, draw = 1) { const real = g.world.stage.draw; if (!draw) g.world.stage.draw = () => {}; for (let t = 0; t < seconds - 1e-6; t += each) advance(each); g.world.stage.draw = real; } };
   requestAnimationFrame((t) => { last = t; tick(t); if (robot) advance(0.016); });
 }
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", start) : start();

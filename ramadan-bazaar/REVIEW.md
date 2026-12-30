@@ -36,6 +36,11 @@ They are in plain words, not the text of the hadith, and each one links to its s
 - The opening says: "Tonight is the first night of Ramadan."
 - Eid morning uses "Eid Mubarak!" and has no clock.
 
+### Cooking biryani by hand (new)
+
+- While the pot cooks: "Good rice needs patience. Leave the lid closed until steam pushes out." and "Patience is an ingredient too." Is it fine to teach patience this way?
+- When the lid is lifted: "MashaAllah, smell that!" The biryani is cooked before Maghrib, while people are fasting. Nobody tastes it. Is that clear enough?
+
 ## 4. What can be seen
 
 - A mosque with a green dome, a minaret and small crescents stands behind the houses. Nobody goes inside, and no prayer is shown.

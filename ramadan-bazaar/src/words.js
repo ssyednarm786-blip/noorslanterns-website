@@ -54,4 +54,16 @@ export const SAY = {
   help: ["Tap the food on your counter to cook it, pour it or serve it. It goes to the person who has waited longest.", "On a keyboard, the number keys tap the food, and Space turns or lifts whatever is ready.", "In My bazaar, drag to look around. On a phone, one finger moves along the square and two turn it."],
   no3d: "This browser cannot show 3D pictures. Try another browser, or update this one.",
 };
+/** Cooking biryani by hand. The steps are in cook.js. */
+export const COOK = {
+  name: "Tonight’s biryani", ask: "Who cooks tonight’s biryani?", askText: "A pot you cook yourself feeds more people after iftari.", me: "I will cook it", salma: "Auntie Salma cooks it", door: "Cook biryani", help: "Help me", of: (a, b) => `Step ${a} of ${b}`,
+  chop: { title: "Slice the onion", text: "Swipe down through it. Even slices fry evenly." }, half: "Lovely. A few more!",
+  fry: { title: "Fry it golden", text: "Stir around the pot, slow and steady." }, fast: "Gently! The oil splashes when you hurry.", golden: "Golden",
+  fill: { title: "Fill the pot", text: "Chicken, yogurt and spices go in first. Rice goes on top." }, left: (n) => (n ? `${n === 1 ? "One more" : "Two more"}, and then the rice.` : "Now the rice, on top of everything."), early: "The rice goes in last, so it can steam on top.",
+  saffron: { title: "Paint it with saffron", text: "Move the cup around. A little everywhere is best." }, cup: "Saffron milk",
+  lid: { title: "Close the lid", text: "Tap the lid, or drag it onto the pot." },
+  wait: { title: "Now wait", text: "Good rice needs patience. Leave the lid closed until steam pushes out.", tap: "Not yet. Watch the edge of the lid." }, peek: ["Not yet! The steam is what cooks the rice.", "Still cooking. Patience is an ingredient too.", "The children are waiting nicely. So can we!"], ready: "Here comes the steam. Swipe up to lift the lid!",
+  done: { title: "Biryani!", text: "MashaAllah, smell that!" },
+  end: ["A warm, filling pot. The next one will be even better!", "The children are already asking for more.", "Every grain is golden. What a cook!"], feeds: (n) => `Enough for ${n} plates tonight`, marks: { even: "Even slices", steady: "A steady spoon", golden: "Golden rice", patient: "Patience" }, best: "Beautiful", good: "Good", next: "Try again", again: "Cook it again", pause: "The kitchen is paused", stop: "Stop cooking", stopText: "The pot will start again from the beginning.",
+};
 export const FREE_HINTS = ["Try a path of star tiles around the fountain.", "Paper lanterns look lovely close together.", "Press Night to see your bazaar with the lanterns lit.", "An archway makes a good front door for a bazaar.", "Leave a cushion free. Biscuit the cat will find it."];
