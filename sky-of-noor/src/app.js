@@ -5,14 +5,17 @@
 //     the Ring House   rings.js    ringscene.js   place-rings.js
 //     the Quiet Stair  stair.js    stairscene.js  place-stair.js
 //     the Bridge of Thanks  bridge.js  bridgescene.js  place-bridge.js    (pictures.js: what people are thankful for)
+//     the Star Well    well.js     wellscene.js   place-well.js        (overlook.js: the top, and the last film)
 //   walker.js  running, jumping and gliding, in every place      explorer.js  Aksa, the boat and Noor
 //   world.js   light, camera and what is shown                   water.js     the sky and the mirror
+//   offer.js   three pictures to choose from
 //   words.js   every word in the game                            robot.js     plays by itself, for the tests
 import { World } from "./world.js";
 import { lakePlace } from "./place-lake.js";
 import { ringPlace } from "./place-rings.js";
 import { stairPlace } from "./place-stair.js";
 import { bridgePlace } from "./place-bridge.js";
+import { wellPlace } from "./place-well.js";
 import { HOW, SAY } from "./words.js";
 import { guessQuality } from "../../game-kit/stage.js";
 import { Sound, readAloud, hushVoice } from "../../game-kit/sound.js";
@@ -55,10 +58,16 @@ const g = {
   /** What has been done so far in this place, kept after every step. */
   remember() { const now = g.place.save(); if (now) S.places[g.place.id] = { level: g.rules.level, ...now }; keep(); },
   awake() {
-    const P = g.place, id = P.id; g.mode = "film"; Bridge.busy(false); g.hourTo = 2; sound.wind(0.05); for (let i = 0; i < 6; i++) setTimeout(() => sound.bell(0.1, i), 300 + i * 420); if (!S.quests.includes(P.quest)) S.quests.push(P.quest); (S.done[id] ||= []).includes(g.rules.level) || S.done[id].push(g.rules.level); delete S.places[id]; keep(); Bridge.completeQuest(P.quest); run(P.waking(), () => { g.mode = "after"; show(null); finished(); });
+    const P = g.place, id = P.id; g.mode = "film"; Bridge.busy(false); g.hourTo = 2; sound.wind(0.05); for (let i = 0; i < 6; i++) setTimeout(() => sound.bell(0.1, i), 300 + i * 420); if (!S.quests.includes(P.quest)) S.quests.push(P.quest); (S.done[id] ||= []).includes(g.rules.level) || S.done[id].push(g.rules.level); delete S.places[id]; keep(); Bridge.completeQuest(P.quest); run(P.waking(), () => { if (complete() && !S.quests.includes(EVERY)) return whole(); g.mode = "after"; show(null); finished(); });
   },
 };
-const PLACES = {}, ORDER = ["lake", "rings", "stair", "bridge"];
+const PLACES = {}, ORDER = ["lake", "rings", "stair", "bridge", "well"], EVERY = "all-the-stars", complete = () => ORDER.every((k) => S.done[k]?.length); let ending = null;
+/** The last film: all five stars. It is shown when the fifth one wakes, and again from the front page. */
+function whole() {
+  hushVoice(); if (g.place?.id !== "well" || g.rules.phase !== "awake") { begin("well", "easy"); auto = null; g.world.setHour(1.1); } const P = PLACES.well; P.crown(); for (let i = 0; i < 5; i++) setTimeout(() => sound.bell(0.08, i), 200 + i * 300);
+  if (!S.quests.includes(EVERY)) { S.quests.push(EVERY); keep(); Bridge.completeQuest(EVERY); } run(P.whole(), () => { g.mode = "after"; show(null); ended(); });
+}
+function ended() { ending = ended; sound.glad(); open(el("h2", { textContent: SAY.allTitle }), el("p", { textContent: SAY.allText }), el("p", { textContent: SAY.steady, className: "sabr" }), el("div", { className: "doors" }, button(SAY.look, () => { shut(); photo("after"); }, "big gold"), button(SAY.home, () => { shut(); front(); }))); }
 /** A short film: how long, which words when, and where the camera is. A tap skips it. */
 function run(f, then) { g.mode = "film"; show("#film"); $("#map").hidden = true; $("#skip").textContent = SAY.skip; let said = 0; film = { t: 0, tick(dt) { const t = (this.t += dt); f.tick(clamp(t / f.long), t, dt); if (said < f.lines.length && t > f.lines[said][0]) caption(f.lines[said++][1]); if (t >= f.long) this.end(); }, end() { film = null; caption(""); f.end(); then(); } }; }
 
@@ -67,8 +76,8 @@ function play() { g.mode = "play"; film = null; show("#play"); Bridge.busy(true)
 function beds() { sound.bed("water", g.place.id === "lake" ? 0.16 : 0.07); sound.wind(0.03); }
 function start(over) { const id = g.place.id, old = !over && S.places[id]; if (old) { begin(id, old.level, old); return play(); } delete S.places[id]; begin(id, S.level); if (g.place.opening && !S.opened[id]) { beds(); return run(g.place.opening(), () => { S.opened[id] = true; keep(); play(); }); } S.opened[id] = true; keep(); play(); }
 function finished() {
-  const P = g.place, [title, ...text] = P.done(), i = P.levels.indexOf(g.rules.level), other = P.levels[(i + 1) % 3], next = ORDER[ORDER.indexOf(P.id) + 1], to = (id) => () => { shut(); g.place = PLACES[id]; S.at = id; keep(); front(); }; sound.glad();
-  open(el("h2", { textContent: title }), ...text.map((t, k) => el("p", { textContent: t, className: k === 1 ? "sabr" : "" })), el("div", { className: "doors" }, next && button(SAY.go(SAY.places[next]), to(next), "big gold"), button(SAY.other(SAY.levels[other]), () => { shut(); S.level = other; keep(); start(true); }, next ? "big" : "big gold"), button(SAY.look, () => { shut(); photo("after"); }), button(SAY.home, () => { shut(); front(); })));
+  ending = finished; const P = g.place, [title, ...text] = P.done(), i = P.levels.indexOf(g.rules.level), other = P.levels[(i + 1) % 3], next = ORDER[ORDER.indexOf(P.id) + 1] || ORDER.find((k) => !S.done[k]?.length), to = (id) => () => { shut(); g.place = PLACES[id]; S.at = id; keep(); front(); }; sound.glad();
+  open(el("h2", { textContent: title }), ...text.map((t, k) => el("p", { textContent: t, className: k === 1 ? "sabr" : "" })), el("div", { className: "doors" }, next && button(SAY.go(SAY.places[next]), to(next), "big gold"), button(SAY.other(SAY.levels[other]), () => { shut(); S.level = other; keep(); start(true); }, next ? "big" : "big gold"), complete() && button(SAY.whole, () => { shut(); whole(); }), button(SAY.look, () => { shut(); photo("after"); }), button(SAY.home, () => { shut(); front(); })));
 }
 
 function step(dt) {
@@ -101,7 +110,7 @@ function hint() { g.idle = 0; if (g.place.hint?.()) return; hintFor = 6; sound.b
 
 // ---- The front page, pictures and settings ----
 function front() {
-  if (g.rules && g.mode === "play" && g.rules.phase !== "awake") g.remember(); g.mode = "front"; film = null; Bridge.busy(false); hushVoice(); $("#map").hidden = true; const id = g.place?.id || (PLACES[S.at] ? S.at : "lake"), old = S.places[id]; begin(id, old?.level || S.level, old || undefined); g.world.stage.blur = calm() ? 0 : 0.75; show("#front"); $("#toPlay").textContent = old ? SAY.goOn : SAY.start; $("#toOver").hidden = !old; $("#toOver").textContent = SAY.over; choices(); beds();
+  if (g.rules && g.mode === "play" && g.rules.phase !== "awake") g.remember(); g.mode = "front"; film = null; Bridge.busy(false); hushVoice(); $("#map").hidden = true; const id = g.place?.id || (PLACES[S.at] ? S.at : "lake"), old = S.places[id]; begin(id, old?.level || S.level, old || undefined); g.world.stage.blur = calm() ? 0 : 0.75; show("#front"); $("#toPlay").textContent = old ? SAY.goOn : SAY.start; $("#toOver").hidden = !old; $("#toOver").textContent = SAY.over; $("#toSky").hidden = !complete(); choices(); beds();
 }
 function choices() {
   const id = g.place.id, now = S.places[id]?.level || S.level, pick = (text, on, act, star) => el("button", { "aria-pressed": String(on), "aria-label": star ? `${text}, ${SAY.awake}` : text, onclick: () => { sound.wake(); sound.tap(); act(); } }, star !== undefined && el("i", { className: star ? "awake" : "" }), text);
@@ -110,7 +119,7 @@ function choices() {
 }
 let back = "play";
 function photo(from) { back = from; g.mode = "photo"; show("#snap"); $("#map").hidden = true; spot = g.place.spot(from); g.world.stage.blur = 1; $("#snapBlur").setAttribute("aria-pressed", "true"); $("#snap p").textContent = SAY.photoTip; $("#snapClose").textContent = SAY.back; $("#snapBlur").textContent = SAY.blur; }
-function leavePhoto() { if (back === "after") { g.mode = "after"; show(null); return finished(); } play(); }
+function leavePhoto() { if (back === "after") { g.mode = "after"; show(null); return (ending || finished)(); } play(); }
 const fingers = new Map(); let pinch = 0; const zoom = (k) => (spot.d = clamp(spot.d * k, 2.4, spot.far || 16));
 function grab(e) { if (e.type === "pointerdown") { fingers.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture?.(e.pointerId); if (fingers.size === 2) { const [a, b] = [...fingers.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } } else if (e.type === "pointermove" && fingers.has(e.pointerId)) { const was = fingers.get(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoom(pinch / d); pinch = d; } else { spot.a -= ((e.clientX - was[0]) / innerWidth) * 3; spot.p = clamp(spot.p + ((e.clientY - was[1]) / innerHeight) * 1.6, 0.04, 1.2); } } else if (e.type !== "pointermove") fingers.delete(e.pointerId); }
 canvas.addEventListener("wheel", (e) => { e.preventDefault(); if (g.mode === "photo") zoom(1 + clamp(e.deltaY, -80, 80) / 500); }, { passive: false });
@@ -124,8 +133,8 @@ function settings() {
   const row = (label, note, ...kids) => el("div", { className: "line" }, el("span", {}, label, note && el("small", { textContent: note })), el("div", { className: "choice", role: "group", "aria-label": label }, ...kids)), pick = (text, on, act) => el("button", { textContent: text, "aria-pressed": String(on), onclick: () => { act(); keep(); sound.tap(); settings(); } }), pair = (label, key, then, note) => row(label, note, pick(SAY.on, S.set[key], () => { S.set[key] = true; then?.(true); }), pick(SAY.off, !S.set[key], () => { S.set[key] = false; then?.(false); }));
   open(el("h2", { textContent: SAY.settings }), pair(SAY.sound, "sound", (v) => sound.set(v)), pair(SAY.voice, "voice", (v) => !v && hushVoice(), SAY.voiceText), pair(SAY.calm, "calm", (v) => (g.world.calm = v)), row(SAY.looks, "", ...Object.entries(SAY.look2).map(([k, t]) => pick(t, S.set.look === k, () => { if (S.set.look !== k) { S.set.look = k; delete S.set.guess; settings.again = true; } }))), settings.again && el("p", { textContent: SAY.reload }), el("ul", {}, ...SAY.helpList.map((t) => el("li", { textContent: t }))), el("div", { className: "doors" }, button(SAY.close, () => { if (settings.again) { if (g.mode === "play") g.remember(); return location.reload(); } shut(); if (g.mode === "front") front(); }, "big gold")));
 }
-$("#front h1").textContent = SAY.title; $("#intro").textContent = SAY.intro; $("#toSettings").textContent = SAY.settings;
-for (const [id, text, act] of [["#toPlay", "", () => start()], ["#toOver", "", () => start(true)], ["#toSettings", "", settings], ["#pHint", SAY.hint, hint], ["#pPhoto", SAY.photo, () => photo("play")], ["#pGear", SAY.settings, settings], ["#pHome", SAY.home, front], ["#snapClose", "", leavePhoto], ["#shutter", "", shoot], ["#snapBlur", "", () => { const b = $("#snapBlur"), on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); g.world.stage.blur = on ? 1 : 0; }]]) { if (text) { $(id).title = text; $(id).setAttribute("aria-label", text); } $(id).onclick = () => { sound.wake(); sound.tap(); act(); if (g.mode === "play") canvas.focus({ preventScroll: true }); }; }
+$("#front h1").textContent = SAY.title; $("#intro").textContent = SAY.intro; $("#toSettings").textContent = SAY.settings; $("#toSky").textContent = SAY.whole;
+for (const [id, text, act] of [["#toPlay", "", () => start()], ["#toOver", "", () => start(true)], ["#toSettings", "", settings], ["#toSky", "", whole], ["#pHint", SAY.hint, hint], ["#pPhoto", SAY.photo, () => photo("play")], ["#pGear", SAY.settings, settings], ["#pHome", SAY.home, front], ["#snapClose", "", leavePhoto], ["#shutter", "", shoot], ["#snapBlur", "", () => { const b = $("#snapBlur"), on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); g.world.stage.blur = on ? 1 : 0; }]]) { if (text) { $(id).title = text; $(id).setAttribute("aria-label", text); } $(id).onclick = () => { sound.wake(); sound.tap(); act(); if (g.mode === "play") canvas.focus({ preventScroll: true }); }; }
 $("#skip").onclick = () => film?.end(); $("#film").addEventListener("pointerdown", (e) => { sound.wake(); if (e.target.id !== "skip") film?.end(); }); card.addEventListener("close", hushVoice);
 
 // ---- The clock ----
@@ -146,8 +155,8 @@ Bridge.onMessage((type, on) => { if (type === "pause") { frozen = on; sound.hold
 function boot() {
   const quality = params.get("q") || (S.set.look !== "auto" ? S.set.look : S.set.guess || guessQuality());
   try { g.world = new World(canvas, quality); } catch (e) { console.error(e); $("#front").hidden = false; $("#intro").textContent = SAY.no3d; for (const b of document.querySelectorAll("#front button")) b.hidden = true; return; }
-  PLACES.lake = lakePlace(g); PLACES.rings = ringPlace(g); PLACES.stair = stairPlace(g); PLACES.bridge = bridgePlace(g); g.world.calm = calm(); if (params.get("r")) g.world.ratio = +params.get("r"); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); if (robot && params.get("at")) S.at = params.get("at"); front();
-  if (robot) window.SKY = { g, S, get world() { return g.world; }, start, begin: (id, level, from) => begin(id, level, from), play, front, photo, get lake() { return g.rules; }, get mode() { return g.mode; }, get film() { return film; }, set auto(v) { auto = v ? g.place.robot(g.rules) : null; }, hint, until(test, most = 90) { const w = g.world, f = w.frame, c = new Function("l", "return " + test); w.frame = (dt, r) => { w.time += dt; w.calm = calm(); r.phase && w.scene.tick(dt, r, w.time, calm()); }; let t = 0; while (!c(g.rules) && t < most) { advance(1 / 30); t += 1 / 30; } w.frame = f; return [t.toFixed(1), g.rules.phase, g.rules.region ?? g.rules.node?.i, ...["x", "y", "z"].map((k) => g.rules.me[k].toFixed(1))].join(); }, step(seconds, each = 1 / 30, draw = 0) { const s = g.world.stage, d = s.draw, M = g.world.mirror, m = M.draw; if (!draw) { s.draw = () => {}; M.draw = () => {}; } for (let t = 0; t < seconds - 1e-6; t += each) advance(each); s.draw = d; M.draw = m; advance(1e-4); } };
+  PLACES.lake = lakePlace(g); PLACES.rings = ringPlace(g); PLACES.stair = stairPlace(g); PLACES.bridge = bridgePlace(g); PLACES.well = wellPlace(g); g.world.calm = calm(); if (params.get("r")) g.world.ratio = +params.get("r"); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); if (robot && params.get("at")) S.at = params.get("at"); front();
+  if (robot) window.SKY = { g, S, whole, get world() { return g.world; }, start, begin: (id, level, from) => begin(id, level, from), play, front, photo, get lake() { return g.rules; }, get mode() { return g.mode; }, get film() { return film; }, set auto(v) { auto = v ? g.place.robot(g.rules) : null; }, hint, until(test, most = 90) { const w = g.world, f = w.frame, c = new Function("l", "return " + test); w.frame = (dt, r) => { w.time += dt; w.calm = calm(); r.phase && w.scene.tick(dt, r, w.time, calm()); }; let t = 0; while (!c(g.rules) && t < most) { advance(1 / 30); t += 1 / 30; } w.frame = f; return [t.toFixed(1), g.rules.phase, g.rules.region ?? g.rules.node?.i, ...["x", "y", "z"].map((k) => g.rules.me[k].toFixed(1))].join(); }, step(seconds, each = 1 / 30, draw = 0) { const s = g.world.stage, d = s.draw, M = g.world.mirror, m = M.draw; if (!draw) { s.draw = () => {}; M.draw = () => {}; } for (let t = 0; t < seconds - 1e-6; t += each) advance(each); s.draw = d; M.draw = m; advance(1e-4); } };
   requestAnimationFrame((t) => { last = t; tick(t); if (robot) advance(0.016); });
 }
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", boot) : boot();

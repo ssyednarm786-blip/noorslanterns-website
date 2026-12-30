@@ -4,8 +4,9 @@ import test from "node:test";
 import { BridgeOfThanks, GROUPS, LEVELS as BRIDGES, PICTURES, build, stand } from "../sky-of-noor/src/bridge.js";
 import { BLOCKS, HARD, ISLANDS, LEVELS, Lake, REACH, ROCKS } from "../sky-of-noor/src/lake.js";
 import { RingHouse, LEVELS as RINGS, SLOTS } from "../sky-of-noor/src/rings.js";
-import { makeBridgeRobot, makeRingRobot, makeRobot, makeStairRobot, robot } from "../sky-of-noor/src/robot.js";
+import { makeBridgeRobot, makeRingRobot, makeRobot, makeStairRobot, makeWellRobot, robot } from "../sky-of-noor/src/robot.js";
 import { LEVELS as STAIRS, MID, QuietStair, TOWER, polar } from "../sky-of-noor/src/stair.js";
+import { LEVELS as WELLS, LIFT, RIM, StarWell, UP, build as buildWell, place } from "../sky-of-noor/src/well.js";
 import * as words from "../sky-of-noor/src/words.js";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8"), DT = 1 / 60;
@@ -129,10 +130,43 @@ test("every picture has a name and a drawing, and none of them shows what it sho
   const app = read("sky-of-noor/src/app.js"); assert.match(app, /readAloud\(t\.replace/, "the device never says Alhamdulillah by itself");
 });
 
+// ---- The Star Well ----
+const wellUntil = (w, done, most = 260, each) => { const go = makeWellRobot(w), said = []; for (let t = 0; t < most && !done(w); t += DT) { go(DT); each?.(w); w.update(DT); said.push(...w.events.splice(0)); } return said; }, OWN = ["bread", "rain", "friends", "books", "cats", "moon", "trees"].filter((p) => PICTURES.includes(p));
+for (const level of HARD) test(`Star Well, ${level}: from the pool to the last star, without one fall`, () => {
+  for (const seed of [1, 2, 3]) { const w = new StarWell(level, { own: OWN }, seed), said = wellUntil(w, (k) => k.phase === "awake"), n = (type) => said.filter((e) => e.type === type).length, planks = w.planks.length; assert.equal(w.phase, "awake", `stopped at ${w.node.kind} ${w.node.i}`); assert.equal(n("fall"), 0); assert.equal(n("thanks"), planks); assert.equal(n("plank"), planks); assert.equal(n("ledge"), WELLS[level].plan.length); assert.ok(n("turn") >= 1); }
+});
+test("the well needs everything that the other places have shown", () => { for (const level of HARD) { const kinds = WELLS[level].plan.map((p) => p[0]); for (const k of ["still", "rings", "quiet", "thanks"]) assert.ok(kinds.includes(k), `${level}: ${k}`); assert.equal(kinds[0], "still"); assert.equal(kinds.includes("both"), level !== "easy"); } });
+test("only still water shows the way up, and some steps end too soon", () => {
+  for (const level of HARD) { const w = new StarWell(level), hidden = w.nodes.filter((n) => n.seen), there = () => hidden.filter((n) => w.solid(n)).length, ends = hidden.filter((n) => n.end); assert.equal(ends.length, { easy: 0, medium: 1, tricky: 2 }[level]); for (let t = 0; t < 8; t += DT) { w.input.x = Math.sin(t * 9); w.input.z = 0; w.update(DT); } assert.equal(there(), 0, "nothing comes while she runs"); for (const e of ends) assert.ok(!e.near.some((i) => w.nodes[i].kind === "ledge"), "they lead nowhere"); assert.ok(hidden.every((n) => n.main || n.y < w.ledges[1].y)); }
+});
+test("the platforms move only while she stands still, and always meet again", () => {
+  for (const level of HARD) { const { rings, H } = buildWell(WELLS[level]); assert.ok(H > 9); const part = (r) => rings.filter((q) => q.part === r.part); for (const r of rings) { const next = part(r)[part(r).indexOf(r) + 1]; if (!next) continue; let met = 0; for (let n = 0; n < 24; n++) if (place(r, n) === r.hi2 && place(next, n) === next.lo2) met++; assert.ok(met >= 2, `${level}: ${r.lo2}-${r.hi2} meets ${next.lo2}-${next.hi2} ${met} times`); } for (const r of rings) assert.ok(Math.abs(r.at(r.hi2)[1] - r.at(r.lo2)[1] - LIFT * (r.hi2 - r.lo2)) < 1e-9); }
+  const w = new StarWell("easy", { at: 1 }), r = w.rings[0], from = r.slot; for (let t = 0; t < 6; t += DT) { w.input.x = Math.sin(w.th) * 0.5 * Math.sin(t * 20); w.input.z = Math.cos(w.th) * 0.5 * Math.sin(t * 20); w.update(DT); } assert.equal(r.slot, from, "it waits while she walks"); w.input.x = w.input.z = 0; for (let t = 0; t < 4; t += DT) w.update(DT); assert.notEqual(r.slot, from);
+});
+test("nobody bumps her head: there is room above everything she stands on", () => {
+  for (const level of HARD) { const { main } = buildWell(WELLS[level]), low = main.filter((n) => ["step", "plank", "ledge"].includes(n.kind)), turn = (a, b) => Math.abs(lean(a, b)); for (const n of low) for (const o of low) if (o.y > n.y + 0.9 && turn(n.a, o.a) < n.hw + o.hw) assert.ok(o.y - n.y > 1.6, `${level}: only ${(o.y - n.y).toFixed(2)} m over ${n.kind} ${n.i}`); }
+});
+test("her own thank-yous come along, every choice is right, and nobody steps on a picture", () => {
+  for (const level of HARD) for (let seed = 1; seed <= 8; seed++) { const R = random(seed), w = new StarWell(level, { own: [...OWN, "nothing"] }, seed); assert.ok(!w.own.includes("nothing")); let asked = 0; const said = wellUntil(w, (k) => k.phase === "awake", 300, (k) => { if (k.input.pick === undefined || !k.offer) return; asked++; const left = OWN.filter((p) => !k.picks.includes(p)); if (left.length >= 3) assert.ok(k.offer.pics.every((p) => left.includes(p)), "they are from her bridge"); assert.equal(new Set(k.offer.pics).size, 3); assert.ok(k.offer.pics.every((p) => !k.picks.includes(p))); k.input.pick = (R() * 3) | 0; }); assert.equal(w.phase, "awake"); assert.ok(asked >= w.planks.length); assert.equal(said.filter((e) => e.type === "thanks").length, w.planks.length); assert.equal(new Set(w.picks).size, w.planks.length); }
+  const scene = read("sky-of-noor/src/wellscene.js"); assert.match(scene, /hang\(p\)/, "the pictures hang on the wall");
+});
+test("the well is still the same tomorrow", () => {
+  for (const level of HARD) { const w = new StarWell(level, { own: OWN }, 5); wellUntil(w, (k) => k.reached >= WELLS[level].plan.length - 1 && !k.fly); const save = JSON.parse(JSON.stringify({ at: w.reached, picks: w.picks, own: w.own, seed: w.seed })), again = new StarWell(level, save); assert.equal(again.reached, w.reached); assert.deepEqual(again.picks, w.picks); assert.equal(again.node.kind, "ledge"); assert.ok(Math.abs(again.me.y - again.ledges[again.reached].y) < 0.01); wellUntil(again, (k) => k.phase === "awake"); assert.equal(again.phase, "awake"); }
+});
+test("a child who presses everything never gets stuck in the well", () => {
+  for (const level of HARD) for (let seed = 1; seed <= 10; seed++) { const R = random(seed), w = new StarWell(level, { at: seed % (WELLS[level].plan.length + 1), own: OWN.slice(0, seed % 7) }, seed); let left = 0;
+    for (let t = 0; t < 90 && w.phase !== "awake"; t += DT) { if ((left -= DT) < 0) { left = 0.2 + R() * 1.6; const a = R() * 6.28, on = R() < 0.62; w.input.x = on ? Math.sin(a) : 0; w.input.z = on ? Math.cos(a) : 0; w.input.jump = R() < 0.4; w.input.pressed = w.input.jump; if (R() < 0.2) { const n = w.nodes[(R() * w.nodes.length) | 0], [x, z] = w.spot(n); w.input.to = { x, z, y: n.y + 0.01 }; } if (R() < 0.3) w.input.pick = (R() * 3) | 0; } w.update(DT); w.events.length = 0; const m = w.me; assert.ok(Number.isFinite(m.x + m.y + m.z) && Math.hypot(m.x, m.z) < RIM && m.y > -3 && m.y < w.H + 5, `${level}, child ${seed}: out of the well`); }
+    Object.assign(w.input, { x: 0, z: 0, jump: false, to: null, pick: undefined }); wellUntil(w, (k) => k.phase === "awake"); assert.equal(w.phase, "awake", `${level}, child ${seed}: stopped at ${w.node.kind} ${w.node.i} ${w.phase}`); }
+});
+test("the last film comes when all five stars are awake, and only then", () => {
+  const app = read("sky-of-noor/src/app.js"), film = read("sky-of-noor/src/place-well.js"); assert.match(app, /ORDER = \["lake", "rings", "stair", "bridge", "well"\], EVERY = "all-the-stars", complete = \(\) => ORDER\.every/); assert.match(app, /if \(complete\(\) && !S\.quests\.includes\(EVERY\)\) return whole\(\)/); assert.match(film, /quest: "star-well"/); assert.equal(words.WHOLE.length, 6); assert.equal(words.OPENING.well.length, 3); for (const k of ["lake", "rings", "stair", "bridge", "well"]) for (const o of [words.WAKING, words.SAY.places, words.SAY.levelText, words.SAY.done]) assert.ok(o[k], k);
+  assert.doesNotMatch(JSON.stringify([words.PLACE, words.GOAL, words.HOW, words.OPENING]), /\bwish(es)?\b|\bcoins?\b/i, "it is not a wishing well"); assert.equal(UP, -1);
+});
+
 test("the game's words keep the house rules", () => {
   const all = JSON.stringify(words) + [words.SAY, words.GOAL].flatMap((o) => Object.values(o)).filter((f) => typeof f === "function").map((f) => f(3)).join(" ");
   assert.doesNotMatch(all, /\bages?\b|years? old|\d\+/i, "no ages"); assert.doesNotMatch(all, /jannah|seven heavens|paradise|\bheavens?\b/i, "this is an imagined sky"); assert.doesNotMatch(all, /[\u0600-\u06ff]/, "no Arabic script is typed by hand here"); assert.doesNotMatch(all, /\blose|lost the|game over|wrong/i, "nobody loses");
-  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), words.SAY.pattern([1, 2, 3]), words.SAY.steady, words.SAY.stops(12), words.SAY.shukr, words.HOW.alhamdulillah, words.HOW.yours, words.HOW.yours2, words.SAY.thanks("Water"), ...Object.values(words.ASK)]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
+  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), ...words.WHOLE, words.SAY.remembered, words.SAY.allText, words.SAY.pattern([1, 2, 3]), words.SAY.steady, words.SAY.stops(12), words.SAY.shukr, words.HOW.alhamdulillah, words.HOW.yours, words.HOW.yours2, words.SAY.thanks("Water"), ...Object.values(words.ASK)]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
 });
 
 test("nothing is purple, and nothing comes from another website", () => {

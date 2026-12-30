@@ -32,8 +32,8 @@ export function build(L) {
 }
 /** Where the picture of a plank stands: in the railing beside it, looking toward the beginning of the bridge. */
 export const stand = (p) => [p.x + p.side * (p.w / 2 + 0.44), DECK + 0.98, p.z];
-const dice = (...n) => { let s = n.reduce((a, b) => (Math.imul(a, 31) + b + 7) | 0, 17); return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-const shuffle = (list, R) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = (R() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const dice = (...n) => { let s = n.reduce((a, b) => (Math.imul(a, 31) + b + 7) | 0, 17); return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+export const shuffle = (list, R) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = (R() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 export class BridgeOfThanks extends Walker {
   constructor(level = "easy", from = {}, seed = 1) {

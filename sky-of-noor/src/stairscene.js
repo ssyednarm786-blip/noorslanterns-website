@@ -35,14 +35,14 @@ export class StairScene {
   around(a0, a1, r, y, n) { return Array.from({ length: n + 1 }, (_, i) => { const [x, z] = polar(mix(a0, a1, i / n), r); return [x, y, z]; }); }
   rail(s, a0, a1, r, y) { const n = Math.max(3, Math.round(((a1 - a0) * r) / (this.rich ? 0.3 : 0.55))); s.paint("plaster", "#dccba6"); for (let i = 0; i <= n; i++) { const [x, z] = polar(mix(a0, a1, i / n), r); s.turn(x, y, z, [[0.06, 0], [0.035, 0.08], [0.06, 0.24], [0.035, 0.4], [0.055, 0.47]], this.rich ? 7 : 4); } s.rope(this.around(a0, a1, r, y + 0.5, Math.max(4, Math.round((a1 - a0) * r * 2))), 0.055, 6); }
   /** An old arch in the wall: a door that is closed, a window with a light in it, or tiles. */
-  niche(s, a, y, w, h, kind, at) {
-    const [x, z] = polar(a, TOWER), arch = (u) => 1 - Math.abs(u) ** 1.9; s.place(x, y, z, () => {
+  niche(s, a, y, w, h, kind, at, R0 = TOWER, ry = a) {
+    const [x, z] = polar(a, R0), arch = (u) => 1 - Math.abs(u) ** 1.9; s.place(x, y, z, () => {
       const R = w / 2, top = h - R * 1.15, line = [[-R, 0], [-R, top], ...Array.from({ length: 9 }, (_, i) => { const u = -1 + (i + 0.5) / 4.5; return [u * R, top + arch(u) * R * 1.15]; }), [R, top], [R, 0]], face = (color, surface, d, o = {}) => { s.paint(surface, color, o); const c = s.put(0, top * 0.6, d, 0, 0, 1, 0, 0); const id = line.map(([px, py]) => s.put(px, py, d, 0, 0, 1, px, py)); for (let i = 0; i < id.length; i++) s.tri(c, id[(i + 1) % id.length], id[i]); };
       if (kind === "door") { face("#6f5030", "plank", 0.03); s.paint("brass", C.brass, { metal: 1 }); for (const q of [0.22, 0.5, 0.78]) s.box(0, h * q, 0.05, w * 0.88, 0.07, 0.03, { bevel: 0 }); s.place(0, h * 0.62, 0.05, () => s.plate(0, 0, 0, star(0.2, 0.145, 8), 0.02), { rx: Math.PI / 2 }); }
       else if (kind === "window") { face("#ffc06a", "smooth", 0.03, { glow: 2 + at, rough: 0.5 }); s.paint("plank", "#4c2f1b"); s.box(0, 0, 0.05, 0.05, h * 0.97, 0.05, { bevel: 0 }); for (const q of [0.3, 0.6]) s.box(0, h * q, 0.05, w * 0.95, 0.045, 0.05, { bevel: 0 }); s.paint("cutstone", "#cbb88f").box(0, -0.16, 0.08, w + 0.36, 0.16, 0.32, { bevel: 0.03 }); }
       else { face("#15525c", "smooth", 0.03, { rough: 0.35 }); for (const [q, k] of [[0.3, 0.36], [0.62, 0.42]]) { s.paint("smooth", "#d9a441", { rough: 0.35 }); s.place(0, h * q, 0.04, () => { s.plate(0, 0, 0, star(w * k, w * k * 0.74, 8), 0.012); s.paint("smooth", "#1f8a80", { rough: 0.35 }).plate(0, 0.012, 0, star(w * k * 0.62, w * k * 0.46, 8, 0.39), 0.01); }, { rx: Math.PI / 2 }); } }
       s.paint("cutstone", "#d3c199"); for (let i = 1; i < line.length; i++) { const [ax, ay] = line[i - 1], [bx, by] = line[i], l = Math.hypot(bx - ax, by - ay), parts = Math.max(1, Math.round(l / 0.42)); for (let q = 0; q < parts; q++) { const t = (q + 0.5) / parts; s.place(mix(ax, bx, t), mix(ay, by, t), 0.06, () => s.box(0, -0.09, 0, l / parts + 0.02, 0.18, 0.18, { bevel: 0.02 }), { rz: Math.atan2(by - ay, bx - ax) }); } }
-    }, { ry: a });
+    }, { ry });
   }
   landing(s, n, all) {
     const a0 = n.a - n.hw, a1 = n.a + n.hw, big = n.land === 0, hi = n.hi, at = order(n.land, all), y = n.y, rich = this.rich;

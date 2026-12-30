@@ -2,9 +2,9 @@
 
 A 3D climb through a sky full of stars. Each place has a star that is asleep, and some paths open only when you wait (sabr) or give thanks (shukr). It is an imagined sky, and the game never calls it anything else.
 
-**Built so far: four of five places: Mirror Lake, the Ring House, the Quiet Stair and the Bridge of Thanks.** Still to come: the Star Well. The design is in the doc "Build prompt: Sky of Noor, Quran Garden, Ramadan Bazaar".
+**All five places are built:** Mirror Lake, the Ring House, the Quiet Stair, the Bridge of Thanks and the Star Well. The design is in the doc "Build prompt: Sky of Noor, Quran Garden, Ramadan Bazaar".
 
-The game is **not in the site yet**. Its card in `src/data/games.ts` still says "Coming soon", and it stays that way until all five places are finished. Then: add the quests to `games.ts`, run `add-game.mjs`, and update the About page and the README.
+The game is **not in the site yet**. Its card in `src/data/games.ts` still says "Coming soon", until it is decided that the game goes to QA. Then: add the quests to `games.ts`, run `add-game.mjs`, and update the About page and the README of the site.
 
 ## Build it
 
@@ -91,12 +91,41 @@ Whoever does not find the right picture presses Noor's button, and he brings thr
 
 There are 28 pictures. To add one: draw it in `src/pictures.js`, put it in a group in `src/bridge.js`, name it in `NAME` in `src/words.js`, and add it to REVIEW.md.
 
+## The Star Well
+
+A deep, old well, seen from the inside, with a pool at the bottom and the sky at the top. She climbs around its wall, and needs everything that the other four places have shown her.
+
+1. **The still pool.** The first steps are hidden. When she stands still, the water shows them, and then they rise. In Medium and Tricky, some steps end too soon.
+2. **The old rails.** Platforms wait on brass rails, in the pattern of the Ring House: every time she stands still, they move one place. Where two of them meet, she walks on.
+3. **The quiet steps** come when she waits, and fade when she rushes.
+4. **Her thank-yous.** The pictures she chose on her own bridge come along. She chooses one, it hangs itself on the wall, and a plank grows below it. Every choice is right. If she has not been on the bridge yet, she chooses from all the pictures.
+5. **The top.** A bridge of stone leads to the last star. She sits with it, and keeps still.
+
+Quest: `star-well`, 40 gems. The game reports it already.
+
+| | Easy | Medium | Tricky |
+|---|---|---|---|
+| How deep | 10 m | 17 m | 22 m |
+| Steps in the water that end too soon | 0 | 1 | 2 |
+| Platforms | 1 | 3 | 4 |
+| Planks | 3 | 4 | 5 |
+| Jumps | none | small | bigger |
+| Where the steps stop | she stops too | she can fall | she can fall |
+
+Nobody throws anything into the well, and nobody makes a wish there.
+
+## All five stars
+
+When the fifth star wakes, in whichever place it is, a last film begins by itself. From the top of the well the camera visits the four other places, and each star wakes with one line about what the child did there. Then the whole sky lies below, and light joins the five stars. A tap skips it. "See the whole sky" on the front page shows it again.
+
+Quest: `all-the-stars`, 50 gems. The game reports it already.
+
 ## All places
 
 Nobody can lose, and nothing has to be finished first: the child chooses the place on the front page. Everything is saved on the device after every step.
 
 ## The files
 
-Every place has three files: rules, pictures, and what joins them. `src/lake.js`, `src/rings.js`, `src/stair.js` and `src/bridge.js` hold the rules and draw nothing, so `npm test` can play every place from start to finish. `src/app.js` lists all the files. For a new place, copy `src/place-rings.js` and add it to `PLACES` and `ORDER` in `src/app.js`. Light, surfaces and sounds come from `game-kit`, which is shared with Ramadan Bazaar and Quran Garden.
+Every place has three files: rules, pictures, and what joins them. `src/lake.js`, `src/rings.js`, `src/stair.js`, `src/bridge.js` and `src/well.js` hold the rules and draw nothing, so `npm test` can play every place from start to finish. `src/app.js` lists all the files. For a new place, copy `src/place-rings.js` and add it to `PLACES` and `ORDER` in `src/app.js`. Light, surfaces and sounds come from `game-kit`, which is shared with Ramadan Bazaar and Quran Garden.
 
 Nobody has reviewed the words yet. [REVIEW.md](REVIEW.md) lists what should be checked.

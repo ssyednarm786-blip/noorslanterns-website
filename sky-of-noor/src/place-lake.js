@@ -19,7 +19,7 @@ export function lakePlace(g) {
     save: () => ({ at: at(), sparks: L().sparks.map((s) => s.lit), stones: L().stones.map((s) => s.found), waited }),
     hour: () => ({ boat: 0, harbor: 0.12, arches: 0.4, lookout: 0.7, star: 1 })[at()],
     where() { const left = L().sparks.filter((s) => !s.lit).length, id = at(); return [PLACE[id], id === "boat" ? (left ? GOAL.sparks(left) : GOAL.dock) : GOAL[id]]; }, canJump: () => !afloat(),
-    begin() { if (L().phase === "boat") setTimeout(() => g.mode === "play" && L().phase === "boat" && tell("row", !L().sparks.some((s) => s.lit)), 500); },
+    begin() { if (L().phase === "boat") setTimeout(() => g.mode === "play" && g.place === P && L().phase === "boat" && tell("row", !L().sparks.some((s) => s.lit)), 500); },
     spot(from) { const m = L().me, o = afloat() ? L().boat : m; return from === "after" ? { x: 0, y: 1.6, z: -48.5, a: 0.3, p: 0.22, d: 9 } : { x: o.x, y: afloat() ? 0.6 : m.y + 0.7, z: o.z, a: 0.45, p: 0.3, d: 6 }; },
     focus() { const o = afloat() ? L().boat : L().me; return [o.x, o.z - 5]; }, fade: () => L().phase !== "boat",
     front(t) { const k = calm() ? 0 : t, b = L().boat, a = Math.sin(k * 0.06) * 0.14, w = W(); if (L().phase === "boat") { b.v = 0; const T = w.tall, r = T ? 9.5 : 7.4; w.look(b.x + Math.sin(0.62 + a) * r, T ? 2.1 : 1.35, b.z + Math.cos(0.62 + a) * r, b.x + (T ? -0.2 : 1.0), T ? 0.1 : 1.45, b.z - 3); w.stage.focus = 7.6; } else { const m = L().me; w.look(m.x + Math.sin(0.5 + a) * 7, m.y + 2.1, m.z + Math.cos(0.5 + a) * 7, m.x + (w.tall ? 0 : 0.9), m.y + (w.tall ? -0.6 : 0.9), m.z - 2); } if (!calm() && Math.random() < 0.006) w.waves.drop(b.x + (Math.random() - 0.5) * 9, b.z - 2 - Math.random() * 7, 0.4, 0.12); },
@@ -41,7 +41,7 @@ export function lakePlace(g) {
       jump: () => sound.hop(), ground(e) { if (e.hard > 3) sound.tone(130, 0.09, 0.1, { to: 80, type: "triangle" }); },
       stone(e) { sound.stone(e.i); W().waves.drop(e.x, e.z, 1.1, 0.34); if (e.fresh) { W().burst(e.x, 0.5, e.z, ["#ffe6ae", "#9fd8d4"], 10, { up: 1.4 }); waited++; g.remember(); if (e.i === 0) tell("first"); } },
       splash(e) { sound.splash(); W().waves.drop(e.x, e.z, 1.3, 0.7); W().burst(e.x, 0.1, e.z, ["#bfe6e6", "#e6f7f4", "#7fc6cc"], 26, { up: 3.2, out: 1.7, fall: 7, long: 0.9 }); toast(e.fish !== undefined ? FISH[fishes++ % FISH.length] : SPLASH[falls++ % SPLASH.length]); g.idle = 0; },
-      island(e) { g.glowTo = LIT[e.id]; g.hourTo = P.hour(); g.where(); g.remember(); setTimeout(() => sound.glad(), 250); const say = { harbor: "jump", arches: "hidden", lookout: "rings", star: "sit" }[e.id]; if (say) setTimeout(() => g.mode === "play" && tell(say, true), 900); },
+      island(e) { g.glowTo = LIT[e.id]; g.hourTo = P.hour(); g.where(); g.remember(); setTimeout(() => sound.glad(), 250); const say = { harbor: "jump", arches: "hidden", lookout: "rings", star: "sit" }[e.id]; if (say) setTimeout(() => g.mode === "play" && g.place === P && tell(say, true), 900); },
       ring(e) { const m = L().me; sound.bell(0.13, e.n + 1); W().burst(m.x, m.y + 0.8, m.z, ["#ffe6ae", "#ffd27a"], 14, { up: 1, out: 2, fall: 0.8 }); }, moved: () => toast(HOW.moved), far: () => toast(HOW.far), awake: () => g.awake(),
     },
     step(dt) {

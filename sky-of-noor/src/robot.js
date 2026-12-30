@@ -29,3 +29,8 @@ export function makeBridgeRobot(bridge) {
   let rest = 0.4;
   return function play(dt) { const i = bridge.input, m = bridge.me; i.x = i.z = 0; if (bridge.phase !== "walk" || !m.on || i.to || bridge.fly) return; const g = bridge.goal(); if (g.pic !== undefined) { if (bridge.offer.k < 1 || (rest -= dt) > 0) return; rest = 0.4; i.pick = g.pic; return; } if (Math.hypot(g.x - m.x, g.z - m.z) < 0.3) return; i.to = { x: g.x, y: g.y + 0.01, z: g.z }; };
 }
+/** The same for the Star Well: looks into the pool, waits for platforms and steps, and chooses thank-yous. */
+export function makeWellRobot(well) {
+  let rest = 0.4;
+  return function play(dt) { const i = well.input, m = well.me; i.x = i.z = 0; if (well.phase !== "walk" || !m.on || i.to || well.fly) return; const g = well.goal(); if (g.pic !== undefined) { if (well.offer.k < 1 || (rest -= dt) > 0) return; rest = 0.4; i.pick = g.pic; return; } if (g.wait || g.id === "star" || !well.ready) return; i.to = { x: g.x, y: g.y + 0.01, z: g.z, node: g.node }; };
+}

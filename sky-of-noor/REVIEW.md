@@ -56,6 +56,18 @@ Later on a bridge the question is "What else are you thankful for?", with three 
 
 **For the scholar to decide:** Quran 14:7 speaks about being thankful. It is not in the game. If it fits here, please say which translation to use and where it may stand, and it will be copied from a checked source, never typed by hand.
 
-## Still to come
+## The Star Well
 
-The Star Well, where the player uses everything learned so far, and the last film, when all five stars are awake.
+- [ ] The well is old, and only a place to climb. Nobody throws a coin into it, nobody makes a wish, and nobody speaks to the star. Is that clear enough, or could a child think of a wishing well?
+- [ ] The opening: "The last star sleeps at the top of the Star Well." / "You already know everything you need." Before the other four stars are awake, the second line is: "Still water, old rings, quiet steps and thank-yous will help you up."
+- [ ] The thank-yous that the child chose on the Bridge of Thanks come along. The question is: "Which thank-you do you take with you?" Every answer is right, and the game writes, for example, "Water. Alhamdulillah.", as on the bridge. The picture hangs on the wall above the plank, so nobody steps on it.
+- [ ] When its star wakes: "The fifth star is awake." / "It was a long way up, and you know every step of it."
+- [ ] After it: "The still water, the old rings, the quiet steps and your thank-yous: you needed all of them."
+
+## The last film
+
+When all five stars are awake, the camera flies over all five places. It says:
+
+- [ ] "You let a whole lake go still." / "You found the pattern in the old rings." / "You waited for every step." / "You gave thanks, one plank at a time." / "And you climbed all the way up." / "The whole sky is awake."
+- [ ] After it: "You waited, you looked closely, you gave thanks, and you kept going."
+- [ ] Beams of light rise from the stars, and thin lines of light join them. It is a picture in a story. Is anything about it unsuitable?
