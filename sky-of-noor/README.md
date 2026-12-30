@@ -4,7 +4,7 @@ A 3D climb through a sky full of stars. Each place has a star that is asleep, an
 
 **All five places are built:** Mirror Lake, the Ring House, the Quiet Stair, the Bridge of Thanks and the Star Well. The design is in the doc "Build prompt: Sky of Noor, Quran Garden, Ramadan Bazaar".
 
-The game is **not in the site yet**. Its card in `src/data/games.ts` still says "Coming soon", until it is decided that the game goes to QA. Then: add the quests to `games.ts`, run `add-game.mjs`, and update the About page and the README of the site.
+Its card, its gems and "How to play" are in `src/data/games.ts`. The game in `public/games/sky-of-noor` is made from this folder, so never change it there.
 
 ## Build it
 
@@ -12,7 +12,12 @@ The game is **not in the site yet**. Its card in `src/data/games.ts` still says 
 cd sky-of-noor
 npm install
 npm run build
+cd ..
+node scripts/add-game.mjs sky-of-noor sky-of-noor/out
+npm test
 ```
+
+Never rename a quest that is live. Quests are in the `src/place-*.js` files, and the last one is in `src/app.js`.
 
 `node build.mjs --single` makes the whole game in one file, in `out-single`, to send to somebody. Open the game with `?robot` and it plays by itself, one step at a time (`SKY.step(1)` in the console), for tests and pictures. `?q=low`, `medium` or `high` sets the picture quality.
 

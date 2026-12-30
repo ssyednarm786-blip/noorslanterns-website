@@ -17,10 +17,10 @@ const PLAY = [
   ["before-the-bridge", "Before the Bridge", "live one day, carry your light across the bridge and see what waits on both sides."],
   ["ramadan-bazaar", "Ramadan Bazaar", "run a food stall for thirty days of Ramadan, with biryani, jalebi and one very hungry goat."],
   ["quran-garden", "Quran Garden", "learn twelve short surahs and eight daily duas, dig channels for the water, and grow a garden with a walk among the treetops."],
+  ["sky-of-noor", "Sky of Noor", "climb through five places above the clouds, where standing still and being thankful open the way, and wake the stars that are asleep."],
 ];
 
 const NEXT = [
-  ["Sky of Noor", "climb through starry realms where patience and gratitude open the way."],
   ["Kahf: Four Trials", "an adventure through the events of Surah Al-Kahf."],
 ];
 

@@ -71,3 +71,7 @@ When all five stars are awake, the camera flies over all five places. It says:
 - [ ] "You let a whole lake go still." / "You found the pattern in the old rings." / "You waited for every step." / "You gave thanks, one plank at a time." / "And you climbed all the way up." / "The whole sky is awake."
 - [ ] After it: "You waited, you looked closely, you gave thanks, and you kept going."
 - [ ] Beams of light rise from the stars, and thin lines of light join them. It is a picture in a story. Is anything about it unsuitable?
+
+## On the site
+
+- [ ] The game's page has "What it teaches, for parents" and six quests with a value each, such as "Gratitude (shukr)" for the Bridge of Thanks and "Not giving up" for the Star Well. They are in `src/data/games.ts`. Do they fit?

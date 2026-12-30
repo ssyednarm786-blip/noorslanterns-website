@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { getGame } from "../src/data/games.ts";
 import { BridgeOfThanks, GROUPS, LEVELS as BRIDGES, PICTURES, build, stand } from "../sky-of-noor/src/bridge.js";
 import { BLOCKS, HARD, ISLANDS, LEVELS, Lake, REACH, ROCKS } from "../sky-of-noor/src/lake.js";
 import { RingHouse, LEVELS as RINGS, SLOTS } from "../sky-of-noor/src/rings.js";
@@ -161,6 +162,13 @@ test("a child who presses everything never gets stuck in the well", () => {
 test("the last film comes when all five stars are awake, and only then", () => {
   const app = read("sky-of-noor/src/app.js"), film = read("sky-of-noor/src/place-well.js"); assert.match(app, /ORDER = \["lake", "rings", "stair", "bridge", "well"\], EVERY = "all-the-stars", complete = \(\) => ORDER\.every/); assert.match(app, /if \(complete\(\) && !S\.quests\.includes\(EVERY\)\) return whole\(\)/); assert.match(film, /quest: "star-well"/); assert.equal(words.WHOLE.length, 6); assert.equal(words.OPENING.well.length, 3); for (const k of ["lake", "rings", "stair", "bridge", "well"]) for (const o of [words.WAKING, words.SAY.places, words.SAY.levelText, words.SAY.done]) assert.ok(o[k], k);
   assert.doesNotMatch(JSON.stringify([words.PLACE, words.GOAL, words.HOW, words.OPENING]), /\bwish(es)?\b|\bcoins?\b/i, "it is not a wishing well"); assert.equal(UP, -1);
+});
+
+test("the site pays for exactly the quests that the game reports, and the build is in the site", () => {
+  const code = ["lake", "rings", "stair", "bridge", "well"].map((k) => read(`sky-of-noor/src/place-${k}.js`).match(/quest: "([a-z-]+)"/)[1]), game = getGame("sky-of-noor"), folder = "public/games/sky-of-noor/"; assert.deepEqual(game.quests.map((q) => q.id), [...code, "all-the-stars"]); assert.ok(game.howToPlay.length >= 5);
+  for (const f of ["index.html", "game.js", "style.css", "LICENSES.txt"]) assert.ok(existsSync(new URL(folder + f, root)), f); assert.match(read(folder + "index.html"), /sdk\/noor-bridge\.js/); assert.equal(read(folder + "LICENSES.txt"), read("sky-of-noor/LICENSES.txt"));
+  const built = read(folder + "game.js"); for (const t of [...Object.values(words.OPENING).flat(), ...words.WHOLE, words.SAY.allText, ...Object.values(words.ASK)]) assert.ok(built.includes(t), `the build in public/games is old: run add-game.mjs again (${t})`);
+  assert.match(read("src/app/about/page.tsx"), /\["sky-of-noor", "Sky of Noor"/); assert.match(read("src/app/terms/page.tsx"), /games\/sky-of-noor\/LICENSES\.txt/);
 });
 
 test("the game's words keep the house rules", () => {
