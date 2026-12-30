@@ -122,7 +122,7 @@ export class Shape {
     if (h) for (let i = 0; i < pts.length; i++) {
       const a = pts[i], b = pts[(i + 1) % pts.length], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = dz / l, nz = -dx / l;
       const id = [this.put(x + a[0], y, z + a[1], nx, 0, nz, 0, 0), this.put(x + b[0], y, z + b[1], nx, 0, nz, l, 0), this.put(x + b[0], y + h, z + b[1], nx, 0, nz, l, h), this.put(x + a[0], y + h, z + a[1], nx, 0, nz, 0, h)];
-      this.tri(id[0], id[1], id[2]); this.tri(id[0], id[2], id[3]);
+      this.tri(id[0], id[2], id[1]); this.tri(id[0], id[3], id[2]);
     }
     return this;
   }
