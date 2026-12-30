@@ -24,3 +24,8 @@ export function makeStairRobot(stair) {
   let rest = 0;
   return function play(dt) { const i = stair.input; i.x = i.z = 0; if (stair.phase !== "walk" || !stair.me.on || i.to || !stair.ready) return; rest -= dt; if (rest > 0) return; const g = stair.goal(); if (g.wait || g.id === "nest") return; rest = 0.1; i.to = { x: g.x, y: g.y + 0.01, z: g.z, node: g.node }; };
 }
+/** The same for the Bridge of Thanks: chooses a picture, waits for the plank, and walks on. */
+export function makeBridgeRobot(bridge) {
+  let rest = 0.4;
+  return function play(dt) { const i = bridge.input, m = bridge.me; i.x = i.z = 0; if (bridge.phase !== "walk" || !m.on || i.to || bridge.fly) return; const g = bridge.goal(); if (g.pic !== undefined) { if (bridge.offer.k < 1 || (rest -= dt) > 0) return; rest = 0.4; i.pick = g.pic; return; } if (Math.hypot(g.x - m.x, g.z - m.z) < 0.3) return; i.to = { x: g.x, y: g.y + 0.01, z: g.z }; };
+}

@@ -25,6 +25,37 @@
 - [ ] After it: "You stood still 12 times, and every time the stair came to you." (The number changes.)
 - [ ] After it: "Sabr is not only waiting. It is also going on, one calm step at a time." Is this a fair way to explain sabr to a child?
 
+## The Bridge of Thanks
+
+This place is about shukr. The child chooses pictures of things to be thankful for, and each one becomes a plank of the bridge. Every choice is right.
+
+- [ ] After every choice the game shows, for example: "Water. Alhamdulillah." It is only written. The device's "Read aloud" voice leaves the word out, because that is for people to say. Is it suitable to write it like this, after every choice?
+- [ ] The first time, it explains: "Alhamdulillah means: all praise is for Allah."
+- [ ] After it: "Being thankful to Allah for what we have is called shukr." Is this a fair way to explain shukr to a child?
+- [ ] The bridge "grows" when somebody is thankful. It is a picture in a story, not a promise that thanks bring things. Is that clear enough?
+- [ ] The opening: "This bridge lost its middle long ago." / "It grows again when somebody is thankful."
+- [ ] When its star wakes: "The fourth star is awake." / "Every thank-you is still there."
+- [ ] At the end there is a frame without a picture: "This frame is empty, because this one is yours. Think of something that only you know about." Then: "Nobody will ask what it was. Stay, and keep still."
+- [ ] The pictures stand in the railing or hang on the gate. Nobody steps on them. There is no picture of a Quran, a masjid or a prayer. People and the cat are seen from behind, the birds and bees have no eyes, the moon is full, and there is no open hand.
+
+The questions and the pictures. Is anything missing, or better left out?
+
+| Question | Pictures |
+|---|---|
+| What is good to eat or drink? | water, bread, dates |
+| Who is good to you? | my family, my friends, a kind teacher |
+| What do you like to see in the sky? | the sun, the rain, the moon |
+| What is good to have when it gets dark? | a good sleep, a home, a light in the dark |
+| What do you enjoy doing? | running, making things, playing |
+| What do you like to see growing? | flowers, trees, a seed that grows |
+| Which animal are you glad about? | cats, birds, bees |
+| What helps you learn? | books, asking questions, trying again |
+| Which small thing is easy to forget? | fresh air, warm clothes, feeling better, a quiet moment |
+
+Later on a bridge the question is "What else are you thankful for?", with three pictures from different rows. The old gate asks "Which of these is on your bridge?" and "Which of these did you choose first?"
+
+**For the scholar to decide:** Quran 14:7 speaks about being thankful. It is not in the game. If it fits here, please say which translation to use and where it may stand, and it will be copied from a checked source, never typed by hand.
+
 ## Still to come
 
-The Bridge of Thanks will teach shukr. Its list of things to be thankful for will be added here before it is built.
+The Star Well, where the player uses everything learned so far, and the last film, when all five stars are awake.

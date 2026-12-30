@@ -4,6 +4,7 @@
 //     Mirror Lake      lake.js     scene.js       place-lake.js        (ripples.js: the waves)
 //     the Ring House   rings.js    ringscene.js   place-rings.js
 //     the Quiet Stair  stair.js    stairscene.js  place-stair.js
+//     the Bridge of Thanks  bridge.js  bridgescene.js  place-bridge.js    (pictures.js: what people are thankful for)
 //   walker.js  running, jumping and gliding, in every place      explorer.js  Aksa, the boat and Noor
 //   world.js   light, camera and what is shown                   water.js     the sky and the mirror
 //   words.js   every word in the game                            robot.js     plays by itself, for the tests
@@ -11,6 +12,7 @@ import { World } from "./world.js";
 import { lakePlace } from "./place-lake.js";
 import { ringPlace } from "./place-rings.js";
 import { stairPlace } from "./place-stair.js";
+import { bridgePlace } from "./place-bridge.js";
 import { HOW, SAY } from "./words.js";
 import { guessQuality } from "../../game-kit/stage.js";
 import { Sound, readAloud, hushVoice } from "../../game-kit/sound.js";
@@ -30,7 +32,8 @@ const params = new URLSearchParams(location.search), Bridge = window.NoorBridge 
 const save = new Save("noor-sky-of-noor", { v: 1, at: "lake", level: "easy", places: {}, quests: [], done: {}, told: {}, opened: {}, set: { sound: true, voice: false, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, look: "auto" } });
 const S = save.data, sound = new Sounds(), canvas = $("#view"), card = $("#card"), robot = params.has("robot"); sound.on = S.set.sound; if (S.lake) S.places.lake ??= S.lake; delete S.lake; if (typeof S.opened !== "object") S.opened = { lake: true }; if (Array.isArray(S.done)) S.done = { lake: S.done };
 let film = null, frozen = false, last = 0, toastTimer, captionTimer, hintFor = 0, spot = null, warned = false, auto = null;
-const calm = () => S.set.calm, voice = (t) => t && S.set.voice && readAloud(t), touch = () => document.body.classList.contains("touch");
+/** The device reads the game's words aloud. It never says "Alhamdulillah": that is for people to say. */
+const calm = () => S.set.calm, voice = (t) => t && S.set.voice && readAloud(t.replace("Alhamdulillah means", "It means").replace(/ ?Alhamdulillah\.?/g, "")), touch = () => document.body.classList.contains("touch");
 const keep = () => { if (!save.keep() && !warned) { warned = true; toast(SAY.noSave); } };
 document.body.classList.add(matchMedia("(pointer: coarse)").matches ? "touch" : "keys");
 
@@ -42,11 +45,12 @@ function toast(text) { const t = $("#toast"); t.textContent = text; t.classList.
 function caption(t, long) { const c = $("#caption"); clearTimeout(captionTimer); c.classList.remove("on"); if (!t) return; captionTimer = setTimeout(() => { c.textContent = t; c.classList.add("on"); voice(t); if (long) captionTimer = setTimeout(() => c.classList.remove("on"), long * 1000); }, 60); }
 /** Something new, explained once. */
 function tell(key, always) { if (S.told[key] && !always) return false; S.told[key] = true; keep(); const t = HOW[key], text = typeof t === "string" ? t : t[touch() ? "touch" : "keys"]; caption(text, 3.2 + text.length * 0.06); return true; }
+tell.once = (key) => { if (S.told[key]) return false; S.told[key] = true; keep(); return true; };
 const open = (...kids) => { $("#cardBody").replaceChildren(...kids.flat().filter(Boolean)); if (!card.open) card.showModal(); card.scrollTop = 0; }, shut = () => card.open && card.close(), button = (text, act, cls = "big") => el("button", { className: cls, textContent: text, onclick: () => { sound.wake(); sound.tap(); act(); } });
 
 // ---- What the places share ----
 const g = {
-  $, S, sound, tell, toast, whisper, caption, calm, mode: "front", world: null, rules: null, place: null, glowTo: 0.08, hourTo: 0, idle: 0,
+  $, S, sound, tell, toast, whisper, caption, calm, robot, mode: "front", world: null, rules: null, place: null, glowTo: 0.08, hourTo: 0, idle: 0,
   where() { const [a, b] = g.place.where(); $("#where h2").textContent = a; $("#where p").textContent = b; $("#jump").classList.toggle("away", !g.place.canJump()); },
   /** What has been done so far in this place, kept after every step. */
   remember() { const now = g.place.save(); if (now) S.places[g.place.id] = { level: g.rules.level, ...now }; keep(); },
@@ -54,11 +58,11 @@ const g = {
     const P = g.place, id = P.id; g.mode = "film"; Bridge.busy(false); g.hourTo = 2; sound.wind(0.05); for (let i = 0; i < 6; i++) setTimeout(() => sound.bell(0.1, i), 300 + i * 420); if (!S.quests.includes(P.quest)) S.quests.push(P.quest); (S.done[id] ||= []).includes(g.rules.level) || S.done[id].push(g.rules.level); delete S.places[id]; keep(); Bridge.completeQuest(P.quest); run(P.waking(), () => { g.mode = "after"; show(null); finished(); });
   },
 };
-const PLACES = {}, ORDER = ["lake", "rings", "stair"];
+const PLACES = {}, ORDER = ["lake", "rings", "stair", "bridge"];
 /** A short film: how long, which words when, and where the camera is. A tap skips it. */
 function run(f, then) { g.mode = "film"; show("#film"); $("#map").hidden = true; $("#skip").textContent = SAY.skip; let said = 0; film = { t: 0, tick(dt) { const t = (this.t += dt); f.tick(clamp(t / f.long), t, dt); if (said < f.lines.length && t > f.lines[said][0]) caption(f.lines[said++][1]); if (t >= f.long) this.end(); }, end() { film = null; caption(""); f.end(); then(); } }; }
 
-function begin(id, level, from) { g.place = PLACES[id]; S.at = id; g.rules = g.place.create(level, from); g.glowTo = g.world.scene.glow; g.hourTo = g.place.hour(); g.world.setHour(g.hourTo); g.world.stage.blur = 0; if (robot) auto = g.place.robot(g.rules); }
+function begin(id, level, from) { g.place?.leave?.(); g.place = PLACES[id]; S.at = id; g.rules = g.place.create(level, from); g.glowTo = g.world.scene.glow; g.hourTo = g.place.hour(); g.world.setHour(g.hourTo); g.world.stage.blur = 0; if (robot) auto = g.place.robot(g.rules); }
 function play() { g.mode = "play"; film = null; show("#play"); Bridge.busy(true); g.world.stage.blur = 0; g.world.follow(g.rules, 0, true); g.idle = 0; g.where(); beds(); g.place.begin(); canvas.focus({ preventScroll: true }); }
 function beds() { sound.bed("water", g.place.id === "lake" ? 0.16 : 0.07); sound.wind(0.03); }
 function start(over) { const id = g.place.id, old = !over && S.places[id]; if (old) { begin(id, old.level, old); return play(); } delete S.places[id]; begin(id, S.level); if (g.place.opening && !S.opened[id]) { beds(); return run(g.place.opening(), () => { S.opened[id] = true; keep(); play(); }); } S.opened[id] = true; keep(); play(); }
@@ -77,13 +81,13 @@ const keys = new Set(), stick = { id: null, x: 0, y: 0, dx: 0, dy: 0 }, tap = { 
 /** Up on the stick is always away from the camera. */
 function steer() { const i = g.rules.input; let x = stick.dx, z = stick.dy; for (const k of keys) if (ARROWS[k]) { x += ARROWS[k][0]; z += ARROWS[k][1]; } const l = Math.hypot(x, z); if (l > 1) { x /= l; z /= l; } const y = g.world.yaw || 0, c = Math.cos(y), s = Math.sin(y); i.x = x * c + z * s; i.z = z * c - x * s; if (l > 0.12) i.to = null; }
 function jump(on) { const i = g.rules.input; if (on && !i.jump) i.pressed = true; i.jump = on; $("#jump").classList.toggle("down", on); if (on) g.idle = 0; }
-function aim(e) { const p = g.world.pick(e.clientX / innerWidth, e.clientY / innerHeight, g.rules); if (!p) return; const m = g.rules.me; if (g.rules.phase === "walk" && Math.hypot(p.x - m.x, p.z - m.z) > (g.place.id === "lake" ? 14 : 24)) return; g.rules.input.to = { x: p.x, z: p.z, y: p.y + 0.01, node: p.node }; g.idle = 0; }
+function aim(e, held) { const p = g.world.pick(e.clientX / innerWidth, e.clientY / innerHeight, g.rules); if (!p) return; if (p.pic !== undefined) { if (!held) g.rules.input.pick = p.pic; return; } const m = g.rules.me; if (g.rules.phase === "walk" && Math.hypot(p.x - m.x, p.z - m.z) > (g.place.id === "lake" ? 14 : 24)) return; g.rules.input.to = { x: p.x, z: p.z, y: p.y + 0.01, node: p.node }; g.idle = 0; }
 canvas.addEventListener("pointerdown", (e) => {
   sound.wake(); if (g.mode === "photo") return grab(e); if (g.mode !== "play") return; canvas.setPointerCapture?.(e.pointerId); if (e.pointerType === "touch") { document.body.classList.add("touch"); document.body.classList.remove("keys"); }
   if (e.pointerType === "touch" && stick.id === null && (g.rules.phase === "fly" || (e.clientX < innerWidth * 0.5 && e.clientY > innerHeight * 0.3))) { Object.assign(stick, { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, t: performance.now(), far: 0 }); return; } Object.assign(tap, { id: e.pointerId, t: performance.now(), x: e.clientX, y: e.clientY }); aim(e);
 });
 canvas.addEventListener("pointermove", (e) => {
-  if (g.mode === "photo") return grab(e); if (e.pointerId === stick.id) { const dx = (e.clientX - stick.x) / 52, dy = (e.clientY - stick.y) / 52, l = Math.max(1, Math.hypot(dx, dy)); stick.far = Math.max(stick.far, Math.hypot(dx, dy)); if (stick.far > 0.2) { stick.dx = dx / l; stick.dy = dy / l; const s = $("#stick"); s.hidden = false; s.style.left = stick.x + "px"; s.style.top = stick.y + "px"; s.firstElementChild.style.translate = `${stick.dx * 44}px ${stick.dy * 44}px`; } } else if (e.pointerId === tap.id && e.pointerType === "mouse" && performance.now() - tap.t > 160) aim(e); else if (g.mode === "play" && g.rules.phase === "fly" && e.pointerType === "mouse") aim(e);
+  if (g.mode === "photo") return grab(e); if (e.pointerId === stick.id) { const dx = (e.clientX - stick.x) / 52, dy = (e.clientY - stick.y) / 52, l = Math.max(1, Math.hypot(dx, dy)); stick.far = Math.max(stick.far, Math.hypot(dx, dy)); if (stick.far > 0.2) { stick.dx = dx / l; stick.dy = dy / l; const s = $("#stick"); s.hidden = false; s.style.left = stick.x + "px"; s.style.top = stick.y + "px"; s.firstElementChild.style.translate = `${stick.dx * 44}px ${stick.dy * 44}px`; } } else if (e.pointerId === tap.id && e.pointerType === "mouse" && performance.now() - tap.t > 160) aim(e, true); else if (g.mode === "play" && g.rules.phase === "fly" && e.pointerType === "mouse") aim(e);
 });
 const lift = (e) => { if (g.mode === "photo") return grab(e); if (e.pointerId === stick.id) { if (stick.far < 0.2 && performance.now() - stick.t < 450) aim(e); stick.id = null; stick.dx = stick.dy = 0; $("#stick").hidden = true; } if (e.pointerId === tap.id) { if (performance.now() - tap.t > 450 && g.rules.phase !== "fly") g.rules.input.to = null; tap.id = null; } };
 canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift); canvas.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -93,7 +97,7 @@ addEventListener("keydown", (e) => {
   if (g.mode !== "play") return; if (ARROWS[e.code] || e.code === "Space") { if (document.activeElement === document.body || document.activeElement === canvas || ARROWS[e.code]) e.preventDefault(); if (document.activeElement?.tagName === "BUTTON" && e.code === "Space") return; document.body.classList.add("keys"); document.body.classList.remove("touch"); sound.wake(); } if (ARROWS[e.code]) keys.add(e.code); if (e.repeat) return; if (e.code === "Space") jump(true); if (e.key === "h" || e.key === "H") hint(); if (e.key === "p" || e.key === "P") photo("play"); if (e.key === "Escape") front();
 });
 addEventListener("keyup", (e) => { keys.delete(e.code); if (e.code === "Space" && g.rules) jump(false); }); addEventListener("blur", () => { keys.clear(); if (g.rules) jump(false); });
-function hint() { hintFor = 6; g.idle = 0; sound.bell(0.06, 3); }
+function hint() { g.idle = 0; if (g.place.hint?.()) return; hintFor = 6; sound.bell(0.06, 3); }
 
 // ---- The front page, pictures and settings ----
 function front() {
@@ -142,7 +146,7 @@ Bridge.onMessage((type, on) => { if (type === "pause") { frozen = on; sound.hold
 function boot() {
   const quality = params.get("q") || (S.set.look !== "auto" ? S.set.look : S.set.guess || guessQuality());
   try { g.world = new World(canvas, quality); } catch (e) { console.error(e); $("#front").hidden = false; $("#intro").textContent = SAY.no3d; for (const b of document.querySelectorAll("#front button")) b.hidden = true; return; }
-  PLACES.lake = lakePlace(g); PLACES.rings = ringPlace(g); PLACES.stair = stairPlace(g); g.world.calm = calm(); if (params.get("r")) g.world.ratio = +params.get("r"); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); if (robot && params.get("at")) S.at = params.get("at"); front();
+  PLACES.lake = lakePlace(g); PLACES.rings = ringPlace(g); PLACES.stair = stairPlace(g); PLACES.bridge = bridgePlace(g); g.world.calm = calm(); if (params.get("r")) g.world.ratio = +params.get("r"); g.world.resize(innerWidth, innerHeight); for (const q of S.quests) Bridge.completeQuest(q); if (robot && params.get("at")) S.at = params.get("at"); front();
   if (robot) window.SKY = { g, S, get world() { return g.world; }, start, begin: (id, level, from) => begin(id, level, from), play, front, photo, get lake() { return g.rules; }, get mode() { return g.mode; }, get film() { return film; }, set auto(v) { auto = v ? g.place.robot(g.rules) : null; }, hint, until(test, most = 90) { const w = g.world, f = w.frame, c = new Function("l", "return " + test); w.frame = (dt, r) => { w.time += dt; w.calm = calm(); r.phase && w.scene.tick(dt, r, w.time, calm()); }; let t = 0; while (!c(g.rules) && t < most) { advance(1 / 30); t += 1 / 30; } w.frame = f; return [t.toFixed(1), g.rules.phase, g.rules.region ?? g.rules.node?.i, ...["x", "y", "z"].map((k) => g.rules.me[k].toFixed(1))].join(); }, step(seconds, each = 1 / 30, draw = 0) { const s = g.world.stage, d = s.draw, M = g.world.mirror, m = M.draw; if (!draw) { s.draw = () => {}; M.draw = () => {}; } for (let t = 0; t < seconds - 1e-6; t += each) advance(each); s.draw = d; M.draw = m; advance(1e-4); } };
   requestAnimationFrame((t) => { last = t; tick(t); if (robot) advance(0.016); });
 }

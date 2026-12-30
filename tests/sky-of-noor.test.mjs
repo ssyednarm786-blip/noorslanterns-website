@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { BridgeOfThanks, GROUPS, LEVELS as BRIDGES, PICTURES, build, stand } from "../sky-of-noor/src/bridge.js";
 import { BLOCKS, HARD, ISLANDS, LEVELS, Lake, REACH, ROCKS } from "../sky-of-noor/src/lake.js";
 import { RingHouse, LEVELS as RINGS, SLOTS } from "../sky-of-noor/src/rings.js";
-import { makeRingRobot, makeRobot, makeStairRobot, robot } from "../sky-of-noor/src/robot.js";
+import { makeBridgeRobot, makeRingRobot, makeRobot, makeStairRobot, robot } from "../sky-of-noor/src/robot.js";
 import { LEVELS as STAIRS, MID, QuietStair, TOWER, polar } from "../sky-of-noor/src/stair.js";
 import * as words from "../sky-of-noor/src/words.js";
 
@@ -98,10 +99,40 @@ test("a child who presses everything never gets stuck on the stair", () => {
     Object.assign(s.input, { x: 0, z: 0, jump: false, to: null }); stairUntil(s, (k) => k.phase === "awake"); assert.equal(s.phase, "awake", `${level}, child ${seed}: stopped at ${s.node.kind} ${s.node.f} ${s.node.n} ${s.phase}`); }
 });
 
+// ---- The Bridge of Thanks ----
+const bridgeUntil = (b, done, most = 240, each) => { const go = makeBridgeRobot(b), said = []; for (let t = 0; t < most && !done(b); t += DT) { go(DT); each?.(b); b.update(DT); said.push(...b.events.splice(0)); } return said; }, random = (seed) => { let q = seed * 7919 + 1; return () => ((q = (q * 48271) % 2147483647) / 2147483647); };
+for (const level of HARD) test(`Bridge of Thanks, ${level}: every plank grows from a thank-you, and nobody falls`, () => {
+  for (const seed of [1, 2, 3, 4]) { const b = new BridgeOfThanks(level, {}, seed), said = bridgeUntil(b, (k) => k.phase === "awake"), n = (type) => said.filter((e) => e.type === type).length, planks = BRIDGES[level].planks.reduce((x, y) => x + y); assert.equal(b.phase, "awake", `stopped at ${b.last.id ?? b.last.plank}`); assert.equal(n("fall"), 0); assert.equal(n("thanks"), planks); assert.equal(n("plank"), planks); assert.equal(n("yes"), BRIDGES[level].gate.length); assert.equal(n("offer"), planks + BRIDGES[level].gate.length, "every question is asked once"); assert.equal(new Set(b.picks).size, planks, "no picture comes twice"); }
+});
+test("every choice is right: any of the three pictures becomes a plank", () => {
+  for (const level of HARD) for (let seed = 1; seed <= 12; seed++) { const R = random(seed), b = new BridgeOfThanks(level, {}, seed); let asked = 0; bridgeUntil(b, (k) => k.phase === "awake", 240, (k) => { if (k.input.pick === undefined || !k.offer?.slot) return; asked++; assert.equal(new Set(k.offer.pics).size, 3); for (const p of k.offer.pics) assert.ok(PICTURES.includes(p) && !k.picks.includes(p) && !k.extra.includes(p)); k.input.pick = (R() * 3) | 0; const id = k.offer.pics[k.input.pick], was = k.picks.length; k.update(0); assert.equal(k.picks.length, was + 1); assert.equal(k.picks[was], id); }); assert.equal(b.phase, "awake"); assert.equal(asked, b.planks.length); }
+});
+test("the old gate only asks what can be found on the bridge, and a wrong guess is a thank-you too", () => {
+  for (const level of HARD) for (let seed = 1; seed <= 10; seed++) { const R = random(seed), b = new BridgeOfThanks(level, {}, seed); let extra = 0; const said = bridgeUntil(b, (k) => k.phase === "awake", 400, (k) => { const o = k.offer; if (k.input.pick === undefined || !o || o.slot) return; assert.ok(k.picks.includes(o.right) && o.pics.includes(o.right)); if (o.ask === "mine") assert.equal(o.pics.filter((p) => k.picks.includes(p)).length, 1); else { assert.ok(o.pics.every((p) => k.picks.includes(p))); assert.equal(o.right, k.picks.find((p) => o.pics.includes(p))); } k.input.pick = (R() * 3) | 0; if (o.ask === "mine" && o.pics[k.input.pick] !== o.right) extra++; }); assert.equal(b.phase, "awake"); assert.equal(b.extra.length, extra, "it hangs on the gate"); assert.equal(said.filter((e) => e.type === "also").length, extra); }
+});
+test("nobody ever steps on a picture", () => {
+  for (const L of Object.values(BRIDGES)) { const { chain, planks } = build(L); for (const p of planks) { const [x, , z] = stand(p), inner = Math.abs(x - p.x) - 0.48, walk = p.w / 2 - 0.24; assert.ok(inner - walk > 0.18, "it stands beside the plank, not on it"); for (const c of chain) if (c !== p) assert.ok(Math.abs(z - c.z) > c.d / 2 || Math.abs(x - c.x) - 0.48 > c.w / 2 - 0.24, "nor on what is next to it"); } }
+});
+test("the bridge is still there tomorrow", () => {
+  for (const level of HARD) { const b = new BridgeOfThanks(level, {}, 5); let n = 0; bridgeUntil(b, (k) => k.phase === "awake", 240, (k) => { if (n++ % 90 || k.fly) return; const save = JSON.parse(JSON.stringify({ picks: k.picks, extra: k.extra, round: k.round, seed: k.seed, on: k.chain.indexOf(k.last) })), again = new BridgeOfThanks(level, save); assert.deepEqual(again.picks, k.picks); assert.equal(again.chain.indexOf(again.front), k.chain.indexOf(k.front)); assert.equal(again.open, k.open); assert.equal(again.last, again.chain[save.on]); again.update(DT); assert.ok(again.me.on, "she stands on something"); if (n % 3 === 1) { bridgeUntil(again, (q) => q.phase === "awake"); assert.equal(again.phase, "awake"); } }); }
+});
+test("a child who presses everything never gets stuck on the bridge", () => {
+  for (const level of HARD) for (let seed = 1; seed <= 8; seed++) { const R = random(seed), made = PICTURES.slice(0, seed % 7), b = new BridgeOfThanks(level, { picks: made, on: seed % 3 }, seed); let left = 0;
+    for (let t = 0; t < 90 && b.phase !== "awake"; t += DT) { if ((left -= DT) < 0) { left = 0.2 + R() * 1.6; const a = R() * 6.28, on = R() < 0.62; b.input.x = on ? Math.sin(a) : 0; b.input.z = on ? Math.cos(a) : 0; b.input.jump = R() < 0.4; b.input.pressed = b.input.jump; if (R() < 0.15) { const c = b.chain[(R() * b.chain.length) | 0]; b.input.to = { x: c.x + R() - 0.5, z: c.z + R() - 0.5, y: 3.01 }; } if (R() < 0.3) b.input.pick = (R() * 3) | 0; } b.update(DT); assert.ok(Number.isFinite(b.me.x + b.me.y + b.me.z) && Math.abs(b.me.x) < 13 && b.me.z < 19 && b.me.z > b.end - 11, `at ${b.me.x.toFixed(1)}, ${b.me.z.toFixed(1)}`); }
+    Object.assign(b.input, { x: 0, z: 0, jump: false, to: null, pick: undefined }); bridgeUntil(b, (k) => k.phase === "awake"); assert.equal(b.phase, "awake", `${level}, child ${seed}: stopped at ${b.last.id ?? b.last.plank} ${b.phase}`); }
+});
+test("the planks that are apart can be jumped, also by somebody who points only roughly", () => {
+  for (const [level, least] of [["medium", 0.95], ["tricky", 0.85]]) { const n = BRIDGES[level].planks.reduce((x, y) => x + y); let good = 0, all = 0; const base = new BridgeOfThanks(level, { picks: PICTURES.slice(0, n), round: 9 }); for (let i = 0; i + 1 < base.chain.length; i++) for (const off of [-0.2, 0, 0.2]) for (const hold of [0.25, 0.42, 9]) { const b = new BridgeOfThanks(level, { picks: PICTURES.slice(0, n), round: 9 }), A = b.chain[i], B = b.chain[i + 1], m = b.me, w = Math.atan2(B.x - A.x, B.z + B.d / 2 - (A.z - A.d / 2) - 1) + off; Object.assign(m, { x: A.x, z: A.z - A.d / 2 + 0.6, y: 3, on: A, vx: 0, vz: 0 }); b.last = A; b.was = null; let since = -1, end = ""; for (let t = 0; t < 5 && !end; t += DT) { if (since < 0 && m.z < A.z - A.d / 2 + 0.25) { since = t; b.input.pressed = true; } b.input.x = Math.sin(w); b.input.z = Math.cos(w); b.input.jump = since >= 0 && t - since < hold; b.update(DT); for (const e of b.events.splice(0)) if (e.type === "ground" || e.type === "fall") end = e.type === "ground" && m.on !== A ? "yes" : "no"; } all++; if (end === "yes") good++; } assert.ok(good / all >= least, `${level}: ${Math.round((100 * good) / all)}%`); }
+});
+test("every picture has a name and a drawing, and none of them shows what it should not", () => {
+  const art = read("sky-of-noor/src/pictures.js"), review = read("sky-of-noor/REVIEW.md"); assert.equal(new Set(PICTURES).size, 28); assert.deepEqual(Object.keys(words.NAME).sort(), [...PICTURES].sort()); for (const [g, list] of Object.entries(GROUPS)) { assert.ok(words.ASK[g].endsWith("?")); assert.ok(list.length >= 3); for (const p of list) { assert.match(art, new RegExp(`\\n  ${p}: \\[`), `${p} has no drawing`); assert.ok(review.includes(words.NAME[p]), `REVIEW.md does not list: ${words.NAME[p]}`); } }
+  const app = read("sky-of-noor/src/app.js"); assert.match(app, /readAloud\(t\.replace/, "the device never says Alhamdulillah by itself");
+});
+
 test("the game's words keep the house rules", () => {
   const all = JSON.stringify(words) + [words.SAY, words.GOAL].flatMap((o) => Object.values(o)).filter((f) => typeof f === "function").map((f) => f(3)).join(" ");
   assert.doesNotMatch(all, /\bages?\b|years? old|\d\+/i, "no ages"); assert.doesNotMatch(all, /jannah|seven heavens|paradise|\bheavens?\b/i, "this is an imagined sky"); assert.doesNotMatch(all, /[\u0600-\u06ff]/, "no Arabic script is typed by hand here"); assert.doesNotMatch(all, /\blose|lost the|game over|wrong/i, "nobody loses");
-  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), words.SAY.pattern([1, 2, 3]), words.SAY.steady, words.SAY.stops(12)]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
+  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), words.SAY.pattern([1, 2, 3]), words.SAY.steady, words.SAY.stops(12), words.SAY.shukr, words.HOW.alhamdulillah, words.HOW.yours, words.HOW.yours2, words.SAY.thanks("Water"), ...Object.values(words.ASK)]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
 });
 
 test("nothing is purple, and nothing comes from another website", () => {

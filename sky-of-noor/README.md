@@ -2,7 +2,7 @@
 
 A 3D climb through a sky full of stars. Each place has a star that is asleep, and some paths open only when you wait (sabr) or give thanks (shukr). It is an imagined sky, and the game never calls it anything else.
 
-**Built so far: three of five places: Mirror Lake, the Ring House and the Quiet Stair.** Still to come: the Bridge of Thanks and the Star Well. The design is in the doc "Build prompt: Sky of Noor, Quran Garden, Ramadan Bazaar".
+**Built so far: four of five places: Mirror Lake, the Ring House, the Quiet Stair and the Bridge of Thanks.** Still to come: the Star Well. The design is in the doc "Build prompt: Sky of Noor, Quran Garden, Ramadan Bazaar".
 
 The game is **not in the site yet**. Its card in `src/data/games.ts` still says "Coming soon", and it stays that way until all five places are finished. Then: add the quests to `games.ts`, run `add-game.mjs`, and update the About page and the README.
 
@@ -71,12 +71,32 @@ Quest: `quiet-stair`, 30 gems. The game reports it already.
 
 Falling never hurts: a cloud carries her back to where she last stood still. In Tricky one of the ways that end is longer than she can see, so it has to be tried.
 
+## The Bridge of Thanks
+
+1. **The old bridge.** It has lost its middle. At the edge three pictures come, with a question such as "What is good to eat or drink?". The child chooses one to be thankful for, and **every choice is right**. It becomes a plank.
+2. **The pictures stand in the railing**, beside their planks, so nobody ever steps on bread or a book. A test checks this.
+3. **The old gate** asks which of three pictures is on the bridge, and in Medium and Tricky also which one came first. The bridge itself has the answer. A picture that is not on the bridge is a thank-you too, and is hung on the gate.
+4. **The empty frame.** The star sleeps in front of a frame without a picture. "This one is yours. Think of something that only you know about." Nobody asks what it was. She sits still, the star wakes, and light finishes the old arches.
+
+Quest: `bridge-of-thanks`, 20 gems. The game reports it already.
+
+| | Easy | Medium | Tricky |
+|---|---|---|---|
+| Planks | 7 | 10 | 13 |
+| Between them | no gaps | small jumps | bigger jumps, left and right |
+| Questions at the gate | 1 | 2 | 3 |
+| The pictures | come by themselves | come by themselves | come when she stands still |
+
+Whoever does not find the right picture presses Noor's button, and he brings three others. The choices are saved only on the device, and nobody else sees them.
+
+There are 28 pictures. To add one: draw it in `src/pictures.js`, put it in a group in `src/bridge.js`, name it in `NAME` in `src/words.js`, and add it to REVIEW.md.
+
 ## All places
 
 Nobody can lose, and nothing has to be finished first: the child chooses the place on the front page. Everything is saved on the device after every step.
 
 ## The files
 
-Every place has three files: rules, pictures, and what joins them. `src/lake.js`, `src/rings.js` and `src/stair.js` hold the rules and draw nothing, so `npm test` can play every place from start to finish. `src/app.js` lists all the files. For a new place, copy `src/place-rings.js` and add it to `PLACES` and `ORDER` in `src/app.js`. Light, surfaces and sounds come from `game-kit`, which is shared with Ramadan Bazaar and Quran Garden.
+Every place has three files: rules, pictures, and what joins them. `src/lake.js`, `src/rings.js`, `src/stair.js` and `src/bridge.js` hold the rules and draw nothing, so `npm test` can play every place from start to finish. `src/app.js` lists all the files. For a new place, copy `src/place-rings.js` and add it to `PLACES` and `ORDER` in `src/app.js`. Light, surfaces and sounds come from `game-kit`, which is shared with Ramadan Bazaar and Quran Garden.
 
 Nobody has reviewed the words yet. [REVIEW.md](REVIEW.md) lists what should be checked.
