@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { DAYS, DAYS_OUT, FOOD, RUSHES, Rush, SHOP, menu, news } from "../ramadan-bazaar/src/rush.js";
-import { KEEP, NEW, SAY, TODAY } from "../ramadan-bazaar/src/words.js";
+import { Biryani, FIRST, SLICES, STEPS } from "../ramadan-bazaar/src/cook.js";
+import { COOK, KEEP, NEW, SAY, TODAY } from "../ramadan-bazaar/src/words.js";
 import { getGame } from "../src/data/games.ts";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8"), game = "public/games/ramadan-bazaar/";
@@ -36,4 +37,24 @@ test("every retelling in Ramadan Bazaar has a source, and is on the review list"
 test("Ramadan Bazaar loads nothing from other sites and uses no form", () => {
   const page = read(game + "index.html") + read(game + "style.css"); assert.doesNotMatch(page, /<form|https?:\/\/(?!www\.w3\.org)/); assert.doesNotMatch(read(game + "game.js"), /fetch\(|XMLHttpRequest|WebSocket|sendBeacon/);
   assert.ok(read(game + "LICENSES.txt").length > 5000);
+});
+
+/** Cooks a whole pot. `hand` does one bit of a step, and anything it leaves out is done by Help me. */
+const cook = (hand = {}) => { const d = new Biryani(), seen = [d.step]; let rest = 0; for (let t = 0; d.step !== "done"; t += 0.05) { assert.ok(t < 240, `stuck at ${d.step}`); if ((rest -= 0.05) <= 0) { const slow = !["fry", "saffron"].includes(d.step); if (slow) rest = 0.4; (hand[d.step] || (() => d.help(0.05)))(d, t); } d.update(0.05); for (const e of d.news()) if (e.type === "step") seen.push(e.step); } return { d, seen }; };
+
+test("biryani can be cooked from start to finish with Help me, and it is a good one", () => {
+  const { d, seen } = cook(); assert.deepEqual(seen, STEPS); assert.equal(d.stars, 3); assert.equal(d.slices, SLICES); for (const s of STEPS) assert.ok(COOK[s].title && COOK[s].text, s); for (const k in d.marks) assert.ok(COOK.marks[k], k);
+});
+
+test("nobody can lose while cooking: the wildest cook still gets a star", () => {
+  const { d } = cook({ chop: (k) => k.cut(0.9), fry: (k, t) => { k.wild = (k.wild || 0) + 1.4; k.stir(Math.cos(k.wild) * 0.5, Math.sin(k.wild) * 0.5, 0.05); }, fill: (k) => { k.add("rice"); k.help(); }, saffron: (k) => k.pour(0, 0, 0.05), wait: (k) => k.lift() });
+  assert.equal(d.stars, 1); assert.ok(d.peeks > 0 && d.splashes > 0); for (const m of Object.values(d.marks)) assert.ok(m >= 0 && m <= 1);
+});
+
+test("the pot is filled in the right order, and every cut counts", () => {
+  const d = new Biryani(); assert.equal(d.add("rice"), false); for (let i = 0; i < SLICES - 1; i++) d.cut(0.3); assert.equal(d.slices, SLICES); assert.equal(d.step, "fry"); assert.ok(d.edges.every((e, i) => !i || e - d.edges[i - 1] > 0.05)); d.go("fill"); assert.equal(d.add("rice"), false); assert.ok(d.news().some((e) => e.type === "early")); for (const f of FIRST) assert.ok(d.add(f)); assert.equal(d.add(FIRST[0]), false); assert.ok(d.add("rice")); assert.equal(d.step, "saffron");
+});
+
+test("a pot cooked by hand feeds more people", () => {
+  const plates = (cooked) => new Rush({ kind: "after", day: 1, cooked }).pots.biryani.plates; assert.equal(plates(), 6); assert.deepEqual([1, 2, 3].map((n) => plates({ biryani: n })), [8, 10, 12]);
 });

@@ -5,7 +5,7 @@
   <div class="title"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 37 12 48 9 46 20 57 24 49 32 57 40 46 44 48 55 37 52 32 62 27 52 16 55 18 44 7 40 15 32 7 24 18 20 16 9 27 12z"/></svg><h1>Ramadan Bazaar</h1></div>
   <p id="intro"></p>
   <div class="doors"><button id="toStall" class="big gold"></button><div id="speed" class="choice" role="group" aria-label="Speed"></div></div>
-  <nav><button id="toDays" class="plain"></button><button id="toShop" class="plain"></button><button id="toBazaar" class="plain"></button><button id="toSettings" class="plain"></button><span id="purse" hidden><b class="coin"></b></span></nav>
+  <nav><button id="toDays" class="plain"></button><button id="toCook" class="plain"></button><button id="toShop" class="plain"></button><button id="toBazaar" class="plain"></button><button id="toSettings" class="plain"></button><span id="purse" hidden><b class="coin"></b></span></nav>
 </main>
 
 <div id="stall" hidden>
@@ -16,6 +16,14 @@
     <div id="sky"><i id="sun"></i><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 28V16h3v-4l1.5-4L10 12v4h4c0-6 3-9 6-12 3 3 6 6 6 12h4v-4l1.5-4 1.5 4v4h3v12z"/></svg><span id="skyName"></span></div>
     <span id="people" title="People still to serve"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg><b id="left">0</b></span><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
   <p id="shout" aria-hidden="true"></p>
+</div>
+
+<div id="kitchen" hidden>
+  <div id="touch"></div>
+  <i id="guide" aria-hidden="true"></i>
+  <header><ol id="cookSteps"></ol><button id="bPauseCook" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+  <p id="cookText"><strong></strong><span></span></p>
+  <div id="cookFoot"><div id="cookBar" hidden><b></b><i><i></i></i></div><button id="cookHelp"></button></div>
 </div>
 
 <div id="hud" hidden>
