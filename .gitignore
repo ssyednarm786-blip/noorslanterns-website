@@ -9,3 +9,5 @@ out
 # Made by scripts/prepare.mjs from KanzQuest/ and kanzquestqa/
 /public/games/kanzquest
 /public/play/kanzquestqa
+
+out-single
