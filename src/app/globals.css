@@ -64,6 +64,12 @@ html[data-big] { font-size: 122%; }
 @layer components {
   .wrap { width: min(1280px, 100% - 64px); margin-inline: auto; }
 
+  /* The strip that marks the QA site. src/lib/qa.ts */
+  .qa-bar { display: none; padding: .5rem 1rem; background: #ffd95a; color: #1e2b3a; font-size: 1rem; line-height: 1.3; text-align: center; }
+  .qa-bar a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .qa-bar :focus-visible { outline-color: #1e2b3a; }
+  [data-qa] .qa-bar { display: block; }
+
   /* The rail of buttons at the side of every page, or along the top on a phone */
   .town { display: grid; grid-template-columns: 104px minmax(0, 1fr); min-height: 100vh; }
   .rail { background: var(--color-frame); }
