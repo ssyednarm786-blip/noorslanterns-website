@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { CONTACT, FORMS } from "../src/data/work.ts";
+import { CONTACT, FORMS, PRICES } from "../src/data/work.ts";
 import { mailLink, problems, sendRequest, toMail } from "../src/lib/requests.ts";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -53,4 +53,11 @@ test("the forms sit behind the grown-up question, and games never link to them",
   assert.match(read("src/components/WorkForm.tsx"), /<GrownUpGate[\s\S]*<Questions[\s\S]*<\/GrownUpGate>/);
   assert.match(read("src/components/WorkLink.tsx"), /startsWith\("\/play\/"\) \? null/);
   assert.match(read("src/app/privacy/page.tsx"), /work request/);
+});
+
+test("the starting prices are the ones the founder chose, and the page says they are only a start", () => {
+  assert.deepEqual(PRICES.map((p) => [p.name, p.from]), [["Advice session", 99], ["AI bot", 750], ["Half-day workshop", 1500]]);
+  const page = read("src/app/work-with-me/page.tsx");
+  assert.match(page, /Starts at /);
+  assert.match(page, /in writing before anything starts/);
 });
