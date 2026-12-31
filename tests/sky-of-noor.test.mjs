@@ -8,6 +8,7 @@ import { RingHouse, LEVELS as RINGS, SLOTS } from "../sky-of-noor/src/rings.js";
 import { makeBridgeRobot, makeRingRobot, makeRobot, makeStairRobot, makeWellRobot, robot } from "../sky-of-noor/src/robot.js";
 import { LEVELS as STAIRS, MID, QuietStair, TOWER, polar } from "../sky-of-noor/src/stair.js";
 import { LEVELS as WELLS, LIFT, RIM, StarWell, UP, build as buildWell, place } from "../sky-of-noor/src/well.js";
+import { NAMES } from "../sky-of-noor/src/names.js";
 import * as words from "../sky-of-noor/src/words.js";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8"), DT = 1 / 60;
@@ -171,10 +172,18 @@ test("the site pays for exactly the quests that the game reports, and the build 
   assert.match(read("src/app/about/page.tsx"), /\["sky-of-noor", "Sky of Noor"/); assert.match(read("src/app/terms/page.tsx"), /games\/sky-of-noor\/LICENSES\.txt/);
 });
 
+test("every star brings one of the Names of Allah, with care", () => {
+  const places = ["lake", "rings", "stair", "bridge", "well"], src = "sky-of-noor/src/", app = read(src + "app.js"), naming = read(src + "naming.js"), css = read(src + "style.css"); assert.deepEqual(Object.keys(NAMES), places); assert.deepEqual(Object.keys(words.NAMING.lines), places); assert.equal(new Set(Object.values(NAMES).map((n) => n.id)).size, 5);
+  for (const n of Object.values(NAMES)) { assert.match(n.arabic, /^\u0627\u0644[\u0621-\u064a]{3,6}$/, `${n.say}: only the letters, beginning with alif and lam`); assert.match(n.quran, /^\d{1,3}:\d{1,3}$/); assert.match(n.say, /^A[a-z]-/); assert.ok(n.mission.length > 10); }
+  assert.match(read(src + "names.js"), /^\/\/ Made by make-names\.mjs/); for (const f of readdirSync(new URL(src, root))) if (f !== "names.js") assert.doesNotMatch(read(src + f), /[\u0621-\u06ff]/, `${f}: Arabic is never typed by hand`);
+  assert.doesNotMatch(naming, /readAloud|whisper\(|voice\(|completeQuest|gems/, "a Name is not spoken by a computer, and it is not a prize"); assert.match(naming, /hushVoice\(\)/); assert.equal(app.match(/g\.mode === "name"\) return/g).length, 2, "nothing is written over a Name"); assert.match(app, /run\(P\.waking\(\), \(\) => \{ g\.mode = "name"/); assert.match(app, /names\.show\(id, \(\) => \{ Bridge\.completeQuest/, "the gems of the site come after the Name, never over it"); assert.match(words.NAMING.made, /^Allah made this star/); assert.match(css, /#name\.on > \*/);
+  const game = getGame("sky-of-noor"); assert.ok(!game.quests.some((q) => /name/i.test(q.id))); assert.ok(existsSync(new URL("public/games/sky-of-noor/amiri-quran.woff2", root))); for (const n of Object.values(NAMES)) assert.ok(read("public/games/sky-of-noor/game.js").includes(n.arabic), n.say); assert.match(read("sky-of-noor/LICENSES.txt"), /Amiri/);
+});
+
 test("the game's words keep the house rules", () => {
   const all = JSON.stringify(words) + [words.SAY, words.GOAL].flatMap((o) => Object.values(o)).filter((f) => typeof f === "function").map((f) => f(3)).join(" ");
   assert.doesNotMatch(all, /\bages?\b|years? old|\d\+/i, "no ages"); assert.doesNotMatch(all, /jannah|seven heavens|paradise|\bheavens?\b/i, "this is an imagined sky"); assert.doesNotMatch(all, /[\u0600-\u06ff]/, "no Arabic script is typed by hand here"); assert.doesNotMatch(all, /\blose|lost the|game over|wrong/i, "nobody loses");
-  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), ...words.WHOLE, words.SAY.remembered, words.SAY.allText, words.SAY.pattern([1, 2, 3]), words.SAY.steady, words.SAY.stops(12), words.SAY.shukr, words.HOW.alhamdulillah, words.HOW.yours, words.HOW.yours2, words.SAY.thanks("Water"), ...Object.values(words.ASK)]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
+  const review = read("sky-of-noor/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/); for (const t of [words.SAY.sabr, words.SAY.waited(6), ...Object.values(words.OPENING).flat(), ...Object.values(words.WAKING).flat(), ...words.WHOLE, words.SAY.remembered, words.SAY.allText, words.SAY.pattern([1, 2, 3]), words.SAY.steady, words.SAY.stops(12), words.SAY.shukr, words.HOW.alhamdulillah, words.HOW.yours, words.HOW.yours2, words.SAY.thanks("Water"), ...Object.values(words.ASK), words.NAMING.verse, words.SAY.knowFive, words.NAMING.made.replace("\n", " "), ...Object.values(words.NAMING.lines), ...Object.values(NAMES).flatMap((n) => [`${n.say}, ${n.means}`, n.mission, `Quran ${n.quran}`])]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`);
 });
 
 test("nothing is purple, and nothing comes from another website", () => {

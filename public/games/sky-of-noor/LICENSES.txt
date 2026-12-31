@@ -23,6 +23,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
+=== Amiri Quran font ===
+Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+It has the same license as the Rakkas font below: the SIL Open Font License, Version 1.1.
+
 === Rakkas font ===
 Copyright 2017 The Rakkas Project Authors (https://github.com/zeynepakay/Rakkas)
 

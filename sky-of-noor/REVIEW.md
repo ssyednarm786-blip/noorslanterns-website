@@ -72,6 +72,22 @@ When all five stars are awake, the camera flies over all five places. It says:
 - [ ] After it: "You waited, you looked closely, you gave thanks, and you kept going."
 - [ ] Beams of light rise from the stars, and thin lines of light join them. It is a picture in a story. Is anything about it unsuitable?
 
+## The Names of Allah
+
+After a star has woken, one Name shines in the sky, above the star. The Arabic, the meaning and the mission are copied from KanzQuest, where they are waiting for a review too.
+
+- [ ] First it says: "Allah made this star, and all the others. One of His beautiful Names is". Is it clear enough that the star is only a star?
+- [ ] Mirror Lake: As-Salam, The Source of Peace. "All peace comes from Allah." (After Sahih Muslim 591.) Mission: "Say “Assalamu alaikum” to everyone in your home." Quran 59:23.
+- [ ] Ring House: Al-‘Alim, The All-Knowing. "Allah knows everything, even before we find it out." Mission: "Learn one new thing today and share it with your family." Quran 2:32.
+- [ ] Quiet Stair: Al-Fattah, The Opener. "Allah opens ways that we cannot see yet." Mission: "Make dua before starting something new." Quran 34:26, where the Name is also about judging between people with truth. Is "The Opener" enough for children?
+- [ ] Bridge of Thanks: Al-Wahhab, The Giver of Gifts. "Every good thing we have is a gift from Allah." Mission: "Give someone a small gift or share your snack." Quran 38:35.
+- [ ] Star Well: Ar-Rahman, The Most Merciful. "The mercy of Allah reaches all things." (After Quran 7:156.) Mission: "Be gentle with someone younger than you today." Quran 1:1.
+- [ ] The page "Names of Allah" begins with: "Allah has the most beautiful Names, so call on Him by them. (The meaning of Quran 7:180)"
+- [ ] The Arabic is written without vowel marks, as in KanzQuest. Should children see the marks?
+- [ ] The last card says: "You know five of the beautiful Names of Allah now."
+
+A computer voice never says a Name. Who could record them?
+
 ## On the site
 
 - [ ] The game's page has "What it teaches, for parents" and six quests with a value each, such as "Gratitude (shukr)" for the Bridge of Thanks and "Not giving up" for the Star Well. They are in `src/data/games.ts`. Do they fit?

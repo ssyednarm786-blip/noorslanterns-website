@@ -125,6 +125,25 @@ When the fifth star wakes, in whichever place it is, a last film begins by itsel
 
 Quest: `all-the-stars`, 50 gems. The game reports it already.
 
+## The Names of Allah
+
+After a star has woken, the camera looks up, and one of the beautiful Names of Allah shines in the open sky: the Arabic, how to say it, what it means, one line about it, a small mission for real life, and where it stands in the Quran. It stays for as long as the child likes. "Names of Allah" on the front page shows the Names a child knows.
+
+| Place | Name | Quran |
+|---|---|---|
+| Mirror Lake | As-Salam, The Source of Peace | 59:23 |
+| Ring House | Al-‘Alim, The All-Knowing | 2:32 |
+| Quiet Stair | Al-Fattah, The Opener | 34:26 |
+| Bridge of Thanks | Al-Wahhab, The Giver of Gifts | 38:35 |
+| Star Well | Ar-Rahman, The Most Merciful | 1:1 |
+
+Rules that must stay:
+
+- **Never type the Arabic.** `src/names.js` is made by `node make-names.mjs <KanzQuest folder>/content/names/names.json`. The tests stop if the Arabic stands anywhere else.
+- A Name is only shown. The computer voice never says it. When a real person has recorded the Names, that recording may be used.
+- A Name is always high in the sky or on the quiet page. Nothing is written over it (so the gems for the star come after "Go on"), nobody stands or jumps on it, and it is not a prize: there are no gems for it and no test.
+- The star is only a star. The first line says who made it.
+
 ## All places
 
 Nobody can lose, and nothing has to be finished first: the child chooses the place on the front page. Everything is saved on the device after every step.
