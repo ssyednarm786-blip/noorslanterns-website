@@ -281,6 +281,7 @@ export const GAMES: Game[] = [
       "Look at what each person wants, then tap that food on your counter. It goes to the person who has waited longest.",
       "Some food has to cook. Tap it to start, turn it when the sign appears, and lift it when it is golden.",
       "The sky is your clock. Serve everybody before Fajr, Maghrib or Taraweeh.",
+      "Before the crowd after iftari, you can cook the biryani by hand: slice, stir, fill the pot, paint the rice with saffron, and wait for the steam. This part has no clock.",
       "Let the elders go first. If somebody has no money, feed them anyway.",
       "Spend your coins in My stall. They come only from cooking.",
       "In My bazaar you build the market behind your stall, with 40 pieces. A nicer bazaar makes people more patient.",
