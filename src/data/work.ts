@@ -57,6 +57,13 @@ export const FORMS: Record<RequestKind, Form> = {
   },
 };
 
+/** "Starts at" prices, in US dollars. The session costs the same as the one in the Shop, so change both together. */
+export const PRICES: { name: string; from: number; what: string }[] = [
+  { name: "Advice session", from: 99, what: "A private 60-minute video call about where AI can help you first." },
+  { name: "AI bot", from: 750, what: "One bot for one job, set up and tested for your business." },
+  { name: "Half-day workshop", from: 1500, what: "Hands-on AI training for your team, school or group." },
+];
+
 /** Asked at the end of both forms. "email" keeps its name, because it is the address your reply goes to. */
 export const CONTACT: Question[] = [
   { id: "name", mail: "name", label: "Your name", type: "line", required: true, autoComplete: "name" },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WorkForm } from "@/components/WorkForm";
 import { CONTACT_EMAIL } from "@/data/plans";
+import { PRICES } from "@/data/work";
 
 const description = "AI bots and automation for your business, and classes, sessions and talks about AI.";
 export const metadata: Metadata = {
@@ -35,6 +36,20 @@ export default function WorkWithMe() {
           <div className="plot"><img src="/images/work-bot.svg" alt="A block robot carrying a tall stack of paperwork past a tray marked done." width={720} height={600} /></div>
         </div>
       </div>
+
+      <section aria-labelledby="prices" className="card mt-9">
+        <h2 id="prices">Starting prices</h2>
+        <dl className="mt-4 grid gap-x-8 gap-y-5 md:grid-cols-3">
+          {PRICES.map(({ name, from, what }) => (
+            <div key={name}>
+              <dt className="font-bold">{name}</dt>
+              <dd className="mt-1"><span className="text-soft">Starts at </span><strong className="text-[1.7rem] leading-tight">${from.toLocaleString("en-US")}</strong></dd>
+              <dd className="mt-1 text-pretty">{what}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-5 text-pretty text-soft">Your price depends on the work. You see it in writing before anything starts.</p>
+      </section>
 
       <div className="mt-9 grid items-start gap-x-8 gap-y-8 lg:grid-cols-[7fr_4fr]">
         <div><WorkForm /></div>
