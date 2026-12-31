@@ -5,6 +5,7 @@
 // note ever sent from the live address makes FormSubmit email you an Activate link. Press it once.
 
 import { CONTACT_EMAIL } from "../data/plans.ts";
+import { isQa } from "./qa.ts";
 
 export type Note = {
   kind: string;
@@ -61,16 +62,17 @@ export async function deliver(fields: Record<string, string>) {
   throw new Error("That did not go through. Please try again in a minute.");
 }
 
-/** Sends a note from the report form or Fanoos. */
+/** Sends a note from the report form or Fanoos. Notes from the QA site say so, so they are never mistaken for a visitor's. */
 export const sendNote = (note: Note) =>
   deliver({
-    _subject: `${note.kind}: ${note.place}`,
+    _subject: `${isQa(location.hostname) ? "[QA] " : ""}${note.kind}: ${note.place}`,
     _template: "table",
     _honey: note.trap ?? "",
     What: note.kind,
     Where: note.place,
     Message: scrub(note.text),
     Page: location.pathname,
+    ...(isQa(location.hostname) && { Site: "QA" }),
     Device: device(),
     ...(note.email && { email: note.email }),
   });

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Helpers } from "@/components/Helpers";
+import { QaBar } from "@/components/QaBar";
 import { SideRail } from "@/components/SideRail";
 import { SvgDefs } from "@/components/SvgDefs";
 import { TopNav } from "@/components/TopNav";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><script dangerouslySetInnerHTML={{ __html: ROOM_FIRST }} /></head>
       <body className="font-sans antialiased">
         <SvgDefs />
+        <QaBar />
         <div className="town">
           <SideRail />
           <div className="flex min-w-0 flex-col">
