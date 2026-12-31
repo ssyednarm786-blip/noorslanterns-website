@@ -28,6 +28,8 @@ export function ringPlace(g) {
     front(t) { const k = calm() ? 0 : Math.sin(t * 0.05) * 0.2, h = H(), w = W(), m = h.me; if (h.phase === "fly") { const T = w.tall; w.look(m.x + Math.sin(0.5 + k) * 5, m.y + 1.0, m.z + Math.cos(0.5 + k) * (T ? 6.4 : 5), m.x + (T ? 0 : 1.2), m.y + (T ? -0.4 : 0.5), m.z - 4); w.stage.focus = 5.6; } else { w.scene.camera(w, h, 0, true); const p = w.pos, e = w.eye; w.look(p.x + k * 3, p.y - 0.5, p.z, e.x + (w.tall ? 0 : 1.2), e.y, e.z); } },
     done: () => [SAY.done.rings, SAY.turned(Math.max(1, turns)), SAY.pattern(H().L.stars[0][2]), SAY.next.rings], opening: null,
     /** The rings rise around the star like an old astronomer's globe, and the dome opens. */
+    /** Where the camera looks while a Name of Allah is in the sky: the star stays low, and the open sky is above it. */
+    skyCut: true, skyView: (tall) => (tall ? [8, 6, 92, 0, 44, 0] : [18, 5, 84, 0, 38, 0]),
     waking() {
       const w = W(); g.glowTo = LIT.awake; const from = [w.pos.clone(), w.eye.clone()], y0 = w.yaw || 0;
       return { long: 11.5, lines: [[0.8, WAKING.rings[0]], [6, WAKING.rings[1]]], tick(k, t, dt) { const a = calm() ? 1 : smooth(0, 0.5, k), b = calm() ? 0 : k * 0.55, T = w.tall, r = T ? 15.6 : 15.2, x = Math.sin(y0 + b) * r, z = Math.cos(y0 + b) * r; w.look(mix(from[0].x, x, a), mix(from[0].y, 4.8, a), mix(from[0].z, z, a), mix(from[1].x, 0, a), mix(from[1].y, T ? 6.6 : 6.1, a), mix(from[1].z, 0, a)); w.stage.blur = 0; if (t > 1 && t < 7 && Math.random() < dt * 9) { const q = Math.random() * 6.28; w.burst(Math.sin(q) * 1.6, 7 + Math.random() * 3, Math.cos(q) * 1.6, ["#ffe6ae", "#ffd27a", "#fff6dd"], 3, { up: 0.3, out: 1.2, fall: 0.8, long: 3 }); } }, end() { w.scene.up = 1; } };

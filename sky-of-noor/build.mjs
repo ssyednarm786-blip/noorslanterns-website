@@ -8,6 +8,7 @@ process.chdir(import.meta.dirname);
 const FONTS = [
   ["Alegreya Sans", 400, "../public/fonts/alegreya-sans-latin-400-normal.woff2", "alegreya-sans-400.woff2"],
   ["Alegreya Sans", 700, "../public/fonts/alegreya-sans-latin-700-normal.woff2", "alegreya-sans-700.woff2"],
+  ["Amiri Quran", 400, "../public/fonts/amiri-quran.woff2", "amiri-quran.woff2", "U+0600-06FF"], // the Names of Allah
   ["Rakkas", 400, "../public/games/before-the-bridge/rakkas.woff2", "rakkas.woff2"],
 ];
 const single = process.argv.includes("--single");

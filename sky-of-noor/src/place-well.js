@@ -33,6 +33,8 @@ export function wellPlace(g) {
       const s = T(), w = W(), long = calm() ? 5 : 11, H = s.H, b = s.beam.a + 1.45; w.yaw = Math.PI; return { long, lines: [[0.6, OPENING.well[0]], [long * 0.52, OPENING.well[NAMES.every(awake) ? 1 : 2]]], tick(k) { const e = calm() ? 1 : smooth(0.16, 0.96, k), tall = w.tall ? 1.15 : 1, turn = b + turnTo(b, Math.PI + 0.05), a = mix(b, turn, smooth(0.1, 1, e)), r = mix(mix(9.5 * tall, 3.4, smooth(0, 0.3, e)), 4.3, smooth(0.6, 1, e)), y = mix(H + 4.6, 2.75 * tall, e), [x, z] = polar(a, r), q = smooth(0.05, 0.42, e), v = smooth(0.55, 1, e), [ex, ez] = polar(0, 5.4 * v); w.look(x, y, z, ex, mix(mix(H + STARUP - 0.3, y - 7, q), 1.2, v), ez + 0.01); w.stage.blur = calm() ? 0 : 0.35 * (1 - e); }, end() {} };
     },
     /** The star is awake, and the light runs down into the well and up over the rim. */
+    /** Where the camera looks while a Name of Allah is in the sky: the star stays low, and the open sky is above it. */
+    skyView(tall) { const H = T().H, { x, z } = W().pos, k = (tall ? 25 : 17.6) / Math.max(0.1, Math.hypot(x, z)); return [x * k, H + 3.4, z * k, 0, H + (tall ? 10.4 : 8.2), 0]; },
     waking() {
       const s = T(), w = W(), H = s.H, y0 = w.scene.yaw ?? s.beam.a; g.glowTo = LITALL; const from = [w.pos.clone(), w.eye.clone()]; return { long: 11.6, lines: [[0.7, WAKING.well[0]], [6, WAKING.well[1]]], tick(k, t, dt) { const a = calm() ? 1 : smooth(0.03, 0.6, k), b = y0 + (calm() ? 0 : k * 0.8), tall = w.tall, R = tall ? 24 : 18.5, [x, z] = polar(b, R); w.look(mix(from[0].x, x, a), mix(from[0].y, H + (tall ? 12 : 8.8), a), mix(from[0].z, z, a), mix(from[1].x, 0, a), mix(from[1].y, H + 1.6, a), mix(from[1].z, 0, a)); w.stage.blur = 0; P.sparkle(t, dt); }, end() { w.scene.up = 1; } };
     },

@@ -168,7 +168,7 @@ export const GAMES: Game[] = [
     title: "Sky of Noor",
     tagline: "Climb through a sky full of stars and wake the ones that are asleep.",
     description:
-      "Above the clouds there are five old places, and each has a star that has fallen asleep. Row over a lake that shows its secrets only when it is still. Ride three great brass rings that turn in a pattern. Climb a stair that comes when you wait, cross a bridge that grows from your thank-yous, and use everything you have learned in the Star Well. When all five stars are awake, the whole sky lights up.",
+      "Above the clouds there are five old places, and each has a star that has fallen asleep. Row over a lake that shows its secrets only when it is still. Ride three great brass rings that turn in a pattern. Climb a stair that comes when you wait, cross a bridge that grows from your thank-yous, and use everything you have learned in the Star Well. Each star that wakes brings one of the beautiful Names of Allah to learn, and when all five are awake, the whole sky lights up.",
     image: "/images/sky-of-noor.webp",
     imageAlt: "A girl in an orange headscarf and a small winged lantern cross a stone bridge at night, toward a golden star that is asleep. Another star shines over an old tower in the clouds.",
     players: "1 player",
@@ -183,11 +183,12 @@ export const GAMES: Game[] = [
       "Some paths open only when you stand still. When nothing happens, stop and look around.",
       "On the Bridge of Thanks, choose what you are thankful for. Every answer is right.",
       "Press the little lantern when you are stuck, and Noor shows you where to go.",
-      "Sit beside a sleeping star and keep still, and it wakes.",
+      "Sit beside a sleeping star and keep still, and it wakes. Then learn one of the Names of Allah.",
     ],
     goals: [
       "Patience (sabr): the way opens for whoever stops, waits and tries again.",
       "Gratitude (shukr): noticing good things, and thanking Allah for them.",
+      "Five of the beautiful Names of Allah: how to read them, what they mean, and a small mission for each.",
       "Finding number patterns, and planning with things that move together.",
       "Looking closely, remembering, and choosing between two ways.",
       "Keeping calm when something goes wrong. Nobody loses here.",
