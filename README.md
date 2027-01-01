@@ -22,6 +22,7 @@ KanzQuest, Lantern Race, Lava Leap, JannahCraft, Before the Bridge, Ramadan Baza
 | **The Screen-Free pages: Lantern Trays, read-aloud and bedtime stories** | `src/data/trays.ts` | Run `npm test`. Read [docs/screen-free.md](docs/screen-free.md) first |
 | **Your story, on the About page** | `src/app/about/page.tsx` | Commit to `main` |
 | **Words, games and gems** | `src/data/games.ts` | Commit to `main` |
+| **The trays on the home page, and what to do off screen** | `src/data/shelf.ts` | Run `npm test`, then commit to `main` |
 
 Every change to `main` is tested, built and published by itself. You can edit small things right on
 github.com with the pencil button. The site is made from `src`, so there is no `index.html` to edit.
@@ -62,9 +63,11 @@ src/data/games.ts        THE GAME CATALOGUE: text, categories, quests, gems
 src/data/shop.ts         Things to wear (not the Shop), and their prices in gems
 src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLANS is false)
 src/data/explorer.ts     Name words and the ready-made greetings
+src/data/shelf.ts        The trays on the home page: a picture, a space on the shelf and something to do off screen
 
 src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /privacy, /support
-src/components/          The pieces of those pages. BlockTown.tsx is the home page
+src/components/          The pieces of those pages. Town.tsx is the frame around every page
+src/components/shelf/    The Learning Shelf: the home page, with its own top and foot. The styles are in src/app/shelf.css
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
@@ -95,6 +98,11 @@ supabase/                Database for later, when you add parent accounts
 2. [Publish to noorslanterns.com](docs/publish.md)
 3. [How progress and gems are saved, now and later](docs/data.md)
 4. [The Shop: set it up, test it and go live](docs/shop.md)
+
+## The two looks
+
+The home page has the new look, **The Learning Shelf**. The other pages still have the older one, Block Town, and move over one by one.
+To move a page, add its address to `SHELF` in `src/components/Town.tsx`. It then gets the new menu, foot, colors and letters.
 
 ## House rules this site keeps
 

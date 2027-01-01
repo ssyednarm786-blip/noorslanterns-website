@@ -1,0 +1,136 @@
+/* The Learning Shelf: a bright room, a birch shelf and wooden trays. Town.tsx puts "shelf" around the pages that have this look,
+   and around their windows (log in, Fanoos, reports), so the colours and letters below reach all of them. */
+@font-face { font-family: Lexend; src: url("/fonts/lexend-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Andika; src: url("/fonts/andika-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Andika; src: url("/fonts/andika-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@layer components {
+  .shelf {
+    --color-wall: #f4f7f5; --color-ink: #22313b; --color-soft: #4a5a64; --color-card: #fff; --color-field: #eef3f0; --color-tint: #e4ecf4;
+    --color-line: #6f808a; --color-link: #1f5fa8; --color-sky: #e4ecf4; --color-blue: #1f5fa8; --color-green: #1f5fa8; --color-sun: #f3bc3a;
+    --font-sans: Andika, Verdana, sans-serif; --font-display: Lexend, Verdana, sans-serif;
+    --hover: #174a85; --red: #c93224; --underline: #d33a2c; --photo: none; --on-photo: var(--color-ink);
+    min-height: 100vh; background: var(--color-wall); color: var(--color-ink); font-family: var(--font-sans);
+    font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.55;
+  }
+  html:has(.shelf) { background: #f4f7f5; }
+  /* In the evening the lamps are off: the photos are darker, and the words on them turn white. */
+  html[data-dim] .shelf {
+    --color-wall: #182229; --color-ink: #f1f5f3; --color-soft: #bac7ce; --color-card: #25343e; --color-field: #1c2931; --color-tint: #2b3c48;
+    --color-line: #8fa2ae; --color-link: #a3ccff; --color-sky: #2b3c48; --color-blue: #2a6dbb; --color-green: #2a6dbb;
+    --hover: #245f9f; --underline: #ff9a8f; --photo: brightness(.42) saturate(.9); --on-photo: #fff;
+  }
+  html[data-dim]:has(.shelf) { background: #182229; }
+
+  .shelf :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
+  .shelf h1 { font-size: clamp(2.6rem, 5.1vw, 6.5rem); line-height: 1.02; }
+  .shelf h2 { font-size: 1.6em; line-height: 1.2; }
+  .shelf h3 { font-size: 1.3em; line-height: 1.25; }
+  .shelf p { text-wrap: pretty; }
+  .shelf :focus-visible { outline-color: var(--color-link); }
+
+  /* The shared buttons, windows and fields, without the edges of the blocks */
+  .shelf .btn { min-height: 50px; padding: .3em 1.3em; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--color-ink); font: 500 1.05em/1.2 var(--font-display); }
+  .shelf :is(.btn-blue, .btn-green, .btn-red) { background: var(--color-blue); color: #fff; box-shadow: none; }
+  .shelf :is(.btn-blue, .btn-green):hover:not(:disabled) { background: var(--hover); }
+  .shelf .btn-red { background: var(--red); }
+  .shelf .btn-red:hover:not(:disabled) { background: #a82619; }
+  .shelf .chip { min-height: 48px; border-radius: 8px; font: 500 1em/1.2 var(--font-display); }
+  .shelf .chip:is([aria-pressed="true"], [aria-selected="true"]) { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-wall); }
+  .shelf .field { border-radius: 8px; }
+  .shelf .dialog { border: 0; border-radius: 12px; font-size: 1.125rem; }
+  .shelf .chat { border: 0; border-radius: 12px; box-shadow: 0 12px 50px rgb(34 49 59 / .35); }
+  .shelf .bubble { border-radius: 10px; }
+  .shelf .corner { left: auto; right: 16px; bottom: 16px; }
+
+  /* The top. It lies over the photo on the home page. */
+  .shelf-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1em; height: 86px; padding-inline: 6%; color: var(--on-photo); font: 500 min(1em, 1.6vw)/1.2 var(--font-display); }
+  .shelf-name { display: flex; align-items: center; gap: .45em; font-size: 1.3em; font-weight: 600; white-space: nowrap; }
+  .shelf-name img { width: 50px; height: 50px; }
+  .shelf-menu { display: flex; align-items: center; gap: 1.6em; }
+  .shelf-menu a { padding-block: .7em; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .shelf-menu a:is(:hover, [aria-current]) { text-decoration-line: underline; text-decoration-color: var(--underline); }
+  .shelf-menu .btn { color: var(--color-ink); font-size: 1em; white-space: nowrap; }
+  .shelf-more, .btn.shelf-open { display: none; }
+
+  /* The room: words on the wall, and the shelf with a button over every space */
+  .shelf-room { position: relative; margin-top: -86px; color: var(--on-photo); overflow: hidden; }
+  .shelf-words { position: absolute; z-index: 1; left: 6%; top: 13%; width: 46%; }
+  .shelf-words p { margin-top: .6em; font-size: 1.22em; }
+  .shelf-photo { position: relative; aspect-ratio: 1440 / 900; }
+  .shelf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; filter: var(--photo); }
+  .shelf-gap { position: absolute; inset: 0; clip-path: inset(var(--wt) var(--wr) var(--wb) var(--wl)); }
+  .shelf-space { position: absolute; inset: var(--wt) var(--wr) var(--wb) var(--wl); border-radius: 6px; }
+  .shelf-space > span { position: absolute; inset: 100% -4% auto; height: 20%; display: grid; place-items: center; font: 500 max(.75rem, 1.12vw)/1 var(--font-display); white-space: nowrap; }
+  .shelf-space:is(:hover, [aria-pressed="true"]) > span { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+  /* The table, with the tray you took */
+  .shelf-table { position: relative; display: grid; align-items: center; min-height: 55.56vw; overflow: hidden; outline: none; background: #f0e5cf url("/images/shelf/table.webp") 50% / cover; color: var(--on-photo); }
+  html[data-dim] .shelf-table { background-color: #6b6b6b; background-blend-mode: multiply; }
+  .shelf-tray { position: absolute; inset: 0 auto auto 0; width: 100%; height: auto; filter: var(--photo); pointer-events: none; }
+  .shelf-slide { animation: take .7s cubic-bezier(.2, .8, .3, 1); }
+  .shelf-say { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1em; width: 37%; margin-left: 57%; padding-block: 2.5em; }
+  .shelf-say h2 { font-size: 2.6em; line-height: 1.1; }
+  .shelf-say > p { font-size: 1.2em; }
+  .shelf-say .shelf-small { font-size: 1em; }
+  .shelf-say > .btn:not(.btn-blue) { color: var(--color-ink); }
+  .shelf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+  .shelf-two .btn { width: 100%; padding-inline: .6em; min-height: 68px; font-size: 1.15em; }
+  .shelf-two p { margin-top: .5em; }
+  #hands:empty { display: none; }
+  .shelf-how { padding: 1em 1.2em; border-radius: 8px; background: var(--color-card); color: var(--color-ink); }
+  .shelf-how > * + * { margin-top: .6em; }
+
+  .shelf-pad { padding: 72px 6%; }
+  .shelf-gems { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 60px; }
+  .shelf-gems > div { flex: 1 1 320px; max-width: 34em; }
+  .shelf-gems h2 { font-size: 2em; }
+  .shelf-gems p { margin-top: .6em; font-size: 1.15em; }
+  .shelf-beads { flex: 1 1 320px; max-width: 640px; }
+  .shelf-white { background: var(--color-card); }
+  .shelf-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 4em; }
+  .shelf-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 5em; margin-top: 1.6em; }
+  :is(.shelf-three, .shelf-notes) > div { display: flex; flex-direction: column; align-items: flex-start; gap: .7em; }
+  :is(.shelf-three, .shelf-notes) .btn { margin-top: .4em; }
+  .shelf-note { max-width: 62em; margin-top: 3em; color: var(--color-soft); }
+  .shelf-blue { background: var(--color-tint); }
+  .shelf-blue h2 { font-size: 2em; }
+  .shelf-foot { display: grid; gap: 1.6em; padding-block: 40px 48px; }
+  .shelf-switches { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Tablets: the words stand above the shelf, and the menu folds up. Bigger words need the same room a little sooner. */
+  @media (max-width: 1023px) {
+    .shelf-words { position: relative; left: 0; top: 0; width: auto; padding: 104px 6% 0; }
+    .shelf-words p { max-width: 34em; }
+    .shelf-photo { margin-top: -15%; }
+    .shelf-photo > picture img { mask-image: linear-gradient(transparent 14%, #000 34%); }
+    .btn.shelf-open { display: inline-flex; }
+    .shelf-more { display: block; }
+    .shelf-top { font-size: 1em; }
+    .shelf-say { width: 36%; margin-left: 59%; }
+    .shelf-menu { position: absolute; inset: 78px 16px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 22px 20px; border-radius: 12px; background: var(--color-card); color: var(--color-ink); box-shadow: 0 12px 50px rgb(34 49 59 / .35); font-size: 1.15em; }
+    .shelf-menu[data-open] { display: flex; }
+    .shelf-menu :is(a, .shelf-more) { padding-block: 13px; text-align: left; }
+    .shelf-menu .btn { margin-top: 10px; }
+    .shelf-three, .shelf-notes { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
+  /* Phones: the tall picture, and the words of a tray under it */
+  @media (max-width: 720px) {
+    .shelf-pad { padding: 56px 20px; }
+    .shelf-top { padding-inline: 20px; font-size: min(1em, 4.3vw); }
+    .shelf-words { position: absolute; padding: 88px 20px 0; }
+    .shelf-words h1 { font-size: clamp(2rem, 11vw, 2.8rem); }
+    /* Never so big that the words reach the shelf. */
+    .shelf-words p { font-size: min(1.12em, 4.75vw); line-height: 1.45; }
+    .shelf-photo { aspect-ratio: 390 / 870; margin-top: 0; }
+    .shelf-photo > picture img { mask-image: none; }
+    .shelf-gap { clip-path: inset(var(--tt) var(--tr) var(--tb) var(--tl)); }
+    .shelf-space { inset: var(--tt) var(--tr) var(--tb) var(--tl); }
+    .shelf-space > span { height: 28%; font-size: max(.75rem, 3.3vw); }
+    .shelf-table { padding-top: 79vw; }
+    .shelf-tray { inset: -24px auto auto -15.5%; width: 200%; max-width: none; }
+    .shelf-say { width: auto; margin: 0; padding: 0 20px 40px; }
+  }
+}
+@keyframes take { from { transform: translateY(-34%) scale(.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .shelf-slide { animation: none; } }

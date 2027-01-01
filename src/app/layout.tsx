@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Footer } from "@/components/Footer";
 import { Helpers } from "@/components/Helpers";
 import { QaBar } from "@/components/QaBar";
-import { SideRail } from "@/components/SideRail";
 import { SvgDefs } from "@/components/SvgDefs";
-import { TopNav } from "@/components/TopNav";
+import { Town } from "@/components/Town";
 import { GAMES } from "@/data/games";
 import { APP_FIRST } from "@/lib/in-app";
 import { isPlayable } from "@/lib/playable";
@@ -36,15 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <SvgDefs />
         <QaBar />
-        <div className="town">
-          <SideRail />
-          <div className="flex min-w-0 flex-col">
-            <TopNav />
-            <main>{children}</main>
-            <Footer />
-          </div>
-        </div>
-        <Helpers games={GAMES.filter((g) => isPlayable(g.slug)).map(({ slug, title }) => ({ slug, title }))} />
+        <Town helpers={<Helpers games={GAMES.filter((g) => isPlayable(g.slug)).map(({ slug, title }) => ({ slug, title }))} />}>{children}</Town>
       </body>
     </html>
   );

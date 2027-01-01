@@ -6,7 +6,7 @@ import { explorerName, useExplorer, useReady } from "@/lib/store";
 import { Avatar } from "./Avatar";
 import { Gem } from "./icons";
 
-/** The name of the site, the gems and log in, at the top of every page. */
+/** The name of the site, the gems and log in, at the top of the pages in the Block Town look. */
 export function TopNav() {
   const s = useExplorer();
   // No gems and nothing to log in to on the Screen-Free pages and in Calm Mode.

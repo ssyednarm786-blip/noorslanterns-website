@@ -23,7 +23,7 @@ export const GameIcon = ({ slug }: { slug: string }) => <Icon d={ICONS[slug] ?? 
 /** Under the name of a game that is not for children. */
 export const AdultsOnly = ({ game }: { game: Game }) => game.adultsOnly ? <span className="-mt-1.5 flex items-center gap-1 font-medium"><Lock className="size-4" />Adults only</span> : null;
 
-/** The other games, at the foot of a game's page. The home page has its own bar, where a game is picked first. */
+/** The other games, at the foot of a game's page. */
 export const GameBar = ({ games, playable }: { games: Game[]; playable: string[] }) => (
   <nav aria-label="Other games" className="bar">
     {games.map((g) => (
