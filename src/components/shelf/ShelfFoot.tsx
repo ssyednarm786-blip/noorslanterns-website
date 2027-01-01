@@ -1,22 +1,52 @@
 "use client";
+import Link from "next/link";
+import { useState } from "react";
+import { CONTACT_EMAIL } from "@/data/plans";
 import { setPanel, usePanel } from "@/lib/panel";
 import { setRoom, useExplorer } from "@/lib/store";
-import { FooterLine, FooterLinks } from "../Footer";
+import { BusinessLink } from "../BusinessLink";
+import { YEARS } from "../Footer";
+import { ReportButton } from "../ReportButton";
+import { SubscribeLink } from "../SubscribeLink";
+import { WorkLink } from "../WorkLink";
 
 const SWITCHES = [["Dim the lights", "dim"], ["Bigger words", "big"], ["Quiet games", "muted"]] as const;
 
-/** The switches, Fanoos and the small links, at the foot of the pages in The Learning Shelf look. */
+/** The foot of the pages in The Learning Shelf look: the switches, Fanoos and three links, with room around them.
+ *  Every other link is one tap away, behind More. A new link goes there, so this stays calm. */
 export function ShelfFoot() {
   const s = useExplorer();
   const panel = usePanel();
+  const [more, setMore] = useState(false);
   return (
-    <footer className="shelf-pad shelf-foot">
-      <div role="group" aria-label="Make it feel right" className="shelf-switches">
-        {SWITCHES.map(([label, key]) => <button key={key} type="button" className="chip" aria-pressed={s[key]} onClick={() => setRoom({ [key]: !s[key] })}>{label}</button>)}
-        <button type="button" className="btn btn-blue" aria-expanded={panel === "fanoos"} onClick={() => setPanel(panel === "fanoos" ? null : "fanoos")}>Ask Fanoos</button>
+    <footer className="shelf-foot">
+      <div className="shelf-foot-row">
+        <div role="group" aria-label="Make it feel right" className="shelf-switches">
+          {SWITCHES.map(([label, key]) => <button key={key} type="button" className="chip" aria-pressed={s[key]} onClick={() => setRoom({ [key]: !s[key] })}>{label}</button>)}
+        </div>
+        <nav aria-label="Footer" className="shelf-foot-links">
+          <button type="button" className="btn" aria-expanded={panel === "fanoos"} onClick={() => setPanel(panel === "fanoos" ? null : "fanoos")}>Ask Fanoos</button>
+          <Link href="/about/">About</Link>
+          <Link href="/privacy/">Privacy policy</Link>
+          <Link href="/support/">Support</Link>
+          <button type="button" className="shelf-foot-more" aria-expanded={more} aria-controls="foot-more" onClick={() => setMore(!more)}>{more ? "Less" : "More"}</button>
+        </nav>
       </div>
-      <FooterLinks />
-      <FooterLine />
+      {/* Always in the page, so search engines find the terms and the cookies policy. */}
+      <nav id="foot-more" aria-label="More links" hidden={!more} className="shelf-foot-all">
+        <Link href="/screen-free/">Screen-Free</Link>
+        <Link href="/terms/">Terms</Link>
+        <Link href="/cookies/">Cookies</Link>
+        <SubscribeLink />
+        <WorkLink />
+        <BusinessLink />
+        <ReportButton />
+      </nav>
+      <p className="shelf-foot-row shelf-foot-line">
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        <span>Made with care by NoorKanz</span>
+        <span suppressHydrationWarning>&copy; {YEARS} Noor&rsquo;s Lanterns</span>
+      </p>
     </footer>
   );
 }
