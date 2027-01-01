@@ -22,7 +22,7 @@ export function LinkAsleep() {
   return (
     <div className="card text-center">
       <h1 className="!text-[clamp(1.9rem,4vw,2.8rem)]">Time for a fresh link</h1>
-      {state === "sent" ? <p role="status" className="mt-5">{SENT}</p> : <button type="button" onClick={fresh} disabled={state === "going"} className="btn btn-green btn-big mt-6">{WORDS.expired}</button>}
+      {state === "sent" ? <p role="status" className="mt-5">{SENT}</p> : <button type="button" onClick={fresh} disabled={state === "going"} className="btn btn-blue mt-6">{WORDS.expired}</button>}
       <p role="alert" className="mt-3 font-bold">{problem}</p>
       <p className="mt-3 text-soft">For your safety, new links go only to the email that paid.</p>
     </div>
@@ -45,7 +45,7 @@ export function MyLinks() {
           <p>Type the email you paid with. We will send fresh links to your files, or the page for your session.</p>
           <label htmlFor="mine" className="mt-5 block font-bold">A grown-up&rsquo;s email</label>
           <input id="mine" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field mt-2" />
-          <button type="submit" disabled={state === "going"} className="btn btn-green btn-big mt-4">Resend my links</button>
+          <button type="submit" disabled={state === "going"} className="btn btn-blue mt-4">Resend my links</button>
           <p role="alert" className="mt-3 font-bold">{problem}</p>
         </form>
       )}

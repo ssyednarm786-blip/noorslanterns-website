@@ -26,7 +26,7 @@ test("the privacy policy is true: no tracking tools, and no outside address that
 });
 
 test("the policies are easy to find, and their license files exist", () => {
-  const footer = read("src/components/Footer.tsx");
+  const footer = read("src/components/shelf/ShelfFoot.tsx");
   for (const page of ["privacy", "terms", "cookies"]) assert.ok(footer.includes(`href="/${page}/"`), page);
   for (const [, file] of read("src/app/terms/page.tsx").matchAll(/href="(\/[^"]+\.txt)"/g)) assert.ok(existsSync(new URL(`public${file}`, root)), file);
 });

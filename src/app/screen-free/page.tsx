@@ -14,22 +14,22 @@ const HOW = [
 
 export default function ScreenFree() {
   return (
-    <div className="quiet-page">
-      <header className="quiet-hero">
+    <>
+      <section className="opening">
         <div>
           <h1>Screen-Free</h1>
-          <p className="quiet-lead">Welcome. If you would rather your child did not play on a computer, this page is for you. We make a computer game, and we think that is a very reasonable thing to want.</p>
+          <p>Welcome. If you would rather your child did not play on a computer, this page is for you. We make a computer game, and we think that is a very reasonable thing to want.</p>
           <p>Here are the stories of the prophets, peace be upon them, with things to hold, sort and match. The activities are Montessori-inspired: one skill at a time, at your child&rsquo;s own pace, with no points and no prizes. Families of every faith are welcome.</p>
         </div>
-        <div className="quiet-still" aria-hidden="true"><Thing id="bowl" /><Thing id="leaf" /><Thing id="spoon" /></div>
-      </header>
-
-      <section>
-        <h2>How it works</h2>
-        <ol className="quiet-how">{HOW.map(([name, how]) => <li key={name}><h3>{name}</h3><p>{how}</p></li>)}</ol>
+        <img src="/images/pages/hands.webp" alt="Things to hold on a linen cloth: a wooden bowl of water, a wooden spoon, three leaves and three smooth stones." width={1248} height={988} />
       </section>
 
-      <section id="trays">
+      <section className="band band-white">
+        <h2>How it works</h2>
+        <ol className="three quiet-how">{HOW.map(([name, how]) => <li key={name}><h3>{name}</h3><p>{how}</p></li>)}</ol>
+      </section>
+
+      <section id="trays" className="band">
         <h2>Lantern Trays</h2>
         <p>Four short stories, each with one activity. For ages 3 to 6, with a grown-up nearby.</p>
         <ul className="quiet-trays">
@@ -43,9 +43,9 @@ export default function ScreenFree() {
         <Review>The stories are waiting for a scholar&rsquo;s review. Every story point shows its source.</Review>
       </section>
 
-      <section>
+      <section className="band band-tint">
         <h2>Activities by age</h2>
-        <div className="quiet-ages">
+        <div className="three quiet-ages">
           {BY_AGE.map(({ age, screen, ideas }) => (
             <div key={age}>
               <h3>Ages {age}</h3>
@@ -56,25 +56,26 @@ export default function ScreenFree() {
         </div>
       </section>
 
-      <section>
-        <h2>To print</h2>
-        <ul className="quiet-links">
-          <li><Link href="/screen-free/print/matching/">Matching cards</Link></li>
-          <li><Link href="/screen-free/print/timeline/">Prophets timeline</Link></li>
-          <li><Link href="/screen-free/print/names/">99 Names bead chain cards</Link></li>
-        </ul>
-        <p className="quiet-soft">They fit both A4 and US Letter paper.</p>
+      <section className="band band-white two">
+        <div>
+          <h2>To print</h2>
+          <ul className="quiet-links">
+            <li><Link href="/screen-free/print/matching/">Matching cards</Link></li>
+            <li><Link href="/screen-free/print/timeline/">Prophets timeline</Link></li>
+            <li><Link href="/screen-free/print/names/">99 Names bead chain cards</Link></li>
+          </ul>
+          <p className="quiet-soft">They fit both A4 and US Letter paper.</p>
+        </div>
+        <div>
+          <h2>A few things we keep to</h2>
+          <ul className="dots">
+            <li>We never draw, model or act out a prophet or an angel. There are no people in these pictures at all.</li>
+            <li>We write (AS) after a prophet&rsquo;s name. It is short for alayhis salam, &ldquo;peace be upon him&rdquo;.</li>
+            <li>Pages with Allah&rsquo;s name or a story from the Quran are best kept off the floor and out of the bin.</li>
+            <li>We are Montessori-inspired. We are not a Montessori school, and nobody here will inspect your shelves.</li>
+          </ul>
+        </div>
       </section>
-
-      <section>
-        <h2>A few things we keep to</h2>
-        <ul className="quiet-list">
-          <li>We never draw, model or act out a prophet or an angel. There are no people in these pictures at all.</li>
-          <li>We write (AS) after a prophet&rsquo;s name. It is short for alayhis salam, &ldquo;peace be upon him&rdquo;.</li>
-          <li>Pages with Allah&rsquo;s name or a story from the Quran are best kept off the floor and out of the bin.</li>
-          <li>We are Montessori-inspired. We are not a Montessori school, and nobody here will inspect your shelves.</li>
-        </ul>
-      </section>
-    </div>
+    </>
   );
 }

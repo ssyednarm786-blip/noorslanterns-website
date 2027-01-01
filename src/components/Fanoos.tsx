@@ -26,11 +26,12 @@ const TOPICS: Record<Topic, { kind: string; reply: string; next: Step }> = {
 // Kept while the page is open, so closing the window by accident does not lose a half-written note.
 let kept: Chat = { lines: [{ text: HELLO }], step: "start", draft: EMPTY };
 
-/** Fanoos is a block lantern. Like Noor and the explorers, it has no face. */
+/** Fanoos is a brass lantern. Like Noor and the explorers, it has no face. */
 export const FanoosLamp = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 38 46" className={className} aria-hidden="true">
-    <path d="M12 0h14v5H12zM7 5h24v7H7z" fill="#a8792a" /><path d="M7 12h24v26H7z" fill="#c08b32" />
-    <path d="M11 15h16v20H11z" fill="#ffe08a" /><path d="M15 21h8v14h-8z" fill="#fff6d6" /><path d="M4 38h30v7H4z" fill="#8a5e1c" />
+    <circle cx="19" cy="4" r="2.6" fill="none" stroke="#a8792a" strokeWidth="1.8" /><path d="M8 15c1-5 6-8 11-8s10 3 11 8z" fill="#b9822f" />
+    <path d="M9 15h20c2.600 7 2.600 15 0 22H9c-2.600-7-2.600-15 0-22z" fill="#ffd98a" /><path d="M19 20c3 4 4 6 4 9a4 4 0 0 1-8 0c0-3 1-5 4-9z" fill="#fff6d6" />
+    <path d="M9 15c-2.600 7-2.600 15 0 22M19 15v22M29 15c2.600 7 2.600 15 0 22M7.400 15h23.200" fill="none" stroke="#b9822f" strokeWidth="1.8" /><path d="M8 37h22l2.500 7.500h-27z" fill="#a8792a" />
   </svg>
 );
 

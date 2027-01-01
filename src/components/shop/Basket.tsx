@@ -44,7 +44,7 @@ export function Basket() {
         <div className="card mt-2 text-center">
           <img src="/images/shop/biscuit-basket.webp" alt="" width={960} height={720} className="basket-cat" />
           <p className="text-[1.2rem]">{WORDS.empty}</p>
-          <Link href="/shop/" className="btn btn-green btn-big mt-5">Look around the Shop</Link>
+          <Link href="/shop/" className="btn btn-blue mt-5">Look around the Shop</Link>
         </div>
       ) : (
         <div className="card mt-2">
@@ -74,7 +74,7 @@ export function Basket() {
           )}
           {both.map(({ item, bundles }) => <p key={item} className="mt-4">{product(item)!.name}: this is in both {bundles.map((b) => entry(b)!.name).join(" and ")}. You only need it once, so please check that you want both packs.</p>)}
           <p className="mt-6 flex items-baseline justify-between text-[1.5rem] font-bold"><span>Total</span><span className="tabular-nums">{money(total(basket))}</span></p>
-          <button type="button" aria-haspopup="dialog" disabled={!status?.ready || twice.length > 0 || gone.length > 0} onClick={() => setPaying(true)} className="btn btn-green btn-big mt-4 w-full">Check out</button>
+          <button type="button" aria-haspopup="dialog" disabled={!status?.ready || twice.length > 0 || gone.length > 0} onClick={() => setPaying(true)} className="btn btn-blue mt-4 w-full">Check out</button>
           <p className="mt-4 text-[1rem] text-soft">You pay once, on Stripe&rsquo;s secure page. Your files arrive by email and on the next page. See <Link className="link" href="/shop/refunds/">refunds</Link> and the <Link className="link" href="/shop/license/">license</Link>.</p>
         </div>
       )}
@@ -82,7 +82,7 @@ export function Basket() {
         <GrownUpGate reason={gentle ? "This part is for grown-ups. Please answer first." : WORDS.grownUp}>
           <p className="mt-4">You will pay <strong>{money(total(basket))}</strong> for {basket.length} {basket.length === 1 ? "item" : "items"}, plus any sales tax. This is one payment, and nothing renews.</p>
           <p className="mt-3">We ask only for a grown-up&rsquo;s email, so we can send the files. By continuing, you agree to our <Link className="link" href="/terms/">terms</Link>.</p>
-          <button type="button" className="btn btn-green btn-big mt-5" disabled={going} onClick={pay}>{going ? "Opening the payment page" : "Continue to payment"}</button>
+          <button type="button" className="btn btn-blue mt-5" disabled={going} onClick={pay}>{going ? "Opening the payment page" : "Continue to payment"}</button>
           <p role="alert" className="mt-3 font-bold">{problem}</p>
         </GrownUpGate>
       </Dialog>

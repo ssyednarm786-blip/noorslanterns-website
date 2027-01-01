@@ -99,7 +99,7 @@ export function Bedtime({ stories }: { stories: Story[] }) {
           <label key={s.id}><input type="checkbox" checked={chosen.includes(s.id)} onChange={(e) => setChosen(e.target.checked ? [...chosen, s.id] : chosen.filter((c) => c !== s.id))} />{s.name}</label>
         ))}
       </fieldset>
-      <button type="button" className="btn btn-blue btn-big" onClick={start}>Start, and go dark</button>
+      <button type="button" className="btn btn-blue" onClick={start}>Start, and go dark</button>
       <p role="alert">{problem}</p>
       {dark && (
         <div ref={night} className="night" tabIndex={-1} role="dialog" aria-modal="true" aria-label="The story is playing. Press Escape, or touch twice, to stop."

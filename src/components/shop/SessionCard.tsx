@@ -26,7 +26,7 @@ export function SessionCard() {
         <p className="price">{money(SESSION.price)} <span>for {SESSION.minutes} minutes</span></p>
         <p>Monday to Friday, starting at 10:00 or 11:00 AM Central Time. {typeof next === "number" && <strong>First open time for you: {new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(next)}.</strong>} You pick your time right after you pay.</p>
         <div className="flex flex-wrap gap-3">
-          <button type="button" className="btn btn-green btn-big" disabled={going || !status?.session || next === null} onClick={pay}>{going ? "Opening the payment page" : `Pay ${money(SESSION.price)} and pick a time`}</button>
+          <button type="button" className="btn btn-blue" disabled={going || !status?.session || next === null} onClick={pay}>{going ? "Opening the payment page" : `Pay ${money(SESSION.price)} and pick a time`}</button>
           <Link href="/work-with-me/#ai-project" className="btn">Need it built for you?</Link>
         </div>
         {status && !status.session && <p className="font-bold">{status.ready ? "Sessions aren’t open for booking yet." : PLAIN.closed}</p>}

@@ -84,7 +84,7 @@ function SessionPage({ k }: { k: string }) {
       {choosing && (
         <div className="card mt-3">
           <Times times={page.times} zone={zone} setZone={setZone} picked={picked} pick={(t) => { setPicked(t); setProblem(""); }} />
-          {moving && page.state === "booked" && <div className="mt-6 flex flex-wrap gap-3"><button type="button" className="btn btn-green btn-big" disabled={going || !picked} onClick={() => act("move", { start: picked }, "Your session has moved. A new calendar invite is on its way.")}>{picked ? `Move to ${say(picked, zone, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "Pick a new time first"}</button><button type="button" className="btn" onClick={() => { setMoving(false); setPicked(null); setProblem(""); }}>Keep my old time</button></div>}
+          {moving && page.state === "booked" && <div className="mt-6 flex flex-wrap gap-3"><button type="button" className="btn btn-blue" disabled={going || !picked} onClick={() => act("move", { start: picked }, "Your session has moved. A new calendar invite is on its way.")}>{picked ? `Move to ${say(picked, zone, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "Pick a new time first"}</button><button type="button" className="btn" onClick={() => { setMoving(false); setPicked(null); setProblem(""); }}>Keep my old time</button></div>}
           {page.state === "choose" && page.times.length > 0 && (
             <form className="mt-8 border-t-2 border-tint pt-6" onSubmit={(e) => { e.preventDefault(); if (!picked) return setProblem("Please pick a time first."); act("book", { ...form, start: picked, zone }, WORDS.booked); }}>
               <h2 className="!text-[1.5rem]">Tell me a little about the work</h2>
@@ -96,7 +96,7 @@ function SessionPage({ k }: { k: string }) {
                     : <input id={`s-${id}`} required type={id === "email" ? "email" : "text"} maxLength={id === "business" ? 300 : 120} autoComplete={auto} className="field mt-2" value={form[id]} onChange={(e) => setForm({ ...form, [id]: e.target.value })} />}
                 </div>
               ))}
-              <button type="submit" disabled={going} className="btn btn-green btn-big mt-6 max-sm:w-full">{picked ? `Book ${say(picked, zone, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "Book my session"}</button>
+              <button type="submit" disabled={going} className="btn btn-blue mt-6 max-sm:w-full">{picked ? `Book ${say(picked, zone, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "Book my session"}</button>
             </form>
           )}
         </div>
@@ -149,7 +149,7 @@ export function Owner() {
       <p className="mt-4 text-[1.2rem] font-bold">{say(page.start!, OWNER, FULL)}</p>
       <p className="mt-2">{page.name}. {page.business}</p><p className="mt-1">Takes the most time: {page.task}</p>
       <p className="mt-4">This refunds the full {money(page.amount)}, opens the time again and tells the customer by email.</p>
-      <button type="button" className="btn btn-blue btn-big mt-5" disabled={going} onClick={async () => { setGoing(true); setProblem(""); try { await shop("owner-cancel", { k }); await load(k); } catch (e) { setProblem((e as Error).message); } setGoing(false); }}>Cancel and refund</button>
+      <button type="button" className="btn btn-blue mt-5" disabled={going} onClick={async () => { setGoing(true); setProblem(""); try { await shop("owner-cancel", { k }); await load(k); } catch (e) { setProblem((e as Error).message); } setGoing(false); }}>Cancel and refund</button>
       <p role="alert" className="mt-3 font-bold">{problem}</p>
     </div>
   );

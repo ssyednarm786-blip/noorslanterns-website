@@ -58,14 +58,10 @@ test("the consulting card promises nothing and names nobody", () => {
 });
 
 test("the button is on the website only, and never on a game page", () => {
-  const rail = read("src/components/SideRail.tsx");
-  assert.deepEqual([...rail.matchAll(/\{ label: "(\w+)"/g)].map((m) => m[1]), ["Home", "Games", "Explorer", "Move", "Shop", "Parents"]);
-  const top = read("src/components/shelf/ShelfTop.tsx"); // the menu of The Learning Shelf pages
+  const top = read("src/components/shelf/ShelfTop.tsx");
   assert.deepEqual([...top.matchAll(/\{ label: "(\w+)"/g)].map((m) => m[1]), ["Home", "Games", "Explorer", "Move", "Parents", "Shop"]);
-  for (const menu of [rail, top]) {
-    assert.match(menu, /!APP_BUILD && !path\.startsWith\("\/play\/"\)/);
-    assert.match(menu, /not-in-app/);
-  }
+  assert.match(top, /!APP_BUILD && !path\.startsWith\("\/play\/"\)/);
+  assert.match(top, /not-in-app/);
 });
 
 test("a basket is offered the bundle that saves the most, and only when it saves", () => {

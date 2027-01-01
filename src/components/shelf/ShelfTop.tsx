@@ -18,7 +18,7 @@ const LINKS = [
   { label: "Shop", href: "/shop/" },
 ];
 
-/** The name, the menu and log in, at the top of the pages in The Learning Shelf look. */
+/** The name and the menu, at the top of every page. At the end stands Log in on the home page, the basket in the Shop, and the way back everywhere else. */
 export function ShelfTop() {
   const s = useExplorer();
   const ready = useReady(); // Until this browser's save is read, "Log in" could be wrong.
@@ -27,7 +27,7 @@ export function ShelfTop() {
   // Nothing is offered for sale during play, and nothing at all inside an app (see src/lib/in-app.ts).
   const links = LINKS.filter((l) => l.label !== "Shop" || (!APP_BUILD && !path.startsWith("/play/")));
   const shop = !APP_BUILD && path.startsWith("/shop/");
-  const back = path.startsWith("/parents/") || path === "/avatar/"; // These pages have a way back to the shelf in place of Log in.
+  const back = path !== "/" && !shop;
   const open = (panel: Panel) => { setMenu(false); setPanel(panel); };
 
   return (
@@ -35,7 +35,7 @@ export function ShelfTop() {
       <a href="/" className="shelf-name"><img src="/images/lantern.svg" alt="" width={50} height={50} />Noor&rsquo;s Lanterns</a>
       <nav id="menu" aria-label="Main" className="shelf-menu" data-open={menu || undefined}>
         {/* Plain links, because Move and Games only change the part after #, and the home page listens for that. */}
-        {links.map(({ label, href }) => <a key={label} href={href} className={label === "Shop" ? "not-in-app" : undefined} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined} onClick={() => setMenu(false)}>{label}</a>)}
+        {links.map(({ label, href }) => <a key={label} href={href} className={label === "Shop" ? "not-in-app" : undefined} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : label === "Games" && path.startsWith("/play/") ? "true" : undefined} onClick={() => setMenu(false)}>{label}</a>)}
         <button type="button" className="shelf-more" onClick={() => open("fanoos")}>Ask Fanoos</button>
         <button type="button" className="shelf-more" onClick={() => open("report")}>Report a problem</button>
         {!shop && !back && <button type="button" className={`btn ${ready ? "" : "invisible"}`} onClick={() => open("login")}>{s.name ? explorerName(s) : "Log in"}</button>}
