@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { GAMES } from "../src/data/games.ts";
+import { MOVE, MOVES, TRAYS } from "../src/data/shelf.ts";
+
+const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8");
+const trays = Object.entries(TRAYS);
+
+test("every game for children has a tray, and a game for adults never stands on the shelf", () => {
+  for (const g of GAMES) assert.equal(g.slug in TRAYS, !g.adultsOnly, `${g.slug}: see "Give it a tray" in docs/add-a-game.md`);
+  for (const [id] of trays) assert.ok(id === MOVE || GAMES.some((g) => g.slug === id), `${id} is not a game in games.ts`);
+});
+
+test("every tray has its picture, and something to do with real hands", () => {
+  for (const [id, t] of trays) {
+    assert.ok(existsSync(new URL("public" + t.photo, root)), t.photo);
+    assert.ok(t.label && t.alt, id);
+    if (id !== MOVE) assert.ok(t.hands.what && t.hands.how, `${id} has nothing to do off screen`);
+  }
+  assert.ok(MOVES.length >= 4);
+  for (const size of ["desk", "phone"]) for (const kind of ["", "-empty"]) assert.ok(existsSync(new URL(`public/images/shelf/${size}${kind}.webp`, root)), size + kind);
+});
+
+test("no two trays share a space", () => {
+  for (const size of ["wide", "tall"]) for (const [id, t] of trays) {
+    const [l, top, r, b] = t[size];
+    assert.ok(l >= 0 && top >= 0 && r <= 100 && b <= 100 && l < r && top < b, `${id} ${size}`);
+    for (const [other, o] of trays) if (other !== id) assert.ok(r <= o[size][0] || o[size][2] <= l || b <= o[size][1] || o[size][3] <= top, `${id} and ${other} overlap in the ${size} picture`);
+  }
+});
+
+test("the shelf shows no age, and a prophet's name would have (AS)", () => {
+  const words = JSON.stringify(TRAYS) + read("src/components/shelf/LearningShelf.tsx");
+  assert.doesNotMatch(words, /\bages? (of )?\d|\d ?\+ years|\d years old|"\d+\+"/i);
+  assert.match(words, /The prophets \(AS\) are never shown/);
+});
+
+test("the home page keeps its promises to parents", () => {
+  const page = read("src/components/shelf/LearningShelf.tsx"), foot = read("src/components/shelf/ShelfFoot.tsx");
+  assert.match(page, /POLICIES_UPDATED/, "the policies promise a note on the home page when they change");
+  for (const key of ["dim", "big", "muted"]) assert.ok(foot.includes(`"${key}"`), key);
+  assert.match(foot, /<FooterLinks \/>/);
+});
