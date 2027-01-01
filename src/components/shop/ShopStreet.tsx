@@ -29,7 +29,7 @@ export function ShopStreet() {
     wasDeclined().then((declined) => setLeft(declined ? PLAIN.declined : "You left the payment page, so nothing was charged."));
   }, []);
   const books = from("books"), classes = from("classes"), [library, four] = packs("books"), [duo] = packs("classes");
-  const each = short(classes[0].price), done = (stall: StallId) => cards(stall).length > 0 && <div className="goods-row goods-row-wide">{cards(stall)}</div>;
+  const done = (stall: StallId) => cards(stall).length > 0 && <div className="goods-row goods-row-wide">{cards(stall)}</div>;
 
   const goods: Record<StallId, React.ReactNode> = {
     print: (
@@ -54,7 +54,7 @@ export function ShopStreet() {
     classes: (
       <>
         <p>{LINE.classes} {classes[0].includes}. A parent buys the class and sets up any accounts.</p>
-        <div className="goods-row goods-row-two">{classes.map((p, i) => <ItemCard key={p.id} item={p} note={`${each}${i ? `, or both classes for ${short(duo.price)}` : ""}. Coming soon`} />)}</div>
+        <div className="goods-row goods-row-two">{classes.map((p, i) => <ItemCard key={p.id} item={p} note={`${short(p.price)}${i ? `, or both classes for ${short(duo.price)}` : ""}. Coming soon`} />)}</div>
         {done("classes")}
       </>
     ),

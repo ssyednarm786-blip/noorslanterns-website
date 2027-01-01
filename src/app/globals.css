@@ -97,8 +97,9 @@ html[data-big] { font-size: 122%; }
   html[data-app] .not-in-app, html:not([data-app]) .only-in-app { display: none; }
 
   @media (max-width: 760px) {
-    .corner { right: 12px; bottom: 12px; }
-    .chat { height: min(620px, 100dvh - 100px); }
+    /* On a phone Fanoos fills the screen, so no cut-off piece of the page looks out above it. */
+    .corner { inset: 0; }
+    .chat { width: 100%; height: 100%; border-radius: 0; }
     .card { padding: 1.3rem 1.25rem; }
   }
 }

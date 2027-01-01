@@ -6,7 +6,8 @@ import { addToBasket, useBasket } from "@/lib/basket";
 import { entry, inside, isBundle, sellable } from "@/lib/market";
 import { useShop } from "@/lib/shop-api";
 
-/** "Add to basket", or the reason why not. What it says back is real text, so screen readers hear it too. */
+/** "Add to basket", or the reason why not. It works before the Shop opens too: the basket waits, and only paying is closed.
+ *   What it says back is real text, so screen readers hear it too. */
 export function AddButton({ id, big }: { id: string; big?: boolean }) {
   const basket = useBasket();
   const status = useShop();
@@ -27,7 +28,7 @@ export function AddButton({ id, big }: { id: string; big?: boolean }) {
   if (within) return <p className="soon">Already in your {entry(within)!.name}</p>;
   return (
     <div className="add">
-      <button type="button" disabled={!status?.ready} onClick={() => { addToBasket(id); setAdded(true); }} className={`btn btn-blue ${big ? "btn-big" : ""}`}>Add to basket<span className="sr-only">: {name}{isBundle(e) ? ", bundle" : ""}</span></button>
+      <button type="button" onClick={() => { addToBasket(id); setAdded(true); }} className={`btn btn-blue ${big ? "btn-big" : ""}`}>Add to basket<span className="sr-only">: {name}{isBundle(e) ? ", bundle" : ""}</span></button>
       <p role="status" />
     </div>
   );

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { scrub, sendNote, topicOf } from "../src/lib/notes.ts";
+import { noteMail, scrub, sendNote, topicOf } from "../src/lib/notes.ts";
 
 test("private details are taken out of notes", () => {
   assert.equal(scrub(" I am at kid@mail.com or 214-555-0199, see www.my-page.com/me "), "I am at [email removed] or [number removed], see [link removed]");
@@ -28,4 +28,18 @@ test("a note says it was sent only when the mail service took it", async (t) => 
   assert.equal(sent[2][0], "https://formsubmit.co/ajax/littlenoorslanterns@gmail.com");
   assert.equal(sent[2][1].Message, "The boat froze. Call [number removed]");
   assert.ok(!("email" in sent[2][1]));
+});
+
+test("a sleeping mail service is asked twice, and the visitor hears the truth", async (t) => {
+  globalThis.location = { pathname: "/shop/", hostname: "noorslanterns.com" };
+  Object.assign(globalThis, { innerWidth: 360, innerHeight: 660 });
+  const note = { kind: "Something broke", place: "Ramadan Bazaar", text: "There is no sound. Call 214 555 0199" };
+  const realNow = Date.now, later = realNow() + 60_000; t.mock.method(Date, "now", () => later + realNow() % 1000);
+  let asked = 0, plan = ["down", "down"];
+  t.mock.method(globalThis, "fetch", async () => { const now = plan[asked++]; if (now === "down") throw new TypeError("Failed to fetch"); if (now === 522) return new Response("<html>", { status: 522 }); return Response.json({ success: "true" }); });
+  await assert.rejects(sendNote(note, 0), (e) => /isn’t answering right now/.test(e.message) && !/your internet|check the internet/i.test(e.message)); assert.equal(asked, 2);
+  asked = 0; plan = [522, 522]; await assert.rejects(sendNote(note, 0), /isn’t answering/); assert.equal(asked, 2);
+  asked = 0; plan = ["down", "up"]; await sendNote(note, 0); assert.equal(asked, 2, "the second try got through");
+  const mail = decodeURIComponent(noteMail(note));
+  assert.match(mail, /^mailto:littlenoorslanterns@gmail\.com\?subject=Something broke: Ramadan Bazaar&body=There is no sound/); assert.ok(!mail.includes("0199"), "the phone number stays out of the email too");
 });

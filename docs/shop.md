@@ -83,6 +83,7 @@ Good to know:
 - **Refund somebody:** in Stripe, open the payment and press Refund, for the full amount. Their links close by themselves. If it was a session, its time opens again and they get an email.
 - **Cancel a session:** use the link in the email you got about it. It refunds the customer and tells them.
 - **Put a new item on sale:** add it to `shop/items` in the game project, run steps 5 above, run `node shop/previews.mjs`, then set `previews`, `includes` and `ready: true` in `src/data/market.ts`.
+- **The basket works before the Shop opens.** Only paying is closed, and the basket page says so.
 - **Previews always carry the strong watermark,** across every piece that can be cut out. `shop/previews.mjs` adds it.
 
 ## Try it on your computer

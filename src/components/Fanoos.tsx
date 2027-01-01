@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { scrub, sendNote, topicOf, type Topic } from "@/lib/notes";
+import { noteMail, scrub, sendNote, topicOf, type Topic } from "@/lib/notes";
 import { setPanel } from "@/lib/panel";
 import { Close } from "./icons";
 
@@ -114,6 +114,7 @@ export function Fanoos({ places }: { places: string[] }) {
             <p>{draft.text}</p>
             <button type="button" className="btn btn-blue mt-2" disabled={sending} onClick={send}>{sending ? "Sending" : problem ? "Try again" : "Send it"}</button>
             <p role="alert" className="font-bold">{problem}</p>
+            {problem && <p>Or ask a grown-up to <a className="link" href={noteMail(draft)}>send it by email</a>.</p>}
           </div>
         )}
       </div>

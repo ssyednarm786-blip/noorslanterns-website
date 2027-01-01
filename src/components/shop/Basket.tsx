@@ -75,6 +75,7 @@ export function Basket() {
           {both.map(({ item, bundles }) => <p key={item} className="mt-4">{product(item)!.name}: this is in both {bundles.map((b) => entry(b)!.name).join(" and ")}. You only need it once, so please check that you want both packs.</p>)}
           <p className="mt-6 flex items-baseline justify-between text-[1.5rem] font-bold"><span>Total</span><span className="tabular-nums">{money(total(basket))}</span></p>
           <button type="button" aria-haspopup="dialog" disabled={!status?.ready || twice.length > 0 || gone.length > 0} onClick={() => setPaying(true)} className="btn btn-blue mt-4 w-full">Check out</button>
+          {status && !status.ready && <p className="mt-3 font-bold">{PLAIN.waits}</p>}
           <p className="mt-4 text-[1rem] text-soft">You pay once, on Stripe&rsquo;s secure page. Your files arrive by email and on the next page. See <Link className="link" href="/shop/refunds/">refunds</Link> and the <Link className="link" href="/shop/license/">license</Link>.</p>
         </div>
       )}

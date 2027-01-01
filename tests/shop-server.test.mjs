@@ -58,7 +58,7 @@ test("Stripe can be the seller for downloads, but never for the session", async 
 
 test("it refuses what is unfinished, doubled, empty or from another website", async () => {
   const w = world();
-  assert.equal((await w.post("checkout", { items: ["roadtrip"] })).code, "soon");
+  assert.equal((await w.post("checkout", { items: ["ai-teens"] })).code, "soon");
   assert.equal((await w.post("checkout", { items: ["nothing"] })).code, "soon");
   assert.equal((await w.post("checkout", { items: ["pack-ramadan-eid", "kit"] })).code, "double");
   assert.equal((await w.post("checkout", { items: [] })).status, 400);

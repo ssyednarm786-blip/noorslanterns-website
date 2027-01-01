@@ -37,33 +37,39 @@ function device() {
 }
 
 let lastSent = 0;
+const ASLEEP = "The helper that carries notes isn’t answering right now. Your note is still here.";
+
+/** FormSubmit is sometimes down for a minute, and then the browser gets no answer at all. So a note that gets none is tried once more.
+ *  A slow answer is not tried again, because the note may still arrive and would come twice. */
+async function post(body: string, wait: number): Promise<Response> {
+  const began = Date.now();
+  const ask = () => fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body, signal: AbortSignal.timeout(45_000) });
+  try {
+    const response = await ask();
+    if (response.status < 500) return response;
+  } catch {
+    if (Date.now() - began > 15_000) throw new Error(ASLEEP);
+  }
+  await new Promise((done) => setTimeout(done, wait));
+  try { return await ask(); } catch { throw new Error(ASLEEP); }
+}
 
 /** Emails these fields to the owner of the site. If it fails, the error's message can be shown to the visitor as it is. */
-export async function deliver(fields: Record<string, string>) {
+export async function deliver(fields: Record<string, string>, wait = 2500) {
   if (Date.now() - lastSent < 10_000) throw new Error("Wait a few seconds, then send your next note.");
 
-  let response: Response;
-  try {
-    response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(fields),
-    });
-  } catch {
-    throw new Error("That did not go through. Check the internet and try again.");
-  }
-
+  const response = await post(JSON.stringify(fields), wait);
   const answer = await response.json().catch(() => ({}));
   if (response.ok && String(answer.success) === "true") {
     lastSent = Date.now();
     return;
   }
   if (/activat/i.test(answer.message ?? "")) throw new Error("Site owner: open your email and press the Activate link from FormSubmit. After that, notes will arrive.");
-  throw new Error("That did not go through. Please try again in a minute.");
+  throw new Error(response.status >= 500 ? ASLEEP : "That did not go through. Please try again in a minute.");
 }
 
 /** Sends a note from the report form or Fanoos. Notes from the QA site say so, so they are never mistaken for a visitor's. */
-export const sendNote = (note: Note) =>
+export const sendNote = (note: Note, wait?: number) =>
   deliver({
     _subject: `${isQa(location.hostname) ? "[QA] " : ""}${note.kind}: ${note.place}`,
     _template: "table",
@@ -75,7 +81,11 @@ export const sendNote = (note: Note) =>
     ...(isQa(location.hostname) && { Site: "QA" }),
     Device: device(),
     ...(note.email && { email: note.email }),
-  });
+  }, wait);
+
+/** Opens the same note in the visitor's own email app, for when sending fails. Private details are taken out here too. */
+export const noteMail = (note: Note) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${note.kind}: ${note.place}`)}&body=${encodeURIComponent(scrub(note.text))}`;
 
 export type Topic = "hard" | "login" | "idea" | "broke" | "stuck" | "other";
 
