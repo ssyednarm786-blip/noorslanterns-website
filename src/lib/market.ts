@@ -7,6 +7,9 @@ const ALL = new Map<string, Entry>([...PRODUCTS, ...BUNDLES].map((e) => [e.id, e
 export const entry = (id: string) => ALL.get(id);
 export const product = (id: string) => { const e = ALL.get(id); return e && !isBundle(e) ? e : undefined; };
 
+/** The picture to show: a photo if there is one. A bundle shows the first thing in it. */
+export const picture = (e: Entry): { src: string; alt: string } => isBundle(e) ? picture(product(e.items[0])!) : e.photo ?? { src: e.image, alt: e.alt };
+
 /** The single items inside a basket entry. */
 export const inside = (id: string): string[] => { const e = ALL.get(id); return !e ? [] : isBundle(e) ? e.items : [e.id]; };
 const sum = (ids: string[]) => ids.reduce((n, id) => n + (ALL.get(id)?.price ?? 0), 0);

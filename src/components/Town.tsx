@@ -7,11 +7,11 @@ import { ShelfFoot } from "./shelf/ShelfFoot";
 import { ShelfTop } from "./shelf/ShelfTop";
 
 /** The pages that have moved to The Learning Shelf. The others keep the Block Town frame until their turn comes. */
-const SHELF = ["/"];
+const onShelf = (path: string) => path === "/" || path.startsWith("/shop/");
 
 /** The frame around every page: the menu, the top and the foot. helpers are the windows that open over it. */
 export function Town({ children, helpers }: { children: React.ReactNode; helpers: React.ReactNode }) {
-  if (SHELF.includes(usePathname())) {
+  if (onShelf(usePathname())) {
     return (
       <div className="shelf">
         <ShelfTop />

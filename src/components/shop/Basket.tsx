@@ -3,11 +3,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PLAIN, WORDS } from "@/data/market-words";
 import { setBasket, takeOut, useBasket } from "@/lib/basket";
-import { allGentle, applySwap, doubles, entry, isBundle, money, product, sellable, shared, swapFor, total } from "@/lib/market";
+import { allGentle, applySwap, doubles, entry, isBundle, money, picture, product, sellable, shared, swapFor, total } from "@/lib/market";
 import { goToPayment, useShop, wasDeclined } from "@/lib/shop-api";
 import { Dialog } from "../Dialog";
 import { GrownUpGate } from "../GrownUpGate";
-import { BiscuitCat } from "./Biscuit";
 
 export function Basket() {
   const basket = useBasket();
@@ -43,8 +42,8 @@ export function Basket() {
       <p role="status" className="mt-3 min-h-[1.5em]">{note}</p>
       {!basket.length ? (
         <div className="card mt-2 text-center">
-          <div className="empty-basket" aria-hidden="true"><BiscuitCat className="w-[190px]" /><span /></div>
-          <p className="mt-5 text-[1.2rem]">{WORDS.empty}</p>
+          <img src="/images/shop/biscuit-basket.webp" alt="" width={960} height={720} className="basket-cat" />
+          <p className="text-[1.2rem]">{WORDS.empty}</p>
           <Link href="/shop/" className="btn btn-green btn-big mt-5">Look around the Shop</Link>
         </div>
       ) : (
@@ -54,7 +53,7 @@ export function Basket() {
               const e = entry(id)!, double = twice.find((d) => d.id === id);
               return (
                 <li key={id} className="basket-line">
-                  <img src={e.image} alt="" width={84} height={84} />
+                  <img src={picture(e).src} alt="" width={84} height={84} />
                   <div className="min-w-0 flex-1">
                     <p className="font-bold leading-tight"><Link href={`/shop/item/${id}/`} className="hover:underline">{e.name}</Link></p>
                     <p className="text-[1rem] text-soft">{isBundle(e) ? `Pack of ${e.items.length}` : e.stall === "classes" ? "Class" : "Download"}</p>

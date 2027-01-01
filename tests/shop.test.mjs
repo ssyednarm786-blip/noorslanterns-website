@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL
 const all = PRODUCTS.map((p) => p.id);
 
 test("the stalls and the prices are the ones the owner chose", () => {
-  assert.deepEqual(STALLS.map((s) => s.name), ["Bundles", "Print & Play", "Books", "Classes (13+)", "For Grown-Ups"]);
+  assert.deepEqual(STALLS.map((s) => s.name), ["Print & Play", "Bundles", "Books", "Classes for teens", "For Grown-Ups"]);
   for (const p of PRODUCTS) assert.equal(p.price, p.stall === "classes" ? 1000 : 199, p.id);
   assert.equal(PROPHETS.length, 25);
   const wanted = { "pack-library": ["$19.99", "$49.75"], "pack-first-four": ["$5.99", "$7.96"], "pack-rainy-day": ["$5.99", "$7.96"], "pack-ramadan-eid": ["$4.99", "$7.96"], "pack-duo": ["$15.00", "$20.00"] };
@@ -21,6 +21,7 @@ test("the stalls and the prices are the ones the owner chose", () => {
 test("every picture is there, and only finished things are ready", () => {
   for (const e of [...PRODUCTS, ...BUNDLES, SESSION]) assert.ok(existsSync(new URL("public" + e.image, root)), e.image);
   for (const p of PRODUCTS) {
+    if (p.photo) assert.ok(existsSync(new URL("public" + p.photo.src, root)), p.photo.src);
     for (const v of p.previews ?? []) assert.ok(existsSync(new URL("public" + v.src, root)), v.src);
     if (!p.ready) continue;
     assert.ok(p.previews?.length >= 2, `${p.id} needs two or three preview pages`);
@@ -51,7 +52,7 @@ test("every prophet's name is followed by a prayer for peace", () => {
 test("the consulting card promises nothing and names nobody", () => {
   const words = JSON.stringify(SESSION);
   assert.doesNotMatch(words, /syeda|guarantee|earn|save you|double your/i);
-  assert.match(words, /founder, director and designer of Noor’s Lanterns and KanzQuest/);
+  assert.match(words, /With the founder of Noor’s Lanterns,/);
   const street = read("src/components/shop/ShopStreet.tsx");
   assert.match(street, /<GrownUpGate reason=\{WORDS\.grownUp\}><SessionCard \/><\/GrownUpGate>/, "the card stays behind the grown-up question");
 });
