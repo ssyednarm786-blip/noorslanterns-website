@@ -26,6 +26,7 @@
   .shelf h1 { font-size: clamp(2.6rem, 5.1vw, 6.5rem); line-height: 1.02; }
   .shelf h2 { font-size: 1.6em; line-height: 1.2; }
   .shelf h3 { font-size: 1.3em; line-height: 1.25; }
+  .shelf h3 { text-wrap: balance; }
   .shelf p { text-wrap: pretty; }
   .shelf :focus-visible { outline-color: var(--color-link); }
 
@@ -76,7 +77,7 @@
   .shelf-say .shelf-small { font-size: 1em; }
   .shelf-say > .btn:not(.btn-blue) { color: var(--color-ink); }
   .shelf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
-  .shelf-two .btn { width: 100%; padding-inline: .6em; min-height: 68px; font-size: 1.15em; }
+  .shelf-two .btn { width: 100%; padding-inline: .6em; min-height: 80px; font-size: 1.15em; }
   .shelf-two p { margin-top: .5em; }
   #hands:empty { display: none; }
   .shelf-how { padding: 1em 1.2em; border-radius: 8px; background: var(--color-card); color: var(--color-ink); }
@@ -84,18 +85,17 @@
 
   .shelf-pad { padding: 72px 6%; }
   .shelf-gems { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 60px; }
-  .shelf-gems > div { flex: 1 1 320px; max-width: 34em; }
-  .shelf-gems h2 { font-size: 2em; }
-  .shelf-gems p { margin-top: .6em; font-size: 1.15em; }
+  .shelf-gems > div { flex: 1 1 320px; max-width: 30em; }
+  .shelf-gems h2 { margin-bottom: .4em; font-size: 2em; line-height: 1.55; }
+  .shelf-gems p { font-size: 1.15em; }
+  .shelf-gems p + p { margin-top: .5em; }
   .shelf-beads { flex: 1 1 320px; max-width: 640px; }
   .shelf-white { background: var(--color-card); }
   .shelf-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 4em; }
-  .shelf-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 5em; margin-top: 1.6em; }
-  :is(.shelf-three, .shelf-notes) > div { display: flex; flex-direction: column; align-items: flex-start; gap: .7em; }
-  :is(.shelf-three, .shelf-notes) .btn { margin-top: .4em; }
-  .shelf-note { max-width: 62em; margin-top: 3em; color: var(--color-soft); }
-  .shelf-blue { background: var(--color-tint); }
-  .shelf-blue h2 { font-size: 2em; }
+  .shelf-three > div { display: flex; flex-direction: column; align-items: flex-start; gap: .7em; }
+  .shelf-three h2 { font-size: 1.55em; line-height: 1.55; }
+  .shelf-three p { font-size: 1.1em; }
+  .shelf-three .btn { min-height: 61px; margin-top: .4em; }
   /* The foot stays small and quiet, also on a wide screen. */
   .shelf-foot { padding: 40px 6% 52px; font-size: min(1em, 1.125rem); }
   .shelf-foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 2em; }
@@ -124,7 +124,7 @@
     .shelf-menu[data-open] { display: flex; }
     .shelf-menu :is(a, .shelf-more) { padding-block: 13px; text-align: left; }
     .shelf-menu .btn { margin-top: 10px; }
-    .shelf-three, .shelf-notes { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .shelf-three { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   }
   /* Phones: the tall picture, and the words of a tray under it */
   @media (max-width: 720px) {

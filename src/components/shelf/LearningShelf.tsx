@@ -2,14 +2,9 @@
 import Link from "next/link";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import type { Game } from "@/data/games";
-import { POLICIES_UPDATED } from "@/data/legal";
-import { SHOW_PLANS } from "@/data/plans";
 import { MOVE, MOVES, TRAYS, type Tray } from "@/data/shelf";
 import { useExplorer } from "@/lib/store";
-import { subscribeLink } from "@/lib/subscribe";
-import { Lock } from "../icons";
 import { Beads } from "./Beads";
-import { WhyFree } from "./WhyFree";
 
 /** Where a tray stands, for the wide picture (--w...) and for the tall one on phones (--t...). shelf.css picks one. */
 const spot = ({ wide, tall }: Tray) => Object.fromEntries([["w", wide], ["t", tall]].flatMap(([name, [l, t, r, b]]) =>
@@ -25,21 +20,21 @@ const Photo = ({ name, ...rest }: { name: "" | "-empty"; alt: string } & React.C
 /** The home page: a wooden shelf where every game is a tray, and a table to play at, on a screen or with real things. */
 export function LearningShelf({ games, playable }: { games: Game[]; playable: string[] }) {
   const s = useExplorer();
-  // The shelf starts full, with the first game on the table. After that, the tray you take leaves its space empty.
-  const [taken, setTaken] = useState<string | null | undefined>(undefined);
+  // The tray on the table. Its space on the shelf is empty. null is a clear table.
+  const [slug, setSlug] = useState<string | null>("sky-of-noor");
+  const [moved, setMoved] = useState(false); // The first tray lies still. The ones you take slide onto the table.
   const [hands, setHands] = useState(false);
   const [move, setMove] = useState(0);
   const table = useRef<HTMLElement>(null);
 
-  const slug = taken === undefined ? games[0].slug : taken;
   const game = games.find((g) => g.slug === slug);
   const tray = slug === null ? undefined : TRAYS[slug];
   const ready = playable.includes(slug ?? "");
   const trays = Object.entries(TRAYS).filter(([id]) => id === MOVE || games.some((g) => g.slug === id));
-  const others = games.filter((g) => !TRAYS[g.slug]);
 
   function take(id: string | null) {
-    setTaken(id);
+    setSlug(id);
+    setMoved(true);
     setHands(false);
     table.current?.focus({ preventScroll: true }); // So the next Tab is on the table, and a screen reader says what is there.
     if (id) table.current?.scrollIntoView({ block: innerWidth > 720 ? "center" : "start" });
@@ -68,13 +63,13 @@ export function LearningShelf({ games, playable }: { games: Game[]; playable: st
         </div>
         <div id="games" role="group" aria-label="Games" className="shelf-photo" onPointerEnter={loadPictures} onFocus={loadPictures}>
           <Photo name="" alt="A low birch shelf in a bright room. Each of its eight spaces holds a wooden tray with a handmade object on it." fetchPriority="high" />
-          {taken && tray && <div className="shelf-gap" style={spot(tray)}><Photo name="-empty" alt="" /></div>}
+          {tray && <div className="shelf-gap" style={spot(tray)}><Photo name="-empty" alt="" /></div>}
           {trays.map(([id, t]) => <button key={id} type="button" className="shelf-space" style={spot(t)} aria-pressed={id === slug} onClick={() => take(id)}><span>{t.label}</span></button>)}
         </div>
       </section>
 
       <section ref={table} tabIndex={-1} aria-labelledby="tray" className="shelf-table">
-        {tray && <img key={slug} className={taken ? "shelf-tray shelf-slide" : "shelf-tray"} src={tray.photo} alt={tray.alt} width={1800} height={1000} loading={taken ? "eager" : "lazy"} />}
+        {tray && <img key={slug} className={moved ? "shelf-tray shelf-slide" : "shelf-tray"} src={tray.photo} alt={tray.alt} width={1800} height={1000} loading={moved ? "eager" : "lazy"} />}
         <div className="shelf-say">
           {!tray && (
             <>
@@ -125,42 +120,27 @@ export function LearningShelf({ games, playable }: { games: Game[]; playable: st
         <div>
           <h2>Noor Gems are golden beads</h2>
           <p>Finish a quest and beads join your string, ten to a bar. They are earned by playing and never sold.</p>
-          <p><strong>{s.gems.balance === 1 ? "You have 1 bead." : `You have ${s.gems.balance} beads.`}</strong> <Link href="/avatar/" className="link">Dress up your explorer</Link></p>
+          {s.gems.balance > 0 && <p><strong>{s.gems.balance === 1 ? "You have 1 bead." : `You have ${s.gems.balance} beads.`}</strong></p>}
         </div>
         <Beads />
       </section>
 
-      <section className="shelf-pad shelf-white">
-        <div className="shelf-three">
-          <div>
-            <h2>Less screen, if you like</h2>
-            <p>Every game has something to do with real hands. Our Screen-Free pages have quiet trays, things to print and bedtime stories.</p>
-            <Link href="/screen-free/" className="btn">See the Screen-Free activities</Link>
-          </div>
-          <div>
-            <h2>Safe to leave open</h2>
-            <p>No ads, no tracking and no open chat. The prophets (AS) are never shown, and the people in the games have no faces. The next game never starts by itself.</p>
-            <Link href="/privacy/" className="btn">Read our privacy policy</Link>
-          </div>
-          <div>
-            <h2>You decide how long</h2>
-            <p>The parent dashboard sets how many minutes a day your child can play, and shows what they have finished.{SHOW_PLANS && " Paid plans appear only there, behind a grown-up check."}</p>
-            <Link href="/parents/" className="btn">Open the parent dashboard</Link>
-          </div>
+      {/* Three short notes and one button, as in the design. Longer notes for grown-ups are on the Parents page. */}
+      <section className="shelf-pad shelf-white shelf-three">
+        <div>
+          <h2>Less screen, if you like</h2>
+          <p>Every game has something to do with real hands. You can set how long they play each day, and the game rests gently when the time runs out. The next game never starts by itself.</p>
         </div>
-        {/* The policies promise a note here whenever something important in them changes. */}
-        <p className="shelf-note">Updated {POLICIES_UPDATED}: grown-ups can now {subscribeLink() && "subscribe, "}<span className="not-in-app">use the <Link className="link" href="/shop/">Shop</Link> or </span>send us a <Link className="link" href="/work-with-me/">work request</Link>, so our <Link className="link" href="/privacy/">privacy policy</Link> and <Link className="link" href="/terms/">terms</Link> explain how that works.</p>
+        <div>
+          <h2>Safe to leave open</h2>
+          <p>No ads, no tracking and no open chat. The prophets (AS) are never shown, and the people in the games have no faces.</p>
+        </div>
+        <div>
+          <h2>Why the games are free</h2>
+          <p>Because sharing knowledge is sadaqah. The only thing we ask you to pay is attention.</p>
+          <Link href="/parents/" className="btn btn-blue">For parents</Link>
+        </div>
       </section>
-
-      <WhyFree>
-        {others.map((g) => (
-          <div key={g.slug}>
-            <h3>{g.title}</h3>
-            <p>{g.adultsOnly && <strong>Adults only. This game is locked. </strong>}{g.tagline}</p>
-            <Link href={`/play/${g.slug}/`} className="btn">{g.adultsOnly ? <><Lock className="size-5" />I am an adult</> : "See the game"}</Link>
-          </div>
-        ))}
-      </WhyFree>
     </>
   );
 }

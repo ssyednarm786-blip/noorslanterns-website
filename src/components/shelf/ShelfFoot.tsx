@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { POLICIES_UPDATED } from "@/data/legal";
 import { CONTACT_EMAIL } from "@/data/plans";
 import { setPanel, usePanel } from "@/lib/panel";
 import { setRoom, useExplorer } from "@/lib/store";
@@ -17,6 +19,7 @@ const SWITCHES = [["Dim the lights", "dim"], ["Bigger words", "big"], ["Quiet ga
 export function ShelfFoot() {
   const s = useExplorer();
   const panel = usePanel();
+  const home = usePathname() === "/";
   const [more, setMore] = useState(false);
   return (
     <footer className="shelf-foot">
@@ -46,6 +49,8 @@ export function ShelfFoot() {
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         <span>Made with care by NoorKanz</span>
         <span suppressHydrationWarning>&copy; {YEARS} Noor&rsquo;s Lanterns</span>
+        {/* The policies promise a note on the home page whenever something important in them changes. */}
+        {home && <Link href="/privacy/">Policies updated {POLICIES_UPDATED}</Link>}
       </p>
     </footer>
   );

@@ -38,7 +38,11 @@ test("the shelf shows no age, and a prophet's name would have (AS)", () => {
 
 test("the home page keeps its promises to parents", () => {
   const page = read("src/components/shelf/LearningShelf.tsx"), foot = read("src/components/shelf/ShelfFoot.tsx");
-  assert.match(page, /POLICIES_UPDATED/, "the policies promise a note on the home page when they change");
+  assert.match(foot, /home && .*POLICIES_UPDATED/, "the policies promise a note on the home page when they change");
+  // The home page stays as the owner approved it. Longer notes belong on the Parents page.
+  assert.deepEqual([...page.slice(page.indexOf("shelf-gems")).matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]), ["Noor Gems are golden beads", "Less screen, if you like", "Safe to leave open", "Why the games are free"]);
+  assert.equal((page.slice(page.indexOf("shelf-gems")).match(/<Link /g) ?? []).length, 1, "one button, For parents");
+  assert.match(read("src/app/parents/page.tsx"), /<WhyFree \/>/);
   for (const key of ["dim", "big", "muted"]) assert.ok(foot.includes(`"${key}"`), key);
   for (const page of ["about", "privacy", "support", "terms", "cookies", "screen-free"]) assert.ok(foot.includes(`href="/${page}/"`), page);
   for (const link of ["SubscribeLink", "WorkLink", "BusinessLink", "ReportButton"]) assert.ok(foot.includes(`<${link} />`), link);

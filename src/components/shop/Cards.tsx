@@ -7,21 +7,21 @@ import { AddButton } from "./AddButton";
 
 /** Lists use the short form of the prayer for peace. */
 export const shortName = (id: string) => entry(id)!.name.replace("(peace be upon him)", "(AS)");
+/** $10 and not $10.00, for the middle of a sentence */
+export const short = (cents: number) => money(cents).replace(".00", "");
 
-export function ItemCard({ item }: { item: Product }) {
-  const { src, alt } = picture(item);
-  // The paper sizes are the same for every printable, so the page says them once.
-  const has = item.stall === "print" ? item.includes.split(", US Letter")[0] : item.stall === "classes" ? item.includes : "";
-  const making = item.stall === "print" && !item.ready;
+/** One thing on sale. While it is still being made, note says so in place of the price and the button. */
+export function ItemCard({ item, note = "Coming soon" }: { item: Product; note?: string }) {
+  const { src, alt } = picture(item), done = sellable(item.id, [item.id]);
   return (
     <article className="goods">
       <Link href={`/shop/item/${item.id}/`} className="goods-link">
-        {making ? <span className="goods-hold">{PLAIN.soon}</span> : <img src={src} alt={alt} width={960} height={item.photo ? 720 : 960} loading="lazy" />}
+        {item.photo || item.stall === "books" ? <img src={src} alt={alt} width={960} height={item.photo ? 720 : 960} loading="lazy" /> : <span className="goods-hold">{PLAIN.soon}</span>}
         <h3>{item.name}</h3>
       </Link>
       <p>{item.line}</p>
-      {has && !making && <p className="goods-has">{has}.</p>}
-      <div className="goods-buy"><p className="price">{money(item.price)}</p><AddButton id={item.id} /></div>
+      {item.brief && <p className="goods-has">{item.brief}</p>}
+      {done ? <div className="goods-buy"><p className="price">{money(item.price)}</p><AddButton id={item.id} /></div> : <p className="soon">{note}</p>}
     </article>
   );
 }
@@ -32,16 +32,12 @@ export const Pack = ({ bundle }: { bundle: Bundle }) => (
 );
 
 export function BundleCard({ bundle }: { bundle: Bundle }) {
-  const apart = separately(bundle), many = bundle.items.length > 6;
-  const waiting = bundle.items.filter((i) => !sellable(i, inside(i)));
+  const done = sellable(bundle.id, inside(bundle.id));
   return (
     <article className="goods goods-pack">
       <Link href={`/shop/item/${bundle.id}/`} className="goods-link"><Pack bundle={bundle} /><h3>{bundle.name}</h3></Link>
-      <p>{bundle.line}</p>
-      {many ? <p className="goods-has">All {bundle.items.length} prophet picture books.</p> : <ul className="goods-has" aria-label="What’s inside">{bundle.items.map((i) => <li key={i}>{shortName(i)}</li>)}</ul>}
-      {waiting.length > 0 && waiting.length < bundle.items.length && <p>{bundle.items.length - waiting.length} of {bundle.items.length} finished</p>}
-      <p>Separately {money(apart)}. <strong>You save {money(apart - bundle.price)}.</strong></p>
-      <div className="goods-buy"><p className="price">{money(bundle.price)}</p><AddButton id={bundle.id} /></div>
+      <p>{bundle.brief ? `${bundle.line.slice(0, -1)}: ${bundle.brief}.` : bundle.line}</p>
+      <div className="goods-buy"><p className="price">{money(bundle.price)}</p><p>You save {money(separately(bundle) - bundle.price)}.</p>{done ? <AddButton id={bundle.id} /> : <p className="soon">Coming soon</p>}</div>
     </article>
   );
 }

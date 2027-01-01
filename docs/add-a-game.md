@@ -51,8 +51,8 @@ from "Take a peek" to "Play on screen" by itself, because the site looks for the
 
 ## 4. Give it a tray
 
-The home page is a shelf with eight spaces, and they are all taken. A game without a tray is listed near the foot of the page,
-under "A note for grown-ups", which is right only for a game for adults. `npm test` says so when another game has no tray.
+The home page is a shelf with eight spaces, and they are all taken. A game without a tray is listed
+on the Parents page if it is for adults, and nowhere else. `npm test` says so when another game has no tray.
 A new tray needs its own picture, a new picture of the shelf with a space for it, and a few lines in `src/data/shelf.ts`.
 
 ## Pay gems for quests
