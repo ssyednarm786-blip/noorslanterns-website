@@ -18,13 +18,14 @@ test("games that are not ready all say the same thing", () => {
 
 test("every game can be paused", () => {
   // The site's Pause button covers the game. A game with its own pause menu says so, and has one.
-  for (const g of GAMES.filter((g) => g.ownPause)) assert.match(read(`public/games/${g.slug}/index.html`), /id="pz">Pause</);
+  for (const g of GAMES.filter((g) => g.ownPause)) assert.match(read(`public/games/${g.slug}/index.html`), /id="pz">Pause<|id="bPause"[^>]* aria-label="Pause"/);
   assert.match(read("scripts/game-shell.html"), /noor-bridge\.js" data-hold/, "KanzQuest cannot pause itself, so the bridge has to hold it");
   for (const slug of ["lantern-race", "jannahcraft", "before-the-bridge"]) assert.match(read(`public/games/${slug}/game.js`), /["'`]pause["'`]/, `${slug} does not listen for pause`);
+  assert.match(read("public/games/lava-leap/js/main.js"), /onMessage\(\(type, on\) => \{ if \(type !== 'pause'\) return;/);
 });
 
 test("every game says when it is being played, so Back can ask first", () => {
-  for (const file of ["scripts/game-shell.html", "public/games/lantern-race/game.js", "public/games/before-the-bridge/game.js", "public/games/jannahcraft/game.js"]) assert.match(read(file), /\.busy\(/, file);
+  for (const file of ["scripts/game-shell.html", "public/games/lantern-race/game.js", "public/games/before-the-bridge/game.js", "public/games/jannahcraft/game.js", "public/games/lava-leap/js/main.js"]) assert.match(read(file), /\.?busy\(/, file);
 });
 
 test("Lantern Race and Before the Bridge keep an unfinished game", () => {
