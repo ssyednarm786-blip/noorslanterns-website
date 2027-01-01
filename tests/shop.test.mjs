@@ -10,10 +10,11 @@ const all = PRODUCTS.map((p) => p.id);
 
 test("the stalls and the prices are the ones the owner chose", () => {
   assert.deepEqual(STALLS.map((s) => s.name), ["Print & Play", "Bundles", "Books", "Classes for teens", "For Grown-Ups"]);
-  for (const p of PRODUCTS) assert.equal(p.price, p.stall === "classes" ? 1000 : 199, p.id);
+  for (const p of PRODUCTS) assert.equal(p.price, { print: 299, books: 599 }[p.stall] ?? { "ai-teens": 3000, developers: 5000 }[p.id], p.id);
   assert.equal(PROPHETS.length, 25);
-  const wanted = { "pack-library": ["$19.99", "$49.75"], "pack-first-four": ["$5.99", "$7.96"], "pack-rainy-day": ["$5.99", "$7.96"], "pack-ramadan-eid": ["$4.99", "$7.96"], "pack-duo": ["$15.00", "$20.00"] };
+  const wanted = { "pack-library": ["$59.99", "$149.75"], "pack-first-four": ["$17.99", "$23.96"], "pack-rainy-day": ["$5.99", "$11.96"], "pack-ramadan-eid": ["$4.99", "$11.96"], "pack-duo": ["$60.00", "$80.00"] };
   assert.deepEqual(Object.fromEntries(BUNDLES.map((b) => [b.id, [money(b.price), money(separately(b))]])), wanted);
+  for (const b of BUNDLES) assert.ok(b.price < separately(b) && b.items.every((i) => entry(i).price < b.price), `${b.id} costs less than its parts, and more than any one of them`);
   assert.equal(SESSION.price, 9900);
   assert.ok(!BUNDLES.some((b) => b.items.includes(SESSION.id)) && !entry(SESSION.id), "the session stays out of bundles and baskets");
 });
@@ -23,6 +24,7 @@ test("every picture is there, and only finished things are ready", () => {
   for (const p of PRODUCTS) {
     if (p.photo) assert.ok(existsSync(new URL("public" + p.photo.src, root)), p.photo.src);
     for (const v of p.previews ?? []) assert.ok(existsSync(new URL("public" + v.src, root)), v.src);
+    assert.ok(p.photo, `${p.id} has no photo, so its place in the Shop would be an empty box`);
     if (!p.ready) continue;
     assert.ok(p.previews?.length >= 2, `${p.id} needs two or three preview pages`);
     assert.ok(!p.review, `${p.id} still needs: ${p.review}`);
@@ -65,15 +67,16 @@ test("the button is on the website only, and never on a game page", () => {
 });
 
 test("a basket is offered the bundle that saves the most, and only when it saves", () => {
-  assert.equal(swapFor(["stickers", "eidi"], all), null, "$3.98 is less than $4.99");
+  assert.equal(swapFor(["stickers"], all), null, "$2.99 is less than $4.99");
+  assert.equal(swapFor(["stickers", "eidi"], all).saves, 99, "two for $5.98 cost more than the whole pack");
   const ready = PRODUCTS.map((p) => [p, p.ready]);
   try {
     for (const [p] of ready) p.ready = true;
     const s = swapFor(["stickers", "eidi", "kit", "map"], all);
-    assert.equal(s.bundle.id, "pack-ramadan-eid"); assert.equal(s.saves, 98); assert.deepEqual(s.extras, ["tracker"]);
+    assert.equal(s.bundle.id, "pack-ramadan-eid"); assert.equal(s.saves, 398); assert.deepEqual(s.extras, ["tracker"]);
     assert.deepEqual(applySwap(["map", "stickers", "eidi", "kit"], s), ["map", "pack-ramadan-eid"]);
-    assert.equal(swapFor(["map", "blocks", "planes"], all), null, "three for $5.97 is less than $5.99");
-    assert.equal(swapFor(["map", "blocks", "planes", "stickers"], all).saves, 197);
+    assert.equal(swapFor(["map", "blocks"], all), null, "two for $5.98 is less than $5.99");
+    assert.equal(swapFor(["map", "blocks", "planes", "stickers"], all).saves, 597);
     const books = PROPHETS.map((p) => `book-${p.id}`);
     assert.equal(swapFor(["pack-first-four", ...books.filter((b) => !BUNDLES[1].items.includes(b)).slice(0, 8)], all).bundle.id, "pack-library");
     assert.ok(!sellable("pack-ramadan-eid", all.filter((i) => i !== "kit")), "one missing file closes the bundle");
@@ -85,6 +88,6 @@ test("nothing is sold twice", () => {
   assert.deepEqual(doubles(["pack-library", "pack-first-four", "book-adam"]).map((d) => d.id).sort(), ["book-adam", "pack-first-four"]);
   assert.deepEqual(doubles(["pack-rainy-day", "pack-ramadan-eid"]), []);
   assert.deepEqual(shared(["pack-rainy-day", "pack-ramadan-eid"]).map((x) => x.item), ["stickers"]);
-  assert.equal(total(["pack-ramadan-eid", "map"]), 698);
+  assert.equal(total(["pack-ramadan-eid", "map"]), 798);
   assert.equal(inside("pack-library").length, 25);
 });

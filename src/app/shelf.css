@@ -12,14 +12,15 @@
   :where(.shelf) p { text-wrap: pretty; }
 
   /* The top. It lies over the photo on the home page. */
-  .shelf-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1em; height: 86px; padding-inline: 6%; color: var(--on-photo); font: 500 min(1em, 1.6vw)/1.2 var(--font-display); }
+  /* Above everything that sticks to the top of a page, so the open menu is never behind it. */
+  .shelf-top { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1em; height: 86px; padding-inline: 6%; color: var(--on-photo); font: 500 min(1em, 1.6vw)/1.2 var(--font-display); }
   .shelf-name { display: flex; align-items: center; gap: .45em; margin-right: auto; font-size: 1.3em; font-weight: 600; white-space: nowrap; }
   .shelf-name img { width: 50px; height: 50px; }
   .shelf-menu { display: flex; align-items: center; gap: 1.6em; }
   .shelf-menu a { padding-block: .7em; text-decoration-thickness: 3px; text-underline-offset: 8px; }
   .shelf-menu a:is(:hover, [aria-current]) { text-decoration-line: underline; text-decoration-color: var(--underline); }
   .shelf-menu .btn { color: var(--color-ink); font-size: 1em; white-space: nowrap; }
-  .shelf-more, .btn.shelf-open { display: none; }
+  .shelf-more, .btn:is(.shelf-open, .shelf-more) { display: none; }
 
   /* The room: words on the wall, and the shelf with a button over every space */
   .shelf-room { position: relative; margin-top: -86px; color: var(--on-photo); overflow: hidden; }
@@ -82,13 +83,13 @@
     .shelf-words p { max-width: 34em; }
     .shelf-photo { margin-top: -15%; }
     .shelf-photo > picture img { mask-image: linear-gradient(transparent 14%, #000 34%); }
-    .btn.shelf-open { display: inline-flex; }
+    .btn:is(.shelf-open, .shelf-more) { display: inline-flex; }
     .shelf-more { display: block; }
     .shelf-top { font-size: 1em; }
     .shelf-say { width: 36%; margin-left: 59%; }
     .shelf-menu { position: absolute; inset: 78px 16px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 22px 20px; border-radius: 12px; background: var(--color-card); color: var(--color-ink); box-shadow: 0 12px 50px rgb(34 49 59 / .35); font-size: 1.15em; }
     .shelf-menu[data-open] { display: flex; }
-    .shelf-menu :is(a, .shelf-more) { padding-block: 13px; text-align: left; }
+    .shelf-menu :is(a, .shelf-more:not(.btn)) { padding-block: 13px; text-align: left; }
     .shelf-menu .btn { margin-top: 10px; }
     .shelf-three { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   }

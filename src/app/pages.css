@@ -11,6 +11,7 @@
   .band p + p { margin-top: .8em; }
   .band :is(p, li) :is(p, li, strong, small) { font-size: inherit; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 6em; }
+  .aside > * { min-width: 0; overflow-wrap: anywhere; }
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 4em; }
   .three h3 { font-size: 1.35em; }
   .three h3 + * { margin-top: .5em; }

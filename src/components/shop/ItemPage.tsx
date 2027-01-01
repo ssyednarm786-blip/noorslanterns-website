@@ -29,11 +29,11 @@ function ProductPage({ item }: { item: Product }) {
         <p className="shop-line">{item.line}</p>
         <p>{item.about}</p>
         <p className="price">{money(item.price)}</p>
-        <AddButton id={item.id} big />
-        {soon && <p className="shop-soon">{!item.gentle && <img src="/images/shop/biscuit-parcel.webp" alt="" width={960} height={720} />}{item.gentle ? PLAIN.soon : WORDS.soon}</p>}
+        {soon && item.review ? <p className="soon">{PLAIN.review}</p> : <AddButton id={item.id} big />}
+        {soon && !item.review && <p className="shop-soon">{!item.gentle && <img src="/images/shop/biscuit-parcel.webp" alt="" width={960} height={720} />}{item.gentle ? PLAIN.soon : WORDS.soon}</p>}
         <dl className="facts">
           <div><dt>What&rsquo;s included</dt><dd>{item.includes}</dd></div>
-          {item.needs && <div><dt>What you need</dt><dd><ul>{item.needs.map((n) => <li key={n}>{n}</li>)}</ul></dd></div>}
+          {item.needs && <div><dt>What you need</dt><dd>{item.needs.length > 1 ? <ul>{item.needs.map((n) => <li key={n}>{n}</li>)}</ul> : item.needs[0]}</dd></div>}
           {item.difficulty && <div><dt>How hard is it?</dt><dd>{PLAIN.difficulty[item.difficulty]}{!item.gentle && `: ${WORDS.difficulty[item.difficulty]}`}</dd></div>}
           {item.stall === "print" && <div><dt>Low-ink version</dt><dd>{item.gentle ? PLAIN.lowInk : WORDS.lowInk}</dd></div>}
           <div><dt>Use</dt><dd>For your family or one classroom. <Link className="link" href="/shop/license/">License</Link> and <Link className="link" href="/shop/refunds/">refunds</Link></dd></div>
@@ -44,7 +44,7 @@ function ProductPage({ item }: { item: Product }) {
 }
 
 function BundlePage({ bundle }: { bundle: Bundle }) {
-  const apart = separately(bundle), waiting = bundle.items.filter((i) => !sellable(i, inside(i))).length;
+  const apart = separately(bundle), review = bundle.items.some((i) => product(i)!.review), waiting = bundle.items.filter((i) => !sellable(i, inside(i))).length;
   return (
     <>
       <div className="shop-item">
@@ -54,8 +54,8 @@ function BundlePage({ bundle }: { bundle: Bundle }) {
           <p className="shop-line">{bundle.line}</p>
           <p className="price">{money(bundle.price)}</p>
           <p>Separately {money(apart)}. <strong>You save {money(apart - bundle.price)}.</strong></p>
-          <AddButton id={bundle.id} big />
-          {waiting > 0 && <p>{bundle.gentle ? PLAIN.soon : WORDS.soon} {waiting < bundle.items.length && `${bundle.items.length - waiting} of ${bundle.items.length} are finished.`}</p>}
+          {review ? <p className="soon">{PLAIN.review}</p> : <AddButton id={bundle.id} big />}
+          {waiting > 0 && !review && <p>{bundle.gentle ? PLAIN.soon : WORDS.soon} {waiting < bundle.items.length && `${bundle.items.length - waiting} of ${bundle.items.length} are finished.`}</p>}
           <p>One payment and one email, with a private link for each file and one ZIP with everything.</p>
         </div>
       </div>

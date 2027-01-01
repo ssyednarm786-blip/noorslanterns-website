@@ -51,3 +51,17 @@ test("the home page keeps its promises to parents", () => {
   const calm = foot.slice(foot.indexOf("shelf-foot-links"), foot.indexOf("foot-more\" aria-label"));
   assert.equal((calm.match(/<Link /g) ?? []).length, 3, "the foot shows three links. Put a new one behind More");
 });
+
+test("the menu is never behind anything, never stays open on the next page, and is the same everywhere on a phone", () => {
+  const top = read("src/components/shelf/ShelfTop.tsx"), css = ["shelf", "explorer", "pages", "shop", "parents", "quiet"].map((f) => { try { return read(`src/app/${f}.css`); } catch { return ""; } }).join("\n");
+  const own = Number(css.match(/\.shelf-top \{[^}]*z-index: (\d+)/)[1]);
+  const others = [...css.matchAll(/([^{}]*)\{[^{}]*z-index: (-?\d+)/g)].filter(([, who]) => !who.includes(".shelf-top")).map((m) => Number(m[2]));
+  assert.ok(others.every((z) => z < own), `the menu (${own}) must be above ${Math.max(...others)}`);
+  assert.match(top, /useEffect\(\(\) => setMenu\(false\), \[path\]\)/);
+  assert.match(top, /shop \|\| back \? "shelf-more" : ""/, "Log in is in the phone menu on every page");
+});
+
+test("the doll keeps its head while a new color loads", () => {
+  const doll = read("src/components/Doll.tsx");
+  assert.match(doll, /<img key=\{place\}/, "one picture for each place. A key by color would take the head away until the next one has loaded");
+});
