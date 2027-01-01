@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 const PLAY = [
   ["kanzquest", "KanzQuest", "solve water puzzles, light the lanterns and step into the stories of all 25 prophets, peace be upon them."],
   ["lantern-race", "Lantern Race", "race a rival to find hidden answers from the Quran and hadith, on your own or with somebody beside you."],
+  ["lava-leap", "Lava Leap: Aksa’s Rescue", "answer a question, jump to the safe side before it sinks, and carry the animals home across the lava."],
   ["jannahcraft", "JannahCraft", "do good deeds and build a garden inspired by the gardens of Paradise. Path of Light, a night journey in ten chapters, is inside it for a grown-up to open."],
   ["before-the-bridge", "Before the Bridge", "live one day, carry your light across the bridge and see what waits on both sides."],
 ];
