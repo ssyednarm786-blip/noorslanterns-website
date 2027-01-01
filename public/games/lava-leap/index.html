@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/sdk/noor-bridge.js"></script>
+<meta charset="utf-8">
+<title>Lava Leap: Aksa's Rescue</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Answer, jump to the safe side and carry the animals home. A block-world quiz game with Aksa and Noor.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Lava Leap game picture"></canvas>
+<div id="hud" hidden>
+  <div id="hearts" role="img"></div><div id="dots" role="img"></div><button id="bPause" class="sq" aria-label="Pause">II</button>
+</div>
+<div id="big" aria-hidden="true"></div>
+<section id="quiz" hidden>
+  <p id="qn"></p><h2 id="qt"></h2>
+  <div id="signs"><button id="sL" class="sign teal"><small>LEFT</small><b></b></button><button id="sR" class="sign orange"><small>RIGHT</small><b></b></button></div>
+  <div id="bar"></div>
+</section>
+<div id="res" aria-live="polite"><b></b><small></small></div>
+<div id="cap" aria-live="polite"></div>
+<div id="tip"></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="bJump">JUMP</button></div>
+<main id="menu"></main>
+<script src="js/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/world.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/lines.js"></script>
+<script src="js/vox.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
