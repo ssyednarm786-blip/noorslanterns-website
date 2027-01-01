@@ -22,5 +22,6 @@ export const SAVED: { key: string; where: string; keeps: string }[] = [
   { key: "btb", where: "Before the Bridge", keeps: "How far you have come, and settings." },
   { key: "noor-ramadan-bazaar", where: "Ramadan Bazaar", keeps: "Which day you have reached, stars, coins, what you have bought, the bazaars you have built, and settings." },
   { key: "noor-sky-of-noor", where: "Sky of Noor", keeps: "Which places you have opened, how far you have come in each, the stars that are awake, and settings." },
+  { key: "noor-quran-garden", where: "Quran Garden", keeps: "Which surahs and duas your child has learned, how far each tree and channel has come, and settings." },
   { key: "KanzQuest-qa-login", where: "The invited testers’ page", keeps: "The testers’ username and password, so testers do not have to type them again." },
 ];
