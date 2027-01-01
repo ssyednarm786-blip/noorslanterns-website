@@ -20,5 +20,6 @@ export const SAVED: { key: string; where: string; keeps: string }[] = [
   { key: "lava-leap.", where: "Lava Leap", keeps: "Which places are open, best scores, friends you have saved, and settings. Every name starts like this." },
   { key: "lantern-race", where: "Lantern Race", keeps: "Levels, scores, settings, and a race you have not finished yet." },
   { key: "btb", where: "Before the Bridge", keeps: "How far you have come, and settings." },
+  { key: "noor-ramadan-bazaar", where: "Ramadan Bazaar", keeps: "Which day you have reached, stars, coins, what you have bought, the bazaars you have built, and settings." },
   { key: "KanzQuest-qa-login", where: "The invited testers’ page", keeps: "The testers’ username and password, so testers do not have to type them again." },
 ];
