@@ -44,7 +44,7 @@ const START: State = {
   look: {
     skin: "#c98f5f",
     outfit: "teal",
-    head: "kufi-plain",
+    head: "hijab-plain",
     cloak: "cloak-none",
     lantern: "lantern-brass",
     pet: "pet-none",

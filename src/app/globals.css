@@ -2,6 +2,7 @@
 @import "./shelf.css";
 @import "./shop.css";
 @import "./parents.css";
+@import "./explorer.css";
 
 /* "short:" is for phones held sideways */
 @custom-variant short (@media (max-height: 480px));

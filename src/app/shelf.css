@@ -37,7 +37,7 @@
   .shelf .btn-red { background: var(--red); }
   .shelf .btn-red:hover:not(:disabled) { background: #a82619; }
   .shelf .chip { min-height: 48px; border-radius: 8px; font: 500 1em/1.2 var(--font-display); }
-  .shelf .chip:is([aria-pressed="true"], [aria-selected="true"]) { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-wall); }
+  .shelf .chip:is([aria-pressed="true"], [aria-selected="true"]) { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-wall); font-weight: 500; }
   .shelf .field { border-radius: 8px; }
   .shelf .dialog { border: 0; border-radius: 12px; font-size: 1.125rem; }
   .shelf .chat { border: 0; border-radius: 12px; box-shadow: 0 12px 50px rgb(34 49 59 / .35); }

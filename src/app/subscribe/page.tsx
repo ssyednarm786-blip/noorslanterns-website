@@ -28,6 +28,7 @@ export default function Subscribe() {
         <div className="max-w-[42rem]">
           <h1>Want more stories turned into games?</h1>
           <p className="mt-5 text-[1.25rem] text-pretty">I&rsquo;m the founder of Noor&rsquo;s Lanterns. Your subscription keeps the games updated and helps me keep adding new ones for your family to play.</p>
+          <p className="mt-4 text-pretty">AI writes the code for these games. It never sleeps, never complains when I change my mind, and never forgets to send its monthly bill. If your family enjoys playing, please subscribe. It keeps the AI running and new Islamic games coming. If you can&rsquo;t right now, that&rsquo;s perfectly fine. Keep playing, and keep us in your duas.</p>
           {link ? (
             <>
               <div className="mt-7"><SubscribeButton link={link} /></div>

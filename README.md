@@ -60,14 +60,15 @@ headers that GitHub Pages cannot send, and they cause trouble on iPhones. Your p
 
 ```
 src/data/games.ts        THE GAME CATALOGUE: text, categories, quests, gems
-src/data/shop.ts         Things to wear (not the Shop), and their prices in gems
+src/data/shop.ts         Things to wear (not the Shop), and their prices in gems. Each has a picture in public/images/explorer
 src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLANS is false)
 src/data/explorer.ts     Name words and the ready-made greetings
 src/data/shelf.ts        The trays on the home page: a picture, a space on the shelf and something to do off screen
 
 src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /parents/dashboard, /privacy, /support
 src/components/          The pieces of those pages. Town.tsx is the frame around every page
-src/components/shelf/    The Learning Shelf: the home page, with its own top and foot. The styles are in src/app/shelf.css, shop.css and parents.css
+src/components/shelf/    The Learning Shelf: the home page, with its own top and foot. The styles are in src/app/shelf.css, shop.css, parents.css and explorer.css
+src/components/Doll.tsx  The explorer: a peg doll made of pictures on top of each other
 src/components/SandTimer.tsx  The sand timer on the Parents page: one sitting, full again after an hour. The daily limit is on the dashboard
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
@@ -102,12 +103,12 @@ supabase/                Database for later, when you add parent accounts
 
 ## The two looks
 
-The home page, the Shop, the Parents page and the parent dashboard have the new look, **The Learning Shelf**. The other pages still have the older one, Block Town, and move over one by one.
+The home page, the explorer, the Shop, the Parents page and the parent dashboard have the new look, **The Learning Shelf**. The other pages still have the older one, Block Town, and move over one by one.
 To move a page, add its address to `onShelf` in `src/components/Town.tsx`. It then gets the new menu, foot, colors and letters.
 
 ## House rules this site keeps
 
-- The home page, the Shop and the Parents page look like the design that the owner approved. Nothing is added to them without asking her: no extra link, button or section.
+- The home page, the explorer, the Shop and the Parents page look like the design that the owner approved. Nothing is added to them without asking her: no extra link, button or section.
   Something that has to stay but is not in the design goes behind More in the foot, or on a page of its own.
 - No prophet is ever shown, and explorers have no face. No Quran text is typed by hand anywhere.
 - No ads, no tracking, no free chat, no gem sales, no loot boxes.
