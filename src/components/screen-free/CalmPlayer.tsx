@@ -41,7 +41,7 @@ export function CalmPlayer() {
       <h1>Now try it with your hands</h1>
       <div className="quiet-still" aria-hidden="true">{tray.things.map((id) => <Thing key={id} id={id} />)}</div>
       <p className="quiet-lead">{tray.goal}</p>
-      <div className="quiet-buttons"><Link className="btn btn-green btn-big" href={`/screen-free/tray/${tray.id}/`}>Go to the tray</Link></div>
+      <div className="quiet-buttons"><Link className="btn btn-blue" href={`/screen-free/tray/${tray.id}/`}>Go to the tray</Link></div>
       <p className="quiet-soft">The screen can rest now.</p>
     </div>
   );
@@ -49,7 +49,7 @@ export function CalmPlayer() {
     <div className="quiet-page quiet-end">
       <h1>The screen is resting</h1>
       <p className="quiet-lead">That is all for today. There is plenty to do with your hands.</p>
-      <div className="quiet-buttons"><Link className="btn btn-green btn-big" href="/screen-free/">Choose a tray</Link></div>
+      <div className="quiet-buttons"><Link className="btn btn-blue" href="/screen-free/">Choose a tray</Link></div>
     </div>
   );
   if (open) return (
@@ -59,16 +59,19 @@ export function CalmPlayer() {
     </div>
   );
   return (
-    <div className="quiet-page">
-      <h1>Calm Mode</h1>
-      <p className="quiet-lead">One KanzQuest story, for ages 6 and up. There are no gems, no timers and no pop-ups.</p>
-      <ul className="quiet-list">
-        <li>Your child chooses one of four stories, and can stop at any time.</li>
-        <li>The story remembers its page. The rest of KanzQuest stays just as it was.</li>
-        <li>It ends with an activity to do away from the screen.</li>
-      </ul>
-      <div className="quiet-buttons"><button type="button" className="btn btn-green btn-big" onClick={() => setOpen(true)}>Open Calm Mode</button></div>
-      <p>Is your child younger than 6? The <Link href="/screen-free/">Screen-Free activities</Link> need no screen at all.</p>
-    </div>
+    <section className="opening">
+      <div>
+        <h1>Calm Mode</h1>
+        <p>One KanzQuest story, for ages 6 and up. There are no gems, no timers and no pop-ups.</p>
+        <ul className="dots">
+          <li>Your child chooses one of four stories, and can stop at any time.</li>
+          <li>The story remembers its page. The rest of KanzQuest stays just as it was.</li>
+          <li>It ends with an activity to do away from the screen.</li>
+        </ul>
+        <button type="button" className="btn btn-blue" onClick={() => setOpen(true)}>Open Calm Mode</button>
+        <p>Is your child younger than 6? The <Link className="link" href="/screen-free/">Screen-Free activities</Link> need no screen at all.</p>
+      </div>
+      <img src="/images/pages/hands.webp" alt="Things to hold on a linen cloth: a wooden bowl of water, a wooden spoon, three leaves and three smooth stones." width={1248} height={988} />
+    </section>
   );
 }

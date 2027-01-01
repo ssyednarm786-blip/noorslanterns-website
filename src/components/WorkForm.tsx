@@ -23,22 +23,22 @@ export function WorkForm() {
   }, []);
 
   return (
-    <>
-      <div role="group" aria-label="What do you need?" className="grid gap-3 sm:grid-cols-2">
+    <div>
+      <div role="group" aria-label="What do you need?" className="choices">
         {KINDS.map((k) => (
-          <button key={k} id={FORMS[k].hash} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className="chip scroll-mt-4 self-stretch !px-5 !py-4 text-left">
-            <span className="block text-[1.35rem] font-bold">{FORMS[k].choice}</span>
-            <span className="mt-1.5 block font-medium leading-snug">{FORMS[k].about}</span>
+          <button key={k} id={FORMS[k].hash} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className="chip scroll-mt-4">
+            <span>{FORMS[k].choice}</span>
+            <span>{FORMS[k].about}</span>
           </button>
         ))}
       </div>
-      <section aria-label={FORMS[kind].choice} className="card mt-5">
+      <section aria-label={FORMS[kind].choice} className="card">
         <h2>{FORMS[kind].title}</h2>
         <GrownUpGate reason="This website is made for children, so grown-ups answer one quick question first.">
           <Questions key={kind} kind={kind} answers={answers} onChange={(change) => setAnswers((a) => ({ ...a, ...change }))} />
         </GrownUpGate>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -108,7 +108,7 @@ function Questions({ kind, answers, onChange }: { kind: RequestKind; answers: An
         )}
         {Object.keys(wrong).length > 0 && <p className="mt-4 font-bold">Something above still needs an answer.</p>}
       </div>
-      <button type="submit" className="btn btn-green btn-big mt-5 max-sm:w-full" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send my request"}</button>
+      <button type="submit" className="btn btn-blue mt-5 max-sm:w-full" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send my request"}</button>
     </form>
   );
 }

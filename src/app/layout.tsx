@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import { Helpers } from "@/components/Helpers";
 import { QaBar } from "@/components/QaBar";
@@ -8,10 +7,6 @@ import { GAMES } from "@/data/games";
 import { APP_FIRST } from "@/lib/in-app";
 import { isPlayable } from "@/lib/playable";
 import { ROOM_FIRST } from "@/lib/room";
-
-// Fonts are served from this site, so no child's browser ever contacts a font company.
-const rubik = localFont({ src: "../../public/fonts/rubik-latin.woff2", weight: "300 900", variable: "--font-rubik", display: "swap" });
-const pixelify = localFont({ src: "../../public/fonts/pixelify-sans-latin.woff2", weight: "400 700", variable: "--font-pixelify", display: "swap" });
 
 const description = "Safe Islamic games for children, with no ads and no chat. Play KanzQuest free in your browser, earn Noor Gems and dress up your explorer.";
 
@@ -24,13 +19,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#1e2b3a", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#f4f7f5", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${rubik.variable} ${pixelify.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: ROOM_FIRST + APP_FIRST }} /></head>
-      <body className="font-sans antialiased">
+      <body className="antialiased">
         <QaBar />
         <Town helpers={<Helpers games={GAMES.filter((g) => isPlayable(g.slug)).map(({ slug, title }) => ({ slug, title }))} />}>{children}</Town>
       </body>

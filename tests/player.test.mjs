@@ -5,7 +5,7 @@ import test from "node:test";
 import { GAMES } from "../src/data/games.ts";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-const player = read("src/components/PlayerView.tsx");
+const player = read("src/components/play/PlayerView.tsx");
 
 test("each game's frame has its own name, so Back never shows another game", () => {
   assert.match(player, /<iframe key=\{game\.slug\} name=\{`game-\$\{game\.slug\}`\}/);
@@ -34,6 +34,6 @@ test("Lantern Race and Before the Bridge keep an unfinished game", () => {
 });
 
 test("the helper is called Fanoos on the site, and games call their help Hint", () => {
-  assert.match(read("src/components/SideRail.tsx"), /Ask Fanoos/);
+  assert.match(read("src/components/shelf/ShelfFoot.tsx"), /Ask Fanoos/);
   assert.doesNotMatch(read("public/games/jannahcraft/index.html") + read("jannahcraft/src/ar.txt"), /Ask Noor/);
 });

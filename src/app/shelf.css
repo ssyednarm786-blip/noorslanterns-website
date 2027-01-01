@@ -1,49 +1,15 @@
-/* The Learning Shelf: a bright room, a birch shelf and wooden trays. Town.tsx puts "shelf" around the pages that have this look,
-   and around their windows (log in, Fanoos, reports), so the colours and letters below reach all of them. */
+/* The letters, the top, the foot and the home page with its shelf. The colours are in globals.css. */
 @font-face { font-family: Lexend; src: url("/fonts/lexend-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Andika; src: url("/fonts/andika-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Andika; src: url("/fonts/andika-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 @layer components {
-  .shelf {
-    --color-wall: #f4f7f5; --color-ink: #22313b; --color-soft: #4a5a64; --color-card: #fff; --color-field: #eef3f0; --color-tint: #e4ecf4;
-    --color-line: #6f808a; --color-link: #1f5fa8; --color-sky: #e4ecf4; --color-blue: #1f5fa8; --color-green: #1f5fa8; --color-sun: #f3bc3a;
-    --font-sans: Andika, Verdana, sans-serif; --font-display: Lexend, Verdana, sans-serif;
-    --hover: #174a85; --red: #c93224; --underline: #d33a2c; --photo: none; --soft-photo: none; --on-photo: var(--color-ink);
-    min-height: 100vh; background: var(--color-wall); color: var(--color-ink); font-family: var(--font-sans);
-    font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.55;
-  }
-  html:has(.shelf) { background: #f4f7f5; }
-  /* In the evening the lamps are off: the photos are darker, and the words on them turn white. */
-  html[data-dim] .shelf {
-    --color-wall: #182229; --color-ink: #f1f5f3; --color-soft: #bac7ce; --color-card: #25343e; --color-field: #1c2931; --color-tint: #2b3c48;
-    --color-line: #8fa2ae; --color-link: #a3ccff; --color-sky: #2b3c48; --color-blue: #2a6dbb; --color-green: #2a6dbb;
-    --hover: #245f9f; --underline: #ff9a8f; --photo: brightness(.42) saturate(.9); --soft-photo: brightness(.72); --on-photo: #fff;
-  }
-  html[data-dim]:has(.shelf) { background: #182229; }
-
-  .shelf :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
-  .shelf h1 { font-size: clamp(2.6rem, 5.1vw, 6.5rem); line-height: 1.02; }
-  .shelf h2 { font-size: 1.6em; line-height: 1.2; }
-  .shelf h3 { font-size: 1.3em; line-height: 1.25; }
-  .shelf h3 { text-wrap: balance; }
-  .shelf p { text-wrap: pretty; }
-  .shelf :focus-visible { outline-color: var(--color-link); }
-
-  /* The shared buttons, windows and fields, without the edges of the blocks */
-  .shelf .btn { min-height: 50px; padding: .3em 1.3em; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--color-ink); font: 500 1.05em/1.2 var(--font-display); }
-  .shelf :is(.btn-blue, .btn-green, .btn-red) { background: var(--color-blue); color: #fff; box-shadow: none; }
-  .shelf :is(.btn-blue, .btn-green):hover:not(:disabled) { background: var(--hover); }
-  .shelf .btn-red { background: var(--red); }
-  .shelf .btn-red:hover:not(:disabled) { background: #a82619; }
-  .shelf .chip { min-height: 48px; border-radius: 8px; font: 500 1em/1.2 var(--font-display); }
-  .shelf .chip:is([aria-pressed="true"], [aria-selected="true"]) { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-wall); font-weight: 500; }
-  .shelf .field { border-radius: 8px; }
-  .shelf .dialog { border: 0; border-radius: 12px; font-size: 1.125rem; }
-  .shelf .chat { border: 0; border-radius: 12px; box-shadow: 0 12px 50px rgb(34 49 59 / .35); }
-  .shelf .bubble { border-radius: 10px; }
-  .shelf :is(.card, .sheet) { border-radius: 12px; box-shadow: none; }
-  .shelf .corner { left: auto; right: 16px; bottom: 16px; }
+  .shelf { min-height: 100vh; background: var(--color-wall); color: var(--color-ink); font-family: var(--font-sans); font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.55; }
+  :where(.shelf) :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
+  :where(.shelf) h1 { font-size: clamp(2.6rem, 5.1vw, 6.5rem); line-height: 1.02; text-wrap: balance; }
+  :where(.shelf) h2 { font-size: 1.6em; line-height: 1.2; text-wrap: balance; }
+  :where(.shelf) h3 { font-size: 1.3em; line-height: 1.25; text-wrap: balance; }
+  :where(.shelf) p { text-wrap: pretty; }
 
   /* The top. It lies over the photo on the home page. */
   .shelf-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1em; height: 86px; padding-inline: 6%; color: var(--on-photo); font: 500 min(1em, 1.6vw)/1.2 var(--font-display); }

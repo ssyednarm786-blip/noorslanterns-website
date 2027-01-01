@@ -36,7 +36,7 @@ export function LogInDialog() {
             </label>
           </div>
           <p>Your explorer and gems are saved on this device.</p>
-          <button type="submit" className="btn btn-green btn-big">Let&rsquo;s go</button>
+          <button type="submit" className="btn btn-blue">Let&rsquo;s go</button>
           <Link href="/avatar/" className="link flex min-h-11 items-center self-start" onClick={close}>Dress up my explorer</Link>
         </form>
 

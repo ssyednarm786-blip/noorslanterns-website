@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const at = (f) => new URL("../" + f, import.meta.url), read = (f) => readFileSync(at(f), "utf8");
-const page = read("src/app/parents/page.tsx"), dashboard = read("src/app/parents/dashboard/page.tsx"), timer = read("src/components/SandTimer.tsx"), player = read("src/components/PlayerView.tsx");
+const page = read("src/app/parents/page.tsx"), dashboard = read("src/app/parents/dashboard/page.tsx"), timer = read("src/components/SandTimer.tsx"), player = read("src/components/play/PlayerView.tsx");
 
 test("the Parents page stays as the owner approved it", () => {
   assert.deepEqual([...page.matchAll(/<h[12]>(.*?)<\/h[12]>/g)].map((m) => m[1]), ["You decide how much screen", "What is on each tray", "Print it, cut it, fold it", "Why are the games free?", "Would you like more games?", "{g.title}", "Need a hand with your own work?"]);
@@ -14,7 +14,7 @@ test("the Parents page stays as the owner approved it", () => {
 test("the dashboard has its own page, behind the grown-up question", () => {
   assert.match(dashboard, /<GrownUpGate [^>]*><ParentDashboard \/><\/GrownUpGate>/);
   assert.doesNotMatch(page, /ParentDashboard/);
-  for (const f of ["src/components/LogInDialog.tsx", "src/components/PlayerView.tsx", "src/app/support/page.tsx", "src/app/privacy/page.tsx", "src/app/cookies/page.tsx"]) assert.match(read(f), /href="\/parents\/dashboard\/"/, f);
+  for (const f of ["src/components/LogInDialog.tsx", "src/components/play/PlayerView.tsx", "src/app/support/page.tsx", "src/app/privacy/page.tsx", "src/app/cookies/page.tsx"]) assert.match(read(f), /href="\/parents\/dashboard\/"/, f);
 });
 
 test("money and the game for adults wait behind the question", () => {
@@ -27,7 +27,8 @@ test("money and the game for adults wait behind the question", () => {
 
 test("the sand timer stops a game, and a child can't turn it over alone", () => {
   assert.match(player, /const stopped = resting \|\| sandOut \|\|/);
-  assert.match(player, /<GrownUpGate reason="Turn the sand timer over\?">/);
+  assert.match(player, /<ForGrownUps reason="Turn the sand timer over\?">/);
+  assert.match(player, /ForGrownUps = [\s\S]*<GrownUpGate reason=\{reason\}><div className="play-more">\{children\}<\/div><\/GrownUpGate>/);
   assert.match(timer, /grownUpIsHere\(\) \? choose\(minutes\) : setAsked/);
   assert.match(read("src/data/legal.ts"), /the sand timer/, "the privacy policy lists what is saved");
   assert.ok(!existsSync(at("src/components/WhyFree.tsx")));

@@ -52,7 +52,7 @@ export function ThankYou() {
       <h1>Thank you!</h1>
       <p className="mt-4 text-[1.3rem]">{answer.gentle ? PLAIN.thanks : WORDS.thanks}</p>
       <p className="mt-3">We also sent these links to <strong className="break-all">{answer.email}</strong>.</p>
-      <a href={answer.everything} className="btn btn-green btn-big mt-5">Download everything (ZIP)</a>
+      <a href={answer.everything} className="btn btn-blue mt-5">Download everything (ZIP)</a>
       <div className="card mt-6">
         {answer.items!.map((i) => (
           <section key={i.id} className="mb-6 last:mb-0">

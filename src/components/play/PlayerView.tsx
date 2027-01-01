@@ -4,15 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getGame, type Game } from "@/data/games";
 import { TRAYS } from "@/data/shelf";
 import { addPlayTime, completeQuest, explorerName, giveExtraTime, sandLeft, secondsLeft, setRoom, setSand, useExplorer, useReady } from "@/lib/store";
-import { Dialog } from "./Dialog";
-import { GrownUpGate } from "./GrownUpGate";
-import { Expand, Gem, Pause, Question, Shrink, SoundOff, SoundOn } from "./icons";
-import { SandGlass } from "./SandTimer";
-import { useBackGuard } from "./useBackGuard";
+import { Dialog } from "../Dialog";
+import { GrownUpGate } from "../GrownUpGate";
+import { Expand, Pause, Question, Shrink, SoundOff, SoundOn } from "../icons";
+import { SandGlass } from "../SandTimer";
+import { useBackGuard } from "../useBackGuard";
 
 const TICK = 5; // seconds between play-time saves
 
-/** The theater: one game, a few controls, and nothing else to click. */
+/** One game in its wooden tray, with a few controls under it and nothing else to tap. */
 export function PlayerView({ game, playable }: { game: Game; playable: boolean }) {
   const s = useExplorer();
   const ready = useReady();
@@ -128,94 +128,75 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
   const hands = TRAYS[game.slug]?.hands?.what;
 
   return (
-    <section className="pb-8 pt-1">
-      <div ref={stage} className={`flex flex-col bg-[#0b1522] ${full === "window" ? "fixed inset-0 z-50" : full === "screen" ? "h-full w-full" : "wrap overflow-hidden border-[8px] border-frame max-sm:w-full max-sm:border-x-0 max-sm:border-y-[6px]"}`}>
-        <div className={`relative ${full ? "min-h-0 flex-1" : `aspect-video max-h-[calc(100dvh-150px)] min-h-[min(420px,64dvh)] w-full ${game.upright ? "max-sm:portrait:aspect-auto max-sm:portrait:h-[calc(100dvh-170px)] max-sm:portrait:max-h-none" : ""}`}`}>
+    <section className={game.upright ? "play play-upright" : "play"}>
+      <div ref={stage} className="play-box" data-full={full || undefined}>
+        <div className="play-stage">
           {playable ? (
             // These are our own games. The sandbox is only here to stop surprise pop-ups and page changes.
             // The name keeps each game's frame apart in the browser's Back and Forward list.
-            <iframe key={game.slug} name={`game-${game.slug}`} ref={frame} src={address} title={game.title} allow="autoplay; fullscreen; gamepad; clipboard-write" className="absolute inset-0 h-full w-full border-0" inert={stopped}
+            <iframe key={game.slug} name={`game-${game.slug}`} ref={frame} src={address} title={game.title} allow="autoplay; fullscreen; gamepad; clipboard-write" inert={stopped}
               sandbox={`allow-scripts allow-same-origin allow-pointer-lock${game.opensLinks ? " allow-popups allow-popups-to-escape-sandbox" : ""}${game.savesFiles ? " allow-downloads allow-modals" : ""}`} />
           ) : (
-            <NotBuiltYet game={game} />
+            <div className="play-rest">
+              <h2>{game.waiting}</h2>
+              <p>{game.title} is still being built. KanzQuest is ready to play now.</p>
+              <Link href="/play/kanzquest/" className="btn btn-blue">Play KanzQuest</Link>
+            </div>
           )}
 
           {resting && playable && (
-            <div className="absolute inset-0 z-20 overflow-auto bg-wall p-6 text-center">
-              <div className="grid min-h-full place-content-center justify-items-center">
-                <img src="/images/lamp.svg" alt="" width={56} height={114} className="opacity-60 grayscale" />
-                <h2 className="mt-4 text-[2.3rem]">Time to rest your lantern</h2>
-                <p className="mt-2 max-w-[28em]">You have played enough for today, MashaAllah! Your progress is saved. Come back tomorrow, in sha Allah.</p>
-                <details className="mt-6 max-w-[30rem] text-left">
-                  <summary className="link cursor-pointer text-center">I am a grown-up</summary>
-                  <GrownUpGate reason="Give more play time today?">
-                    <div className="mt-4 flex flex-wrap justify-center gap-3">
-                      <button type="button" className="btn btn-blue" onClick={() => giveExtraTime(15)}>15 more minutes</button>
-                      <Link href="/parents/dashboard/" className="btn">Change the limit</Link>
-                    </div>
-                  </GrownUpGate>
-                </details>
-              </div>
+            <div className="play-rest">
+              <SandGlass empty className="play-glass" />
+              <h2>Time to rest your lantern</h2>
+              <p>You have played enough for today, MashaAllah! Your progress is saved. Come back tomorrow, in sha Allah.</p>
+              <Link href="/" className="btn btn-blue">Put the tray back</Link>
+              <ForGrownUps reason="Give more play time today?">
+                <button type="button" className="btn btn-blue" onClick={() => giveExtraTime(15)}>15 more minutes</button>
+                <Link href="/parents/dashboard/" className="btn">Change the limit</Link>
+              </ForGrownUps>
             </div>
           )}
 
           {sandOut && playable && (
-            <div className="absolute inset-0 z-20 overflow-auto bg-wall p-6 text-center">
-              <div className="grid min-h-full place-content-center justify-items-center">
-                <SandGlass empty className="h-28 w-auto" />
-                <h2 className="mt-4 text-[2.3rem]">The sand has run out</h2>
-                <p className="mt-2 max-w-[28em]">Time to put the tray back. Your progress is saved.{hands && ` Next, something for real hands: ${hands.charAt(0).toLowerCase()}${hands.slice(1)}`}</p>
-                <Link href="/" className="btn btn-blue mt-6">Put the tray back</Link>
-                <details className="mt-5 max-w-[30rem] text-left">
-                  <summary className="link cursor-pointer text-center">I am a grown-up</summary>
-                  <GrownUpGate reason="Turn the sand timer over?">
-                    <div className="mt-4 flex flex-wrap justify-center gap-3">
-                      <button type="button" className="btn btn-blue" onClick={() => { setSand(s.time.sand.minutes); backToGame(); }}>{s.time.sand.minutes} more minutes</button>
-                      <Link href="/parents/" className="btn">Change the timer</Link>
-                    </div>
-                  </GrownUpGate>
-                </details>
-              </div>
+            <div className="play-rest">
+              <SandGlass empty className="play-glass" />
+              <h2>The sand has run out</h2>
+              <p>Time to put the tray back. Your progress is saved.{hands && ` Next, something for real hands: ${hands.charAt(0).toLowerCase()}${hands.slice(1)}`}</p>
+              <Link href="/" className="btn btn-blue">Put the tray back</Link>
+              <ForGrownUps reason="Turn the sand timer over?">
+                <button type="button" className="btn btn-blue" onClick={() => { setSand(s.time.sand.minutes); backToGame(); }}>{s.time.sand.minutes} more minutes</button>
+                <Link href="/parents/" className="btn">Change the timer</Link>
+              </ForGrownUps>
             </div>
           )}
 
           {paused && !resting && !sandOut && (
-            <div className="absolute inset-0 z-20 grid place-content-center justify-items-center gap-5 overflow-auto bg-wall p-6 text-center">
-              <h2 className="text-[2.3rem]">Paused</h2>
+            <div className="play-rest">
+              <h2>Paused</h2>
               <p>{game.title} is waiting for you.</p>
-              <button type="button" autoFocus className="btn btn-green btn-big" onClick={() => { setPaused(false); backToGame(); }}>Carry on</button>
+              <button type="button" autoFocus className="btn btn-blue" onClick={() => { setPaused(false); backToGame(); }}>Carry on</button>
             </div>
           )}
 
-          <div aria-live="polite" className="pointer-events-none absolute inset-x-0 top-4 z-10 grid justify-items-center gap-2 px-4">
-            {rewards.map((r) => (
-              <p key={r.key} className="rise flex items-center gap-3 border-4 border-[#1e2b3a] bg-sun px-6 py-2.5 text-[1.25rem] font-bold leading-tight text-[#1e2b3a]">
-                <Gem className="size-7 shrink-0" /> {r.gems} Noor Gems for {r.name}!
-              </p>
-            ))}
+          <div aria-live="polite" className="play-rewards">
+            {rewards.map((r) => <p key={r.key} className="rise"><i aria-hidden="true" />{r.gems} beads for {r.name}!</p>)}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 frame bg-card px-3 py-2.5 sm:px-5 short:py-1">
-          <h1 className="text-[1.6rem]">{game.title}</h1>
-          {playable && ready && minutes !== null && !resting && !sandOut && <p className={minutes <= 5 ? "font-bold" : "text-soft"}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} {bySand ? "of sand left" : "left today"}</p>}
+        <div className="play-bar">
+          <h1>{game.title}</h1>
+          {playable && ready && minutes !== null && !resting && !sandOut && <p data-soon={minutes <= 5 || undefined}><SandGlass aria-hidden="true" />{minutes === 1 ? "1 minute" : `${minutes} minutes`} {bySand ? "of sand left" : "left today"}</p>}
           {playable && (
-            <div className="ml-auto flex gap-2">
-              {!game.ownPause && <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" disabled={resting || sandOut} aria-pressed={paused} onClick={() => { setPaused(!paused); if (paused) backToGame(); }}>
-                <Pause className="size-6" /><span className="max-sm:sr-only short:sr-only">{paused ? "Carry on" : "Pause"}</span>
-              </button>}
-              <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => { setRoom({ muted: !s.muted }); backToGame(); }} aria-pressed={s.muted}>
-                {s.muted ? <SoundOff className="size-6" /> : <SoundOn className="size-6" />}<span className="max-sm:sr-only short:sr-only">{s.muted ? "Sound is off" : "Sound is on"}</span>
-              </button>
-              {game.howToPlay.length > 0 && <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => setHelp(true)}><Question className="size-6" /><span className="max-sm:sr-only short:sr-only">How to play</span></button>}
-              <button type="button" className="btn btn-blue px-3.5 short:min-h-10 short:py-0" onClick={toggleFull}>
-                {full ? <Shrink className="size-6" /> : <Expand className="size-6" />}<span className="max-sm:sr-only short:sr-only">{full ? "Leave full screen" : "Full screen"}</span>
-              </button>
+            <div>
+              {!game.ownPause && <button type="button" className="btn" disabled={resting || sandOut} aria-pressed={paused} onClick={() => { setPaused(!paused); if (paused) backToGame(); }}><Pause className="size-6" /><span>{paused ? "Carry on" : "Pause"}</span></button>}
+              <button type="button" className="btn" onClick={() => { setRoom({ muted: !s.muted }); backToGame(); }} aria-pressed={s.muted}>{s.muted ? <SoundOff className="size-6" /> : <SoundOn className="size-6" />}<span>{s.muted ? "Sound is off" : "Sound is on"}</span></button>
+              {game.howToPlay.length > 0 && <button type="button" className="btn" onClick={() => setHelp(true)}><Question className="size-6" /><span>How to play</span></button>}
+              <button type="button" className="btn btn-blue" onClick={toggleFull}>{full ? <Shrink className="size-6" /> : <Expand className="size-6" />}<span>{full ? "Leave full screen" : "Full screen"}</span></button>
             </div>
           )}
         </div>
 
-        {/* Inside the stage, so it also shows in full screen */}
+        {/* Inside the box, so it also shows in full screen */}
         <Dialog open={help} onClose={() => { setHelp(false); backToGame(); }} title={`How to play ${game.title}`}>
           <ol className="mt-4 grid list-decimal gap-3 pl-7 marker:font-bold marker:text-link">
             {game.howToPlay.map((step) => <li key={step} className="pl-1">{step}</li>)}
@@ -230,21 +211,14 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
           </div>
         </Dialog>
       </div>
-      {playable && !full && !game.upright && <p className="wrap mt-3 text-center text-soft sm:hidden">Turn your phone sideways and press full screen for a bigger view.</p>}
+      {playable && !full && !game.upright && <p className="play-turn">Turn your phone sideways and press full screen for a bigger view.</p>}
     </section>
   );
 }
 
-function NotBuiltYet({ game }: { game: Game }) {
-  return (
-    <div className="absolute inset-0 bg-wall">
-      <img src={game.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-15" />
-      <div className="absolute inset-0 grid place-items-center overflow-auto [scrollbar-width:none]"><div className="relative max-w-[34rem] p-6 text-center">
-        <img src="/images/lamp.svg" alt="" width={56} height={114} className="mx-auto opacity-60 grayscale [@media(max-height:560px)]:hidden" />
-        <h2 className="mt-4 text-[clamp(1.8rem,4vw,2.6rem)]">{game.waiting}</h2>
-        <p className="mt-2">{game.title} is still being built. KanzQuest is ready to play now.</p>
-        <Link href="/play/kanzquest/" className="btn btn-green mt-6">Play KanzQuest</Link>
-      </div></div>
-    </div>
-  );
-}
+const ForGrownUps = ({ reason, children }: { reason: string; children: React.ReactNode }) => (
+  <details>
+    <summary className="link">I am a grown-up</summary>
+    <GrownUpGate reason={reason}><div className="play-more">{children}</div></GrownUpGate>
+  </details>
+);

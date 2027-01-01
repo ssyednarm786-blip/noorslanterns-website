@@ -65,13 +65,14 @@ src/data/plans.ts        Free, Full Story and Family Pass (hidden while SHOW_PLA
 src/data/explorer.ts     Name words and the ready-made greetings
 src/data/shelf.ts        The trays on the home page: a picture, a space on the shelf and something to do off screen
 
-src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /parents/dashboard, /privacy, /support
+src/app/                 One folder per page. The styles are beside them: globals.css (colors, buttons), shelf.css (home), pages.css, play.css, shop.css, parents.css, explorer.css
 src/components/          The pieces of those pages. Town.tsx is the frame around every page
-src/components/shelf/    The Learning Shelf: the home page, with its own top and foot. The styles are in src/app/shelf.css, shop.css, parents.css and explorer.css
+src/components/shelf/    The home page, and the top and the foot of every page
+src/components/play/     A game's page: the player in its wooden tray, and the list of beads
 src/components/Doll.tsx  The explorer: a peg doll made of pictures on top of each other
 src/components/SandTimer.tsx  The sand timer on the Parents page: one sitting, full again after an hour. The daily limit is on the dashboard
 src/lib/store.ts         The child's progress (saved in the browser)
-src/lib/level.ts         Lantern Levels
+src/lib/level.ts         Lantern Levels (not shown at the moment)
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
 src/data/work.ts         The questions in the two "Work with me" forms
 src/data/market.ts       The Shop: everything on sale, bundles and prices. market-words.ts has its lighter lines
@@ -101,14 +102,15 @@ supabase/                Database for later, when you add parent accounts
 3. [How progress and gems are saved, now and later](docs/data.md)
 4. [The Shop: set it up, test it and go live](docs/shop.md)
 
-## The two looks
+## The look
 
-The home page, the explorer, the Shop, the Parents page and the parent dashboard have the new look, **The Learning Shelf**. The other pages still have the older one, Block Town, and move over one by one.
-To move a page, add its address to `onShelf` in `src/components/Town.tsx`. It then gets the new menu, foot, colors and letters.
+Every page has one look, **The Learning Shelf**: a bright room, wooden trays and photos of handmade things.
+The colors are at the top of `src/app/globals.css`. "Dim the lights" has its own set right under them, so every page follows by itself.
+A new page is made of `.opening` (words and a photo) and `.band` (a part from edge to edge), both in `src/app/pages.css`.
 
 ## House rules this site keeps
 
-- The home page, the explorer, the Shop and the Parents page look like the design that the owner approved. Nothing is added to them without asking her: no extra link, button or section.
+- Every page looks like its design on the owner's canvas. Nothing is added without asking her: no extra link, button or section.
   Something that has to stay but is not in the design goes behind More in the foot, or on a page of its own.
 - No prophet is ever shown, and explorers have no face. No Quran text is typed by hand anywhere.
 - No ads, no tracking, no free chat, no gem sales, no loot boxes.

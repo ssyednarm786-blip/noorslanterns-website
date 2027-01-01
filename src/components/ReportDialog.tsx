@@ -83,7 +83,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <p role="alert" className="flex-[1_1_220px] font-bold">{problem}</p>
-            <button type="submit" className="btn btn-blue btn-big flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
+            <button type="submit" className="btn btn-blue flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
           </div>
         </form>
       )}

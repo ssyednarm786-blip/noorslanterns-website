@@ -23,4 +23,4 @@ export function ShopFrame({ children, back = true, narrow }: { children: React.R
     </>
   );
 }
-const NotInApp = () => <div className="sheet"><h1>Nothing here</h1><p>This page isn&rsquo;t part of the app.</p><Link href="/" className="btn btn-green mt-6">Back to the games</Link></div>;
+const NotInApp = () => <div className="sheet"><h1>Nothing here</h1><p>This page isn&rsquo;t part of the app.</p><Link href="/" className="btn btn-blue mt-6">Back to the games</Link></div>;
