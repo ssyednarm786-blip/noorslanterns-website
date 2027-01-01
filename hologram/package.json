@@ -1,0 +1,14 @@
+{
+  "name": "ring-house-hologram",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "js-aruco2": "2.0.0",
+    "three": "0.170.0"
+  }
+}

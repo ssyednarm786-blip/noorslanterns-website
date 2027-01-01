@@ -75,7 +75,8 @@ export default function Privacy() {
       <p>We do not track anybody, so the site works the same whether or not your browser sends a Do Not Track or Global Privacy Control signal.</p>
 
       <h2>The games on your device</h2>
-      <p><strong>Permissions.</strong> The game can make the device vibrate. This version does not use the camera, microphone, location or contacts.</p>
+      <p><strong>Permissions.</strong> The game can make the device vibrate. This version does not use the microphone, location or contacts.</p>
+      <p><strong>Camera.</strong> Only one page can use the camera: The floating rings, our small hologram. It is off until a grown-up turns it on, so that wooden blocks can turn the rings. The picture is read on your device. It is never recorded, saved or sent, and the camera stops when you turn it off or leave the page.</p>
       <p><strong>Read aloud.</strong> If read aloud is turned on, the game uses the voice built into your device or browser. Its maker&rsquo;s own policy applies to that voice. The games never record anybody&rsquo;s voice.</p>
       <p><strong>Pictures.</strong> Some games can save a picture of something your child built. It is a picture of the game, not a photo from the camera, and it stays on the device.</p>
 

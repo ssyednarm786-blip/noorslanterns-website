@@ -14,6 +14,7 @@ const rules = [];
 for (const line of existsSync(join(out, "_headers")) ? readFileSync(join(out, "_headers"), "utf8").split(/\r?\n/) : []) {
   if (!line.trim() || line.trim().startsWith("#")) continue;
   if (/^\S/.test(line)) rules.push({ test: new RegExp("^" + line.trim().replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$"), set: [] });
+  else if (line.trim().startsWith("!")) rules.at(-1).set.push([line.trim().slice(1).trim(), null]); // takes away what an earlier rule set
   else { const i = line.indexOf(":"); rules.at(-1).set.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]); }
 }
 
@@ -29,7 +30,7 @@ createServer((req, res) => {
   }
   const found = existsSync(file);
   if (!found) file = join(out, "404.html");
-  for (const rule of rules) if (rule.test.test(path)) for (const [k, v] of rule.set) res.setHeader(k, v);
+  for (const rule of rules) if (rule.test.test(path)) for (const [k, v] of rule.set) v === null ? res.removeHeader(k) : res.setHeader(k, v);
   res.writeHead(found ? 200 : 404, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream", "Content-Length": statSync(file).size });
   createReadStream(file).pipe(res);
 }).listen(port, () => console.log(`Your site is at http://localhost:${port}`));
