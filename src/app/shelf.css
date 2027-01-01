@@ -9,7 +9,7 @@
     --color-wall: #f4f7f5; --color-ink: #22313b; --color-soft: #4a5a64; --color-card: #fff; --color-field: #eef3f0; --color-tint: #e4ecf4;
     --color-line: #6f808a; --color-link: #1f5fa8; --color-sky: #e4ecf4; --color-blue: #1f5fa8; --color-green: #1f5fa8; --color-sun: #f3bc3a;
     --font-sans: Andika, Verdana, sans-serif; --font-display: Lexend, Verdana, sans-serif;
-    --hover: #174a85; --red: #c93224; --underline: #d33a2c; --photo: none; --on-photo: var(--color-ink);
+    --hover: #174a85; --red: #c93224; --underline: #d33a2c; --photo: none; --soft-photo: none; --on-photo: var(--color-ink);
     min-height: 100vh; background: var(--color-wall); color: var(--color-ink); font-family: var(--font-sans);
     font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.55;
   }
@@ -18,7 +18,7 @@
   html[data-dim] .shelf {
     --color-wall: #182229; --color-ink: #f1f5f3; --color-soft: #bac7ce; --color-card: #25343e; --color-field: #1c2931; --color-tint: #2b3c48;
     --color-line: #8fa2ae; --color-link: #a3ccff; --color-sky: #2b3c48; --color-blue: #2a6dbb; --color-green: #2a6dbb;
-    --hover: #245f9f; --underline: #ff9a8f; --photo: brightness(.42) saturate(.9); --on-photo: #fff;
+    --hover: #245f9f; --underline: #ff9a8f; --photo: brightness(.42) saturate(.9); --soft-photo: brightness(.72); --on-photo: #fff;
   }
   html[data-dim]:has(.shelf) { background: #182229; }
 
@@ -41,11 +41,12 @@
   .shelf .dialog { border: 0; border-radius: 12px; font-size: 1.125rem; }
   .shelf .chat { border: 0; border-radius: 12px; box-shadow: 0 12px 50px rgb(34 49 59 / .35); }
   .shelf .bubble { border-radius: 10px; }
+  .shelf :is(.card, .sheet) { border-radius: 12px; box-shadow: none; }
   .shelf .corner { left: auto; right: 16px; bottom: 16px; }
 
   /* The top. It lies over the photo on the home page. */
   .shelf-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1em; height: 86px; padding-inline: 6%; color: var(--on-photo); font: 500 min(1em, 1.6vw)/1.2 var(--font-display); }
-  .shelf-name { display: flex; align-items: center; gap: .45em; font-size: 1.3em; font-weight: 600; white-space: nowrap; }
+  .shelf-name { display: flex; align-items: center; gap: .45em; margin-right: auto; font-size: 1.3em; font-weight: 600; white-space: nowrap; }
   .shelf-name img { width: 50px; height: 50px; }
   .shelf-menu { display: flex; align-items: center; gap: 1.6em; }
   .shelf-menu a { padding-block: .7em; text-decoration-thickness: 3px; text-underline-offset: 8px; }

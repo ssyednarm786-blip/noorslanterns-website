@@ -18,16 +18,16 @@ export function AddButton({ id, big }: { id: string; big?: boolean }) {
   if (!finished || (status?.ready && !sellable(id, status.open))) return <p className="soon">Coming soon</p>;
   if (basket.includes(id)) {
     return (
-      <div>
-        <Link href="/shop/basket/" className={`btn w-full ${big ? "btn-big" : ""}`}>In your basket<span className="sr-only">: {name}</span></Link>
-        <p role="status" className="mt-2 text-[1rem] leading-snug">{added && (e.gentle ? PLAIN.added : WORDS.added)}</p>
+      <div className="add">
+        <Link href="/shop/basket/" className={`btn ${big ? "btn-big" : ""}`}>In your basket<span className="sr-only">: {name}</span></Link>
+        <p role="status">{added && (e.gentle ? PLAIN.added : WORDS.added)}</p>
       </div>
     );
   }
   if (within) return <p className="soon">Already in your {entry(within)!.name}</p>;
   return (
-    <div>
-      <button type="button" disabled={!status?.ready} onClick={() => { addToBasket(id); setAdded(true); }} className={`btn btn-green w-full ${big ? "btn-big" : ""}`}>Add to basket<span className="sr-only">: {name}{isBundle(e) ? ", bundle" : ""}</span></button>
+    <div className="add">
+      <button type="button" disabled={!status?.ready} onClick={() => { addToBasket(id); setAdded(true); }} className={`btn btn-green ${big ? "btn-big" : ""}`}>Add to basket<span className="sr-only">: {name}{isBundle(e) ? ", bundle" : ""}</span></button>
       <p role="status" />
     </div>
   );

@@ -67,7 +67,7 @@ src/data/shelf.ts        The trays on the home page: a picture, a space on the s
 
 src/app/                 One folder per page: / , /play/[slug], /avatar, /parents, /privacy, /support
 src/components/          The pieces of those pages. Town.tsx is the frame around every page
-src/components/shelf/    The Learning Shelf: the home page, with its own top and foot. The styles are in src/app/shelf.css
+src/components/shelf/    The Learning Shelf: the home page, with its own top and foot. The styles are in src/app/shelf.css, and shop.css for the Shop
 src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
@@ -101,8 +101,8 @@ supabase/                Database for later, when you add parent accounts
 
 ## The two looks
 
-The home page has the new look, **The Learning Shelf**. The other pages still have the older one, Block Town, and move over one by one.
-To move a page, add its address to `SHELF` in `src/components/Town.tsx`. It then gets the new menu, foot, colors and letters.
+The home page and the Shop have the new look, **The Learning Shelf**. The other pages still have the older one, Block Town, and move over one by one.
+To move a page, add its address to `onShelf` in `src/components/Town.tsx`. It then gets the new menu, foot, colors and letters.
 
 ## House rules this site keeps
 

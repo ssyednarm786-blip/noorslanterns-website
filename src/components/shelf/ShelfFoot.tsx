@@ -1,7 +1,7 @@
 "use client";
 import { setPanel, usePanel } from "@/lib/panel";
 import { setRoom, useExplorer } from "@/lib/store";
-import { FooterLinks } from "../Footer";
+import { FooterLine, FooterLinks } from "../Footer";
 
 const SWITCHES = [["Dim the lights", "dim"], ["Bigger words", "big"], ["Quiet games", "muted"]] as const;
 
@@ -16,7 +16,7 @@ export function ShelfFoot() {
         <button type="button" className="btn btn-blue" aria-expanded={panel === "fanoos"} onClick={() => setPanel(panel === "fanoos" ? null : "fanoos")}>Ask Fanoos</button>
       </div>
       <FooterLinks />
-      <p>Noor&rsquo;s Lanterns and KanzQuest are made by NoorKanz.</p>
+      <FooterLine />
     </footer>
   );
 }

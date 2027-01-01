@@ -14,7 +14,9 @@
 | The lighter lines, and the words that must stay plain | `src/data/market-words.ts` |
 | Your hours, and how many sessions a week | `server/times.ts` |
 | Refunds and license | `src/app/shop/refunds/page.tsx`, `src/app/shop/license/page.tsx` |
-| Stall pictures and book covers | `scripts/shop-art.mjs`, then run it |
+| Drawings and book covers | `scripts/shop-art.mjs`, then run it |
+| Photos of finished things | `public/images/shop/photo/`, named in `photo` in `src/data/market.ts`. Anything that is cut out must carry the watermark |
+| The look of the Shop | `src/app/shop.css` |
 
 ## Set up the practice Shop (QA site)
 
