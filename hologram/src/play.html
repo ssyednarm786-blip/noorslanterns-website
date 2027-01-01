@@ -1,0 +1,28 @@
+<main id="room">
+  <div id="picture"><canvas id="view" aria-label="Three rings and a sleeping star, floating in the dark"></canvas><div id="lines" aria-hidden="true"><i class="foot"></i></div></div>
+  <p id="sorry" hidden>This browser cannot draw the hologram. Please try another one.</p>
+  <div id="under">
+    <p id="said" role="status"></p>
+    <div id="bars" role="group" aria-label="Turn the rings">
+      <div class="bar teal" role="slider" tabindex="0" aria-label="Teal ring, the big one" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></div>
+      <div class="bar gold" role="slider" tabindex="0" aria-label="Gold ring, the middle one" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></div>
+      <div class="bar clay" role="slider" tabindex="0" aria-label="Red ring, the small one" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></div>
+    </div>
+    <button id="again">Play again</button>
+    <section id="fitting" aria-label="Put the clear plastic in its place">
+      <p class="only-pyramid"><b>1.</b> Put the pyramid on the screen with its <b>wide</b> end down. Press the buttons until the big square is the same size.</p>
+      <p class="only-pyramid"><b>2.</b> Turn it over, and stand the <b>small</b> end on the little square.</p>
+      <p class="only-stage"><b>1.</b> Press the buttons until the square is as wide as your clear sheet.</p>
+      <p class="only-stage"><b>2.</b> Stand the sheet over the square. Its low edge goes at the far side, and its high edge near you.</p>
+      <div class="row"><button id="less" aria-label="Smaller">−</button><button id="more" aria-label="Bigger">+</button><button id="ready" class="main">Ready</button></div>
+    </section>
+    <nav id="tools"><a href="../">Leave</a><button id="refit" class="not-screen">Size</button><button id="over" class="only-stage">Turn picture</button><button id="restart">Start again</button><button id="blocks" class="not-pyramid">Use wooden blocks</button></nav>
+  </div>
+  <aside id="watch" hidden><div class="seen"><video id="video" muted playsinline></video><canvas id="marks"></canvas></div><ul><li class="teal">Teal</li><li class="gold">Gold</li><li class="clay">Red</li></ul><p id="note" role="status"></p></aside>
+</main>
+<dialog id="ask"><form>
+  <h2>For a grown-up</h2>
+  <p>The camera looks for the markers on the blocks. Its picture stays on this device. It is never recorded, saved or sent. You can turn the camera off at any time.</p>
+  <label for="answer">What is <b id="sum"></b>?</label><input id="answer" inputmode="numeric" autocomplete="off" maxlength="3"><p id="wrong" role="alert"></p>
+  <div class="row"><button type="button" id="no">Not now</button><button class="main">Turn the camera on</button></div>
+</form></dialog>
