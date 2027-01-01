@@ -17,10 +17,10 @@ const PLAY = [
   ["jannahcraft", "JannahCraft", "do good deeds and build a garden inspired by the gardens of Paradise. Path of Light, a night journey in ten chapters, is inside it for a grown-up to open."],
   ["before-the-bridge", "Before the Bridge", "live one day, carry your light across the bridge and see what waits on both sides."],
   ["ramadan-bazaar", "Ramadan Bazaar", "run a food stall for thirty days of Ramadan, with biryani, jalebi and one very hungry goat."],
+  ["sky-of-noor", "Sky of Noor", "climb through five places above the clouds, where standing still and being thankful open the way. Wake the stars that are asleep, and learn five of the Names of Allah."],
 ];
 
 const NEXT = [
-  ["Sky of Noor", "climb through starry realms where patience and gratitude open the way."],
   ["Quran Garden", "grow a garden by learning short surahs and daily duas."],
   ["Kahf: Four Trials", "an adventure through the events of Surah Al-Kahf."],
 ];
