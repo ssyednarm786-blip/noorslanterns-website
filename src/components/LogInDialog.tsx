@@ -42,7 +42,7 @@ export function LogInDialog() {
 
         <div className="flex flex-col gap-3">
           <h3>I&rsquo;m a grown-up</h3>
-          <Link href="/parents/" className="btn btn-blue" onClick={close}>Open the parent dashboard</Link>
+          <Link href="/parents/dashboard/" className="btn btn-blue" onClick={close}>Open the parent dashboard</Link>
           <a href="/play/kanzquestqa/" className="btn">I&rsquo;m a VIP tester</a>
           <p id="later" className="mt-3 font-bold">Family accounts are coming soon</p>
           {LATER.map((name) => <button key={name} type="button" className="btn" disabled aria-describedby="later">{name}</button>)}

@@ -129,7 +129,7 @@ export function LearningShelf({ games, playable }: { games: Game[]; playable: st
       <section className="shelf-pad shelf-white shelf-three">
         <div>
           <h2>Less screen, if you like</h2>
-          <p>Every game has something to do with real hands. You can set how long they play each day, and the game rests gently when the time runs out. The next game never starts by itself.</p>
+          <p>Every game has something to do with real hands. You can set a sand timer, and the tray goes back gently when it runs out. The next game never starts by itself.</p>
         </div>
         <div>
           <h2>Safe to leave open</h2>

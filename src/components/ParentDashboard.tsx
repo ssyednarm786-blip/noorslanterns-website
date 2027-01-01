@@ -133,7 +133,7 @@ function ResetPanel({ name }: { name: string }) {
   return (
     <section className="card">
       <h2>Start again</h2>
-      <p className="mt-2">Clears {name}&rsquo;s name, gems, items and finished quests. Your PIN and time limit stay.</p>
+      <p className="mt-2">Clears {name}&rsquo;s name, gems, items and finished quests. Your PIN, time limit and sand timer stay.</p>
       {asking ? (
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" className="btn border-[#8e2f22] bg-[#8e2f22] text-white hover:enabled:bg-[#74241a]" onClick={() => { resetExplorer(); setAsking(false); }}>Yes, clear everything</button>

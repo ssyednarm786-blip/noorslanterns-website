@@ -26,6 +26,8 @@ export type State = {
     extra: { day: string; minutes: number };
     /** Seconds played, by day (YYYY-MM-DD). The last 14 days are kept. */
     days: Record<string, number>;
+    /** The sand timer, for one sitting: its minutes (null = no timer), the seconds that have run, and when they last ran. */
+    sand: { minutes: number | null; ran: number; at: number };
   };
   pin: { salt: string; hash: string } | null;
   /** The switches on the home page: quiet games, dim lights and bigger words. */
@@ -51,7 +53,7 @@ const START: State = {
   gems: { balance: 0, lifetime: 0 },
   owned: [],
   quests: {},
-  time: { limit: 45, extra: { day: "", minutes: 0 }, days: {} },
+  time: { limit: 45, extra: { day: "", minutes: 0 }, days: {}, sand: { minutes: null, ran: 0, at: 0 } },
   pin: null,
   muted: false,
   dim: false,
@@ -163,7 +165,8 @@ export function addPlayTime(seconds: number) {
   const today = dayKey();
   const days = { ...s.time.days, [today]: (s.time.days[today] ?? 0) + seconds };
   for (const old of Object.keys(days).sort().slice(0, -14)) delete days[old];
-  set({ ...s, time: { ...s.time, days } });
+  const sand = s.time.sand.minutes === null ? s.time.sand : { ...s.time.sand, ran: sandRan(s) + seconds, at: Date.now() };
+  set({ ...s, time: { ...s.time, days, sand } });
 }
 
 /** Seconds left today, or null when there is no limit. */
@@ -185,6 +188,16 @@ export function giveExtraTime(minutes: number) {
   const needed = s.time.limit === null ? 0 : Math.max(already, played - s.time.limit) + minutes;
   set({ ...s, time: { ...s.time, extra: { day, minutes: needed } } });
 }
+
+/** After a break this long, the sand timer is full again. */
+export const SAND_BREAK = 60 * 60 * 1000;
+const sandRan = ({ time: { sand } }: State) => (Date.now() - sand.at > SAND_BREAK ? 0 : sand.ran);
+
+/** Seconds of sand left in this sitting, or null when there is no timer. */
+export const sandLeft = (s: State): number | null => (s.time.sand.minutes === null ? null : Math.max(0, s.time.sand.minutes * 60 - sandRan(s)));
+
+/** Sets the sand timer, or takes it away, and turns it over. */
+export const setSand = (minutes: number | null) => set({ ...current(), time: { ...current().time, sand: { minutes, ran: 0, at: 0 } } });
 
 // ---- Parents and settings -----------------------------------------------------------------
 
@@ -208,8 +221,8 @@ export async function checkPin(pin: string) {
 
 export const setRoom = (part: Partial<Pick<State, "muted" | "dim" | "big">>) => set({ ...current(), ...part });
 
-/** Clears the child's progress. The parent's PIN, the time limit and the switches stay. */
+/** Clears the child's progress. The parent's PIN, the time limit, the sand timer and the switches stay. */
 export function resetExplorer() {
   const s = current();
-  set({ ...START, pin: s.pin, muted: s.muted, dim: s.dim, big: s.big, time: { ...START.time, limit: s.time.limit, days: s.time.days } });
+  set({ ...START, pin: s.pin, muted: s.muted, dim: s.dim, big: s.big, time: { ...START.time, limit: s.time.limit, days: s.time.days, sand: s.time.sand } });
 }

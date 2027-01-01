@@ -69,7 +69,7 @@ export default function Privacy() {
 
       <h2>Your choices as a parent</h2>
       <p>You can ask us to show you what we have from your child, delete it, or not keep anything more from them. You can do the same for your own information, or ask us to correct it. Just {mail}. We may ask a question to be sure it is you, and we will answer within 30 days. We never ask for more information than a game needs before your child can play.</p>
-      <p>To clear what is saved on your device, open <a href="/parents/">the parent dashboard</a> and choose Clear progress. In KanzQuest, a parent can choose Reset progress in the Parent Zone, or uninstall the game. Clearing this website&rsquo;s data in the browser&rsquo;s settings deletes everything saved here. The <a href="/cookies/">cookies policy</a> lists what is saved.</p>
+      <p>To clear what is saved on your device, open <a href="/parents/dashboard/">the parent dashboard</a> and choose Clear progress. In KanzQuest, a parent can choose Reset progress in the Parent Zone, or uninstall the game. Clearing this website&rsquo;s data in the browser&rsquo;s settings deletes everything saved here. The <a href="/cookies/">cookies policy</a> lists what is saved.</p>
       <p>We give every family these choices, wherever they live. We work in the United States, so information you send us is handled there.</p>
 
       <h2>Do Not Track</h2>

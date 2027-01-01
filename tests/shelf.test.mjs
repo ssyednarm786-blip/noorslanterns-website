@@ -16,7 +16,10 @@ test("every tray has its picture, and something to do with real hands", () => {
   for (const [id, t] of trays) {
     assert.ok(existsSync(new URL("public" + t.photo, root)), t.photo);
     assert.ok(t.label && t.alt, id);
-    if (id !== MOVE) assert.ok(t.hands.what && t.hands.how, `${id} has nothing to do off screen`);
+    if (id === MOVE) continue;
+    assert.ok(t.hands.what && t.hands.how, `${id} has nothing to do off screen`);
+    assert.ok(t.learns, `${id} does not say what it teaches, for the Parents page`);
+    assert.ok(existsSync(new URL(`public/images/shelf/small-${id}.webp`, root)), `${id} has no small picture for the Parents page. Run scripts/small-trays.py`);
   }
   assert.ok(MOVES.length >= 4);
   for (const size of ["desk", "phone"]) for (const kind of ["", "-empty"]) assert.ok(existsSync(new URL(`public/images/shelf/${size}${kind}.webp`, root)), size + kind);
@@ -42,7 +45,6 @@ test("the home page keeps its promises to parents", () => {
   // The home page stays as the owner approved it. Longer notes belong on the Parents page.
   assert.deepEqual([...page.slice(page.indexOf("shelf-gems")).matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]), ["Noor Gems are golden beads", "Less screen, if you like", "Safe to leave open", "Why the games are free"]);
   assert.equal((page.slice(page.indexOf("shelf-gems")).match(/<Link /g) ?? []).length, 1, "one button, For parents");
-  assert.match(read("src/app/parents/page.tsx"), /<WhyFree \/>/);
   for (const key of ["dim", "big", "muted"]) assert.ok(foot.includes(`"${key}"`), key);
   for (const page of ["about", "privacy", "support", "terms", "cookies", "screen-free"]) assert.ok(foot.includes(`href="/${page}/"`), page);
   for (const link of ["SubscribeLink", "WorkLink", "BusinessLink", "ReportButton"]) assert.ok(foot.includes(`<${link} />`), link);

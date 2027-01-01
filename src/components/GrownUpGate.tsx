@@ -5,14 +5,16 @@ import { checkPin, useExplorer, useReady } from "@/lib/store";
 // A solved check lasts five minutes, the same as in KanzQuest, and ends when the page is closed.
 const LASTS = 5 * 60 * 1000;
 let openUntil = 0;
+/** Has a grown-up answered in the last five minutes? */
+export const grownUpIsHere = () => Date.now() < openUntil;
 // Three wrong answers in a row mean a 30 second wait, so guessing does not work.
 let wrongInARow = 0;
 let lockedUntil = 0;
 
 const newQuestion = () => [12 + Math.floor(Math.random() * 8), 6 + Math.floor(Math.random() * 4)] as const;
 
-/** Shows its children only after a grown-up answers a question or types the family PIN. */
-export function GrownUpGate({ children, reason }: { children: React.ReactNode; reason: string }) {
+/** Shows its children only after a grown-up answers a question or types the family PIN. onOpen runs once that is done. */
+export function GrownUpGate({ children, reason, button = "Continue", onOpen }: { children?: React.ReactNode; reason?: string; button?: string; onOpen?: () => void }) {
   const s = useExplorer();
   const ready = useReady();
   const [open, setOpen] = useState(false);
@@ -22,8 +24,9 @@ export function GrownUpGate({ children, reason }: { children: React.ReactNode; r
 
   useEffect(() => {
     setQuestion(newQuestion());
-    setOpen(Date.now() < openUntil);
+    setOpen(grownUpIsHere());
   }, []);
+  useEffect(() => { if (open) onOpen?.(); }, [open]);
 
   if (open) return <>{children}</>;
 
@@ -49,7 +52,7 @@ export function GrownUpGate({ children, reason }: { children: React.ReactNode; r
 
   return (
     <form onSubmit={submit} className="mt-4 max-w-[26rem]">
-      <p>{reason}</p>
+      {reason && <p>{reason}</p>}
       {ready && a > 0 && (
         <>
           <label htmlFor="gate" className="mt-5 block text-[1.6rem] font-bold leading-tight">
@@ -59,7 +62,7 @@ export function GrownUpGate({ children, reason }: { children: React.ReactNode; r
             <input id="gate" key={s.pin ? "pin" : "sum"} type={s.pin ? "password" : "text"} inputMode="numeric" autoComplete="off" required maxLength={4} value={answer}
               onChange={(e) => { setAnswer(e.target.value.replace(/\D/g, "")); setProblem(""); }}
               aria-describedby="gate-note" className="field w-32 text-[1.4rem] font-bold" />
-            <button type="submit" className="btn btn-blue">Continue</button>
+            <button type="submit" className="btn btn-blue">{button}</button>
           </div>
           <p id="gate-note" role="alert" className="mt-3 min-h-[1.5em] font-bold">{problem}</p>
         </>
