@@ -28,31 +28,39 @@
 
   /* The five parts. Every other one is white. */
   .stall { scroll-margin-top: 0; }
-  .stall > h2 { font-size: 2.1em; }
-  .stall > h2 + p { margin-top: .3em; }
-  .stall > p + p { margin-top: .4em; }
-  .stall > p { max-width: 42em; font-size: 1.15em; }
-  .stall > .btn { margin-top: 36px; }
+  .stall > h2 { margin-bottom: .3em; font-size: 2.1em; line-height: 1.55; }
+  .stall > p { max-width: 36.5em; font-size: 1.15em; }
+  .stall > .btn { margin-top: 18px; }
   .stall-bundles, .stall-classes { background: var(--color-card); }
   .stall-grownups { background: var(--color-tint); }
   .stall-grownups form { max-width: 30em; }
+  /* The books have their words in two columns, above the ledge. */
+  .stall-books { display: grid; grid-template-columns: 1fr 1.35fr; column-gap: 4em; }
+  .stall-books > * { grid-column: 1 / -1; }
+  .stall-books > h2 { grid-column: 1; }
+  .stall-books > h2 + p { grid-column: 1; }
+  .stall-books > .stall-aside { grid-area: 1 / 2 / span 2; align-self: end; max-width: none; font-size: 1.1em; }
 
   /* Things on sale */
   .goods-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px 36px; margin-top: 36px; }
-  .goods-row-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 4em; }
+  .goods-row-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 5em; }
+  .goods-row-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; }
   .goods-row-books { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 24px; }
   .goods-row-four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
   .goods { display: flex; flex-direction: column; gap: .5em; }
   .goods-link { display: flex; flex-direction: column; gap: .7em; }
   .goods-link:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .goods h3 { font-size: 1.25em; }
-  .goods-row-wide .goods h3 { font-size: 1.4em; }
+  .goods-row-two .goods h3 { font-size: 1.35em; }
+  .goods-row-two .goods > p { font-size: 1.05em; }
+  .goods-pack { gap: .7em; }
+  .goods-row .goods-pack h3 { font-size: 1.45em; }
+  .goods-pack > p { font-size: 1.1em; }
   .goods img, .goods-hold { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; filter: var(--soft-photo); }
   .goods-row-books .goods img { aspect-ratio: 1; }
   .goods-row-books .goods h3 { font-size: 1.1em; }
   .goods-hold { display: grid; place-items: center; padding: 1em; border: 2px dashed var(--color-line); text-align: center; text-wrap: balance; }
   .goods-has { color: var(--color-soft); }
-  ul.goods-has { padding-left: 1.2em; list-style: disc; }
   .goods-buy { display: flex; flex-wrap: wrap; align-items: center; gap: .4em 1em; margin-top: .3em; }
   .price { font: 600 1.35em/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
   .soon { font-weight: 700; }
@@ -71,7 +79,7 @@
   .ledge a { position: relative; text-underline-offset: 4px; }
   .ledge a::before { content: ""; position: absolute; inset: auto 0 100%; aspect-ratio: 16.28 / 24; }
   .ledge a:hover { text-decoration: underline; }
-  .stall > .ledge-note { max-width: none; margin-top: .8em; text-align: center; }
+  .stall > .ledge-note { max-width: none; margin-top: 1em; text-align: center; }
 
   /* One thing */
   .shop-item { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 4em; align-items: start; }
@@ -110,7 +118,9 @@
   .basket-line img { width: 84px; height: 84px; flex-shrink: 0; border-radius: 6px; object-fit: cover; filter: var(--soft-photo); }
   .basket-cat { display: block; width: min(320px, 80%); height: auto; margin: -10px auto 0; filter: var(--soft-photo); }
   .swap { margin-top: 1.3rem; padding: 1rem 1.2rem; border-radius: 8px; background: var(--color-tint); }
-  .shop-small { padding: 32px 6%; }
+  .shop-small { display: flex; flex-wrap: wrap; gap: .6em 2em; padding: 36px 6% 0; font-size: min(1em, 1.125rem); }
+  .shop-small > p { flex: 1 1 24em; }
+  .shop-small > a { text-decoration: underline; text-underline-offset: 4px; }
 
   @media (max-width: 1023px) {
     .goods-row, .goods-row-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
@@ -132,8 +142,10 @@
     .shop-cat { left: 8%; top: 48%; width: 66%; height: 32%; }
     .shop-says { left: 20px; top: 37.5%; font-size: min(1.1em, 4.5vw); }
     .shop-nav, .shop-small { padding-inline: 20px; }
+    .stall-books { display: block; }
+    .stall-books > .stall-aside { margin-top: .8em; }
     .ledge-view { margin-inline: -20px; }
-    .goods-row-wide, .goods-row:not(.goods-row-books) { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .goods-row:not(.goods-row-books) { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .goods-row-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
     /* A printable or a class: the picture on the left, the words beside it */
     .goods-row:not(.goods-row-books) > .goods:not(.goods-pack) { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 4px 16px; align-content: start; }

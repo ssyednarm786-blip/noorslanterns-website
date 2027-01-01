@@ -5,7 +5,7 @@
 // - Biscuit never asks children to buy, never looks sad when somebody leaves, and never makes anybody feel guilty.
 
 export const WORDS = {
-  sign: ["Welcome to the Shop!", "Things to print, read and learn together."],
+  sign: ["Welcome to the Shop", "Things to print, read and learn together."],
   biscuit: ["Welcome. Take your time.", "The boxes here are very comfortable.", "Thank you for stopping by."],
   added: "Added to your basket. Biscuit made some room.",
   removed: "Removed from your basket.",

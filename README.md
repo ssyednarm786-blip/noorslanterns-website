@@ -106,6 +106,8 @@ To move a page, add its address to `onShelf` in `src/components/Town.tsx`. It th
 
 ## House rules this site keeps
 
+- The home page and the Shop look like the design that the owner approved. Nothing is added to them without asking her: no extra link, button or section.
+  Something that has to stay but is not in the design goes behind More in the foot, or on a page of its own.
 - No prophet is ever shown, and explorers have no face. No Quran text is typed by hand anywhere.
 - No ads, no tracking, no free chat, no gem sales, no loot boxes.
 - Fanoos, the helper, uses set replies, not an AI service. Notes are sent only when somebody presses Send,
