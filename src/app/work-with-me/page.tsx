@@ -29,7 +29,7 @@ export default function WorkWithMe() {
       <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[7fr_5fr]">
         <div className="max-w-[42rem]">
           <h1>Give the boring work to a bot.</h1>
-          <p className="mt-5 text-[1.25rem] text-pretty">I&rsquo;m the founder, director and designer of Noor&rsquo;s Lanterns, and my background is in IT, as an automation engineer. I help businesses find the work AI can take over, then set it up. I also teach people how to use AI themselves.</p>
+          <p className="mt-5 text-[1.25rem] text-pretty">I&rsquo;m the founder of Noor&rsquo;s Lanterns, and my background is in IT, as an automation engineer. I help businesses find the work AI can take over, then set it up. I also teach people how to use AI themselves.</p>
           <p className="mt-4 text-pretty">Every bot is tested before you rely on it. Testing software is my background, and AI can sound sure even when it&rsquo;s wrong.</p>
         </div>
         <div className="relative hidden aspect-[6/5] w-full lg:block">
