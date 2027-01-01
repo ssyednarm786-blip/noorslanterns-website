@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Helpers } from "@/components/Helpers";
 import { QaBar } from "@/components/QaBar";
-import { SvgDefs } from "@/components/SvgDefs";
 import { Town } from "@/components/Town";
 import { GAMES } from "@/data/games";
 import { APP_FIRST } from "@/lib/in-app";
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-scroll-behavior="smooth" className={`${rubik.variable} ${pixelify.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: ROOM_FIRST + APP_FIRST }} /></head>
       <body className="font-sans antialiased">
-        <SvgDefs />
         <QaBar />
         <Town helpers={<Helpers games={GAMES.filter((g) => isPlayable(g.slug)).map(({ slug, title }) => ({ slug, title }))} />}>{children}</Town>
       </body>

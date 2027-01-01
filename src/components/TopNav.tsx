@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { setPanel } from "@/lib/panel";
 import { explorerName, useExplorer, useReady } from "@/lib/store";
-import { Avatar } from "./Avatar";
+import { Doll } from "./Doll";
 import { Gem } from "./icons";
 
 /** The name of the site, the gems and log in, at the top of the pages in the Block Town look. */
@@ -20,7 +20,7 @@ export function TopNav() {
         <Link href="/avatar/" className="btn max-sm:gap-1.5 max-sm:px-2.5" title="Noor Gems, earned by finishing quests"><Gem className="size-6" /><span className={`tabular-nums ${ready ? "" : "invisible"}`}>{s.gems.balance}</span><span className="max-sm:sr-only">Noor Gems</span></Link>
         {s.name ? (
           <button type="button" className="btn btn-blue pl-2 max-sm:pr-2" onClick={() => setPanel("login")}>
-            <span className="size-9 bg-sky"><Avatar look={s.look} view="head" className="size-full" /></span><span className="max-sm:sr-only">{explorerName(s)}</span>
+            <Doll small look={s.look} view="head" className="size-9" /><span className="max-sm:sr-only">{explorerName(s)}</span>
           </button>
         ) : (
           <button type="button" className={`btn btn-blue max-sm:px-3.5 ${ready ? "" : "invisible"}`} onClick={() => setPanel("login")}>Log in</button>

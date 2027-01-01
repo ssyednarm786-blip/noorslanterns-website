@@ -27,7 +27,7 @@ export function ShelfTop() {
   // Nothing is offered for sale during play, and nothing at all inside an app (see src/lib/in-app.ts).
   const links = LINKS.filter((l) => l.label !== "Shop" || (!APP_BUILD && !path.startsWith("/play/")));
   const shop = !APP_BUILD && path.startsWith("/shop/");
-  const back = path.startsWith("/parents/"); // These pages have a way back to the shelf in place of Log in.
+  const back = path.startsWith("/parents/") || path === "/avatar/"; // These pages have a way back to the shelf in place of Log in.
   const open = (panel: Panel) => { setMenu(false); setPanel(panel); };
 
   return (

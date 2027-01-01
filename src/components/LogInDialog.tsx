@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { NAME_FIRST, NAME_SECOND } from "@/data/explorer";
+import { FIRST_NAME, NAME_FIRST, NAME_SECOND } from "@/data/explorer";
 import { setPanel, usePanel } from "@/lib/panel";
 import { explorerName, setName, useExplorer } from "@/lib/store";
-import { Avatar } from "./Avatar";
 import { Dialog } from "./Dialog";
+import { Doll } from "./Doll";
 
 // Turn these on when family accounts exist (see docs/data.md). Until then nothing leaves this device.
 const LATER = ["Continue with Google", "Continue with Apple", "Email me a log in link"];
@@ -15,7 +15,7 @@ export function LogInDialog() {
   const open = usePanel() === "login";
   const s = useExplorer();
   const [picked, setPicked] = useState<[string, string] | null>(null);
-  const [first, second] = picked ?? s.name ?? [NAME_FIRST[0], NAME_SECOND[0]];
+  const [first, second] = picked ?? s.name ?? FIRST_NAME;
   const close = () => { setPanel(null); setPicked(null); };
 
   return (
@@ -24,7 +24,7 @@ export function LogInDialog() {
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); setName([first, second]); close(); }}>
           <h3>I&rsquo;m a kid</h3>
           <div className="flex items-center gap-4">
-            <span className="size-20 shrink-0 overflow-hidden bg-sky"><Avatar look={s.look} view="head" className="size-full" /></span>
+            <Doll small look={s.look} view="head" className="size-20 shrink-0" />
             <p aria-live="polite" className="font-display text-[1.7rem] font-bold leading-tight">{first} {second}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
