@@ -2,10 +2,12 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getGame, type Game } from "@/data/games";
-import { addPlayTime, completeQuest, explorerName, giveExtraTime, secondsLeft, setRoom, useExplorer, useReady } from "@/lib/store";
+import { TRAYS } from "@/data/shelf";
+import { addPlayTime, completeQuest, explorerName, giveExtraTime, sandLeft, secondsLeft, setRoom, setSand, useExplorer, useReady } from "@/lib/store";
 import { Dialog } from "./Dialog";
 import { GrownUpGate } from "./GrownUpGate";
 import { Expand, Gem, Pause, Question, Shrink, SoundOff, SoundOn } from "./icons";
+import { SandGlass } from "./SandTimer";
 import { useBackGuard } from "./useBackGuard";
 
 const TICK = 5; // seconds between play-time saves
@@ -25,10 +27,12 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
   const [rewards, setRewards] = useState<{ key: number; gems: number; name: string }[]>([]);
 
   const left = secondsLeft(s);
-  const resting = ready && left === 0;
-  const muted = s.muted || resting;
+  const resting = ready && left === 0; // The time for today is used up.
+  const sand = sandLeft(s);
+  const sandOut = ready && !resting && sand === 0; // The sand timer for this sitting has run out.
+  const muted = s.muted || resting || sandOut;
   const name = explorerName(s);
-  const stopped = resting || paused || help || leaving;
+  const stopped = resting || sandOut || paused || help || leaving;
   const address = `/games/${game.slug}/index.html`;
 
   const guard = useBackGuard(playable && busy, () => setLeaving(true));
@@ -118,7 +122,10 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
     }
   }
 
-  const minutes = left === null ? null : Math.ceil(left / 60);
+  // Whichever runs out first: the sand in the timer, or the time for today.
+  const bySand = sand !== null && (left === null || sand <= left);
+  const minutes = bySand ? Math.ceil(sand / 60) : left === null ? null : Math.ceil(left / 60);
+  const hands = TRAYS[game.slug]?.hands?.what;
 
   return (
     <section className="pb-8 pt-1">
@@ -144,7 +151,7 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
                   <GrownUpGate reason="Give more play time today?">
                     <div className="mt-4 flex flex-wrap justify-center gap-3">
                       <button type="button" className="btn btn-blue" onClick={() => giveExtraTime(15)}>15 more minutes</button>
-                      <Link href="/parents/" className="btn">Change the limit</Link>
+                      <Link href="/parents/dashboard/" className="btn">Change the limit</Link>
                     </div>
                   </GrownUpGate>
                 </details>
@@ -152,7 +159,27 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
             </div>
           )}
 
-          {paused && !resting && (
+          {sandOut && playable && (
+            <div className="absolute inset-0 z-20 overflow-auto bg-wall p-6 text-center">
+              <div className="grid min-h-full place-content-center justify-items-center">
+                <SandGlass empty className="h-28 w-auto" />
+                <h2 className="mt-4 text-[2.3rem]">The sand has run out</h2>
+                <p className="mt-2 max-w-[28em]">Time to put the tray back. Your progress is saved.{hands && ` Next, something for real hands: ${hands.charAt(0).toLowerCase()}${hands.slice(1)}`}</p>
+                <Link href="/" className="btn btn-blue mt-6">Put the tray back</Link>
+                <details className="mt-5 max-w-[30rem] text-left">
+                  <summary className="link cursor-pointer text-center">I am a grown-up</summary>
+                  <GrownUpGate reason="Turn the sand timer over?">
+                    <div className="mt-4 flex flex-wrap justify-center gap-3">
+                      <button type="button" className="btn btn-blue" onClick={() => { setSand(s.time.sand.minutes); backToGame(); }}>{s.time.sand.minutes} more minutes</button>
+                      <Link href="/parents/" className="btn">Change the timer</Link>
+                    </div>
+                  </GrownUpGate>
+                </details>
+              </div>
+            </div>
+          )}
+
+          {paused && !resting && !sandOut && (
             <div className="absolute inset-0 z-20 grid place-content-center justify-items-center gap-5 overflow-auto bg-wall p-6 text-center">
               <h2 className="text-[2.3rem]">Paused</h2>
               <p>{game.title} is waiting for you.</p>
@@ -171,10 +198,10 @@ export function PlayerView({ game, playable }: { game: Game; playable: boolean }
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 frame bg-card px-3 py-2.5 sm:px-5 short:py-1">
           <h1 className="text-[1.6rem]">{game.title}</h1>
-          {playable && ready && minutes !== null && !resting && <p className={minutes <= 5 ? "font-bold" : "text-soft"}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} left today</p>}
+          {playable && ready && minutes !== null && !resting && !sandOut && <p className={minutes <= 5 ? "font-bold" : "text-soft"}>{minutes === 1 ? "1 minute" : `${minutes} minutes`} {bySand ? "of sand left" : "left today"}</p>}
           {playable && (
             <div className="ml-auto flex gap-2">
-              {!game.ownPause && <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" disabled={resting} aria-pressed={paused} onClick={() => { setPaused(!paused); if (paused) backToGame(); }}>
+              {!game.ownPause && <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" disabled={resting || sandOut} aria-pressed={paused} onClick={() => { setPaused(!paused); if (paused) backToGame(); }}>
                 <Pause className="size-6" /><span className="max-sm:sr-only short:sr-only">{paused ? "Carry on" : "Pause"}</span>
               </button>}
               <button type="button" className="btn px-3.5 short:min-h-10 short:py-0" onClick={() => { setRoom({ muted: !s.muted }); backToGame(); }} aria-pressed={s.muted}>

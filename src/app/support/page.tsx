@@ -17,7 +17,9 @@ export default function Support() {
       <h2>My child&rsquo;s progress or gems are gone</h2>
       <p>Progress stays on one device and in one browser. Private windows do not keep it, and neither does clearing the browser&rsquo;s data.</p>
       <h2>The game says it is time to rest</h2>
-      <p>The daily play time you chose has been used. Open <a href="/parents/">the parent dashboard</a> to change it or to allow 15 more minutes.</p>
+      <p>The daily play time you chose has been used. Open <a href="/parents/dashboard/">the parent dashboard</a> to change it or to allow 15 more minutes.</p>
+      <h2>The sand has run out</h2>
+      <p>The sand timer is for one sitting. A grown-up can turn it over again on the same page, or change it <a href="/parents/">on the Parents page</a>. After an hour&rsquo;s break it is full again.</p>
       <h2>I forgot the family PIN</h2>
       <p>Clear this website&rsquo;s data in your browser&rsquo;s settings. That also clears progress and gems on this device.</p>
       <h2>I bought something and can&rsquo;t find it</h2>
@@ -25,7 +27,7 @@ export default function Support() {
       <h2>Some places are locked</h2>
       <p>Everything that is finished in KanzQuest is open: the stories of all 25 prophets (peace be upon them), Hajar&rsquo;s chapter, and all four places on the World Map. Four of the five lanterns in Women of Wisdom &amp; Courage are still being built, so they stay asleep for now.</p>
       <h2>Starting again</h2>
-      <p>For the site, open <a href="/parents/">the parent dashboard</a> and choose Clear progress. For KanzQuest, tap the lock at the top right of the courtyard to open the Parent Zone, then choose Reset progress.</p>
+      <p>For the site, open <a href="/parents/dashboard/">the parent dashboard</a> and choose Clear progress. For KanzQuest, tap the lock at the top right of the courtyard to open the Parent Zone, then choose Reset progress.</p>
       <h2>Privacy</h2>
       <p>The games collect no personal information, and the site sends us a note only when somebody presses Send. Read the <a href="/privacy/">privacy policy</a>.</p>
     </div>

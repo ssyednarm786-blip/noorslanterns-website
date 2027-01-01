@@ -27,20 +27,22 @@ export function ShelfTop() {
   // Nothing is offered for sale during play, and nothing at all inside an app (see src/lib/in-app.ts).
   const links = LINKS.filter((l) => l.label !== "Shop" || (!APP_BUILD && !path.startsWith("/play/")));
   const shop = !APP_BUILD && path.startsWith("/shop/");
+  const back = path.startsWith("/parents/"); // These pages have a way back to the shelf in place of Log in.
   const open = (panel: Panel) => { setMenu(false); setPanel(panel); };
 
   return (
-    <header className={shop ? "shelf-top shelf-top-shop" : "shelf-top"} onKeyDown={(e) => e.key === "Escape" && setMenu(false)}>
+    <header className={shop || back ? "shelf-top shelf-top-shop" : "shelf-top"} onKeyDown={(e) => e.key === "Escape" && setMenu(false)}>
       <a href="/" className="shelf-name"><img src="/images/lantern.svg" alt="" width={50} height={50} />Noor&rsquo;s Lanterns</a>
       <nav id="menu" aria-label="Main" className="shelf-menu" data-open={menu || undefined}>
         {/* Plain links, because Move and Games only change the part after #, and the home page listens for that. */}
         {links.map(({ label, href }) => <a key={label} href={href} className={label === "Shop" ? "not-in-app" : undefined} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined} onClick={() => setMenu(false)}>{label}</a>)}
         <button type="button" className="shelf-more" onClick={() => open("fanoos")}>Ask Fanoos</button>
         <button type="button" className="shelf-more" onClick={() => open("report")}>Report a problem</button>
-        {!shop && <button type="button" className={`btn ${ready ? "" : "invisible"}`} onClick={() => open("login")}>{s.name ? explorerName(s) : "Log in"}</button>}
+        {!shop && !back && <button type="button" className={`btn ${ready ? "" : "invisible"}`} onClick={() => open("login")}>{s.name ? explorerName(s) : "Log in"}</button>}
       </nav>
       {shop && <BasketButton />}
-      <button type="button" className={`btn shelf-open ${shop ? "" : "btn-blue"}`} aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
+      {back && <a href="/" className="btn shelf-basket shelf-back"><span>Back<span className="shelf-wide-only"> to the shelf</span></span></a>}
+      <button type="button" className={`btn shelf-open ${shop || back ? "" : "btn-blue"}`} aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
     </header>
   );
 }

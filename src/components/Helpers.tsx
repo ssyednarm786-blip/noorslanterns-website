@@ -19,10 +19,10 @@ export function Helpers({ games }: { games: { slug: string; title: string }[] })
     document.documentElement.toggleAttribute("data-big", big);
   }, [ready, dim, big]);
 
-  // On a computer Fanoos has a button in the side rail, and on the home page one at the foot and one in the phone menu. The small lantern in the corner is for
+  // On a computer Fanoos has a button in the side rail, and on the pages in The Learning Shelf look one at the foot and one in the phone menu. The small lantern in the corner is for
   // phones only, and it never floats over a game, over the unlock bar on the explorer page, over a price in the Shop, or on the quiet pages.
   // It waits for ready, because the page for a wrong address is made without knowing the address.
-  const floating = ready && path !== "/" && !["/play/", "/avatar/", "/shop/", "/screen-free/", "/calm/"].some((page) => path.startsWith(page));
+  const floating = ready && path !== "/" && !["/play/", "/avatar/", "/shop/", "/parents/", "/screen-free/", "/calm/"].some((page) => path.startsWith(page));
   const places = [...games.map((g) => g.title), "The website", "Not sure"];
 
   return (

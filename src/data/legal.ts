@@ -9,11 +9,11 @@ export const OPERATOR = {
 };
 
 // Change this whenever the words of a policy change.
-export const POLICIES_UPDATED = "December 31, 2026";
+export const POLICIES_UPDATED = "January 1, 2027";
 
 /** Everything the site and its games save on a visitor's device. tests/legal.test.mjs checks that nothing is missing. */
 export const SAVED: { key: string; where: string; keeps: string }[] = [
-  { key: "noors-lanterns", where: "This website", keeps: "The explorer’s two-word name and look, Noor Gems, finished quests, minutes played on the last 14 days, the daily time limit, a scrambled copy of the family PIN, and the switches for dim lights, bigger words and quiet games." },
+  { key: "noors-lanterns", where: "This website", keeps: "The explorer’s two-word name and look, Noor Gems, finished quests, minutes played on the last 14 days, the daily time limit, the sand timer, a scrambled copy of the family PIN, and the switches for dim lights, bigger words and quiet games." },
   { key: "btb-wait", where: "Before the Bridge", keeps: "When the adults-only lock can be tried again. It never holds a birth year or a PIN." },
   { key: "/userfs", where: "KanzQuest", keeps: "Finished puzzles and stories, stickers, settings and play time." },
   { key: "jannahcraft-1", where: "JannahCraft", keeps: "The village, the gardens, finished deeds and settings. Two spare copies end in b and c, and older games may have one called path-of-light-1." },
