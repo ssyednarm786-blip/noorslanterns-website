@@ -7,7 +7,7 @@ export default function Support() {
   return (
     <div className="sheet">
       <h1>Support</h1>
-      <p>The quickest way is the Report a problem button at the bottom of every page. You can also email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with any question or problem. It helps to say which phone, tablet or computer you use, and to add a screenshot.</p>
+      <p>The quickest way is Report a problem, at the bottom of every page. On some pages it is under More. You can also email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with any question or problem. It helps to say which phone, tablet or computer you use, and to add a screenshot.</p>
       <h2>The browser game is slow</h2>
       <p>Close other tabs and programs, and use an up-to-date browser. On an older laptop, plug in the charger. The first visit is the slowest, because the game is downloading.</p>
       <h2>The game does not open</h2>

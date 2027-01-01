@@ -40,5 +40,8 @@ test("the home page keeps its promises to parents", () => {
   const page = read("src/components/shelf/LearningShelf.tsx"), foot = read("src/components/shelf/ShelfFoot.tsx");
   assert.match(page, /POLICIES_UPDATED/, "the policies promise a note on the home page when they change");
   for (const key of ["dim", "big", "muted"]) assert.ok(foot.includes(`"${key}"`), key);
-  assert.match(foot, /<FooterLinks \/>/);
+  for (const page of ["about", "privacy", "support", "terms", "cookies", "screen-free"]) assert.ok(foot.includes(`href="/${page}/"`), page);
+  for (const link of ["SubscribeLink", "WorkLink", "BusinessLink", "ReportButton"]) assert.ok(foot.includes(`<${link} />`), link);
+  const calm = foot.slice(foot.indexOf("shelf-foot-links"), foot.indexOf("foot-more\" aria-label"));
+  assert.equal((calm.match(/<Link /g) ?? []).length, 3, "the foot shows three links. Put a new one behind More");
 });

@@ -96,8 +96,19 @@
   .shelf-note { max-width: 62em; margin-top: 3em; color: var(--color-soft); }
   .shelf-blue { background: var(--color-tint); }
   .shelf-blue h2 { font-size: 2em; }
-  .shelf-foot { display: grid; gap: 1.6em; padding-block: 40px 48px; }
-  .shelf-switches { display: flex; flex-wrap: wrap; gap: 10px; }
+  /* The foot stays small and quiet, also on a wide screen. */
+  .shelf-foot { padding: 40px 6% 52px; font-size: min(1em, 1.125rem); }
+  .shelf-foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 2em; }
+  .shelf-switches { display: flex; flex-wrap: wrap; gap: 10px; margin-right: auto; }
+  .shelf-foot .chip { border-color: var(--color-ink); }
+  .shelf-foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 1.8em; }
+  .shelf-foot-links .btn { min-height: 48px; font-size: 1em; }
+  .shelf-foot :is(a, .shelf-foot-more, .shelf-foot-all button) { padding-block: .3em; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .shelf-foot :is(a, .shelf-foot-more, .shelf-foot-all button):hover { text-decoration-thickness: 3px; }
+  .shelf-foot-all { display: flex; flex-wrap: wrap; gap: 6px 2em; margin-top: 20px; padding: 14px 1.4em; border-radius: 8px; background: var(--color-card); }
+  .shelf-foot-all button { text-align: left; }
+  .shelf-foot-all[hidden] { display: none; }
+  .shelf-foot .shelf-foot-line { gap: 4px 2em; margin-top: 22px; }
 
   /* Tablets: the words stand above the shelf, and the menu folds up. Bigger words need the same room a little sooner. */
   @media (max-width: 1023px) {
@@ -118,6 +129,12 @@
   /* Phones: the tall picture, and the words of a tray under it */
   @media (max-width: 720px) {
     .shelf-pad { padding: 56px 20px; }
+    .shelf-foot { padding: 36px 20px 44px; }
+    .shelf-switches { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; width: 100%; }
+    .shelf-foot .chip { padding-inline: .3em; font-size: min(1em, 3.5vw); white-space: nowrap; }
+    .shelf-foot-links { justify-content: space-between; gap: 10px 1em; width: 100%; font-size: min(1em, 4.3vw); }
+    .shelf-foot-links .btn { width: 100%; }
+    .shelf-foot .shelf-foot-line { display: grid; }
     .shelf-top { padding-inline: 20px; font-size: min(1em, 4.3vw); }
     .shelf-words { position: absolute; padding: 88px 20px 0; }
     .shelf-words h1 { font-size: clamp(2rem, 11vw, 2.8rem); }
