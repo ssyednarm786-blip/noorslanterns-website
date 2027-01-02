@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GAMES } from "@/data/games";
-import { dayKey, explorerName, giveExtraTime, removePin, resetExplorer, secondsLeft, setLimit, setPin, useExplorer } from "@/lib/store";
+import { dayKey, explorerName, giveExtraTime, grownUpIn, removePin, resetExplorer, secondsLeft, setLimit, setPin, useExplorer } from "@/lib/store";
 import { PLANS, SHOW_PLANS } from "@/data/plans";
 import { subscribeLink } from "@/lib/subscribe";
 import { PlansDialog } from "./PlansDialog";
@@ -16,6 +16,7 @@ const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month:
 export function ParentDashboard() {
   const s = useExplorer();
   const [plans, setPlans] = useState(false);
+  useEffect(grownUpIn, []); // The question before this page was answered, so a grown-up has logged in.
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = new Date();

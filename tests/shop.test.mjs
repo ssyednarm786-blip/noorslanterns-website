@@ -4,6 +4,7 @@ import test from "node:test";
 import { BUNDLES, PRODUCTS, PROPHETS, SESSION, STALLS } from "../src/data/market.ts";
 import { PLAIN, WORDS } from "../src/data/market-words.ts";
 import { allGentle, also, applySwap, doubles, entry, inside, money, sellable, separately, shared, swapFor, total } from "../src/lib/market.ts";
+import { ROOM_FIRST } from "../src/lib/room.ts";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8");
 const all = PRODUCTS.map((p) => p.id);
@@ -98,4 +99,17 @@ test("the basket shows a few more things, and never one that is already in it", 
   assert.deepEqual(also(open, open), []); assert.ok(also(["map"], open, 99).every((p) => p.ready), "nothing that is still coming");
   const page = read("src/components/shop/Basket.tsx");
   assert.match(page, /<span>Delivery<\/span><span>Free, by email<\/span>/); assert.doesNotMatch(page, /shipping/i, "everything here is a download, so nothing is shipped");
+});
+
+test("the Shop shows only after somebody has logged in, and a customer's own pages stay open to all", () => {
+  for (const f of ["src/app/shop/page.tsx", "src/app/shop/basket/page.tsx", "src/components/shop/ItemPage.tsx"]) assert.match(read(f), /<ShopFrame[^>]* members>/, f);
+  for (const page of ["thank-you", "my-links", "link-asleep", "session", "owner", "refunds", "license"]) assert.doesNotMatch(read(`src/app/shop/${page}/page.tsx`), /members/, `${page}: people who paid may open it on another device`);
+  assert.match(read("src/components/shelf/ShelfTop.tsx"), /label === "Shop" \? "not-in-app members-only"/);
+  assert.match(read("src/components/shop/BasketButton.tsx"), /members-only/); assert.match(read("src/app/parents/page.tsx"), /parents-print not-in-app members-only/);
+  // Before the page is drawn and after, the same people are in. (The store reads other files by short names, so its one rule is read as text.)
+  const isIn = new Function("s", "return " + /export const isIn = \(s: [^)]+\) => (.+);/.exec(read("src/lib/store.ts"))[1]);
+  const first = (save) => { const on = {}; new Function("localStorage", "document", ROOM_FIRST)({ getItem: () => save && JSON.stringify(save) }, { documentElement: { toggleAttribute: (k, v) => { on[k] = v; } } }); return on["data-in"]; };
+  for (const [save, known] of [[null, false], [{ dim: true }, false], [{ name: null, pin: null, grown: false }, false], [{ name: ["Patient", "Lantern"] }, true], [{ pin: { salt: "a", hash: "b" } }, true], [{ grown: true }, true]]) {
+    assert.equal(first(save), known, JSON.stringify(save)); assert.equal(isIn({ name: null, pin: null, grown: false, ...save }), known, JSON.stringify(save));
+  }
 });

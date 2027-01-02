@@ -30,6 +30,8 @@ export type State = {
     sand: { minutes: number | null; ran: number; at: number };
   };
   pin: { salt: string; hash: string } | null;
+  /** A grown-up has opened the parent dashboard here. */
+  grown: boolean;
   /** The switches on the home page: quiet games, dim lights and bigger words. */
   muted: boolean;
   dim: boolean;
@@ -55,6 +57,7 @@ const START: State = {
   quests: {},
   time: { limit: 45, extra: { day: "", minutes: 0 }, days: {}, sand: { minutes: null, ran: 0, at: 0 } },
   pin: null,
+  grown: false,
   muted: false,
   dim: false,
   big: false,
@@ -151,6 +154,12 @@ export const setLook = (part: Partial<Pick<Look, "skin" | "outfit">>) =>
 
 export const setName = (name: [string, string]) => set({ ...current(), name });
 
+/** Has somebody in this family logged in on this device? A child picks two explorer words, and a grown-up opens the parent dashboard.
+ *  The Shop shows only then. room.ts asks the same question before the page is drawn, so change both together. */
+export const isIn = (s: Pick<State, "name" | "pin" | "grown">) => !!(s.name || s.pin || s.grown);
+
+export const grownUpIn = () => { if (!current().grown) set({ ...current(), grown: true }); };
+
 export const explorerName = (s: State) => (s.name ? s.name.join(" ") : "Explorer");
 
 // ---- Play time ----------------------------------------------------------------------------
@@ -224,5 +233,5 @@ export const setRoom = (part: Partial<Pick<State, "muted" | "dim" | "big">>) => 
 /** Clears the child's progress. The parent's PIN, the time limit, the sand timer and the switches stay. */
 export function resetExplorer() {
   const s = current();
-  set({ ...START, pin: s.pin, muted: s.muted, dim: s.dim, big: s.big, time: { ...START.time, limit: s.time.limit, days: s.time.days, sand: s.time.sand } });
+  set({ ...START, pin: s.pin, grown: s.grown, muted: s.muted, dim: s.dim, big: s.big, time: { ...START.time, limit: s.time.limit, days: s.time.days, sand: s.time.sand } });
 }

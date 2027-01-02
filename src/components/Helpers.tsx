@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { usePanel } from "@/lib/panel";
-import { useExplorer, useReady } from "@/lib/store";
+import { isIn, useExplorer, useReady } from "@/lib/store";
 import { Fanoos } from "./Fanoos";
 import { LogInDialog } from "./LogInDialog";
 import { ReportDialog } from "./ReportDialog";
@@ -11,13 +11,14 @@ import { ReportDialog } from "./ReportDialog";
 export function Helpers({ games }: { games: { slug: string; title: string }[] }) {
   const panel = usePanel();
   const path = usePathname();
-  const { dim, big } = useExplorer();
+  const s = useExplorer(), { dim, big } = s, inside = isIn(s);
   const ready = useReady();
   useEffect(() => {
     if (!ready) return;
     document.documentElement.toggleAttribute("data-dim", dim);
     document.documentElement.toggleAttribute("data-big", big);
-  }, [ready, dim, big]);
+    document.documentElement.toggleAttribute("data-in", inside);
+  }, [ready, dim, big, inside]);
 
   const places = [...games.map((g) => g.title), "The website", "Not sure"];
 

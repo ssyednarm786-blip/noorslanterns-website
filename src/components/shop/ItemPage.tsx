@@ -10,7 +10,7 @@ import { ShopFrame } from "./ShopFrame";
 
 export function ItemPage({ id }: { id: string }) {
   const e = entry(id)!;
-  return <ShopFrame>{isBundle(e) ? <BundlePage bundle={e} /> : <ProductPage item={e} />}</ShopFrame>;
+  return <ShopFrame members>{isBundle(e) ? <BundlePage bundle={e} /> : <ProductPage item={e} />}</ShopFrame>;
 }
 
 function ProductPage({ item }: { item: Product }) {

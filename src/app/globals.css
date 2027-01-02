@@ -95,6 +95,8 @@ html[data-big] { font-size: 122%; }
 
   /* The Shop is for the website only, never inside an app (src/lib/in-app.ts). */
   html[data-app] .not-in-app, html:not([data-app]) .only-in-app { display: none; }
+  /* The Shop, and every way to it, shows after somebody has logged in on this device (isIn in src/lib/store.ts). */
+  html:not([data-in]) .members-only, html[data-in] .visitors-only { display: none; }
 
   @media (max-width: 760px) {
     /* On a phone Fanoos fills the screen, so no cut-off piece of the page looks out above it. */
