@@ -22,6 +22,15 @@ export const separately = (b: Bundle) => sum(b.items);
 /** Can it be bought? open is the list of finished items the server says it has. */
 export const sellable = (id: string, open: readonly string[]) => { const e = ALL.get(id); return !!e && inside(id).every((i) => product(i)?.ready && open.includes(i)); };
 
+/** Everything that is finished. Before the Shop opens, this stands in for the list that the server gives. */
+export const FINISHED = PRODUCTS.filter((p) => p.ready).map((p) => p.id);
+
+/** A few more things to show beside the basket, the newest first. Never something the basket has already, alone or inside a pack. */
+export function also(basket: string[], open: readonly string[], most = 3): Product[] {
+  const has = new Set(basket.flatMap(inside));
+  return PRODUCTS.filter((p) => !has.has(p.id) && sellable(p.id, open)).reverse().slice(0, most);
+}
+
 export type Swap = { bundle: Bundle; replaces: string[]; saves: number; extras: string[] };
 /** The bundle that would save the most money, if the basket already costs more than it. */
 export function swapFor(basket: string[], open: readonly string[]): Swap | null {

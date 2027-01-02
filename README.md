@@ -112,7 +112,9 @@ A new page is made of `.opening` (words and a photo) and `.band` (a part from ed
 ## House rules this site keeps
 
 - Every page looks like its design on the owner's canvas. Nothing is added without asking her: no extra link, button or section.
-  Something that has to stay but is not in the design goes behind More in the foot, or on a page of its own.
+  The foot has one link, "Privacy, terms and help". Anything else for grown-ups goes on the page behind it, `src/app/help/page.tsx`.
+- Everything in the Shop is a download, so the basket says "Delivery: Free, by email". Never promise free shipping from an amount up:
+  that would say that smaller orders pay for shipping.
 - No prophet is ever shown, and explorers have no face. No Quran text is typed by hand anywhere.
 - No ads, no tracking, no free chat, no gem sales, no loot boxes.
 - Fanoos, the helper, uses set replies, not an AI service. Notes are sent only when somebody presses Send,

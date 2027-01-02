@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { BUNDLES, PRODUCTS, PROPHETS, SESSION, STALLS } from "../src/data/market.ts";
 import { PLAIN, WORDS } from "../src/data/market-words.ts";
-import { allGentle, applySwap, doubles, entry, inside, money, sellable, separately, shared, swapFor, total } from "../src/lib/market.ts";
+import { allGentle, also, applySwap, doubles, entry, inside, money, sellable, separately, shared, swapFor, total } from "../src/lib/market.ts";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8");
 const all = PRODUCTS.map((p) => p.id);
@@ -89,4 +89,13 @@ test("nothing is sold twice", () => {
   assert.deepEqual(shared(["pack-rainy-day", "pack-ramadan-eid"]).map((x) => x.item), ["stickers"]);
   assert.equal(total(["pack-ramadan-eid", "map"]), 1048);
   assert.equal(inside("pack-library").length, 25);
+});
+
+test("the basket shows a few more things, and never one that is already in it", () => {
+  const open = PRODUCTS.filter((p) => p.ready).map((p) => p.id);
+  assert.deepEqual(also(["map"], open).map((p) => p.id), ["lava-leap", "lantern-race", "coupons"], "the newest first");
+  assert.ok(!also(["pack-rainy-day", "lava-leap"], open, 99).some((p) => ["map", "blocks", "planes", "stickers", "lava-leap"].includes(p.id)), "nothing from inside a pack in the basket");
+  assert.deepEqual(also(open, open), []); assert.ok(also(["map"], open, 99).every((p) => p.ready), "nothing that is still coming");
+  const page = read("src/components/shop/Basket.tsx");
+  assert.match(page, /<span>Delivery<\/span><span>Free, by email<\/span>/); assert.doesNotMatch(page, /shipping/i, "everything here is a download, so nothing is shipped");
 });

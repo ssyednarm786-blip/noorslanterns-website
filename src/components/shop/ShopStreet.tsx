@@ -81,12 +81,6 @@ export function ShopStreet() {
           {goods[s.id]}
         </section>
       ))}
-      <div className="shop-small">
-        <p>Downloads are for your family or one classroom. If a file doesn&rsquo;t open or print, you get a full refund within 30 days.</p>
-        <Link href="/shop/refunds/">Refunds</Link>
-        <Link href="/shop/license/">License</Link>
-        <Link href="/shop/my-links/">Get your links again</Link>
-      </div>
     </>
   );
 }

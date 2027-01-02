@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PLAIN, WORDS } from "@/data/market-words";
-import { setBasket, takeOut, useBasket } from "@/lib/basket";
-import { allGentle, applySwap, doubles, entry, isBundle, money, picture, product, sellable, shared, swapFor, total } from "@/lib/market";
+import { addToBasket, setBasket, takeOut, useBasket } from "@/lib/basket";
+import { allGentle, also, applySwap, doubles, entry, FINISHED, isBundle, money, picture, product, sellable, shared, swapFor, total } from "@/lib/market";
 import { goToPayment, useShop, wasDeclined } from "@/lib/shop-api";
 import { Dialog } from "../Dialog";
 import { GrownUpGate } from "../GrownUpGate";
@@ -24,11 +24,13 @@ export function Basket() {
   // Coming back with the browser's Back button shows this page exactly as it was left.
   useEffect(() => { const again = (e: PageTransitionEvent) => { if (e.persisted) { setGoing(false); wasDeclined().then((declined) => setLeft(declined ? PLAIN.declined : PLAIN.cancelled)); } }; addEventListener("pageshow", again); return () => removeEventListener("pageshow", again); }, []);
 
-  const open = status?.open ?? [];
-  const twice = doubles(basket), both = shared(basket), swap = status?.ready && !twice.length ? swapFor(basket, open) : null;
+  // Before the Shop opens, the page still shows how everything works. Only paying is closed.
+  const open = status?.ready ? status.open : FINISHED;
+  const twice = doubles(basket), both = shared(basket), swap = !twice.length ? swapFor(basket, open) : null;
   const gone = status?.ready ? basket.filter((id) => !sellable(id, open)) : [];
-  const gentle = allGentle(basket);
+  const gentle = allGentle(basket), more = also(basket, open);
 
+  function add(id: string) { addToBasket(id); setNote(`${entry(id)!.name}: ${(entry(id)!.gentle ? PLAIN.added : WORDS.added).toLowerCase().replace("biscuit", "Biscuit")}`); }
   function remove(id: string) { takeOut(id); setNote(entry(id)?.gentle ? PLAIN.removed : WORDS.removed); }
   async function pay() {
     setGoing(true); setProblem("");
@@ -73,11 +75,26 @@ export function Basket() {
             </section>
           )}
           {both.map(({ item, bundles }) => <p key={item} className="mt-4">{product(item)!.name}: this is in both {bundles.map((b) => entry(b)!.name).join(" and ")}. You only need it once, so please check that you want both packs.</p>)}
-          <p className="mt-6 flex items-baseline justify-between text-[1.5rem] font-bold"><span>Total</span><span className="tabular-nums">{money(total(basket))}</span></p>
+          <p className="mt-6 flex items-baseline justify-between"><span>Delivery</span><span>Free, by email</span></p>
+          <p className="mt-1 flex items-baseline justify-between text-[1.5rem] font-bold"><span>Total</span><span className="tabular-nums">{money(total(basket))}</span></p>
           <button type="button" aria-haspopup="dialog" disabled={!status?.ready || twice.length > 0 || gone.length > 0} onClick={() => setPaying(true)} className="btn btn-blue mt-4 w-full">Check out</button>
           {status && !status.ready && <p className="mt-3 font-bold">{PLAIN.waits}</p>}
-          <p className="mt-4 text-[1rem] text-soft">You pay once, on Stripe&rsquo;s secure page. Your files arrive by email and on the next page. See <Link className="link" href="/shop/refunds/">refunds</Link> and the <Link className="link" href="/shop/license/">license</Link>.</p>
+          <p className="mt-4 text-[1rem] text-soft">You pay once, on Stripe&rsquo;s secure page. Your files arrive by email and on the next page. If a file doesn&rsquo;t open or print, you get a full refund within 30 days. See <Link className="link" href="/shop/refunds/">refunds</Link> and the <Link className="link" href="/shop/license/">license</Link>.</p>
         </div>
+      )}
+      {basket.length > 0 && more.length > 0 && (
+        <section aria-labelledby="also" className="also">
+          <h2 id="also">Also in the Shop</h2>
+          <ul>
+            {more.map((p) => (
+              <li key={p.id}>
+                <Link href={`/shop/item/${p.id}/`}><img src={picture(p).src} alt="" width={960} height={720} /><span>{p.name}</span></Link>
+                <div><p className="price">{money(p.price)}</p><button type="button" className="btn" onClick={() => add(p.id)}>Add<span className="sr-only"> to basket: {p.name}</span></button></div>
+              </li>
+            ))}
+          </ul>
+          <Link href="/shop/" className="link">See everything in the Shop</Link>
+        </section>
       )}
       <Dialog open={paying} onClose={() => setPaying(false)} title="For grown-ups">
         <GrownUpGate reason={gentle ? "This part is for grown-ups. Please answer first." : WORDS.grownUp}>

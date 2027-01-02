@@ -34,6 +34,6 @@ test("Lantern Race and Before the Bridge keep an unfinished game", () => {
 });
 
 test("the helper is called Fanoos on the site, and games call their help Hint", () => {
-  assert.match(read("src/components/shelf/ShelfFoot.tsx"), /Ask Fanoos/);
+  assert.match(read("src/components/shelf/ShelfFoot.tsx"), /<FanoosButton/); assert.match(read("src/components/FanoosButton.tsx"), /Ask Fanoos/);
   assert.doesNotMatch(read("public/games/jannahcraft/index.html") + read("jannahcraft/src/ar.txt"), /Ask Noor/);
 });

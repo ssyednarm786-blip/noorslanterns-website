@@ -30,6 +30,15 @@
   .opening p, .ask-me .aside { overflow-wrap: anywhere; }
   .small-print { color: var(--color-soft); }
 
+  /* One place for every page that grown-ups look for: four short lists */
+  .opening-words { grid-template-columns: minmax(0, 1fr); padding-bottom: 48px; }
+  .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 6em; }
+  .shelves h2 { font-size: 1.6em; }
+  .shelves li { padding-block: .9em; border-top: 2px solid var(--color-tint); }
+  .shelves li > :is(a, button) { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; text-align: left; }
+  .shelves li > :is(a, button):hover { text-decoration-thickness: 3px; }
+  .shelves li > p { color: var(--color-soft); }
+
   /* Words to read: one column, with room around it */
   .words { width: min(42em, 100%); overflow-wrap: break-word; }
   .words > * + * { margin-top: 1em; }
@@ -89,7 +98,7 @@
   .policy-table td { border-top: 2px solid var(--color-tint); }
 
   @media (max-width: 1023px) {
-    .two, .three, .opening, .ask-me, .policy { grid-template-columns: minmax(0, 1fr); }
+    .two, .three, .opening, .ask-me, .policy, .shelves { grid-template-columns: minmax(0, 1fr); }
     .opening { padding-bottom: 48px; }
     .opening > img { aspect-ratio: 16 / 10; object-fit: cover; }
     .answers { columns: 1; }

@@ -68,14 +68,10 @@
   .shelf-foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 2em; }
   .shelf-switches { display: flex; flex-wrap: wrap; gap: 10px; margin-right: auto; }
   .shelf-foot .chip { border-color: var(--color-ink); }
-  .shelf-foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 1.8em; }
-  .shelf-foot-links .btn { min-height: 48px; font-size: 1em; }
-  .shelf-foot :is(a, .shelf-foot-more, .shelf-foot-all button) { padding-block: .3em; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .shelf-foot :is(a, .shelf-foot-more, .shelf-foot-all button):hover { text-decoration-thickness: 3px; }
-  .shelf-foot-all { display: flex; flex-wrap: wrap; gap: 6px 2em; margin-top: 20px; padding: 14px 1.4em; border-radius: 8px; background: var(--color-card); }
-  .shelf-foot-all button { text-align: left; }
-  .shelf-foot-all[hidden] { display: none; }
-  .shelf-foot .shelf-foot-line { gap: 4px 2em; margin-top: 22px; }
+  .shelf-foot .btn { min-height: 48px; font-size: 1em; }
+  .shelf-foot a { padding-block: .3em; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .shelf-foot a:hover { text-decoration-thickness: 3px; }
+  .shelf-foot-line { margin-top: 20px; color: var(--color-soft); }
 
   /* Tablets: the words stand above the shelf, and the menu folds up. Bigger words need the same room a little sooner. */
   @media (max-width: 1023px) {
@@ -99,9 +95,8 @@
     .shelf-foot { padding: 36px 20px 44px; }
     .shelf-switches { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; width: 100%; }
     .shelf-foot .chip { padding-inline: .3em; font-size: min(1em, 3.5vw); white-space: nowrap; }
-    .shelf-foot-links { justify-content: space-between; gap: 10px 1em; width: 100%; font-size: min(1em, 4.3vw); }
-    .shelf-foot-links .btn { width: 100%; }
-    .shelf-foot .shelf-foot-line { display: grid; }
+    .shelf-foot .btn { width: 100%; }
+    .shelf-foot-line > span { display: block; }
     .shelf-top { padding-inline: 20px; font-size: min(1em, 4.3vw); }
     .shelf-words { position: absolute; padding: 88px 20px 0; }
     .shelf-words h1 { font-size: clamp(2rem, 11vw, 2.8rem); }
