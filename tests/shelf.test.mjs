@@ -46,10 +46,12 @@ test("the home page keeps its promises to parents", () => {
   assert.deepEqual([...page.slice(page.indexOf("shelf-gems")).matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]), ["Noor Gems are golden beads", "Less screen, if you like", "Safe to leave open", "Why the games are free"]);
   assert.equal((page.slice(page.indexOf("shelf-gems")).match(/<Link /g) ?? []).length, 1, "one button, For parents");
   for (const key of ["dim", "big", "muted"]) assert.ok(foot.includes(`"${key}"`), key);
-  for (const page of ["about", "privacy", "support", "terms", "cookies", "screen-free"]) assert.ok(foot.includes(`href="/${page}/"`), page);
-  for (const link of ["SubscribeLink", "WorkLink", "BusinessLink", "ReportButton"]) assert.ok(foot.includes(`<${link} />`), link);
-  const calm = foot.slice(foot.indexOf("shelf-foot-links"), foot.indexOf("foot-more\" aria-label"));
-  assert.equal((calm.match(/<Link /g) ?? []).length, 3, "the foot shows three links. Put a new one behind More");
+  // The owner asked for one link in the foot. Everything else is on the page behind it.
+  assert.equal((foot.match(/<(Link|a) /g) ?? []).length, 1, "the foot has one link. Put a new one in src/app/help/page.tsx");
+  const help = read("src/app/help/page.tsx");
+  for (const page of ["about", "privacy", "support", "terms", "cookies", "screen-free", "subscribe", "work-with-me", "shop/refunds", "shop/license", "shop/my-links"]) assert.ok(help.includes(`href="/${page}/"`), page);
+  for (const part of ["BusinessLink", "ReportButton", "FanoosButton"]) assert.ok(help.includes(`<${part} />`), part);
+  assert.match(help, /mailto:/); assert.match(help, /className="not-in-app">\s*<h2 id="help-shop"/, "the app has no Shop");
 });
 
 test("the menu is never behind anything, never stays open on the next page, and is the same everywhere on a phone", () => {

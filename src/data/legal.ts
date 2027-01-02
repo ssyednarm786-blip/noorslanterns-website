@@ -9,6 +9,8 @@ export const OPERATOR = {
 };
 
 // Change this whenever the words of a policy change.
+/** The one link in the foot of every page, and the page behind it. */
+export const HELP_NAME = "Privacy, terms and help";
 export const POLICIES_UPDATED = "January 1, 2027";
 
 /** Everything the site and its games save on a visitor's device. tests/legal.test.mjs checks that nothing is missing. */

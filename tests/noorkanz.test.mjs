@@ -62,7 +62,7 @@ test("the first screen is complete before any script runs", () => {
 
 test("children only reach it through the grown-up question, and never from a game page", () => {
   const link = read("src/components/BusinessLink.tsx");
-  assert.match(link, /startsWith\("\/play\/"\)\) return null/);
+  for (const file of readdirSync(new URL("src", root), { recursive: true }).filter((f) => /\.tsx$/.test(f) && !/BusinessLink/.test(f))) if (read("src/" + file).includes("<BusinessLink")) assert.equal(file, "app/help/page.tsx", "it stands on the page for grown-ups, and nowhere else");
   assert.match(link, /<GrownUpGate[\s\S]*NoorKanzconsultancy[\s\S]*<\/GrownUpGate>/);
   for (const file of readdirSync(new URL("src", root), { recursive: true }).filter((f) => /\.tsx?$/.test(f) && !/BusinessLink|FindGame/.test(f))) assert.doesNotMatch(read("src/" + file), /NoorKanzconsultancy/, file);
 });

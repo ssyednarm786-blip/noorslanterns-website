@@ -51,7 +51,7 @@ test("a request goes to the right address, and says so when it could not be sent
 
 test("the forms sit behind the grown-up question, and games never link to them", () => {
   assert.match(read("src/components/WorkForm.tsx"), /<GrownUpGate[\s\S]*<Questions[\s\S]*<\/GrownUpGate>/);
-  assert.match(read("src/components/WorkLink.tsx"), /startsWith\("\/play\/"\) \? null/);
+  for (const file of ["src/app/play/[slug]/page.tsx", "src/components/play/PlayerView.tsx", "src/components/shelf/ShelfFoot.tsx"]) assert.doesNotMatch(read(file), /work-with-me|subscribe/, file);
   assert.match(read("src/app/privacy/page.tsx"), /work request/);
 });
 
