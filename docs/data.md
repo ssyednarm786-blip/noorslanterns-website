@@ -52,6 +52,9 @@ In the database, nobody can write gems, quests, items or paid plans directly. Th
 `complete_quest`, `buy_item` and `add_play_time`, which check that the explorer belongs to the parent
 who is signed in. In `src/lib/store.ts`, the functions marked `[server]` are the ones to connect.
 
+The log in buttons (Google, Apple and email) are hidden in `src/components/LogInDialog.tsx`. When accounts work,
+give each button its log in action, then set `LOG_IN_READY` to `true` there.
+
 **Before you turn accounts on, talk to a lawyer about COPPA**, the US law on children's data. Once a
 child's progress is stored on a server under an account, you need a parent's verifiable consent first,
 a written security program and a posted data retention policy. The updated rule has applied in full
