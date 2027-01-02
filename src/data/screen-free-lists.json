@@ -266,6 +266,559 @@
    "latin": "Al-Qabid",
    "meaning": "The Withholder",
    "mission": "If you don't get something you wanted, say Alhamdulillah anyway."
+  },
+  {
+   "n": 21,
+   "arabic": "الباسط",
+   "latin": "Al-Basit",
+   "meaning": "The One who gives plenty",
+   "mission": "Share something you have a lot of."
+  },
+  {
+   "n": 22,
+   "arabic": "الخافض",
+   "latin": "Al-Khafid",
+   "meaning": "The One who brings low",
+   "mission": "Let somebody else go first today."
+  },
+  {
+   "n": 23,
+   "arabic": "الرافع",
+   "latin": "Ar-Rafi'",
+   "meaning": "The One who raises up",
+   "mission": "Say something kind that lifts somebody's heart."
+  },
+  {
+   "n": 24,
+   "arabic": "المعز",
+   "latin": "Al-Mu'izz",
+   "meaning": "The Giver of honor",
+   "mission": "Use your best manners with someone older than you."
+  },
+  {
+   "n": 25,
+   "arabic": "المذل",
+   "latin": "Al-Mudhill",
+   "meaning": "The One who humbles whom He wills",
+   "mission": "Never laugh at anyone. If you did, say sorry."
+  },
+  {
+   "n": 26,
+   "arabic": "السميع",
+   "latin": "As-Sami'",
+   "meaning": "The All-Hearing",
+   "mission": "Use only good words today. Allah hears every one."
+  },
+  {
+   "n": 27,
+   "arabic": "البصير",
+   "latin": "Al-Basir",
+   "meaning": "The All-Seeing",
+   "mission": "Look for somebody who needs help, and help them."
+  },
+  {
+   "n": 28,
+   "arabic": "الحكم",
+   "latin": "Al-Hakam",
+   "meaning": "The Judge",
+   "mission": "Before you decide who is right, listen to both sides."
+  },
+  {
+   "n": 29,
+   "arabic": "العدل",
+   "latin": "Al-'Adl",
+   "meaning": "The Perfectly Just",
+   "mission": "Share something in equal parts."
+  },
+  {
+   "n": 30,
+   "arabic": "اللطيف",
+   "latin": "Al-Latif",
+   "meaning": "The Gentle, who knows every small thing",
+   "mission": "Hold something small, like a leaf or a shell, very gently."
+  },
+  {
+   "n": 31,
+   "arabic": "الخبير",
+   "latin": "Al-Khabir",
+   "meaning": "The All-Aware",
+   "mission": "Ask someone how they really feel, and listen."
+  },
+  {
+   "n": 32,
+   "arabic": "الحليم",
+   "latin": "Al-Halim",
+   "meaning": "The Forbearing",
+   "mission": "When you are upset, count to ten before you speak."
+  },
+  {
+   "n": 33,
+   "arabic": "العظيم",
+   "latin": "Al-'Azim",
+   "meaning": "The Magnificent",
+   "mission": "Look up at the night sky and say SubhanAllah."
+  },
+  {
+   "n": 34,
+   "arabic": "الغفور",
+   "latin": "Al-Ghafur",
+   "meaning": "The Much-Forgiving",
+   "mission": "Say astaghfirullah for something you wish you had not done."
+  },
+  {
+   "n": 35,
+   "arabic": "الشكور",
+   "latin": "Ash-Shakur",
+   "meaning": "The Most Appreciative",
+   "mission": "Say thank you to three people today."
+  },
+  {
+   "n": 36,
+   "arabic": "العلي",
+   "latin": "Al-'Aliyy",
+   "meaning": "The Most High",
+   "mission": "Make your sujood slow and calm today."
+  },
+  {
+   "n": 37,
+   "arabic": "الكبير",
+   "latin": "Al-Kabir",
+   "meaning": "The Most Great",
+   "mission": "Help someone older than you to carry something."
+  },
+  {
+   "n": 38,
+   "arabic": "الحفيظ",
+   "latin": "Al-Hafiz",
+   "meaning": "The Preserver, who guards all things",
+   "mission": "Keep a promise that you made."
+  },
+  {
+   "n": 39,
+   "arabic": "المقيت",
+   "latin": "Al-Muqit",
+   "meaning": "The Nourisher",
+   "mission": "Feed a bird or a pet, or water a plant."
+  },
+  {
+   "n": 40,
+   "arabic": "الحسيب",
+   "latin": "Al-Hasib",
+   "meaning": "The One who takes account of everything",
+   "mission": "At bedtime, think of one good thing you did and one to do better."
+  },
+  {
+   "n": 41,
+   "arabic": "الجليل",
+   "latin": "Al-Jalil",
+   "meaning": "The Majestic",
+   "mission": "Find a clean, high place for your Quran and Islamic books."
+  },
+  {
+   "n": 42,
+   "arabic": "الكريم",
+   "latin": "Al-Karim",
+   "meaning": "The Most Generous",
+   "mission": "Give away a toy or a book that is still good."
+  },
+  {
+   "n": 43,
+   "arabic": "الرقيب",
+   "latin": "Ar-Raqib",
+   "meaning": "The Ever-Watchful",
+   "mission": "Finish a chore before anyone reminds you."
+  },
+  {
+   "n": 44,
+   "arabic": "المجيب",
+   "latin": "Al-Mujib",
+   "meaning": "The One who answers",
+   "mission": "Make dua in your own words today."
+  },
+  {
+   "n": 45,
+   "arabic": "الواسع",
+   "latin": "Al-Wasi'",
+   "meaning": "The All-Encompassing",
+   "mission": "Make room for somebody new in your game."
+  },
+  {
+   "n": 46,
+   "arabic": "الحكيم",
+   "latin": "Al-Hakim",
+   "meaning": "The All-Wise",
+   "mission": "Think before you answer, and choose wise words."
+  },
+  {
+   "n": 47,
+   "arabic": "الودود",
+   "latin": "Al-Wadud",
+   "meaning": "The Most Loving",
+   "mission": "Tell your family that you love them."
+  },
+  {
+   "n": 48,
+   "arabic": "المجيد",
+   "latin": "Al-Majid",
+   "meaning": "The Most Glorious",
+   "mission": "Practice a surah with a grown-up today."
+  },
+  {
+   "n": 49,
+   "arabic": "الباعث",
+   "latin": "Al-Ba'ith",
+   "meaning": "The One who raises the dead to life",
+   "mission": "Say Alhamdulillah when you wake up, and make your bed."
+  },
+  {
+   "n": 50,
+   "arabic": "الشهيد",
+   "latin": "Ash-Shahid",
+   "meaning": "The Witness over everything",
+   "mission": "Tell what happened just as it was, with nothing added."
+  },
+  {
+   "n": 51,
+   "arabic": "الحق",
+   "latin": "Al-Haqq",
+   "meaning": "The Truth",
+   "mission": "Tell the truth today, even about a small thing."
+  },
+  {
+   "n": 52,
+   "arabic": "الوكيل",
+   "latin": "Al-Wakil",
+   "meaning": "The Trustee we can rely on",
+   "mission": "Do your best, then trust Allah with the rest."
+  },
+  {
+   "n": 53,
+   "arabic": "القوي",
+   "latin": "Al-Qawiyy",
+   "meaning": "The All-Strong",
+   "mission": "Use your strong arms to help carry the groceries."
+  },
+  {
+   "n": 54,
+   "arabic": "المتين",
+   "latin": "Al-Matin",
+   "meaning": "The Firm and Steadfast",
+   "mission": "Finish something that you started."
+  },
+  {
+   "n": 55,
+   "arabic": "الولي",
+   "latin": "Al-Waliyy",
+   "meaning": "The Protecting Friend",
+   "mission": "Be a good friend to someone who is alone."
+  },
+  {
+   "n": 56,
+   "arabic": "الحميد",
+   "latin": "Al-Hamid",
+   "meaning": "The Praiseworthy",
+   "mission": "Name five things you are thankful for and say Alhamdulillah."
+  },
+  {
+   "n": 57,
+   "arabic": "المحصي",
+   "latin": "Al-Muhsi",
+   "meaning": "The One who counts all things",
+   "mission": "Try to count the leaves on one small branch."
+  },
+  {
+   "n": 58,
+   "arabic": "المبدئ",
+   "latin": "Al-Mubdi'",
+   "meaning": "The One who begins creation",
+   "mission": "Begin something good with Bismillah."
+  },
+  {
+   "n": 59,
+   "arabic": "المعيد",
+   "latin": "Al-Mu'id",
+   "meaning": "The One who brings creation back",
+   "mission": "Put everything back where it belongs."
+  },
+  {
+   "n": 60,
+   "arabic": "المحيي",
+   "latin": "Al-Muhyi",
+   "meaning": "The Giver of life",
+   "mission": "Plant a seed and water it."
+  },
+  {
+   "n": 61,
+   "arabic": "المميت",
+   "latin": "Al-Mumit",
+   "meaning": "The One who brings every life to its end",
+   "mission": "Make dua for someone your family misses."
+  },
+  {
+   "n": 62,
+   "arabic": "الحي",
+   "latin": "Al-Hayy",
+   "meaning": "The Ever-Living",
+   "mission": "Call or visit someone you have not seen for a while."
+  },
+  {
+   "n": 63,
+   "arabic": "القيوم",
+   "latin": "Al-Qayyum",
+   "meaning": "The One who keeps everything going",
+   "mission": "Do a job that keeps your home going, like setting the table."
+  },
+  {
+   "n": 64,
+   "arabic": "الواجد",
+   "latin": "Al-Wajid",
+   "meaning": "The Finder, who lacks nothing",
+   "mission": "Help somebody look for something they lost."
+  },
+  {
+   "n": 65,
+   "arabic": "الماجد",
+   "latin": "Al-Maajid",
+   "meaning": "The Noble and Glorious",
+   "mission": "Hold the door open for somebody."
+  },
+  {
+   "n": 66,
+   "arabic": "الواحد",
+   "latin": "Al-Wahid",
+   "meaning": "The One",
+   "mission": "Say La ilaha illallah, and think about what it means."
+  },
+  {
+   "n": 67,
+   "arabic": "الأحد",
+   "latin": "Al-Ahad",
+   "meaning": "The Only One, like no other",
+   "mission": "Read Surah Al-Ikhlas with someone you love."
+  },
+  {
+   "n": 68,
+   "arabic": "الصمد",
+   "latin": "As-Samad",
+   "meaning": "The One everybody needs, who needs nobody",
+   "mission": "When you need something, ask Allah first."
+  },
+  {
+   "n": 69,
+   "arabic": "القادر",
+   "latin": "Al-Qadir",
+   "meaning": "The All-Able",
+   "mission": "Try something hard, and don't stop after one try."
+  },
+  {
+   "n": 70,
+   "arabic": "المقتدر",
+   "latin": "Al-Muqtadir",
+   "meaning": "The All-Powerful",
+   "mission": "Watch the wind, the rain or the sea, and say Allahu Akbar."
+  },
+  {
+   "n": 71,
+   "arabic": "المقدم",
+   "latin": "Al-Muqaddim",
+   "meaning": "The One who brings forward",
+   "mission": "Pray on time, before you play."
+  },
+  {
+   "n": 72,
+   "arabic": "المؤخر",
+   "latin": "Al-Mu'akhkhir",
+   "meaning": "The One who delays",
+   "mission": "Wait for your turn without a grumble."
+  },
+  {
+   "n": 73,
+   "arabic": "الأول",
+   "latin": "Al-Awwal",
+   "meaning": "The First",
+   "mission": "Be the first to say salam today."
+  },
+  {
+   "n": 74,
+   "arabic": "الآخر",
+   "latin": "Al-Akhir",
+   "meaning": "The Last",
+   "mission": "Make a dua the last thing you say tonight."
+  },
+  {
+   "n": 75,
+   "arabic": "الظاهر",
+   "latin": "Az-Zahir",
+   "meaning": "The Evident",
+   "mission": "Look at the sky, and name three signs of Allah's power."
+  },
+  {
+   "n": 76,
+   "arabic": "الباطن",
+   "latin": "Al-Batin",
+   "meaning": "The Hidden",
+   "mission": "Hide a kind note for somebody to find."
+  },
+  {
+   "n": 77,
+   "arabic": "الوالي",
+   "latin": "Al-Wali",
+   "meaning": "The Governor of everything",
+   "mission": "Lead a game, and keep it fair for everyone."
+  },
+  {
+   "n": 78,
+   "arabic": "المتعالي",
+   "latin": "Al-Muta'ali",
+   "meaning": "The Supremely Exalted",
+   "mission": "Climb a hill or some stairs, and say Allahu Akbar on the way up."
+  },
+  {
+   "n": 79,
+   "arabic": "البر",
+   "latin": "Al-Barr",
+   "meaning": "The Source of all good",
+   "mission": "Do something good for someone who takes care of you."
+  },
+  {
+   "n": 80,
+   "arabic": "التواب",
+   "latin": "At-Tawwab",
+   "meaning": "The One who accepts repentance",
+   "mission": "If you did something wrong, put it right today."
+  },
+  {
+   "n": 81,
+   "arabic": "المنتقم",
+   "latin": "Al-Muntaqim",
+   "meaning": "The Avenger of wrongs",
+   "mission": "If someone is treated badly, tell a grown-up who can help."
+  },
+  {
+   "n": 82,
+   "arabic": "العفو",
+   "latin": "Al-'Afuww",
+   "meaning": "The Pardoner",
+   "mission": "Forgive somebody, and don't bring it up again."
+  },
+  {
+   "n": 83,
+   "arabic": "الرؤوف",
+   "latin": "Ar-Ra'uf",
+   "meaning": "The Most Kind",
+   "mission": "Be extra gentle with an animal today."
+  },
+  {
+   "n": 84,
+   "arabic": "مالك الملك",
+   "latin": "Malik al-Mulk",
+   "meaning": "The Owner of the whole kingdom",
+   "mission": "Pick up some litter. The whole earth belongs to Allah."
+  },
+  {
+   "n": 85,
+   "arabic": "ذو الجلال والإكرام",
+   "latin": "Dhul-Jalali wal-Ikram",
+   "meaning": "The Lord of Majesty and Generosity",
+   "mission": "Offer a guest the best seat and something to drink."
+  },
+  {
+   "n": 86,
+   "arabic": "المقسط",
+   "latin": "Al-Muqsit",
+   "meaning": "The One who is fair to all",
+   "mission": "Make sure that everybody gets a turn."
+  },
+  {
+   "n": 87,
+   "arabic": "الجامع",
+   "latin": "Al-Jami'",
+   "meaning": "The Gatherer",
+   "mission": "Bring your family together for a meal or a story."
+  },
+  {
+   "n": 88,
+   "arabic": "الغني",
+   "latin": "Al-Ghaniyy",
+   "meaning": "The Rich, who needs nothing",
+   "mission": "Be happy today with what you already have."
+  },
+  {
+   "n": 89,
+   "arabic": "المغني",
+   "latin": "Al-Mughni",
+   "meaning": "The Enricher",
+   "mission": "Put a coin in the charity box."
+  },
+  {
+   "n": 90,
+   "arabic": "المانع",
+   "latin": "Al-Mani'",
+   "meaning": "The One who holds back what He wills",
+   "mission": "Say no to one thing that is not good for you."
+  },
+  {
+   "n": 91,
+   "arabic": "الضار",
+   "latin": "Ad-Darr",
+   "meaning": "The One who tests with hardship",
+   "mission": "When something hurts or goes wrong, ask Allah for help."
+  },
+  {
+   "n": 92,
+   "arabic": "النافع",
+   "latin": "An-Nafi'",
+   "meaning": "The One who brings benefit",
+   "mission": "Teach somebody something useful."
+  },
+  {
+   "n": 93,
+   "arabic": "النور",
+   "latin": "An-Nur",
+   "meaning": "The Light",
+   "mission": "Brighten somebody's day with a smile."
+  },
+  {
+   "n": 94,
+   "arabic": "الهادي",
+   "latin": "Al-Hadi",
+   "meaning": "The Guide",
+   "mission": "Ask Allah to guide you, then choose what is right."
+  },
+  {
+   "n": 95,
+   "arabic": "البديع",
+   "latin": "Al-Badi'",
+   "meaning": "The Originator of all things",
+   "mission": "Look closely at a feather, a shell or a leaf. What do you notice?"
+  },
+  {
+   "n": 96,
+   "arabic": "الباقي",
+   "latin": "Al-Baqi",
+   "meaning": "The Everlasting",
+   "mission": "Do something good that lasts, like planting a tree."
+  },
+  {
+   "n": 97,
+   "arabic": "الوارث",
+   "latin": "Al-Warith",
+   "meaning": "The Inheritor of everything",
+   "mission": "Ask the oldest person in your family for a story, and remember it."
+  },
+  {
+   "n": 98,
+   "arabic": "الرشيد",
+   "latin": "Ar-Rashid",
+   "meaning": "The Guide to the right path",
+   "mission": "When you are not sure what is right, ask a grown-up you trust."
+  },
+  {
+   "n": 99,
+   "arabic": "الصبور",
+   "latin": "As-Sabur",
+   "meaning": "The Most Patient",
+   "mission": "Be patient when something takes a long time."
   }
  ]
 }
