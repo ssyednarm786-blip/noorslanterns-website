@@ -33,5 +33,8 @@ export const PLAIN = {
   closed: "The Shop isn’t open yet. You’re welcome to look around.",
   waits: "You can’t pay yet, because the Shop isn’t open. Your basket will be here when it is.",
   review: "Coming Soon",
+  pdf: "To print, or to read on a screen.",
+  hardcover: "A printed book, mailed to you. Shipping is extra, and free on orders over $100.",
+  preOrder: "You pay nothing today. When the book is ready, we’ll email you the final price with shipping, and you decide then.",
   trouble: "That didn’t go through, and nothing was charged. Please try again in a minute.",
 } as const;

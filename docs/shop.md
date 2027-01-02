@@ -14,12 +14,25 @@
 | To change | Edit |
 |---|---|
 | Things on sale, prices and bundles | `src/data/market.ts` |
+| The price of the printed books | `HARDCOVER` in `src/data/market.ts` |
 | The lighter lines, and the words that must stay plain | `src/data/market-words.ts` |
 | Your hours, and how many sessions a week | `server/times.ts` |
 | Refunds and license | `src/app/shop/refunds/page.tsx`, `src/app/shop/license/page.tsx` |
 | Drawings and book covers | `scripts/shop-art.mjs`, then run it |
 | Photos of finished things | `public/images/shop/photo/`, named in `photo` in `src/data/market.ts`. Anything that is cut out must carry the watermark |
 | The look of the Shop | `src/app/shop.css` |
+
+## The printed books
+
+Each of the 25 prophets' books has two prices on its page: the PDF, and a hardcover that people can pre-order. A pre-order is an email to the owner with
+a name, an email address and a number of copies. **No money is taken.** In the US, a shop that takes money for something it sends later has to say when it
+ships, have good reason to believe that date, and offer the money back if it is late (the FTC's Mail, Internet, or Telephone Order Merchandise Rule).
+
+Before the printed books are sold for real:
+
+1. A scholar has read the book, and its pages are finished. Lulu prints hardcovers from 24 pages. Amazon needs 75, which is too many for a picture book.
+2. Order one printed copy and look at it.
+3. Checkout has to ask for an address and add shipping, which is free on orders over $100, and the refund page needs words about returns and damaged books.
 
 ## Set up the practice Shop (QA site)
 
