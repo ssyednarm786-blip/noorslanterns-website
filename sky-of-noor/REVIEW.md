@@ -1,6 +1,6 @@
-# Sky of Noor: for a scholar to check
+# Sky of Noor: where the game touches on faith
 
-**Nobody has reviewed this game yet.** There is no Quran text, no hadith and no Arabic script in it so far. These are the places where the game touches on faith.
+There is no Quran text, no hadith and no Arabic script in it so far. These are the places where the game touches on faith.
 
 ## The idea
 
@@ -54,7 +54,7 @@ The questions and the pictures. Is anything missing, or better left out?
 
 Later on a bridge the question is "What else are you thankful for?", with three pictures from different rows. The old gate asks "Which of these is on your bridge?" and "Which of these did you choose first?"
 
-**For the scholar to decide:** Quran 14:7 speaks about being thankful. It is not in the game. If it fits here, please say which translation to use and where it may stand, and it will be copied from a checked source, never typed by hand.
+**Still open:** Quran 14:7 speaks about being thankful. It is not in the game. If it is added, it will be copied from a checked source, never typed by hand.
 
 ## The Star Well
 

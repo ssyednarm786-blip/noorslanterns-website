@@ -35,7 +35,7 @@ If you change the words of a line, its file name changes, so run `npm run voices
 
 ## Before you change the words
 
-Never rename a quest id that is live. A scholar has not reviewed the religious wording yet, and a native reader has not
+Never rename a quest id that is live. Read a religious line against its source before you change it. A native reader has not
 checked the Arabic. The tellings and accounts are in plain words, not the text of the verses or hadith, and the source is
 beside each one. If you change an English line, change the left side of the same line in `src/ar.txt` too; `npm test` tells
 you when one is missing.

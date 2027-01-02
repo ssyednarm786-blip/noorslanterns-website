@@ -59,7 +59,7 @@ export default async function TrayPage({ params }: Props) {
         <section><h2>A real-life good deed</h2><p>{t.deed}</p></section>
       </div>
       <section><h2>Respect</h2><p>We never draw, model or act out a prophet, so please add no figures to this tray. The story has Allah&rsquo;s name in it: keep the page off the floor and out of the bin.</p></section>
-      <details className="no-print"><summary>Points for a scholar to review</summary><ul className="quiet-list">{t.review.map((r) => <li key={r}>{r}</li>)}</ul></details>
+      <details className="no-print"><summary>Where we made the story simpler</summary><ul className="quiet-list">{t.review.map((r) => <li key={r}>{r}</li>)}</ul></details>
       <p className="no-print">Next tray: <Link href={`/screen-free/tray/${next.id}/`}>{next.prophet}, {next.title.toLowerCase()}</Link></p>
     </article>
   );

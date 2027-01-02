@@ -19,14 +19,14 @@
 
 ## Still open
 
-- **A scholar's review.** Each tray has its own list, under "Points for a scholar to review". The pages say that they are waiting. Take that note (`Review.tsx`) away only after the review.
+- **Made simpler.** Each tray has its own list, under "Where we made the story simpler". Keep it true when you change a story. The line about our own words (`Review.tsx`) stays.
 - **The 99 Names.** All 99 cards are made, as drafts. Cards 1 to 20 are KanzQuest's. The others were added on January 1, 2027, at the owner's request.
   The Arabic was not typed. It was copied from published lists and compared with the text of Jami at-Tirmidhi 3507: the same Names, in the same order.
   That narration holds 98 Names after "Allah". KanzQuest counts from Ar-Rahman, so Al-Ahad (112:1) is number 67, as in most printed lists.
-  The meanings are short forms of the published translations. The good deeds were written for this page. **For the scholar:**
-  1. Is this the list to teach? Its chain is graded weak, and scholars differ on some of its Names.
-  2. Should Names that are taught as a pair, such as Al-Qabid and Al-Basit, or Ad-Darr and An-Nafi', share one card?
-  3. Are the meanings right for children, above all 25, 61, 81, 90 and 91? Is any good deed out of place?
+  The meanings are short forms of the published translations. The good deeds were written for this page. **Still open:**
+  1. The chain of this list is graded weak, and other lists differ on some of its Names. The page says so.
+  2. Names that are taught as a pair, such as Al-Qabid and Al-Basit, or Ad-Darr and An-Nafi', could share one card.
+  3. Read the meanings again for children, above all 25, 61, 81, 90 and 91.
 - **A voice for bedtime.** Until there is one, the phone's own voice reads. Put a recording in `public/audio/bedtime/` as `adam.mp3`, `nuh.mp3`, `hud.mp3` or `yunus.mp3`, and the site uses it by itself.
 
 ## Calm Mode and KanzQuest

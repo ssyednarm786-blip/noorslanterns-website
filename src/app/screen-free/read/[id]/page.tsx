@@ -14,7 +14,7 @@ export default async function ReadAloud({ params }: Props) {
   return (
     <div className="read-aloud">
       <div>
-        <nav aria-label="Parent Guide"><Link href={`/screen-free/tray/${t.id}/`}>Close</Link><span>Waiting for a scholar&rsquo;s review</span></nav>
+        <nav aria-label="Parent Guide"><Link href={`/screen-free/tray/${t.id}/`}>Close</Link><span>In our own plain words</span></nav>
         <h1>{t.prophet}</h1>
         {t.story.map((l) => <p key={l.say}>{l.say}</p>)}
         <hr />

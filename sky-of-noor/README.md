@@ -152,4 +152,4 @@ Nobody can lose, and nothing has to be finished first: the child chooses the pla
 
 Every place has three files: rules, pictures, and what joins them. `src/lake.js`, `src/rings.js`, `src/stair.js`, `src/bridge.js` and `src/well.js` hold the rules and draw nothing, so `npm test` can play every place from start to finish. `src/app.js` lists all the files. For a new place, copy `src/place-rings.js` and add it to `PLACES` and `ORDER` in `src/app.js`. Light, surfaces and sounds come from `game-kit`, which is shared with Ramadan Bazaar and Quran Garden.
 
-Nobody has reviewed the words yet. [REVIEW.md](REVIEW.md) lists what should be checked.
+[REVIEW.md](REVIEW.md) lists the words that touch on faith.

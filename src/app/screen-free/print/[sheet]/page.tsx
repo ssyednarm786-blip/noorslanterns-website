@@ -56,7 +56,7 @@ const cut = <T,>(list: T[], size: number) => Array.from({ length: Math.ceil(list
 const Paper = ({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) => (
   <section className="paper" aria-label={title}><p className="paper-top"><span>{title}</span><span>{note}</span></p>{children}</section>
 );
-const DRAFT = "Draft: waiting for a scholar’s review";
+const DRAFT = "In our own plain words";
 const honour = (id: string) => (id === "muhammad" ? "ﷺ" : "(AS)");
 
 function Matching() {
@@ -111,8 +111,8 @@ export default async function PrintSheet({ params }: Props) {
         <h2>How to use them</h2>
         <ol className="quiet-list">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol>
         <div className="quiet-safety"><h2>Safety notes</h2><p>{s.safety}</p></div>
-        {sheet === "timeline" && <Review>The order of the prophets is waiting for a scholar&rsquo;s review.</Review>}
-        {sheet === "names" && <Review>These cards are a draft, and a scholar still has to check them. That Allah has ninety-nine Names is in Sahih al-Bukhari (2736). The cards follow the best-known list, from Jami at-Tirmidhi (3507). That list is graded weak, so some scholars teach a list that is a little different. Al-Ahad, card 67, is not in it. It comes from Surah Al-Ikhlas (112:1).</Review>}
+        {sheet === "timeline" && <Review>The Quran does not list the prophets in one order, so this is the order usually given in books of their stories. Found a mistake? Please tell us.</Review>}
+        {sheet === "names" && <Review>That Allah has ninety-nine Names is in Sahih al-Bukhari (2736). The cards follow the best-known list, from Jami at-Tirmidhi (3507). That list is graded weak, and some lists are a little different. Al-Ahad, card 67, is not in it. It comes from Surah Al-Ikhlas (112:1). Found a mistake? Please tell us.</Review>}
         {sheet !== "matching" && <p>These cards carry Allah&rsquo;s Names or the names of His prophets. Keep them off the floor and out of the bin.</p>}
         <h2>The pages</h2>
       </div>

@@ -73,7 +73,7 @@ export default function About() {
       <p>If you have an idea for your own business or classroom, I’d be glad to <Link href="/work-with-me/">work with you</Link>.</p>
 
       <h2>Come and play</h2>
-      <p>Pick a game and play it with your child tonight. Then tell me what made them smile, and what made them stuck. A scholar’s review is still ahead, so if you notice a mistake, please write to me at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Children are the most honest reviewers I know, and I read their notes with an open heart.</p>
+      <p>Pick a game and play it with your child tonight. Then tell me what made them smile, and what made them stuck. The stories are told in my own plain words, with the source beside each one, so if you notice a mistake, please write to me at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Children are the most honest reviewers I know, and I read their notes with an open heart.</p>
       <p>Thank you for being here. Please keep us in your duas.</p>
       <p>And if you have a dream of your own, waiting for the house to go quiet, say Bismillah and begin. Then come back tomorrow.</p>
       </div></div>

@@ -2,7 +2,7 @@
 //
 // Rules for these words. No prophet, angel or person is ever drawn, modelled or acted. (AS) follows every prophet's
 // name. Every line of a story has its source. Say "Montessori-inspired", never "certified Montessori".
-// No points, prizes or timers. NOTHING HERE HAS BEEN REVIEWED BY A SCHOLAR YET: see "review" in each tray.
+// No points, prizes or timers. "review" in each tray says where the story was made simpler for young children.
 
 export type Source = { label: string; href: string };
 export type Line = { say: string; from?: Source[] };
@@ -25,7 +25,7 @@ export type Tray = {
   questionNote: string;
   deed: string;
   safety: { what: string; how: string }[];
-  /** Points a scholar should look at. */
+  /** Where the story was made simpler for young children, and what it leaves out. Shown to parents. */
   review: string[];
   /** For the grown-up only, never part of the story. */
   forParents?: string;
@@ -85,10 +85,10 @@ export const TRAYS: Tray[] = [
       { what: "Cup, comb and box", how: "Check for cracks, broken teeth and staples." },
     ],
     review: [
-      "Is “from the earth” a fair child’s wording for both dust (3:59) and clay (15:26)?",
-      "May household objects stand for “the names”? Ibn Kathir’s commentary on 2:31 reports Ibn Abbas saying they included a plate and a pot.",
+      "“From the earth” stands for both dust (3:59) and clay (15:26).",
+      "Household objects stand for “the names”. Ibn Kathir’s commentary on 2:31 reports Ibn Abbas saying they included a plate and a pot.",
       "The spoken lines are paraphrases, not translations.",
-      "Is it right to offer “Hello” as another greeting for families who are not Muslim?",
+      "“Hello” is offered as another greeting, for families who are not Muslim.",
     ],
   },
   {
@@ -143,9 +143,9 @@ export const TRAYS: Tray[] = [
       { what: "Orange", how: "Put it away before the child peels it, if there is an allergy at home." },
     ],
     review: [
-      "Is it right to leave out the son of Nuh (AS) and the people who drowned (11:42–43) for this age? The parents’ note mentions them.",
+      "The son of Nuh (AS) and the people who drowned (11:42–43) are left out for this age. The parents’ note mentions them.",
       "“Two of every kind of animal” simplifies 11:40.",
-      "Does floating and sinking suit a story about people who drowned? The tray is about the ship, and the words stay with those kept safe.",
+      "Floating and sinking here is about the ship, and the words stay with those kept safe.",
     ],
     forParents: "The Quran also tells of those who did not board, including a son of Nuh (AS), in 11:42–43. This telling leaves that out for young children. If your child asks what happened to the others, you know best how much to say.",
   },
@@ -196,9 +196,9 @@ export const TRAYS: Tray[] = [
       { what: "Supervision", how: "Stay nearby, and move the tray away from stairs and doorways." },
     ],
     review: [
-      "Is it right to leave out the wind that destroyed ‘Ad (46:24–25, 69:6–7) for this age? The parents’ note mentions it.",
+      "The wind that destroyed ‘Ad (46:24–25, 69:6–7) is left out for this age. The parents’ note mentions it.",
       "“They forgot that Allah is stronger” softens 41:15.",
-      "Does nesting by size suit the lesson of humility, without suggesting that tall buildings are wrong in themselves?",
+      "Nesting by size is there for the lesson of humility. Tall buildings are not wrong in themselves.",
     ],
     forParents: "The Quran tells how the people of ‘Ad were destroyed by a fierce wind (46:24–25 and 69:6–7). We leave it out here because it can frighten young children, and because it should not become a game.",
   },
@@ -251,10 +251,10 @@ export const TRAYS: Tray[] = [
       { what: "Scissors", how: "Cut the fabric before the child joins you, then put the scissors away." },
     ],
     review: [
-      "“Had to leave the ship” softens the drawing of lots in 37:141. Is that acceptable?",
-      "His words in 21:87 are described here, not quoted. Should the dua itself be added, copied from a checked text?",
+      "“Had to leave the ship” softens the drawing of lots in 37:141.",
+      "His words in 21:87 are described here, not quoted.",
       "“He was upset” and “saved him from his sadness” simplify 21:87–88.",
-      "Does closing the eyes come too close to acting out the story? The tray is meant to be about touch, and nobody plays Yunus (AS).",
+      "Closing the eyes is only about touch. Nobody plays Yunus (AS).",
     ],
   },
 ];
