@@ -35,7 +35,7 @@ export const ENVELOPES: Envelope[] = [
     ["lava-leap", "Do Not Drop", "From Lava Leap, for jumpers"]),
   ...list("stories",
     ["adam", "The garden", "Prophet Adam (AS)"],
-    ["idris", "The open book", "Prophet Idris (AS)"],
+    ["idris", "The high place", "Prophet Idris (AS)"],
     ["nuh", "The ark", "Prophet Nuh (AS)"],
     ["hud", "The tall pillars", "Prophet Hud (AS)"],
     ["salih", "The she-camel", "Prophet Salih (AS)"],
