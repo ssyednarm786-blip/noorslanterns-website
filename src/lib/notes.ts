@@ -1,8 +1,9 @@
 // Notes that visitors send from the report form and from Fanoos. They arrive by email.
 // Work requests use deliver() too. They are in requests.ts.
 //
-// FormSubmit (formsubmit.co) delivers them, because this site has no server of its own. The first
-// note ever sent from the live address makes FormSubmit email you an Activate link. Press it once.
+// Our own server carries them (server/notes.ts), through Resend. If it can't, because nobody has added the key yet or the page is on a
+// host without a server, FormSubmit (formsubmit.co) is asked instead. The first note it ever gets from an address makes it email you an
+// Activate link. Press it once.
 
 import { CONTACT_EMAIL } from "../data/plans.ts";
 import { isQa } from "./qa.ts";
@@ -39,6 +40,15 @@ function device() {
 let lastSent = 0;
 const ASLEEP = "The helper that carries notes isn’t answering right now. Your note is still here.";
 
+/** True when our own server has sent it. False when it can't, and somebody else should try. */
+async function ours(body: string): Promise<boolean> {
+  let response: Response;
+  try { response = await fetch("/api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: AbortSignal.timeout(25_000) }); } catch { return false; }
+  const answer = await response.json().catch(() => null); // A host without our server sends a page here, and not an answer.
+  if (answer?.code === "slow") throw new Error(answer.message);
+  return response.ok && answer?.sent === true;
+}
+
 /** FormSubmit is sometimes down for a minute, and then the browser gets no answer at all. So a note that gets none is tried once more.
  *  A slow answer is not tried again, because the note may still arrive and would come twice. */
 async function post(body: string, wait: number): Promise<Response> {
@@ -58,7 +68,9 @@ async function post(body: string, wait: number): Promise<Response> {
 export async function deliver(fields: Record<string, string>, wait = 2500) {
   if (Date.now() - lastSent < 10_000) throw new Error("Wait a few seconds, then send your next note.");
 
-  const response = await post(JSON.stringify(fields), wait);
+  const body = JSON.stringify(fields);
+  if (await ours(body)) { lastSent = Date.now(); return; }
+  const response = await post(body, wait);
   const answer = await response.json().catch(() => ({}));
   if (response.ok && String(answer.success) === "true") {
     lastSent = Date.now();
