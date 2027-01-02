@@ -46,6 +46,14 @@ You need a free Cloudflare account. Practice first with Stripe's test keys, so n
 
 Pay with the test card `4242 4242 4242 4242`. To see a declined card, use `4000 0000 0000 0002`.
 
+## Notes and work requests
+
+`server/notes.ts` carries notes from Fanoos, Report a problem and the Work with me forms to the owner's email. It needs only `RESEND_KEY`,
+made in the Resend account that belongs to littlenoorslanterns@gmail.com. Without `MAIL_FROM` it writes from Resend's own address, which
+reaches the owner of that account and nobody else, so no domain has to be verified first. Without the key, FormSubmit is asked instead.
+
+Cloudflare reads a new secret only when it builds the site again: open **Deployments** and choose **Retry deployment**.
+
 ## Your calendar
 
 Sessions can't be sold for real until this is connected. The owner chose Google Calendar on December 26, 2026.
