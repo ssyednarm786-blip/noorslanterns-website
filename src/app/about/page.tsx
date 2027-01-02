@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getGame } from "@/data/games";
 import { CONTACT_EMAIL } from "@/data/plans";
+import { TRAYS } from "@/data/shelf";
 
 const title = "Play, Learn, Remember";
 const description = "Why a mother, the founder of Noor’s Lanterns, built KanzQuest and a safe home for Islamic games.";
@@ -25,8 +26,15 @@ const PLAY = [
 /** The founder's own story, in her words. When a game opens, move it from "Coming next" to PLAY. */
 export default function About() {
   return (
-    <article className="sheet">
-      <h1>{title}</h1>
+    <article>
+      <header className="evening">
+        <picture>
+          <source media="(max-width: 720px)" srcSet="/images/pages/night-phone.webp" />
+          <img src="/images/pages/night.webp" alt="A desk in the evening: a lit brass lantern, a wooden laptop with a little game on it, a cup of tea, and an open pop-up book." width={2736} height={1064} fetchPriority="high" />
+        </picture>
+        <h1>{title}</h1>
+      </header>
+      <div className="story"><div className="words">
       <p>Assalamu alaikum, and welcome.</p>
       <p>I love working on the computer, and I love being helpful. Noor’s Lanterns is where the two meet.</p>
       <p>Children and adults both love to play, and we remember more when we’re having fun. So I wanted a place where all of us can play, feel comfortable, and learn the Quran, the Names of Allah and the stories of our beloved prophets, peace be upon them. I thought, why not bring the books alive and let people experience our history?</p>
@@ -49,8 +57,13 @@ export default function About() {
       <p>Kanz means treasure, and the greatest treasure is patience and remembrance of Allah.</p>
 
       <h2>More worlds to explore</h2>
-      <ul className="mt-3 list-disc space-y-1.5 pl-6">
-        {PLAY.map(([slug, name, what]) => <li key={slug}><strong><Link href={`/play/${slug}/`}>{name}</Link>:</strong> {getGame(slug)?.adultsOnly && "for adults only. "}{what}</li>)}
+      <ul className="worlds">
+        {PLAY.map(([slug, name, what]) => (
+          <li key={slug}>
+            {slug in TRAYS && <img src={`/images/shelf/small-${slug}.webp`} alt="" width={480} height={331} loading="lazy" />}
+            <p><strong><Link href={`/play/${slug}/`}>{name}</Link>:</strong> {getGame(slug)?.adultsOnly && "for adults only. "}{what}</p>
+          </li>
+        ))}
       </ul>
       <p>Coming next, in sha Allah: <strong>Kahf: Four Trials</strong>, an adventure through the events of Surah Al-Kahf.</p>
 
@@ -63,6 +76,7 @@ export default function About() {
       <p>Pick a game and play it with your child tonight. Then tell me what made them smile, and what made them stuck. A scholar’s review is still ahead, so if you notice a mistake, please write to me at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Children are the most honest reviewers I know, and I read their notes with an open heart.</p>
       <p>Thank you for being here. Please keep us in your duas.</p>
       <p>And if you have a dream of your own, waiting for the house to go quiet, say Bismillah and begin. Then come back tomorrow.</p>
+      </div></div>
     </article>
   );
 }

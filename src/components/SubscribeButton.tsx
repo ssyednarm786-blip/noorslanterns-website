@@ -20,7 +20,7 @@ export function SubscribeButton({ link }: { link: string }) {
         <GrownUpGate reason="Subscribing is for grown-ups. No asking the children for the answer!">
           <p className="mt-4">Thank you! You will pay {price} today, plus any sales tax, on Stripe&rsquo;s secure page. It renews every month until you cancel.</p>
           <p className="mt-3">By continuing, you agree to our <a className="link" href="/terms/">terms and conditions</a>.</p>
-          <a href={link} className="btn btn-blue btn-big mt-5">Continue to Stripe</a>
+          <a href={link} className="btn btn-blue mt-5">Continue to Stripe</a>
         </GrownUpGate>
       </Dialog>
     </>

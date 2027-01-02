@@ -6,41 +6,42 @@
 <title>KanzQuest QA</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#bfe6f5">
+<meta name="theme-color" content="#f4f7f5">
 <link rel="icon" href="/images/icon-48.png">
 <link rel="apple-touch-icon" href="/images/icon-180.png">
-<link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Rubik;font-weight:300 900;src:url(/fonts/rubik-latin.woff2) format("woff2")}
-@font-face{font-family:Pixelify;font-weight:400 700;src:url(/fonts/pixelify-sans-latin.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:100 900;src:url(/fonts/lexend-latin.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:400;src:url(/fonts/andika-latin-400.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:700;src:url(/fonts/andika-latin-700.woff2) format("woff2")}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#bfe6f5;color:#1e2b3a;overflow:hidden;font:500 18px/1.5 Rubik,"Trebuchet MS",sans-serif}
+html,body{margin:0;height:100%;background:#f4f7f5;color:#22313b;overflow:hidden;font:400 18px/1.5 Andika,Verdana,sans-serif}
 #canvas{display:block;touch-action:none}
 #canvas:focus{outline:none}
-#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:#bfe6f5}
+#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:#f0e5cf url(/images/shelf/table.webp) 50%/cover}
 #start[hidden]{display:none}
-.box{display:grid;justify-items:center;gap:10px;text-align:center;max-width:520px;padding:32px;background:#fff;box-shadow:inset 5px 5px 0 #f4fafd,inset -5px -5px 0 #d3dee6}
+.box{display:grid;justify-items:center;gap:10px;text-align:center;max-width:520px;padding:32px;background:#fff;border-radius:12px}
 .box img{width:min(150px,24vh);height:auto;opacity:.35;transition:opacity .4s}
 .box img.lit{opacity:1}
-h1{font:700 40px/1.05 Pixelify,Rubik,monospace;margin:0}
+h1{font:600 36px/1.15 Lexend,Verdana,sans-serif;letter-spacing:-.01em;margin:0}
 p{margin:0;text-wrap:balance}
-#bar{width:min(300px,76vw);height:16px;background:#eef6fa;border:2px solid #5f7488;overflow:hidden}
-#fill{height:100%;width:0;background:#2e7d32}
+#bar{width:min(300px,76vw);height:16px;background:#eef3f0;border:2px solid #22313b;border-radius:8px;overflow:hidden}
+#fill{height:100%;width:0;background:#f3bc3a}
 [hidden]{display:none!important}
-#lock{display:grid;gap:8px;width:min(330px,82vw);margin-top:8px}
-#lock label{font-weight:800;text-align:left}
-#user,#code{font:700 20px/1.2 Rubik,sans-serif;padding:13px 16px;border:2px solid #5f7488;background:#eef6fa;color:#1e2b3a;width:100%}
-#user:focus-visible,#code:focus-visible{outline:4px solid #1e2b3a;outline-offset:2px}
-#open,#full{background:#2e7d32;color:#fff;box-shadow:inset 5px 5px 0 #66b86a,inset -5px -5px 0 #1b4f1e}
+#lock{display:grid;gap:8px;width:min(330px,calc(100vw - 96px));margin-top:8px}
+#lock label{font-weight:700;text-align:left}
+#user,#code{font:700 20px/1.2 Andika,Verdana,sans-serif;padding:13px 16px;border:2px solid #6f808a;border-radius:8px;background:#eef3f0;color:#22313b;width:100%}
+#user:focus-visible,#code:focus-visible{outline:4px solid #1f5fa8;outline-offset:2px}
+#open,#full{background:#1f5fa8;color:#fff}
 #wrong{min-height:1.45em;color:#8e2f22;font-weight:700}
 .small{font-size:17px;margin-top:10px}
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
 .go[hidden]{display:none}
-button{font:800 20px/1 Rubik,sans-serif;cursor:pointer;padding:17px 26px;border:0}
-#window{background:#fff;color:#1e2b3a;box-shadow:inset 0 0 0 2px #5f7488}
+button{font:500 20px/1 Lexend,Verdana,sans-serif;cursor:pointer;padding:17px 26px;border:0;border-radius:8px}
+#window{background:#fff;color:#22313b;box-shadow:inset 0 0 0 2px #22313b}
 button:hover{filter:brightness(.93)}
-button:focus-visible,a:focus-visible{outline:4px solid #1e2b3a;outline-offset:3px}
-a{color:#17409f;font-weight:700}
+button:focus-visible,a:focus-visible{outline:4px solid #1f5fa8;outline-offset:3px}
+a{color:#1f5fa8;font-weight:700}
 @media (max-height:430px){.box img{width:84px}h1{font-size:27px}body{font-size:17px}}
 </style>
 </head>

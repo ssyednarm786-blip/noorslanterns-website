@@ -1,178 +1,108 @@
 @import "tailwindcss";
+@import "./shelf.css";
+@import "./pages.css";
+@import "./play.css";
+@import "./shop.css";
+@import "./parents.css";
+@import "./explorer.css";
 
-/* "short:" is for phones held sideways */
-@custom-variant short (@media (max-height: 480px));
-
-/* Block Town: a sunny town made of blocks. Every colour on the site comes from here. */
+/* The Learning Shelf: a bright room, a birch shelf and wooden trays. Every colour on the site comes from here. */
 @theme {
-  --color-wall: #bfe6f5;
-  --color-ink: #1e2b3a;
-  --color-soft: #4b5b6c;
-  --color-card: #ffffff;
-  --color-field: #eef6fa;
-  --color-tint: #dcecf4;
-  --color-line: #5f7488;
-  --color-frame: #1e2b3a;
-  --color-grass: #7cc65a;
-  --color-ongrass: #1e2b3a;
-  --color-link: #17409f;
-  --color-sky: #a9ddf2;
-  --color-sun: #ffd95a;
-  --color-blue: #1f4fbf;
-  --color-green: #2e7d32;
-  --font-sans: var(--font-rubik), "Trebuchet MS", sans-serif;
-  --font-display: var(--font-pixelify), var(--font-rubik), monospace;
+  --color-wall: #f4f7f5;
+  --color-ink: #22313b;
+  --color-soft: #4a5a64;
+  --color-card: #fff;
+  --color-field: #eef3f0;
+  --color-tint: #e4ecf4;
+  --color-line: #6f808a;
+  --color-link: #1f5fa8;
+  --color-blue: #1f5fa8;
+  --color-sky: #e4ecf4;
+  --font-sans: Andika, Verdana, sans-serif;
+  --font-display: Lexend, Verdana, sans-serif;
 }
+:root { --hover: #174a85; --red: #c93224; --underline: #d33a2c; --photo: none; --soft-photo: none; --on-photo: var(--color-ink); }
 
-/* The light and dark edges that make a card look like a block, and the lighter strip on top of the grass */
-:root { --hi: #f4fafd; --lo: #d3dee6; --turf: #a3dd85; }
-
-/* "Dim the lights" and "Bigger words". The switches are on the home page, and src/lib/store.ts keeps them. */
+/* "Dim the lights" and "Bigger words". The switches are at the foot of every page, and src/lib/store.ts keeps them.
+   In the evening the lamps are off: the photos are darker, and the words on them turn white. */
 html[data-dim] {
   color-scheme: dark;
-  --color-wall: #14233a;
-  --color-ink: #f1f7fb;
-  --color-soft: #b9cbd9;
-  --color-card: #263a52;
-  --color-field: #192a40;
-  --color-tint: #36526e;
-  --color-line: #86a2ba;
-  --color-frame: #0b1522;
-  --color-grass: #2c5732;
-  --color-ongrass: #ffffff;
-  --color-link: #a9ccff;
-  --color-sky: #27496e;
-  --hi: #34506d;
-  --lo: #182738;
-  --turf: #3f7a45;
+  --color-wall: #182229;
+  --color-ink: #f1f5f3;
+  --color-soft: #bac7ce;
+  --color-card: #25343e;
+  --color-field: #1c2931;
+  --color-tint: #2b3c48;
+  --color-line: #8fa2ae;
+  --color-link: #a3ccff;
+  --color-blue: #2a6dbb;
+  --color-sky: #2b3c48;
+  --hover: #245f9f; --underline: #ff9a8f; --photo: brightness(.42) saturate(.9); --soft-photo: brightness(.72); --on-photo: #fff;
 }
 html[data-big] { font-size: 122%; }
 
 @layer base {
-  html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--color-grass); }
-  body { background: var(--color-wall); color: var(--color-ink); font-size: 1.125rem; line-height: 1.45; }
-  h1, h2 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
-  h1 { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; }
-  h2 { font-size: 1.9rem; line-height: 1.1; }
-  h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+  html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--color-wall); }
+  body { background: var(--color-wall); color: var(--color-ink); }
+  h3 { font-size: 1.2rem; }
   button { cursor: pointer; }
   button:disabled { cursor: default; }
-  :focus-visible { outline: 4px solid var(--focus, var(--color-ink)); outline-offset: 3px; }
+  :focus-visible { outline: 4px solid var(--color-link); outline-offset: 3px; }
   dialog { margin: auto; }
 }
 
 @layer components {
-  .wrap { width: min(1280px, 100% - 64px); margin-inline: auto; }
+  /* The strip that marks the QA site. src/lib/qa.ts */
+  .qa-bar { display: none; padding: .5rem 1rem; background: #ffd95a; color: #1e2b3a; font-family: var(--font-sans); font-size: 1rem; line-height: 1.3; text-align: center; }
+  .qa-bar a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .qa-bar :focus-visible { outline-color: #1e2b3a; }
+  [data-qa] .qa-bar { display: block; }
 
-  /* The rail of buttons at the side of every page, or along the top on a phone */
-  .town { display: grid; grid-template-columns: 104px minmax(0, 1fr); min-height: 100vh; }
-  .rail { background: var(--color-frame); }
-  .rail > nav { --focus: #fff; position: sticky; top: 0; padding: 16px 10px; display: flex; flex-direction: column; gap: 12px; }
-  .rail nav > * { height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #33475c; color: #fff; font-size: .95rem; font-weight: 700; text-decoration: none; box-shadow: inset 4px 4px 0 #55708c, inset -4px -4px 0 #223344; }
-  .rail nav > *:hover { background: #3d556d; }
-  .rail nav > [aria-current] { background: #fff; color: #1e2b3a; box-shadow: inset 4px 4px 0 #f4fafd, inset -4px -4px 0 #c3d1dc; }
-  .rail nav > button { background: #f2b53b; color: #1e2b3a; box-shadow: inset 4px 4px 0 #ffd980, inset -4px -4px 0 #b87e12; }
-  .rail nav > button:hover { background: #ffc552; }
-  .rail nav > .rail-fanoos { background: #fff; box-shadow: inset 4px 4px 0 #f4fafd, inset -4px -4px 0 #c3d1dc; font-size: .8rem; line-height: 1.05; }
-  .rail nav > .rail-fanoos:hover { background: #eef6fa; }
-  .rail nav > :focus-visible { outline-offset: -7px; }
-  .rail nav > [aria-current]:focus-visible, .rail nav > button:focus-visible { outline-color: #1e2b3a; }
-
-  .card { padding: 1.5rem 1.65rem; background: var(--color-card); box-shadow: inset 5px 5px 0 var(--hi), inset -5px -5px 0 var(--lo); }
-
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 50px; padding: .25rem 1.4rem; background: var(--color-card); color: var(--color-ink); font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; box-shadow: inset 3px 3px 0 var(--hi), inset -4px -4px 0 var(--lo); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 50px; padding: .3em 1.3em; border-radius: 8px; background: var(--color-card); color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); font: 500 1.05em/1.2 var(--font-display); text-align: center; text-decoration: none; }
   .btn:hover:not(:disabled) { background: var(--color-field); }
-  :is(.card, .dialog, .frame, .sheet) .btn:not(.btn-blue, .btn-green, :disabled) { box-shadow: inset 0 0 0 2px var(--color-line); }
   .btn:disabled { background: var(--color-tint); color: var(--color-soft); box-shadow: none; }
-  .btn-blue { background: var(--color-blue); color: #fff; box-shadow: inset 4px 4px 0 #5d86e6, inset -4px -4px 0 #143580; }
-  .btn-blue:hover:not(:disabled) { background: #2a5cd0; }
-  .btn-green { background: var(--color-green); color: #fff; box-shadow: inset 5px 5px 0 #66b86a, inset -5px -5px 0 #1b4f1e; }
-  .btn-green:hover:not(:disabled) { background: #27702b; }
-  .btn-big { min-height: 58px; padding-inline: 2.2rem; font-size: 1.2em; }
+  :is(.btn-blue, .btn-red):not(:disabled) { background: var(--color-blue); color: #fff; box-shadow: none; }
+  .btn-blue:hover:not(:disabled) { background: var(--hover); }
+  .btn-red:not(:disabled) { background: var(--red); }
+  .btn-red:hover:not(:disabled) { background: #a82619; }
 
-  /* The gold lantern button on the Subscribe page. The lantern lights up when you point at it. */
-  .gold-btn { display: inline-flex; align-items: center; gap: 1.1rem; max-width: 100%; padding: 1rem 2rem 1rem 1.1rem; background: #f7c548; color: #1e2b3a; font-weight: 700; text-align: left; box-shadow: inset 5px 5px 0 #ffe596, inset -5px -5px 0 #b87e12, 0 0 0 4px #1e2b3a; }
-  .gold-btn:hover { background: #ffd25c; }
-  .gold-btn:active { box-shadow: inset 5px 5px 0 #b87e12, inset -5px -5px 0 #ffe596, 0 0 0 4px #1e2b3a; }
-  .gold-btn:focus-visible { outline-color: var(--color-link); outline-offset: 8px; }
-  .gold-lamp { flex-shrink: 0; padding: 8px 12px; background: #1e2b3a; transition: background .2s ease-out; }
-  .gold-btn:is(:hover, :focus-visible) .gold-lamp { background: radial-gradient(circle, #ffe08a, #b87e12 60%, #1e2b3a); }
-
-  .chip { min-height: 46px; padding: .25rem 1rem; border: 2px solid var(--color-line); background: var(--color-card); font-weight: 500; line-height: 1.2; }
+  .chip { min-height: 48px; padding: .25rem 1rem; border: 2px solid var(--color-line); border-radius: 8px; background: var(--color-card); font: 500 1em/1.2 var(--font-display); }
   .chip:hover { background: var(--color-tint); }
-  .chip[aria-pressed="true"], .chip[aria-selected="true"] { border-color: var(--color-green); background: var(--color-green); color: #fff; font-weight: 700; }
+  .chip:is([aria-pressed="true"], [aria-selected="true"]) { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-wall); }
 
   .link { color: var(--color-link); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
   .link:hover { color: var(--color-ink); }
 
-  .field { width: 100%; min-width: 0; min-height: 50px; padding: .5rem .9rem; border: 2px solid var(--color-line); border-radius: 0; background: var(--color-field); color: var(--color-ink); }
+  .field { width: 100%; min-width: 0; min-height: 50px; padding: .5rem .9rem; border: 2px solid var(--color-line); border-radius: 8px; background: var(--color-field); color: var(--color-ink); }
   .field::placeholder { color: var(--color-soft); opacity: 1; }
 
-  .grass { --focus: var(--color-ongrass); background: var(--color-grass); color: var(--color-ongrass); }
-  .grass .card { --focus: var(--color-ink); color: var(--color-ink); }
-  .turf { box-shadow: inset 0 10px 0 var(--turf); }
-  main:has(.grass) + .turf { box-shadow: none; }
-
-  /* The picture of the game you picked, standing on a block of grass */
-  .plot { position: absolute; inset: 3% 12.5% 4%; display: flex; flex-direction: column; }
-  .plot > img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border: 8px solid #1e2b3a; border-bottom: 0; background: var(--color-sky); }
-  .plot::after { content: ""; height: 9%; margin-inline: -7%; background: linear-gradient(#a3dd85 0 16%, #7cc65a 16% 48%, #9a6239 48%); box-shadow: inset -10px 0 0 rgb(30 43 58 / .16); }
-
-  /* The games, like the blocks you carry */
-  .bar { padding: 12px; background: var(--color-frame); display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #7f95a9 var(--color-frame); }
-  .bar > * { position: relative; flex: 1 0 142px; min-height: 128px; padding: 12px 8px; border: 5px solid #55708c; background: #b9c9d6; color: #1e2b3a; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .bar > *:hover { background: #d5e0e8; }
-  .bar > [aria-pressed="true"] { border-color: var(--color-sun); background: #fff; }
-  .bar > :focus-visible { outline-color: var(--color-blue); outline-offset: -9px; }
-
-  .sheet { width: min(780px, 100% - 40px); margin: 1rem auto 4rem; padding: clamp(1.4rem, 5vw, 2.8rem); background: var(--color-card); box-shadow: inset 5px 5px 0 var(--hi), inset -5px -5px 0 var(--lo); overflow-wrap: anywhere; }
+  .card { padding: 1.5rem 1.65rem; border-radius: 12px; background: var(--color-card); }
+  .sheet { width: min(780px, 100% - 40px); margin: 1rem auto 4rem; padding: clamp(1.4rem, 5vw, 2.8rem); border-radius: 12px; background: var(--color-card); overflow-wrap: anywhere; }
   .sheet h2 { font-size: 1.6rem; margin-top: 2rem; }
   .sheet p { margin-top: .75rem; }
-  .policy-table { width: 100%; margin-top: 1rem; border-collapse: collapse; text-align: left; line-height: 1.35; overflow-wrap: break-word; }
-  .policy-table :is(th, td) { padding: .65rem .9rem .65rem 0; vertical-align: top; }
-  .policy-table td { border-top: 2px solid var(--color-tint); }
   .sheet :is(p, li) a { color: var(--color-link); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 
   dialog::backdrop { background: rgb(30 43 58 / .78); }
-  .dialog { --focus: var(--color-ink); width: min(720px, 100% - 24px); max-height: min(94dvh, 940px); overflow: auto; padding: 0; border: 4px solid #1e2b3a; background: var(--color-card); color: var(--color-ink); }
+  .dialog { width: min(720px, 100% - 24px); max-height: min(94dvh, 940px); overflow: auto; padding: 0; border: 0; border-radius: 12px; background: var(--color-card); color: var(--color-ink); font-size: 1.125rem; }
   .dialog.dialog-wide { width: min(940px, 100% - 24px); }
 
   /* Fanoos */
-  .corner { position: fixed; left: 116px; bottom: 12px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; pointer-events: none; color: var(--color-ink); }
-  .corner > * { pointer-events: auto; }
-  .ask { display: none; place-items: center; width: 60px; height: 60px; border: 4px solid #1e2b3a; background: #fff; box-shadow: inset -4px -4px 0 #d3dee6; }
-  .ask:hover { background: #eef6fa; }
-  .ask:focus-visible { outline-color: #1f4fbf; outline-offset: -9px; }
-  .chat { width: min(404px, 100vw - 24px); height: min(620px, 100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; border: 4px solid #1e2b3a; background: var(--color-card); font-size: 1.0625rem; line-height: 1.4; }
+  .corner { position: fixed; right: 16px; bottom: 16px; z-index: 40; }
+  .chat { width: min(404px, 100vw - 24px); height: min(620px, 100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: var(--color-card); box-shadow: 0 12px 50px rgb(34 49 59 / .35); font-size: 1.0625rem; line-height: 1.4; }
   .chat:focus { outline: none; }
-  .bubble { max-width: 86%; padding: .6rem .95rem; background: var(--color-tint); align-self: flex-start; overflow-wrap: anywhere; }
-  .bubble-me { align-self: flex-end; background: var(--color-green); color: #fff; }
+  .bubble { max-width: 86%; padding: .6rem .95rem; border-radius: 10px; background: var(--color-tint); align-self: flex-start; overflow-wrap: anywhere; }
+  .bubble-me { align-self: flex-end; background: var(--color-blue); color: #fff; }
 
-  .switch { min-height: 60px; padding: .5rem .8rem .5rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #1e2b3a; color: #fff; font-weight: 700; text-align: left; box-shadow: inset 4px 4px 0 #3d556d, inset -4px -4px 0 #101924; }
-  .switch:hover { background: #28394c; }
-  .switch > span { width: 72px; height: 40px; padding: 5px; flex-shrink: 0; background: #7f95a9; }
-  .switch > span::before { content: ""; display: block; width: 30px; height: 30px; background: #fff; box-shadow: inset -3px -3px 0 #c3d1dc; transition: transform .15s ease-out; }
-  .switch[aria-checked="true"] > span { background: #4caf50; }
-  .switch[aria-checked="true"] > span::before { transform: translateX(32px); }
+  /* The Shop is for the website only, never inside an app (src/lib/in-app.ts). */
+  html[data-app] .not-in-app, html:not([data-app]) .only-in-app { display: none; }
+  /* The Shop, and every way to it, shows after somebody has logged in on this device (isIn in src/lib/store.ts). */
+  html:not([data-in]) .members-only, html[data-in] .visitors-only { display: none; }
 
   @media (max-width: 760px) {
-    .wrap { width: calc(100% - 32px); }
-    .town { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-    .rail > nav { position: static; flex-direction: row; gap: 6px; padding: 8px; }
-    .rail nav > * { flex: 1 1 0; min-width: 0; height: 62px; gap: 2px; font-size: 13px; }
-    .policy-table { font-size: 1rem; }
-    .rail nav > .rail-home { display: none; } /* On a phone the name at the top goes home. */
-    .rail svg { width: 24px; height: 24px; }
-    .rail nav > .rail-fanoos { display: none; }
-    .corner { left: auto; right: 12px; bottom: 12px; }
-    .ask { display: grid; }
-    .chat { height: min(620px, 100dvh - 100px); }
+    /* On a phone Fanoos fills the screen, so no cut-off piece of the page looks out above it. */
+    .corner { inset: 0; }
+    .chat { width: 100%; height: 100%; border-radius: 0; }
     .card { padding: 1.3rem 1.25rem; }
-  }
-  @media (max-height: 716px) and (min-width: 761px) {
-    .rail > nav { gap: 6px; padding-block: 8px; }
-    .rail nav > * { height: 58px; font-size: .8rem; gap: 1px; }
-    .rail svg { width: 22px; height: 22px; }
   }
 }
 
@@ -181,5 +111,4 @@ html[data-big] { font-size: 122%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise { animation: none; }
-  .switch > span::before, .gold-lamp { transition: none; }
 }

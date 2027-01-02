@@ -10,4 +10,8 @@ out
 /public/games/kanzquest
 /public/play/kanzquestqa
 
+# Local practice server
+.wrangler
+.dev.vars
+
 out-single

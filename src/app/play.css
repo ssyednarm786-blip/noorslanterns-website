@@ -1,0 +1,100 @@
+/* A game's page: the game in a wooden tray on the table, and a few controls under it */
+@layer components {
+  .play { padding: 6px 6% 28px; background: #f0e5cf url("/images/shelf/table.webp") 50% / cover; color: #22313b; }
+  html[data-dim] .play { background-color: #6b6b6b; background-blend-mode: multiply; color: #fff; }
+  .play-stage { position: relative; aspect-ratio: 16 / 9; width: 100%; min-height: min(420px, 64dvh); max-height: calc(100dvh - 206px); border: 22px solid #d9ae78; border-image: url("/images/pages/tray-edge.webp") 40 / 22px; background: #0b1522; box-shadow: 0 14px 30px rgb(34 49 59 / .28); }
+  .play-stage > iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .play-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1.4em; margin-top: 20px; }
+  .play-bar h1 { font-size: 1.7em; line-height: 1.2; }
+  .play-bar > p { display: flex; align-items: center; gap: .5em; }
+  .play-bar > p svg { width: auto; height: 1.9em; }
+  .play-bar > p[data-soon] { font-weight: 700; }
+  .play-bar > div { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+  .play-bar .btn { min-height: 48px; padding-inline: 1em; font-size: 1em; color: var(--color-ink); }
+  .play-bar .btn-blue { color: #fff; }
+
+  /* Paused, or resting. It covers the game and nothing else. */
+  .play-rest { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: .9em; overflow: auto; padding: 24px; background: var(--color-wall); color: var(--color-ink); text-align: center; }
+  .play-rest::before, .play-rest::after { content: ""; margin: auto; }
+  .play-rest h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); }
+  .play-rest > p { max-width: 30em; font-size: 1.1em; }
+  .play-rest details { max-width: 30em; }
+  .play-rest form { margin-inline: auto; text-align: left; }
+  .play-glass { flex-shrink: 0; width: auto; height: clamp(72px, 15vh, 130px); }
+  .play-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1em; }
+  .play-rewards { position: absolute; inset: 16px 16px auto; z-index: 10; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+  .play-rewards p { display: flex; align-items: center; gap: .6em; padding: .5em 1.1em; border-radius: 12px; background: #fff; color: #22313b; box-shadow: 0 6px 24px rgb(34 49 59 / .35); font-size: 1.2em; font-weight: 700; }
+  .play-rewards i, .bars i { background: radial-gradient(circle at 36% 32%, #fff1bf 0, #f3bc3a 30%, #d08f12 62%, #8f5d08 92%, transparent 94%) 0 0 / 15px 15px; }
+  .play-rewards i { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background-size: 100%; }
+  .play-turn { display: none; }
+
+  /* Full screen: only the game and its controls */
+  .play-box[data-full] { display: flex; flex-direction: column; background: var(--color-wall); color: var(--color-ink); }
+  .play-box[data-full="window"] { position: fixed; inset: 0; z-index: 50; }
+  .play-box[data-full] .play-stage { flex: 1; min-height: 0; max-height: none; aspect-ratio: auto; border: 0; box-shadow: none; }
+  .play-box[data-full] .play-bar { margin: 0; padding: 8px 16px; }
+
+  /* Under the game */
+  .in-hands { display: grid; grid-template-columns: 1fr 1fr; background: #f3ead8; color: #22313b; }
+  html[data-dim] .in-hands { background: #2f3330; color: var(--color-ink); }
+  .in-hands > div:first-child { position: relative; min-height: 470px; overflow: hidden; background: #f0e5cf url("/images/shelf/table.webp") 50% / cover; }
+  html[data-dim] .in-hands > div:first-child { filter: var(--soft-photo); }
+  .in-hands img { position: absolute; left: -10.9%; top: -24%; width: 178%; max-width: none; height: auto; }
+  .in-hands > div:last-child { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1em; padding: 56px 12% 56px 11%; }
+  .in-hands h2 { font-size: 1.9em; }
+  .in-hands p { font-size: 1.1em; }
+  .beads { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px 5em; }
+  .beads > div:first-child > p { margin-top: .7em; font-size: 1.1em; }
+  .beads-list > li { display: grid; grid-template-columns: 1fr 1.2fr 150px; gap: .2em 1.5em; align-items: center; padding-block: .85em; border-top: 2px solid color-mix(in srgb, var(--color-line) 30%, transparent); }
+  .beads-list strong { font: 500 1.1em/1.4 var(--font-display); }
+  .beads-list small { display: flex; align-items: center; gap: .3em; color: var(--color-link); font: 700 1rem/1.4 var(--font-sans); }
+  .beads-list + .btn { margin-top: 1.2em; }
+  .bars { display: flex; flex-direction: column; gap: 3px; }
+  .bars i { position: relative; display: block; width: 150px; height: 15px; }
+  .bars i::before { content: ""; position: absolute; z-index: -1; inset: 6.5px 0; background: #8f6a22; }
+  .bars { isolation: isolate; }
+  .finished { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+  .finished > div:first-child { flex: 1 1 320px; max-width: 38em; }
+  .finished > div:last-child { display: flex; flex-wrap: wrap; gap: 14px; }
+  .finished p { margin-top: .35em; font-size: 1.15em; }
+
+  @media (max-width: 1023px) {
+    .in-hands > div:first-child { min-height: 52vw; }
+    .in-hands > div:last-child { padding: 40px 6%; }
+    .beads { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .play { padding: 0 0 20px; }
+    .play-stage { border-width: 10px 0; border-image-width: 10px 0; }
+    .play-bar { margin-top: 14px; padding-inline: 20px; }
+    .play-bar h1 { width: 100%; font-size: 1.45em; }
+    .play-bar > div { width: 100%; margin: 0; }
+    .play-bar .btn { flex: 1; padding-inline: .5em; }
+    .play-bar .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .play-box[data-full] .play-bar { flex-wrap: nowrap; gap: 10px; }
+    .play-box[data-full] .play-bar h1 { display: none; }
+    .play-box[data-full] .play-bar > p { font-size: min(1em, 3.9vw); line-height: 1.25; }
+    .play-box[data-full] .play-bar > div { flex: none; flex-wrap: nowrap; gap: 8px; width: auto; margin-left: auto; }
+    .play-box[data-full] .play-bar .btn { flex: 0 0 48px; }
+    .play:not(.play-upright) .play-turn { display: block; padding: 14px 20px 0; text-align: center; }
+    .in-hands { grid-template-columns: minmax(0, 1fr); }
+    .in-hands > div:first-child { min-height: 66vw; }
+    .in-hands > div:last-child { padding: 32px 20px 44px; }
+    .beads-list > li { grid-template-columns: 1fr auto; }
+    .beads-list > li > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .bars, .bars i { width: 105px; }
+    .bars i { height: 10.5px; background-size: 10.5px 10.5px; }
+    .bars i::before { inset: 4.5px 0; }
+  }
+  /* A game made for a phone held upright gets more height there. */
+  @media (max-width: 720px) and (orientation: portrait) {
+    .play-upright .play-stage { aspect-ratio: auto; height: calc(100dvh - 228px); max-height: none; }
+  }
+  /* A phone held sideways */
+  @media (max-height: 480px) {
+    .play-stage { min-height: 74dvh; border-width: 10px; border-image-width: 10px; }
+    .play-bar { margin-top: 12px; }
+    .play-bar .btn { min-height: 44px; }
+    .play-bar .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+}

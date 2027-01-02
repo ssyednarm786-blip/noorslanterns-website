@@ -18,7 +18,7 @@ export default function Cookies() {
       <p>Each one is made only when that page or game is used. It stays until you clear it.</p>
 
       <h2>How to clear it</h2>
-      <p>Open <a href="/parents/">the parent dashboard</a> and choose Clear progress. To remove everything, including saved games and the family PIN, clear the data for noorslanterns.com in your browser&rsquo;s settings. Your child will then start again from the beginning. You can also block storage in your browser. The games will still open, but they will forget progress when the tab is closed.</p>
+      <p>Open <a href="/parents/dashboard/">the parent dashboard</a> and choose Clear progress. To remove everything, including saved games and the family PIN, clear the data for noorslanterns.com in your browser&rsquo;s settings. Your child will then start again from the beginning. You can also block storage in your browser. The games will still open, but they will forget progress when the tab is closed.</p>
 
       <h2>Why there is no cookie pop-up</h2>
       <p>Those pop-ups ask permission to track you. We do not track you, and everything in the list above is there only to make the games work.</p>
