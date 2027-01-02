@@ -16,8 +16,8 @@ export const PICK = {
   photo: { src: "/images/shop/photo/envelopes.webp", alt: "Eight Eid envelopes on a wooden table, with brass coins and a crayon" },
   /** Stripe's code for artwork that is downloaded once and kept. */
   tax: "txcd_10505001",
-  /** Coming Soon until the owner has printed and folded some, and looked through the 25 story pictures. Then set this to true. */
-  ready: false,
+  /** On sale: the owner printed them and said yes on January 2, 2027. People can pay when the Shop itself is open and the files are uploaded. */
+  ready: true,
 };
 
 const list = (group: Envelope["group"], ...all: [string, string, string][]): Envelope[] => all.map(([id, name, line]) => ({ id: `envelope-${id}`, group, name, line }));
