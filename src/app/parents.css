@@ -1,0 +1,66 @@
+/* The Parents page and the dashboard, in The Learning Shelf look. The colours and letters come from shelf.css. */
+@layer components {
+  .parents-first { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 6em; align-items: center; padding: 44px 6% 64px; }
+  .parents-first > div:first-child, .parents-notes > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .parents-first > div:first-child { gap: 1em; }
+  .parents-first h1 { font-size: clamp(2.5rem, 4.4vw, 5.4rem); line-height: 1.04; text-wrap: balance; }
+  .parents-first > div:first-child > p { font-size: 1.2em; }
+  .timer { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 36px 28px; border-radius: 12px; background: var(--color-card); text-align: center; }
+  .timer > svg { width: auto; height: 210px; }
+  .timer h2 { font-size: 1.35em; line-height: 1.55; }
+  .timer > p { text-wrap: balance; }
+  .timer > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .timer .chip { min-width: 62px; min-height: 50px; padding-inline: 12px; border-color: var(--color-ink); font-size: 1.05em; }
+
+  .parents-trays { padding: 64px 6%; background: var(--color-card); }
+  .parents-trays > h2, .parents-print h2 { font-size: 2em; line-height: 1.55; }
+  .parents-trays > h2 { margin-bottom: 1em; }
+  .parents-trays > div { display: grid; grid-template-columns: 150px 13em 1fr 1fr; gap: .4em 2em; align-items: center; padding-block: 1em; border-top: 2px solid color-mix(in srgb, var(--color-line) 30%, transparent); }
+  .parents-trays img { width: 100%; height: auto; border-radius: 6px; filter: var(--soft-photo); }
+  .parents-trays h3 { font-size: 1.15em; line-height: 1.55; }
+
+  .parents-print { padding: 72px 6%; }
+  .parents-two { display: grid; grid-template-columns: 1fr 1.25fr; gap: .8em 4em; align-items: end; margin-bottom: 36px; }
+  .parents-two p { font-size: 1.1em; }
+  .parents-goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .parents-goods > div { display: flex; flex-direction: column; gap: .5em; }
+  .parents-goods img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; filter: var(--soft-photo); }
+  .parents-goods h3 { font-size: 1.2em; line-height: 1.55; }
+  .parents-print > .btn { margin-top: 30px; }
+
+  .parents-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 6em; padding: 72px 6%; background: var(--color-tint); }
+  .parents-notes > div { gap: .8em; }
+  .parents-notes h2 { font-size: 1.7em; line-height: 1.55; }
+  .parents-notes > div > p { font-size: 1.1em; }
+  .parents-notes > div > a:not(.btn) { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .parents-notes > div > a:not(.btn):hover { text-decoration-thickness: 3px; }
+  .parents-notes > div > .btn:not(.btn-blue) { background: var(--color-card); }
+
+  /* The small window with the question. Its words also have sizes of their own in Dialog.tsx and GrownUpGate.tsx, so these say !important. */
+  .shelf .dialog-small { width: min(440px, 100% - 32px); text-align: left; }
+  .dialog-small > div { display: flex; flex-direction: column; gap: 14px; padding: 28px 30px 30px; }
+  .dialog-small h2 { font-size: 1.5em !important; }
+  .dialog-small form { max-width: none; margin: 0 !important; }
+  .dialog-small form > label { margin: 0 !important; font-size: 1.4em !important; }
+  .dialog-small form > div { flex-direction: column; gap: 14px; margin-top: 14px; }
+  .dialog-small .field { min-width: 100%; min-height: 54px; }
+  .dialog-small form > p { margin-top: 10px; color: #a82619; }
+  html[data-dim] .dialog-small form > p { color: #ffb4ab; }
+
+  .dashboard { min-height: 75vh; padding: 44px 6% 72px; }
+  .dashboard > h1 { font-size: clamp(2.5rem, 4.4vw, 5.4rem); line-height: 1.04; }
+  .dashboard > p { margin-top: .8em; font-size: 1.2em; }
+
+  /* In the design, the buttons that open a page are a little taller than the others. */
+  .parents-first a.btn, .parents-print a.btn, .parents-notes > div > a.btn { min-height: 61px; }
+  .shelf-wide-only { display: none; }
+  @media (min-width: 821px) { .shelf-wide-only { display: inline; } .shelf-top .shelf-back { min-height: 58px; margin-left: .5em; padding-inline: 1.3em; } }
+  @media (max-width: 820px) {
+    .parents-first, .parents-two, .parents-goods, .parents-notes { grid-template-columns: minmax(0, 1fr); }
+    .parents-trays > div { grid-template-columns: 110px 1fr; }
+    .parents-trays > div > p { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .parents-first, .parents-trays, .parents-print, .parents-notes, .dashboard { padding-inline: 20px; }
+  }
+}

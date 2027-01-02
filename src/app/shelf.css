@@ -1,0 +1,116 @@
+/* The letters, the top, the foot and the home page with its shelf. The colours are in globals.css. */
+@font-face { font-family: Lexend; src: url("/fonts/lexend-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Andika; src: url("/fonts/andika-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Andika; src: url("/fonts/andika-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@layer components {
+  .shelf { min-height: 100vh; background: var(--color-wall); color: var(--color-ink); font-family: var(--font-sans); font-size: clamp(1rem, 1.25vw, 1.5rem); line-height: 1.55; }
+  :where(.shelf) :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
+  :where(.shelf) h1 { font-size: clamp(2.6rem, 5.1vw, 6.5rem); line-height: 1.02; text-wrap: balance; }
+  :where(.shelf) h2 { font-size: 1.6em; line-height: 1.2; text-wrap: balance; }
+  :where(.shelf) h3 { font-size: 1.3em; line-height: 1.25; text-wrap: balance; }
+  :where(.shelf) p { text-wrap: pretty; }
+
+  /* The top. It lies over the photo on the home page. */
+  /* Above everything that sticks to the top of a page, so the open menu is never behind it. */
+  .shelf-top { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1em; height: 86px; padding-inline: 6%; color: var(--on-photo); font: 500 min(1em, 1.6vw)/1.2 var(--font-display); }
+  .shelf-name { display: flex; align-items: center; gap: .45em; margin-right: auto; font-size: 1.3em; font-weight: 600; white-space: nowrap; }
+  .shelf-name img { width: 50px; height: 50px; }
+  .shelf-menu { display: flex; align-items: center; gap: 1.6em; }
+  .shelf-menu a { padding-block: .7em; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .shelf-menu a:is(:hover, [aria-current]) { text-decoration-line: underline; text-decoration-color: var(--underline); }
+  .shelf-menu .btn { color: var(--color-ink); font-size: 1em; white-space: nowrap; }
+  .shelf-more, .btn:is(.shelf-open, .shelf-more) { display: none; }
+
+  /* The room: words on the wall, and the shelf with a button over every space */
+  .shelf-room { position: relative; margin-top: -86px; color: var(--on-photo); overflow: hidden; }
+  .shelf-words { position: absolute; z-index: 1; left: 6%; top: 13%; width: 46%; }
+  .shelf-words p { margin-top: .6em; font-size: 1.22em; }
+  .shelf-photo { position: relative; aspect-ratio: 1440 / 900; }
+  .shelf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; filter: var(--photo); }
+  .shelf-gap { position: absolute; inset: 0; clip-path: inset(var(--wt) var(--wr) var(--wb) var(--wl)); }
+  .shelf-space { position: absolute; inset: var(--wt) var(--wr) var(--wb) var(--wl); border-radius: 6px; }
+  .shelf-space > span { position: absolute; inset: 100% -4% auto; height: 20%; display: grid; place-items: center; font: 500 max(.75rem, 1.12vw)/1 var(--font-display); white-space: nowrap; }
+  .shelf-space:is(:hover, [aria-pressed="true"]) > span { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+  /* The table, with the tray you took */
+  .shelf-table { position: relative; display: grid; align-items: center; min-height: 55.56vw; overflow: hidden; outline: none; background: #f0e5cf url("/images/shelf/table.webp") 50% / cover; color: var(--on-photo); }
+  html[data-dim] .shelf-table { background-color: #6b6b6b; background-blend-mode: multiply; }
+  .shelf-tray { position: absolute; inset: 0 auto auto 0; width: 100%; height: auto; filter: var(--photo); pointer-events: none; }
+  .shelf-slide { animation: take .7s cubic-bezier(.2, .8, .3, 1); }
+  .shelf-say { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1em; width: 37%; margin-left: 57%; padding-block: 2.5em; }
+  .shelf-say h2 { font-size: 2.6em; line-height: 1.1; }
+  .shelf-say > p { font-size: 1.2em; }
+  .shelf-say .shelf-small { font-size: 1em; }
+  .shelf-say > .btn:not(.btn-blue) { color: var(--color-ink); }
+  .shelf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+  .shelf-two .btn { width: 100%; padding-inline: .6em; min-height: 80px; font-size: 1.15em; }
+  .shelf-two p { margin-top: .5em; }
+  #hands:empty { display: none; }
+  .shelf-how { padding: 1em 1.2em; border-radius: 8px; background: var(--color-card); color: var(--color-ink); }
+  .shelf-how > * + * { margin-top: .6em; }
+
+  .shelf-pad { padding: 72px 6%; }
+  .shelf-gems { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 60px; }
+  .shelf-gems > div { flex: 1 1 320px; max-width: 30em; }
+  .shelf-gems h2 { margin-bottom: .4em; font-size: 2em; line-height: 1.55; }
+  .shelf-gems p { font-size: 1.15em; }
+  .shelf-gems p + p { margin-top: .5em; }
+  .shelf-beads { flex: 1 1 320px; max-width: 640px; }
+  .shelf-white { background: var(--color-card); }
+  .shelf-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 4em; }
+  .shelf-three > div { display: flex; flex-direction: column; align-items: flex-start; gap: .7em; }
+  .shelf-three h2 { font-size: 1.55em; line-height: 1.55; }
+  .shelf-three p { font-size: 1.1em; }
+  .shelf-three .btn { min-height: 61px; margin-top: .4em; }
+  /* The foot stays small and quiet, also on a wide screen. */
+  .shelf-foot { padding: 40px 6% 52px; font-size: min(1em, 1.125rem); }
+  .shelf-foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 2em; }
+  .shelf-switches { display: flex; flex-wrap: wrap; gap: 10px; margin-right: auto; }
+  .shelf-foot .chip { border-color: var(--color-ink); }
+  .shelf-foot .btn { min-height: 48px; font-size: 1em; }
+  .shelf-foot a { padding-block: .3em; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .shelf-foot a:hover { text-decoration-thickness: 3px; }
+  .shelf-foot-line { margin-top: 20px; color: var(--color-soft); }
+
+  /* Tablets: the words stand above the shelf, and the menu folds up. Bigger words need the same room a little sooner. */
+  @media (max-width: 1023px) {
+    .shelf-words { position: relative; left: 0; top: 0; width: auto; padding: 104px 6% 0; }
+    .shelf-words p { max-width: 34em; }
+    .shelf-photo { margin-top: -15%; }
+    .shelf-photo > picture img { mask-image: linear-gradient(transparent 14%, #000 34%); }
+    .btn:is(.shelf-open, .shelf-more) { display: inline-flex; }
+    .shelf-more { display: block; }
+    .shelf-top { font-size: 1em; }
+    .shelf-say { width: 36%; margin-left: 59%; }
+    .shelf-menu { position: absolute; inset: 78px 16px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 22px 20px; border-radius: 12px; background: var(--color-card); color: var(--color-ink); box-shadow: 0 12px 50px rgb(34 49 59 / .35); font-size: 1.15em; }
+    .shelf-menu[data-open] { display: flex; }
+    .shelf-menu :is(a, .shelf-more:not(.btn)) { padding-block: 13px; text-align: left; }
+    .shelf-menu .btn { margin-top: 10px; }
+    .shelf-three { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
+  /* Phones: the tall picture, and the words of a tray under it */
+  @media (max-width: 720px) {
+    .shelf-pad { padding: 56px 20px; }
+    .shelf-foot { padding: 36px 20px 44px; }
+    .shelf-switches { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; width: 100%; }
+    .shelf-foot .chip { padding-inline: .3em; font-size: min(1em, 3.5vw); white-space: nowrap; }
+    .shelf-foot .btn { width: 100%; }
+    .shelf-foot-line > span { display: block; }
+    .shelf-top { padding-inline: 20px; font-size: min(1em, 4.3vw); }
+    .shelf-words { position: absolute; padding: 88px 20px 0; }
+    .shelf-words h1 { font-size: clamp(2rem, 11vw, 2.8rem); }
+    /* Never so big that the words reach the shelf. */
+    .shelf-words p { font-size: min(1.12em, 4.75vw); line-height: 1.45; }
+    .shelf-photo { aspect-ratio: 390 / 870; margin-top: 0; }
+    .shelf-photo > picture img { mask-image: none; }
+    .shelf-gap { clip-path: inset(var(--tt) var(--tr) var(--tb) var(--tl)); }
+    .shelf-space { inset: var(--tt) var(--tr) var(--tb) var(--tl); }
+    .shelf-space > span { height: 28%; font-size: max(.75rem, 3.3vw); }
+    .shelf-table { padding-top: 79vw; }
+    .shelf-tray { inset: -24px auto auto -15.5%; width: 200%; max-width: none; }
+    .shelf-say { width: auto; margin: 0; padding: 0 20px 40px; }
+  }
+}
+@keyframes take { from { transform: translateY(-34%) scale(.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .shelf-slide { animation: none; } }

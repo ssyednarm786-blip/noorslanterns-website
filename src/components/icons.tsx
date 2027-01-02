@@ -10,23 +10,6 @@ export const Gem = ({ className }: P) => (
   </svg>
 );
 
-/** A lantern that fills with light. fill goes from 0 (dark) to 1 (full). */
-export function LanternMeter({ fill, className }: P & { fill: number }) {
-  const top = 30 - 17 * Math.min(1, Math.max(0, fill));
-  return (
-    <svg viewBox="0 0 28 40" className={className} aria-hidden="true">
-      <path d="M14 1.8a2.7 2.7 0 1 0 .01 0z" fill="none" stroke="#e0a034" strokeWidth="1.8" />
-      <path d="M7 12c1-3.5 4-5 7-5s6 1.5 7 5z" fill="#e0a034" />
-      <path d="M6.5 13h15c2.3 5.5 2.3 11.5 0 17h-15c-2.3-5.5-2.3-11.5 0-17z" fill="#0a1c33" stroke="#e0a034" strokeWidth="1.5" />
-      <clipPath id="lantern-glass">
-        <path d="M7.2 14h13.6c1.9 5 1.9 10.5 0 15H7.2c-1.9-5-1.9-10.5 0-15z" />
-      </clipPath>
-      <rect x="4" y={top} width="20" height="18" fill="#ffcf5c" clipPath="url(#lantern-glass)" />
-      <path d="M7 31h14l-1.8 5.5H8.8z" fill="#e0a034" />
-    </svg>
-  );
-}
-
 const line = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 export const SoundOn = ({ className }: P) => (

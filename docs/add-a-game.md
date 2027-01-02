@@ -46,8 +46,14 @@ will stop and tell you so.
 
 ## 3. Look at it
 
-`npm run dev`, then open http://localhost:3000/play/sky-of-noor/. The card on the homepage changes
-from "Coming soon" to "Play now" by itself, because the site looks for the folder.
+`npm run dev`, then open http://localhost:3000/play/sky-of-noor/. Its tray on the home page changes
+from "Take a peek" to "Play on screen" by itself, because the site looks for the folder.
+
+## 4. Give it a tray
+
+The home page is a shelf with eight spaces, and they are all taken. A game without a tray is listed
+on the Parents page if it is for adults, and nowhere else. `npm test` says so when another game has no tray.
+A new tray needs its own picture, a new picture of the shelf with a space for it, and a few lines in `src/data/shelf.ts`.
 
 ## Pay gems for quests
 

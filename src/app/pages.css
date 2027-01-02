@@ -1,0 +1,122 @@
+/* The pages made of words: About, Subscribe, Work with me, Support, the policies and the lost page. The colours and letters come from shelf.css. */
+@layer components {
+  /* A part of a page, from edge to edge. Neighbours have different colours. */
+  .band { padding: 72px 6%; }
+  .band-white { background: var(--color-card); }
+  .band-tint { background: var(--color-tint); }
+  .band h2 { font-size: 1.9em; }
+  .band h2 + * { margin-top: .6em; }
+  .band h2 + :is(.three, .answers) { margin-top: 1.5em; }
+  .band p, .band li { font-size: 1.1em; }
+  .band p + p { margin-top: .8em; }
+  .band :is(p, li) :is(p, li, strong, small) { font-size: inherit; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 6em; }
+  .aside > * { min-width: 0; overflow-wrap: anywhere; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 4em; }
+  .three h3 { font-size: 1.35em; }
+  .three h3 + * { margin-top: .5em; }
+  .steps { padding-left: 1.4em; list-style: decimal; }
+  .dots { padding-left: 1.2em; list-style: disc; }
+  .steps > li + li, .dots > li + li { margin-top: .6em; }
+  .steps > li::marker { font-family: var(--font-display); font-weight: 600; }
+
+  /* The first part: words on the left and a photo on the right */
+  .opening { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px 5em; align-items: center; padding: 20px 6% 72px; }
+  .opening h1 { font-size: clamp(2.5rem, 4.4vw, 5.4rem); line-height: 1.04; text-wrap: balance; }
+  .opening > div > * + * { margin-top: 1em; }
+  .opening > div > h1 + p { font-size: 1.2em; }
+  .opening > img { width: 100%; height: auto; border-radius: 12px; filter: var(--soft-photo); }
+  .opening .btn { margin-right: 10px; }
+  .opening p, .ask-me .aside { overflow-wrap: anywhere; }
+  .small-print { color: var(--color-soft); }
+
+  /* One place for every page that grown-ups look for: four short lists */
+  .opening-words { grid-template-columns: minmax(0, 1fr); padding-bottom: 48px; }
+  .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 6em; }
+  .shelves h2 { font-size: 1.6em; }
+  .shelves li { padding-block: .9em; border-top: 2px solid var(--color-tint); }
+  .shelves li > :is(a, button) { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; text-align: left; }
+  .shelves li > :is(a, button):hover { text-decoration-thickness: 3px; }
+  .shelves li > p { color: var(--color-soft); }
+
+  /* Words to read: one column, with room around it */
+  .words { width: min(42em, 100%); overflow-wrap: break-word; }
+  .words > * + * { margin-top: 1em; }
+  .words h2 { margin-top: 1.7em; font-size: 1.55em; line-height: 1.3; }
+  .words h2 + * { margin-top: .5em; }
+  .words > :is(p, ul, ol) { font-size: 1.1em; }
+  .words :is(p, li, td) a { color: var(--color-link); text-decoration: underline; text-underline-offset: 4px; }
+  .words :is(p, li, td) a:hover { text-decoration-thickness: 3px; }
+
+  /* About: the desk in the evening. The top of the page lies over the photo, as on the home page. */
+  .shelf:has(.evening) .shelf-top { color: #fff; }
+  .shelf:has(.evening) .shelf-menu a:is(:hover, [aria-current]) { text-decoration-color: #ff9a8f; }
+  .evening { position: relative; margin-top: -86px; aspect-ratio: 1440 / 560; min-height: 440px; width: 100%; overflow: hidden; background: #0c3b47; color: #fff; }
+  .evening img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 100%; }
+  .evening h1 { position: absolute; left: 6%; top: 24%; width: 7em; font-size: clamp(2.6rem, 4.7vw, 5.75rem); line-height: 1.04; }
+  .story { display: grid; justify-content: center; grid-template-columns: minmax(0, 42em); padding: 64px 6% 80px; background: var(--color-card); }
+  .story > .words > p:first-child { font: 500 1.5em/1.4 var(--font-display); }
+  .worlds > li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 0 1.4em; align-items: center; padding-block: .8em; border-top: 2px solid color-mix(in srgb, var(--color-line) 30%, transparent); }
+  .worlds img { width: 130px; height: auto; border-radius: 6px; filter: var(--soft-photo); }
+  .worlds > li > p:only-child { grid-column: 1 / -1; }
+
+  /* Work with me */
+  .prices > div { display: flex; flex-direction: column; gap: .25em; }
+  .prices dt { font: 600 1.25em/1.3 var(--font-display); }
+  .prices dd { font-size: 1.1em; }
+  .prices strong { font: 600 1.7em/1.2 var(--font-display); }
+  .band .prices + p { margin-top: 1.6em; }
+  .ask-me { display: grid; grid-template-columns: 7fr 4fr; gap: 40px 5em; align-items: start; }
+  .ask-me h2 { font-size: 1.5em; }
+  .ask-me .card { padding: 1.8em 2em; }
+  .ask-me .aside { display: grid; gap: 40px; padding-top: .4em; }
+  .ask-me form:has(#gate) { max-width: 30em; }
+  .ask-me .aside ol + p { margin-top: 1.2em; }
+  .ask-me .aside dt { margin-top: .9em; font-weight: 700; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .choices .chip { padding: 1em 1.2em; border-color: var(--color-ink); text-align: left; }
+  .choices .chip > span:first-child { display: block; font: 600 1.3em/1.3 var(--font-display); }
+  .choices .chip > span:last-child { display: block; margin-top: .4em; font: 400 1em/1.45 var(--font-sans); }
+
+  /* Support, and the policies */
+  .answers { columns: 2; column-gap: 5em; }
+  .answers > div { break-inside: avoid; padding-bottom: 2em; }
+  .answers h3 { font-size: 1.25em; }
+  .answers p { margin-top: .35em; }
+  .answers a { color: var(--color-link); text-decoration: underline; text-underline-offset: 4px; }
+  .policy { display: grid; grid-template-columns: 15em minmax(0, 46em); gap: 32px 5em; align-items: start; padding: 20px 6% 80px; }
+  .policy > header { grid-column: 1 / -1; }
+  .policy h1 { font-size: clamp(2.5rem, 4.4vw, 5.4rem); line-height: 1.04; }
+  .policy > header p { margin-top: .6em; color: var(--color-soft); }
+  .policy > nav { position: sticky; top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: .9em; padding-top: .4em; font: 500 1.05em/1.3 var(--font-display); }
+  .policy > nav a { text-underline-offset: 8px; text-decoration-thickness: 3px; }
+  .policy > nav a:is(:hover, [aria-current]) { text-decoration-line: underline; text-decoration-color: var(--underline); }
+  .policy > .words { width: auto; padding: 1.4em 2.2em 2.6em; border-radius: 12px; background: var(--color-card); }
+  .policy > .words > h2:first-child { margin-top: .5em; }
+  .policy-table { width: 100%; margin-top: 1rem; border-collapse: collapse; text-align: left; line-height: 1.4; overflow-wrap: break-word; }
+  .policy-table :is(th, td) { padding: .65rem .9rem .65rem 0; vertical-align: top; }
+  .policy-table td { border-top: 2px solid var(--color-tint); }
+
+  @media (max-width: 1023px) {
+    .two, .three, .opening, .ask-me, .policy, .shelves { grid-template-columns: minmax(0, 1fr); }
+    .opening { padding-bottom: 48px; }
+    .opening > img { aspect-ratio: 16 / 10; object-fit: cover; }
+    .answers { columns: 1; }
+    .policy > nav { position: static; flex-flow: row wrap; gap: .6em 2em; }
+  }
+  @media (max-width: 720px) {
+    .band { padding: 52px 20px; }
+    .opening { padding: 12px 20px 44px; }
+    .evening { aspect-ratio: auto; height: max(430px, 110vw); min-height: 0; }
+    .evening img { object-position: 50% 100%; }
+    .evening h1 { left: 20px; top: 104px; }
+    .story { padding: 40px 20px 56px; }
+    .worlds > li { grid-template-columns: 96px minmax(0, 1fr); }
+    .worlds img { width: 96px; }
+    .choices { grid-template-columns: minmax(0, 1fr); }
+    .ask-me .card { padding: 1.4em 1.2em; }
+    .policy { padding: 12px 20px 56px; }
+    .policy > .words { margin-inline: -20px; padding: 1em 20px 2em; border-radius: 0; }
+    .policy-table { font-size: 1rem; }
+  }
+}

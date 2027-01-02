@@ -47,6 +47,12 @@ export default function Terms() {
         <p>Everything on this website is free to play today. If a grown-up is ever asked to pay for something here, we will show the price, whether it renews and how to cancel before you pay. Payments are taken by Stripe, or by the app store you use, and their terms apply too.</p>
       )}
 
+      <h2>The Shop</h2>
+      <p>The Shop sells files to download, classes and 1-on-1 sessions. Every price is for one payment, and nothing in the Shop renews. Only a grown-up may buy. Stripe takes the payment, and we email you private links as soon as it is confirmed. The links work for a few days, and fresh ones are always free.</p>
+      <p>You may use what you buy for your own family or in one classroom. The <a href="/shop/license/">license</a> has the details, and our <a href="/shop/refunds/">refund page</a> says when you get your money back.</p>
+      <p>You can pre-order a printed book. A pre-order is free, and it is not a purchase. When the book is ready, we email you the final price with shipping, and you decide whether to buy it.</p>
+      <p>Classes are for ages 13 and up. A parent buys the class and sets up any accounts. Sessions are for adults 18 and over. In a session we give you our honest advice, but we cannot promise income, savings or any particular result, and what you do with the advice is your choice.</p>
+
       <h2>Working with us</h2>
       <p>A grown-up can <a href="/work-with-me/">send a work request</a> for an AI project, a class or a talk. Sending one is free, and it is not a contract. If we work together, we agree on the work, the price and the dates in writing first.</p>
 
@@ -58,7 +64,7 @@ export default function Terms() {
       <ul className="mt-3 list-disc space-y-1.5 pl-6">
         <li>The Quran belongs to no company. The Arabic text in KanzQuest is the Tanzil Quran Text, copyright the <a href="https://tanzil.net/">Tanzil Project</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). It came to us through <a href="https://alquran.cloud/">AlQuran.cloud</a>, <a href="https://github.com/risan/quran-json">quran-json</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and <a href="https://github.com/fawazahmed0/quran-api">Quran API</a>.</li>
         <li>KanzQuest is made with the Godot Engine (<a href="/licenses/godot.txt">license</a>).</li>
-        <li>Other games use open source code and fonts (<a href="/games/jannahcraft/LICENSES.txt">JannahCraft</a>, <a href="/games/before-the-bridge/LICENSES.txt">Before the Bridge</a>, <a href="/games/lava-leap/LICENSES.txt">Lava Leap</a>, <a href="/games/ramadan-bazaar/LICENSES.txt">Ramadan Bazaar</a>, <a href="/games/sky-of-noor/LICENSES.txt">Sky of Noor</a>, <a href="/games/quran-garden/LICENSES.txt">Quran Garden</a>). The website&rsquo;s own fonts are <a href="/fonts/OFL-Rubik.txt">Rubik</a> and <a href="/fonts/OFL-Pixelify-Sans.txt">Pixelify Sans</a>.</li>
+        <li>Other games use open source code and fonts (<a href="/games/jannahcraft/LICENSES.txt">JannahCraft</a>, <a href="/games/before-the-bridge/LICENSES.txt">Before the Bridge</a>, <a href="/games/lava-leap/LICENSES.txt">Lava Leap</a>, <a href="/games/ramadan-bazaar/LICENSES.txt">Ramadan Bazaar</a>, <a href="/games/sky-of-noor/LICENSES.txt">Sky of Noor</a>, <a href="/games/quran-garden/LICENSES.txt">Quran Garden</a>). The website&rsquo;s own fonts are <a href="/fonts/OFL-Lexend.txt">Lexend</a> and <a href="/fonts/OFL-Andika.txt">Andika</a>.</li>
       </ul>
       <p>If you think something here uses your work without permission, {mail}. Tell us what it is and where you saw it, and we will look into it quickly.</p>
 

@@ -1,0 +1,133 @@
+/* The quiet pages: Screen-Free, its trays and printables, audio bedtime and Calm Mode.
+   Plenty of room, and nothing that moves. Colours and letters come from shelf.css, so "Dim the lights" works here too. */
+.quiet { --line: color-mix(in srgb, var(--color-ink) 16%, transparent); line-height: 1.6; }
+.quiet-page h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.08; }
+.quiet-page h2 { font-size: 1.55rem; }
+.quiet-page h3 { font-size: 1.15rem; }
+.quiet-page { width: min(1040px, 88%); margin: 12px auto 72px; padding: clamp(1.4rem, 5vw, 3.6rem); border-radius: 12px; background: var(--color-card); font-size: 1.125rem; }
+.quiet-page > * + * { margin-top: 1.1rem; }
+.quiet-page > .no-print > * + * { margin-top: 1.1rem; }
+.quiet-page > .no-print > * + h2, .quiet-page > .no-print > .quiet-safety { margin-top: 2.2rem; }
+.quiet-page > section, .quiet-page > .quiet-two, .quiet-page > h2, .quiet-page > details { margin-top: 2.6rem; }
+.quiet-page section > * + * { margin-top: .75rem; }
+.quiet-page p, .quiet-page li, .quiet-page dd { max-width: 66ch; }
+.quiet :is(p, li, small, nav) a:not(.btn) { color: var(--color-link); text-decoration: underline; text-underline-offset: 4px; }
+.quiet-lead { font-size: 1.3rem; line-height: 1.45; }
+.quiet-soft { color: var(--color-soft); }
+.quiet-hero { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; align-items: center; }
+.quiet-hero > div:first-child > * + * { margin-top: 1rem; }
+/* The drawings are made for light paper, so they keep it when the lights are dimmed. */
+.quiet-still { display: flex; align-items: flex-end; justify-content: center; padding: 1.4rem 1rem; border-radius: 8px; background: #f5f0e6; }
+.quiet-still svg { flex: 1 1 0; min-width: 0; max-width: 190px; }
+.quiet-how { counter-reset: how; }
+.quiet-how li { counter-increment: how; }
+.quiet-how h3::before { content: counter(how) ". "; }
+.quiet-trays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-block: 1.4em; }
+.quiet-trays li { max-width: none; }
+.quiet .quiet-trays li a:not(.btn) { display: flex; align-items: center; gap: 1.2rem; height: 100%; padding: 14px; border-radius: 12px; background: var(--color-card); color: var(--color-ink); text-decoration: none; }
+.quiet-trays a:hover { box-shadow: 0 0 0 2px var(--color-ink); }
+.quiet-trays a > span:last-child > * { display: block; }
+.quiet-trays strong { font: 600 1.25em/1.3 var(--font-display); }
+.quiet-trays small { color: var(--color-soft); font-size: 1rem; }
+.quiet-things { flex: 0 0 150px; display: flex; padding: .7rem; border-radius: 8px; background: #f5f0e6; }
+.quiet-things svg { flex: 1 1 0; min-width: 0; max-height: 86px; }
+.quiet-ages li { margin-top: 1rem; }
+.quiet-links li { padding-block: .35em; }
+.quiet-links + p { margin-top: .8em; }
+.quiet-list { padding-left: 1.4rem; }
+ul.quiet-list { list-style: disc; } ol.quiet-list { list-style: decimal; }
+.quiet-list li + li { margin-top: .5rem; }
+.quiet-facts { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; }
+.quiet-facts dt { font-weight: 700; }
+.quiet-buttons { display: flex; flex-wrap: wrap; gap: .8rem; }
+.quiet-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
+.quiet-story { padding: 1.4rem 1.6rem; border-radius: 8px; background: var(--color-field); font-size: 1.25rem; }
+.quiet-story > p + p { margin-top: .9rem; }
+.quiet-story small { display: block; font-size: .95rem; color: var(--color-soft); }
+.quiet-review { color: var(--color-soft); font-style: italic; }
+.quiet-question { font-size: 1.35rem; font-weight: 500; }
+.quiet-safety { padding: 1.3rem 1.6rem; border: 2px solid var(--color-line); border-radius: 8px; }
+.quiet-safety li + li { margin-top: .5rem; }
+.quiet-tray summary { cursor: pointer; font-weight: 700; }
+.quiet-tray summary + * { margin-top: .7rem; }
+.quiet-end { min-height: 60vh; }
+.quiet-end .quiet-still svg { max-width: 220px; }
+
+/* Parent Guide mode */
+.read-aloud { position: fixed; inset: 0; z-index: 50; overflow: auto; background: var(--color-card); color: var(--color-ink); }
+.read-aloud > div { width: min(24em, 100% - 40px); margin: 0 auto; padding-block: 1.2rem 5rem; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.5; }
+.read-aloud h1 { margin-top: 1.4rem; font-size: 1.15em; }
+.read-aloud > div > p { margin-top: 1em; max-width: none; }
+.read-aloud nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.1rem; color: var(--color-soft); }
+.read-aloud nav a { padding: .6rem 0; }
+.read-aloud hr { margin-top: 1.2em; border-color: var(--line); }
+
+/* Audio bedtime */
+.bedtime-choice { display: grid; justify-items: start; gap: 1.1rem; }
+.bedtime-choice legend { font-weight: 700; }
+.bedtime-choice label { display: flex; align-items: center; gap: .8rem; min-height: 48px; font-size: 1.2rem; }
+.bedtime-choice input { width: 24px; height: 24px; accent-color: var(--color-blue); }
+.bedtime-choice > p:empty { display: none; }
+.night { position: fixed; inset: 0; z-index: 90; display: grid; place-items: end center; padding-bottom: 12vh; background: #000; cursor: none; }
+.night:focus-visible { outline: none; }
+.night p { color: #6b6257; }
+
+/* Calm Mode */
+.calm-stage { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: #0b1522; }
+.calm-stage > button { align-self: flex-start; margin: 6px; }
+.calm-stage > iframe { flex: 1; width: 100%; border: 0; }
+
+/* The printables. One layout fits A4 and US Letter: 190 mm wide, 255 mm tall, 10 mm of margin. */
+.papers { display: grid; gap: 24px; justify-items: center; overflow-x: auto; }
+.paper { width: 190mm; min-height: 255mm; background: #fff; color: #1e2b3a; outline: 1px solid #c9d3da; line-height: 1.25; }
+.quiet .paper > * + * { margin-top: 2mm; }
+.paper-top { display: flex; justify-content: space-between; max-width: none; height: 6mm; font-size: 9pt; color: #4b5b6c; }
+.quiet .paper-top { max-width: none; }
+.cards { display: grid; grid-template-columns: repeat(3, 60mm); justify-content: center; }
+.cards > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; padding: 3mm; margin: 0 -1px -1px 0; border: 1px dashed #8a97a3; text-align: center; overflow: hidden; }
+.cards-9 > div { height: 80mm; } .cards-9 svg { width: 46mm; }
+.cards-9 b, .cards-words b { font-size: 22pt; font-weight: 500; }
+.cards-words > div { height: 26mm; }
+.cards-15 > div { height: 48mm; } .cards-15 b { font-size: 14pt; font-weight: 600; }
+.cards-15 .arabic { font-size: 28pt; }
+.cards-12 > div { position: relative; height: 60mm; justify-content: flex-start; gap: 1mm; padding-top: 8mm; font-size: 10pt; }
+.cards-12 i { position: absolute; top: 2.500mm; width: 4.500mm; height: 4.500mm; border: 1px solid #8a97a3; border-radius: 50%; }
+.cards-12 small { position: absolute; top: 2.500mm; left: 3mm; font-size: 11pt; font-weight: 700; }
+.cards-12 .arabic { font-size: 21pt; line-height: 2.1; }
+.cards-12 b { font-size: 12pt; }
+.cards-12 em { font-size: 9pt; color: #4b5b6c; }
+.cards-12 > div > :is(span, em) { text-wrap: balance; }
+@font-face { font-family: "Amiri Quran"; src: url(/fonts/amiri-quran.woff2) format("woff2"); font-display: swap; }
+.arabic { font-family: "Amiri Quran", serif; line-height: 1.7; }
+.strip { columns: 1; width: 120mm; margin-inline: auto; list-style: decimal; padding-left: 10mm; }
+.quiet .strip li { max-width: none; padding: .6mm 0; border-bottom: 1px solid #dfe5ea; font-size: 11.500pt; }
+.strip b { font-weight: 600; } .strip li { display: list-item; } .strip .arabic { float: right; line-height: 1; margin-top: -1mm; }
+.paper-note { font-size: 9.500pt; color: #4b5b6c; }
+
+@media (max-width: 760px) {
+  .quiet-hero, .quiet-trays, .quiet-two { grid-template-columns: minmax(0, 1fr); }
+  .quiet-page { width: 100%; margin-bottom: 0; border-radius: 0; }
+  .quiet-things { flex-basis: 104px; }
+  .papers { justify-items: start; zoom: .46; }
+}
+@page { margin: 10mm; }
+@media print {
+  .no-print, .qa-bar, .shelf-top, .shelf-foot, .corner { display: none !important; }
+  html, body { background: #fff !important; color: #1e2b3a; }
+  .shelf { min-height: 0; background: none; font-size: 11pt; }
+  .quiet-page { width: auto; margin: 0; padding: 0; background: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .quiet-page > .papers { display: block; margin: 0; zoom: 1; overflow: visible; }
+  .paper { outline: 0; break-after: page; break-inside: avoid; }
+  .paper:last-child { break-after: auto; }
+  .quiet-tray { font-size: 10.500pt; line-height: 1.4; }
+  .quiet-tray h1 { font-size: 22pt; } .quiet-tray h2 { font-size: 13pt; break-after: avoid; }
+  .quiet-tray .quiet-story { font-size: 12pt; padding: 3mm 4mm; background: #f6f3ec; }
+  .quiet-tray > * + *, .quiet-page.quiet-tray > section, .quiet-page.quiet-tray > .quiet-two { margin-top: 4mm; }
+  .quiet-tray :is(p, li, dd) { max-width: none; }
+  .quiet-tray section > * + *, .quiet-tray .quiet-hero > div:first-child > * + * { margin-top: 1.500mm; }
+  .quiet-tray .quiet-list li + li, .quiet-tray .quiet-safety li + li { margin-top: .8mm; }
+  .quiet-tray .quiet-story > p + p { margin-top: 2mm; }
+  .quiet-tray .quiet-safety { padding: 3mm 4mm; } .quiet-tray .quiet-question { font-size: 12pt; }
+  .quiet-tray .quiet-hero { grid-template-columns: 2fr 1fr; } .quiet-tray .quiet-two { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .quiet-tray :is(li, .quiet-safety, .quiet-story) { break-inside: avoid; }
+}

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { sendNote } from "@/lib/notes";
+import { noteMail, sendNote } from "@/lib/notes";
 import { setPanel, usePanel } from "@/lib/panel";
 import { Dialog } from "./Dialog";
 
@@ -25,6 +25,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
   const [trap, setTrap] = useState("");
   const [state, setState] = useState<"writing" | "sending" | "sent">("writing");
   const [problem, setProblem] = useState("");
+  const [failed, setFailed] = useState(false);
   const place = chosen || places[here] || "The website";
 
   async function submit(e: React.FormEvent) {
@@ -32,6 +33,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
     if (!text.trim()) return setProblem("Write a few words first so we can fix it.");
     if (grownUp && !/^\S+@\S+\.\S+$/.test(email.trim())) return setProblem("Check the email address so we can reply.");
     setProblem("");
+    setFailed(false);
     setState("sending");
     try {
       await sendNote({ kind, place, text, trap, email: grownUp ? email.trim() : "" });
@@ -39,6 +41,7 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
       setState("sent");
     } catch (error) {
       setProblem((error as Error).message);
+      setFailed(true);
       setState("writing");
     }
   }
@@ -82,8 +85,8 @@ export function ReportDialog({ places, here }: { places: string[]; here: number 
           <input className="absolute -left-[9999px]" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <p role="alert" className="flex-[1_1_220px] font-bold">{problem}</p>
-            <button type="submit" className="btn btn-blue btn-big flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
+            <p role="alert" className="flex-[1_1_220px] font-bold">{problem}{problem && failed && <span className="block font-normal">Or ask a grown-up to <a className="link" href={noteMail({ kind, place, text })}>send it by email</a>.</span>}</p>
+            <button type="submit" className="btn btn-blue flex-[0_1_220px]" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send"}</button>
           </div>
         </form>
       )}

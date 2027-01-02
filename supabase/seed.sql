@@ -170,7 +170,7 @@ insert into public.items (id, slot, name, price) values
   ('hijab-plain', 'head', 'Plain hijab', 0),
   ('kufi-embroidered', 'head', 'Embroidered kufi', 40),
   ('hijab-gold', 'head', 'Gold-trimmed hijab', 40),
-  ('turban', 'head', 'Traveler''s turban', 60),
+  ('turban', 'head', 'Traveler’s turban', 60),
   ('kufi-star', 'head', 'Starry kufi', 80),
   ('hijab-star', 'head', 'Starry hijab', 80),
   ('cloak-none', 'cloak', 'No cloak', 0),

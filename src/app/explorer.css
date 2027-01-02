@@ -1,0 +1,74 @@
+/* The explorer page, in The Learning Shelf look: a peg doll on a table, and the things it can wear. The colours and letters come from shelf.css. */
+@layer components {
+  /* The doll itself is also in the log in window, and at the top of the pages in the older look. */
+  .doll { position: relative; display: block; overflow: hidden; background: #f2efe2; }
+  .doll img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .doll-view { aspect-ratio: 1; }
+  .doll-view img { inset: var(--t) auto auto var(--l); width: var(--z); height: auto; }
+
+  .explorer { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 5em; align-items: start; padding: 20px 6% 72px; line-height: 1.5; }
+  .explorer-side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 18px; }
+  .explorer-stage { position: relative; }
+  .explorer-stage .doll { aspect-ratio: 9 / 10; border-radius: 12px; }
+  .explorer-stage .doll img, .thing .doll img { filter: var(--soft-photo); }
+  .explorer-stage > p { position: absolute; left: 50%; top: 5%; translate: -50% 0; padding: .5em 1.1em; border-radius: 12px; background: #fff; color: #22313b; box-shadow: 0 6px 24px rgb(34 49 59 / .16); font-size: 1.2em; font-weight: 700; white-space: nowrap; }
+  .explorer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; min-height: 76px; padding: 14px 18px; border-radius: 10px; background: var(--color-card); }
+  .explorer-bar p { flex: 1 1 12em; line-height: 1.4; }
+  .explorer-bar > div { display: flex; flex-wrap: wrap; gap: 12px; }
+  .explorer-bar strong { font-size: 1.1em; }
+  .explorer-bar a { text-decoration: underline; }
+  .explorer-bar a:hover { text-decoration-thickness: 3px; }
+  .explorer .btn { min-height: 48px; padding-inline: 1.2em; }
+
+  .explorer-choices { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+  .explorer-choices h1 { margin-bottom: .25em; font-size: clamp(2.5rem, 4.4vw, 5.4rem); line-height: 1.04; }
+  .explorer-choices h1 + p { max-width: 36em; font-size: 1.15em; }
+  .explorer-choices h2 { font-size: 1.3em; line-height: 1.5; }
+  .explorer-wear { display: flex; flex-direction: column; gap: 16px; }
+  .explorer-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .explorer .chip { border-color: var(--color-ink); }
+  .explorer-tabs .chip { padding: .3em calc(1.2em - 2px); font-size: 1.05em; }
+  /* Four in a row, or fewer where the words would not fit */
+  .explorer-things { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(6.7em, 22%), 1fr)); gap: 14px; }
+  .thing { display: flex; flex-direction: column; gap: .35em; padding-bottom: .5em; overflow: hidden; border-radius: 8px; background: var(--color-card); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-line) 30%, transparent); text-align: left; }
+  .thing:hover { box-shadow: 0 0 0 2px var(--color-ink); }
+  .thing[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--color-link); }
+  .thing .doll { width: 100%; }
+  .thing > strong { padding-inline: .7em; line-height: 1.25; }
+  .thing > span:last-child { margin-top: auto; padding-inline: .7em; }
+
+  .explorer-more { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 3em; }
+  .explorer-more > div > h2:not(:has(+ p)) { margin-bottom: .5em; }
+  .explorer-more > div > p { margin: .2em 0 .6em; }
+  .explorer-dots { display: flex; gap: 7px; }
+  .explorer-dots button { flex: 0 1 44px; min-width: 0; aspect-ratio: 1; border: 4px solid var(--color-card); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--color-card); }
+  .explorer-dots button[aria-pressed="true"] { border-color: var(--color-ink); }
+  .explorer-name { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .explorer-name .field { min-height: 50px; padding-inline: 10px; border-color: var(--color-ink); background: var(--color-card); font-size: 1.05em; }
+  .explorer-says { display: flex; flex-wrap: wrap; gap: 8px; }
+  .explorer-says .chip { min-height: 44px; padding: .2em calc(.8em - 2px); font-size: .95em; }
+  .explorer-promise { padding: 32px 6%; background: var(--color-card); }
+
+  /* Phones and small tablets: the doll first, then the rest under it */
+  @media (max-width: 820px) {
+    .explorer { --stage: 88vw; display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
+    .explorer-side { display: contents; }
+    .explorer-stage .doll { aspect-ratio: 35 / 27; }
+    .explorer-stage .doll img { inset: -16.7% 0 auto; height: auto; }
+    .explorer-stage > p { top: 6px; padding: .35em .9em; font-size: 1.05em; }
+    .explorer-things { grid-template-columns: repeat(auto-fill, minmax(max(5.3em, 30%), 1fr)); gap: 10px; }
+    .thing > strong { padding-inline: .5em; font-size: .92em; }
+    .thing > span:last-child { padding-inline: .5em; }
+    .explorer-more { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* The doll stays in sight while the things go by under it. On a wide, low screen it would fill everything. */
+  @media (max-width: 820px) and (min-height: 560px) and (max-aspect-ratio: 3 / 4) {
+    .explorer-stage { position: sticky; top: 0; z-index: 2; border-radius: 12px; box-shadow: 0 -12px 0 12px var(--color-wall); }
+    /* So does the button to keep a thing, when there are beads enough for it. */
+    .explorer-bar:has(.btn-blue) { position: sticky; top: calc(var(--stage) * 27 / 35 + 10px); z-index: 1; box-shadow: 0 0 0 10px var(--color-wall); }
+  }
+  @media (max-width: 720px) {
+    .explorer { --stage: calc(100vw - 40px); }
+    .explorer, .explorer-promise { padding-inline: 20px; }
+  }
+}

@@ -1,4 +1,5 @@
 // Everything an explorer can wear, and what it costs in Noor Gems.
+// Each thing has its picture in public/images/explorer and its folder small, named after its id (see src/components/Doll.tsx).
 // Gems are only ever earned by finishing quests. There is no way to buy them.
 
 export type Slot = "head" | "cloak" | "lantern" | "pet" | "mount";
@@ -18,7 +19,7 @@ export const ITEMS: Item[] = [
   { id: "hijab-plain", slot: "head", name: "Plain hijab", price: 0 },
   { id: "kufi-embroidered", slot: "head", name: "Embroidered kufi", price: 40 },
   { id: "hijab-gold", slot: "head", name: "Gold-trimmed hijab", price: 40 },
-  { id: "turban", slot: "head", name: "Traveler's turban", price: 60 },
+  { id: "turban", slot: "head", name: "Traveler’s turban", price: 60 },
   { id: "kufi-star", slot: "head", name: "Starry kufi", price: 80 },
   { id: "hijab-star", slot: "head", name: "Starry hijab", price: 80 },
 
