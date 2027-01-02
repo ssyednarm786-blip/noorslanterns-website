@@ -60,14 +60,14 @@ Before the printed books are sold for real:
 You need a free Cloudflare account. Practice first with Stripe's test keys, so no real money moves.
 
 1. **Make the site.** Workers & Pages > Create application > Pages > Import an existing Git repository. Production branch `kanzQuestqa`, build command `npm run build`, output folder `out`, environment variable `NODE_VERSION` = `24`.
-2. **Make the database.** Storage & databases > D1 > Create, named `noors-shop`. The Shop makes its own tables.
-3. **Make the private storage.** Storage & databases > KV > Create, named `noors-shop-files`.
-4. **Connect them.** In the Pages project: Settings > Bindings. Add the D1 database as `SHOP_DB` and the KV namespace as `SHOP_FILES`.
+2. **Make the database.** Storage & databases > D1 > Create, named `noors-shop-practice`. The Shop makes its own tables. *(Done on January 2, 2027.)*
+3. **Make the private storage.** Storage & databases > KV > Create, named `noors-shop-files-practice`. *(Done on January 2, 2027.)*
+4. **Connect them.** In the Pages project: Settings > Bindings. Add the D1 database as `SHOP_DB` and the KV namespace as `SHOP_FILES`. *(Done on January 2, 2027, for `kanzquestqa` only.)*
 5. **Upload the files.** In the private game project, on your computer:
    ```
    node shop/build.mjs
    node shop/pack.mjs
-   npx wrangler kv bulk put shop/out/kv.json --namespace-id <the id of noors-shop-files> --remote
+   npx wrangler kv bulk put shop/out/kv.json --namespace-id <the id of noors-shop-files-practice> --remote
    ```
 6. **Tell Stripe where to send its news.** In your Stripe sandbox: Developers > Webhooks > Add destination. Address: `https://<your QA address>/api/shop/webhook`. Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and `charge.refunded`.
 7. **Add the secrets.** In the Pages project: Settings > Variables and Secrets. Choose the type **Secret** for each one. Never paste these into a chat or into this project.
@@ -120,7 +120,7 @@ Good to know:
    - `managed`: Stripe's Managed Payments sells the downloads and classes for you and takes care of their sales tax. It costs extra, and it does not allow consulting.
    - `stripe-tax`: you stay the seller. Stripe Tax adds tax only in the places where you registered.
    - leave it out: no tax is added.
-3. Make a second set of everything (database, storage, webhook, secrets) with **live** keys, on the project that serves noorslanterns.com. Never mix the two.
+3. Make a second set of everything (database, storage, webhook, secrets) with **live** keys, on the project that serves noorslanterns.com. Name them without "practice": `noors-shop` and `noors-shop-files`. Never mix the two.
 4. Buy one thing with your own card, download it, and refund it.
 
 ## Day to day
