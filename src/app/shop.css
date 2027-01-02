@@ -102,7 +102,7 @@
   .picks li > button > img { display: block; width: 100%; height: auto; aspect-ratio: 13 / 6; border-radius: 6px; object-fit: cover; filter: var(--soft-photo); }
   .picks li > button > strong { margin-top: 4px; font: 600 1.11em/1.25 var(--font-display); }
   .picks li > button > span:not(.btn) { font-size: .95em; line-height: 1.35; color: var(--color-soft); }
-  .picks li .btn { min-height: 44px; margin-top: auto; }
+  .picks li .btn { min-height: 44px; margin-top: auto; padding-inline: 18px; font-size: .945em; }
   .picks li > button:hover:not(:disabled) .btn { background: var(--color-field); }
   .picks li > button[aria-pressed="true"]:not(:disabled) > img { outline: 4px solid var(--color-link); outline-offset: 3px; }
   .picks li > button[aria-pressed="true"]:not(:disabled) .btn { background: var(--color-blue); color: #fff; box-shadow: none; }
