@@ -4,6 +4,9 @@
 
 - The pages are in `src/app/shop` and `src/components/shop`, and they are plain files like the rest of the site.
 - The server is in `server/`. Cloudflare runs it for every address that starts with `/api/shop/`. **GitHub Pages can't run it.** There, the Shop says it isn't open yet, and nothing can be bought.
+- **Only people who have logged in see it.** On this device somebody has to pick an explorer name or open the parent dashboard (`isIn` in `src/lib/store.ts`).
+  Before that, the Shop's button is hidden and its pages ask to log in. Refunds, license, and every page a customer opens from an email stay open to all.
+  Stripe looks at the website when it checks the account, and has to see what is for sale without a password.
 - The browser sends only the names of things. The server looks up each price in its own copy of `src/data/market.ts`.
 - Stripe tells the server when somebody has paid. Only then do the files and the booking times open.
 - **The paid files are never in this project, because it is public.** They are made in the private game project, in `shop/`, and kept in Cloudflare's private storage.

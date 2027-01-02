@@ -41,7 +41,7 @@ export default function ParentsPage() {
       </section>
 
       {!APP_BUILD && (
-        <section className="parents-print not-in-app">
+        <section className="parents-print not-in-app members-only">
           <div className="parents-two">
             <h2>Print it, cut it, fold it</h2>
             <p>Printables are {money(PRINTABLES[0].price)} each, and bundles cost less. Print it once, or again when the glue goes wrong.</p>
