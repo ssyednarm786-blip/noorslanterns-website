@@ -137,6 +137,17 @@
   window.addEventListener("error", function (event) { if (broken(event.error)) lightAgain(); });
   window.addEventListener("unhandledrejection", function (event) { if (broken(event.reason)) lightAgain(); });
 
+  // ---- The clock: the site counts play time from the first tap or key in the game. No game has to say so itself,
+  // because one that forgot would make the parents' sand timer and daily limit stand still. ----
+  var begun = false;
+  function begin() {
+    if (begun) return;
+    begun = true;
+    post({ type: "started" });
+  }
+  window.addEventListener("pointerdown", begin, true);
+  window.addEventListener("keydown", begin, true);
+
   window.addEventListener("message", function (event) {
     if (out) return;
     if (event.source !== window.parent || event.origin !== site || !event.data || event.data.noor !== 1) return;
@@ -146,6 +157,7 @@
       setMuted(!!m.muted);
       // The site may have started after the game: tell it again about anything it missed.
       Object.keys(quests).forEach(function (id) { if (!quests[id]) post({ type: "quest", quest: id }); });
+      if (begun) post({ type: "started" });
     }
     if (m.type === "got") quests[m.quest] = true;
     if (m.type === "pause") tell("pause", !!m.paused);
@@ -169,8 +181,8 @@
     /** While a game is busy, the browser's Back button asks before it leaves. */
     busy: function (on) { post({ type: "busy", busy: !!on }); },
     onMessage: function (listener) { listeners.push(listener); },
-    /** Called by the loading page when the child presses Play. */
-    started: function () { post({ type: "started" }); }
+    /** Play has begun. The first tap or key already says so, and a game may also say it itself. */
+    started: begin
   };
 
   post({ type: "hello" });
