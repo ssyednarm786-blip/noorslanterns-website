@@ -39,7 +39,7 @@ test("every picture is there, and only finished things are ready", () => {
 test("no jokes near worship, and the plain words stay plain", () => {
   const joke = /biscuit|scissors|tea\b|uncle|brother|printer|sleep|dogs|😂|lol/i;
   for (const e of [...PRODUCTS, ...BUNDLES].filter((x) => x.gentle)) assert.doesNotMatch(`${e.line} ${e.about ?? ""}`, joke, e.id);
-  for (const id of [...PROPHETS.map((p) => `book-${p.id}`), "jannah-book", "kit", "tracker", "pack-library", "pack-first-four", "pack-ramadan-eid"]) assert.ok(entry(id).gentle, `${id} must be gentle`);
+  for (const id of [...PROPHETS.map((p) => `book-${p.id}`), "jannah-book", "kahf", "kit", "tracker", "pack-library", "pack-first-four", "pack-ramadan-eid"]) assert.ok(entry(id).gentle, `${id} must be gentle`);
   assert.doesNotMatch(JSON.stringify(PLAIN), joke);
   assert.equal(PLAIN.declined, "That card didn’t go through and you were not charged. You can try again or use another card.");
   assert.equal(PLAIN.thanks, "JazakAllah khair. We hope you enjoy reading and making together.");

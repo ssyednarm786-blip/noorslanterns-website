@@ -37,6 +37,12 @@ People choose any of the 37 envelopes at `/shop/envelopes/` and pay once: any 4 
 - No prophet's name, no Kaaba and no masjid on an envelope, because envelopes end up in the trash. The names are on the page only.
 - New pictures: `node shop/envelope-pictures.mjs <this project>/public/images/shop/envelopes` in the game project. It adds the watermark.
 
+## Four Stories from Surah Al-Kahf
+
+The `kahf` printable, from the game Kahf: Four Trials. It says "Coming Soon" until the owner's shaykh has reviewed its nine pages, and she has printed it and put it together.
+Then upload the files (step 5 below), take `review` away and set `ready: true` in `src/data/market.ts`, and buy it once on the practice Shop. Don't link to the game until the game is open.
+If a word or picture changes, change `shop/items/kahf.mjs` in the game project, and make its previews and photo again.
+
 ## The printed books
 
 Each of the 25 prophets' books has two prices on its page: the PDF, and a hardcover that people can pre-order. A pre-order is an email to the owner with
