@@ -95,7 +95,7 @@ test("nothing is sold twice", () => {
 
 test("the basket shows a few more things, and never one that is already in it", () => {
   const open = PRODUCTS.filter((p) => p.ready).map((p) => p.id);
-  assert.deepEqual(also(["map"], open).map((p) => p.id), ["lava-leap", "lantern-race", "coupons"], "the newest first");
+  assert.deepEqual(also(["map"], open).map((p) => p.id), ["kahf", "lava-leap", "lantern-race"], "the newest first");
   assert.ok(!also(["pack-rainy-day", "lava-leap"], open, 99).some((p) => ["map", "blocks", "planes", "stickers", "lava-leap"].includes(p.id)), "nothing from inside a pack in the basket");
   assert.deepEqual(also(open, open), []); assert.ok(also(["map"], open, 99).every((p) => p.ready), "nothing that is still coming");
   const page = read("src/components/shop/Basket.tsx");

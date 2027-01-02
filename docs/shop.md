@@ -31,16 +31,16 @@ People choose any of the 37 envelopes at `/shop/envelopes/` and pay once: any 4 
 - After paying, people get only the envelopes they chose: one ZIP with a folder for each paper and ink, so a folder can be opened and printed in one go.
 - The Eidi Vault is no longer sold by itself. It stays in the Ramadan & Eid Pack, and its old address opens the envelopes page. With the pack in the basket, its four envelopes can't be bought again.
   The Shop can't see an earlier order, so somebody who bought the pack last week can still choose them.
-- **They say "Coming Soon" until `ready` is `true` in `src/data/envelopes.ts`.** Before that: print and fold some at 100%, look through the 25 story pictures once more,
-  upload the files again (step 5 below), and buy all 37 once on the practice Shop.
+- **They are on sale since January 2, 2027** (`ready` in `src/data/envelopes.ts`). Nobody can pay until the Shop is open and the files are uploaded (step 5 below).
+  Before it opens with live keys, buy all 37 once on the practice Shop.
 - For Next Eid, the envelope from Kahf, waits until that game is open. Its drawing is `WAITING` in the game project's `shop/envelopes/games.mjs`.
 - No prophet's name, no Kaaba and no masjid on an envelope, because envelopes end up in the trash. The names are on the page only.
 - New pictures: `node shop/envelope-pictures.mjs <this project>/public/images/shop/envelopes` in the game project. It adds the watermark.
 
 ## Four Stories from Surah Al-Kahf
 
-The `kahf` printable, from the game Kahf: Four Trials. It says "Coming Soon" until the owner has read its nine pages, printed it and put it together.
-Then upload the files (step 5 below), take `review` away and set `ready: true` in `src/data/market.ts`, and buy it once on the practice Shop. Don't link to the game until the game is open.
+The `kahf` printable, from the game Kahf: Four Trials. It is on sale since January 2, 2027, after the owner printed it and said yes.
+Upload its files (step 5 below), and buy it once on the practice Shop before the Shop opens. Don't link to the game until the game is open.
 If a word or picture changes, change `shop/items/kahf.mjs` in the game project, and make its previews and photo again.
 
 ## The printed books
