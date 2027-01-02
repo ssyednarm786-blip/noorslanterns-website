@@ -42,7 +42,7 @@ const form = { name: "Sara", email: "sara@example.com", business: "Bakery", task
 test("the server sets the price, and asks Stripe for the right things", async () => {
   const w = world(); await w.post("checkout", { items: ["pack-ramadan-eid"], price: 1 });
   const f = w.asked.at(-1);
-  assert.equal(f.get("line_items[0][price_data][unit_amount]"), "499");
+  assert.equal(f.get("line_items[0][price_data][unit_amount]"), "749");
   assert.equal(f.get("managed_payments[enabled]"), "false");
   assert.deepEqual([...f].filter(([k]) => k.startsWith("allowed_payment")).map(([, v]) => v), ["card", "link", "cashapp"]);
   assert.match(f.get("custom_text[submit][message]"), /not charged/);
