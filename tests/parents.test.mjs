@@ -33,3 +33,11 @@ test("the sand timer stops a game, and a child can't turn it over alone", () => 
   assert.match(read("src/data/legal.ts"), /the sand timer/, "the privacy policy lists what is saved");
   assert.ok(!existsSync(at("src/components/WhyFree.tsx")));
 });
+
+test("the grown-up side of the log in window has only what works", () => {
+  const login = read("src/components/LogInDialog.tsx");
+  assert.match(login, /const LOG_IN_READY: boolean = false;/, "the log in buttons stay hidden until logging in works. Ask the owner first");
+  assert.match(login, /\{LOG_IN_READY \? LATER\.map\(/);
+  assert.match(login, /One login for the whole family/);
+  assert.doesNotMatch(login, /VIP|kanzquestqa|coming soon/i);
+});
