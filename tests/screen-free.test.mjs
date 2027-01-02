@@ -45,9 +45,16 @@ test("the voice says the greeting in words", () => {
   for (const t of TRAYS) for (const l of t.story) assert.ok(!/\(AS\)|,[.,!?]/.test(aloud(l.say)), l.say);
 });
 
-test("the printables hold 25 prophets, the 20 Names that KanzQuest has, and nine things that are drawn", () => {
+test("the printables hold 25 prophets, all 99 Names, and nine things that are drawn", () => {
   assert.equal(new Set(lists.prophets.map((p) => p.id)).size, 25);
-  assert.deepEqual(lists.names.map((n) => n.n), Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.deepEqual(lists.names.map((n) => n.n), Array.from({ length: 99 }, (_, i) => i + 1));
+  for (const key of ["arabic", "latin", "meaning", "mission"]) assert.equal(new Set(lists.names.map((n) => n[key])).size, 99, `no two cards share a ${key}`);
+  for (const n of lists.names) {
+    assert.match(n.arabic, /^(ال|مالك ال|ذو ال)[\u0621-\u064a ]+$/, `${n.latin}: Arabic letters only, without marks, like the first 20`);
+    assert.ok(n.meaning.length <= 42 && n.mission.length <= 68, `${n.latin}: too long for its card`);
+  }
+  assert.deepEqual([1, 20, 21, 67, 99].map((i) => lists.names[i - 1].latin), ["Ar-Rahman", "Al-Qabid", "Al-Basit", "Al-Ahad", "As-Sabur"]);
+  assert.match(read("src/app/screen-free/print/[sheet]/page.tsx"), /sheet === "names" && <Review>/, "the cards say they are a draft until a scholar has read them");
   const drawings = read("src/components/screen-free/Things.tsx");
   assert.equal(CARDS.length, 9);
   for (const id of [...CARDS.map((c) => c.id), ...TRAYS.flatMap((t) => t.things)]) assert.ok(drawings.includes(`  ${id}: <>`), `${id} has no drawing`);

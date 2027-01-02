@@ -96,6 +96,7 @@ ul.quiet-list { list-style: disc; } ol.quiet-list { list-style: decimal; }
 .cards-12 .arabic { font-size: 21pt; line-height: 2.1; }
 .cards-12 b { font-size: 12pt; }
 .cards-12 em { font-size: 9pt; color: #4b5b6c; }
+.cards-12 > div > :is(span, em) { text-wrap: balance; }
 @font-face { font-family: "Amiri Quran"; src: url(/fonts/amiri-quran.woff2) format("woff2"); font-display: swap; }
 .arabic { font-family: "Amiri Quran", serif; line-height: 1.7; }
 .strip { columns: 1; width: 120mm; margin-inline: auto; list-style: decimal; padding-left: 10mm; }
