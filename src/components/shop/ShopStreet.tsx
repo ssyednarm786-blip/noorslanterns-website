@@ -47,14 +47,15 @@ export function ShopStreet() {
           <img src="/images/shop/books.webp" alt="Five picture books facing forward on a low wooden ledge: a green garden, an ark in the rain, tall pillars in the sand, a whale at night, and a garden with a palace." width={2736} height={836} loading="lazy" />
           <div>{LEDGE.map((id) => <Link key={id} href={`/shop/item/${id}/`}>{shortName(id)}</Link>)}</div>
         </div></div>
-        <p className="ledge-note">{books.some((b) => b.review) && <strong>Coming soon, after a scholar&rsquo;s review. </strong>}{money(books[0].price)} each, the first four for {money(four.price)}, or all 25 prophets&rsquo; books for {money(library.price)}.</p>
+        {/* The owner wants only these two words here until every book is finished. Then the prices come back. */}
+        <p className="ledge-note">{books.some((b) => b.review) ? <strong>Coming Soon</strong> : <>{money(books[0].price)} each, the first four for {money(four.price)}, or all 25 prophets&rsquo; books for {money(library.price)}.</>}</p>
         {done("books")}
       </>
     ),
     classes: (
       <>
         <p>{LINE.classes} {classes[0].includes}. A parent buys the class and sets up any accounts.</p>
-        <div className="goods-row goods-row-two">{classes.map((p, i) => <ItemCard key={p.id} item={p} note={`${short(p.price)}${i ? `, or both classes for ${short(duo.price)}` : ""}. Coming soon`} />)}</div>
+        <div className="goods-row goods-row-two">{classes.map((p, i) => <ItemCard key={p.id} item={p} note={`${short(p.price)}${i ? `, or both classes for ${short(duo.price)}` : ""}. Coming Soon`} />)}</div>
         {done("classes")}
       </>
     ),

@@ -16,7 +16,7 @@ export function AddButton({ id, big }: { id: string; big?: boolean }) {
   const finished = sellable(id, inside(id)); // Finished as far as this page knows. The server has the last word.
   const within = basket.find((other) => other !== id && inside(id).every((i) => inside(other).includes(i)));
 
-  if (!finished || (status?.ready && !sellable(id, status.open))) return <p className="soon">Coming soon</p>;
+  if (!finished || (status?.ready && !sellable(id, status.open))) return <p className="soon">Coming Soon</p>;
   if (basket.includes(id)) {
     return (
       <div className="add">

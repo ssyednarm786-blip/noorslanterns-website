@@ -32,6 +32,6 @@ export const PLAIN = {
   cancelled: "You left the payment page, so nothing was charged. Your basket is still here.",
   closed: "The Shop isn’t open yet. You’re welcome to look around.",
   waits: "You can’t pay yet, because the Shop isn’t open. Your basket will be here when it is.",
-  review: "Coming soon, after a scholar’s review.",
+  review: "Coming Soon",
   trouble: "That didn’t go through, and nothing was charged. Please try again in a minute.",
 } as const;
