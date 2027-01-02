@@ -1,6 +1,6 @@
 // When the graphics are taken away from a game, a card offers to open it again. And stories open without a long freeze.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import { gunzipSync } from "node:zlib";
@@ -22,7 +22,7 @@ function page() {
   vm.runInNewContext(read("public/sdk/noor-bridge.js"), w);
   w.NoorBridge.onMessage((type, a) => told.push([type, a]));
   const send = (type, event = {}) => { for (const { f } of heard[type]) f({ stopImmediatePropagation() { event.stopped = true; }, ...event }); return event; };
-  return { w, heard, told, cards: list.body, send, fromSite: (data) => send("message", { source: w.parent, origin: w.location.origin, data: { noor: 1, ...data } }) };
+  return { w, heard, told, posts, cards: list.body, send, fromSite: (data) => send("message", { source: w.parent, origin: w.location.origin, data: { noor: 1, ...data } }) };
 }
 
 test("losing the graphics shows one card, and its button opens the game again", () => {
@@ -68,4 +68,16 @@ test("surfaces are prepared exactly the way the game makes them", () => {
   const shell = read("scripts/game-shell.html");
   assert.match(shell, /g\.transformFeedbackVaryings\(program, gives, g\.INTERLEAVED_ATTRIBS\);\s+g\.linkProgram/);
   assert.match(shell, /window\.noorWait && !window\.noorReady/, "the loading page stays until the courtyard stands");
+});
+
+test("the clock starts at the first tap or key in every game, and the site hears it even when it wakes up late", () => {
+  for (const first of ["pointerdown", "keydown"]) {
+    const p = page(), said = () => p.posts.filter((m) => m.type === "started").length;
+    assert.equal(p.heard[first][0].capture, true, "a game that keeps its taps to itself must not stop the clock");
+    p.fromSite({ type: "welcome", name: "", muted: false }); assert.equal(said(), 0, "looking is not playing yet");
+    p.send(first); p.send(first); p.w.NoorBridge.started(); assert.equal(said(), 1, "once is enough");
+    p.fromSite({ type: "welcome", name: "", muted: false }); assert.equal(said(), 2, "a page that was still loading hears it again");
+  }
+  // A game without this file would play on for ever, past the sand timer and the limit for the day.
+  for (const game of readdirSync(new URL("../public/games/", import.meta.url))) assert.match(read(`public/games/${game}/index.html`), /\/sdk\/noor-bridge\.js/, game);
 });
