@@ -6,11 +6,13 @@ import { PLAIN, WORDS } from "@/data/market-words";
 import { entry, inside, isBundle, money, picture, product, sellable, separately } from "@/lib/market";
 import { AddButton } from "./AddButton";
 import { ItemCard, Pack } from "./Cards";
+import { Moved } from "./Envelopes";
 import { PreOrder } from "./PreOrder";
 import { ShopFrame } from "./ShopFrame";
 
 export function ItemPage({ id }: { id: string }) {
   const e = entry(id)!;
+  if (!isBundle(e) && e.within) return <Moved to={e.within} />;
   return <ShopFrame members>{isBundle(e) ? <BundlePage bundle={e} /> : <ProductPage item={e} />}</ShopFrame>;
 }
 
@@ -50,7 +52,7 @@ function ProductPage({ item }: { item: Product }) {
 }
 
 function BundlePage({ bundle }: { bundle: Bundle }) {
-  const apart = separately(bundle), review = bundle.items.some((i) => product(i)!.review), waiting = bundle.items.filter((i) => !sellable(i, inside(i))).length;
+  const apart = separately(bundle), review = bundle.items.some((i) => product(i)!.review), waiting = bundle.items.filter((i) => !product(i)!.ready).length;
   return (
     <>
       <div className="shop-item">

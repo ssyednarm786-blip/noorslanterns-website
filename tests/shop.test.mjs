@@ -69,13 +69,13 @@ test("the button is on the website only, and never on a game page", () => {
 });
 
 test("a basket is offered the bundle that saves the most, and only when it saves", () => {
-  assert.equal(swapFor(["stickers", "eidi"], all), null, "two for $5.98 is less than $7.49");
+  assert.equal(swapFor(["stickers", "kit"], all), null, "two for $5.98 is less than $7.49");
   const ready = PRODUCTS.map((p) => [p, p.ready]);
   try {
     for (const [p] of ready) p.ready = true;
-    const s = swapFor(["stickers", "eidi", "kit", "map"], all);
-    assert.equal(s.bundle.id, "pack-ramadan-eid"); assert.equal(s.saves, 148); assert.deepEqual(s.extras, ["tracker"]);
-    assert.deepEqual(applySwap(["map", "stickers", "eidi", "kit"], s), ["map", "pack-ramadan-eid"]);
+    const s = swapFor(["stickers", "tracker", "kit", "map"], all);
+    assert.equal(s.bundle.id, "pack-ramadan-eid"); assert.equal(s.saves, 148); assert.deepEqual(s.extras, ["eidi"]);
+    assert.deepEqual(applySwap(["map", "stickers", "tracker", "kit"], s), ["map", "pack-ramadan-eid"]);
     assert.equal(swapFor(["map", "blocks", "planes"], all), null, "three for $8.97 is less than $8.99");
     assert.equal(swapFor(["map", "blocks", "planes", "stickers"], all).saves, 297);
     const books = PROPHETS.map((p) => `book-${p.id}`);

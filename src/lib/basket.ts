@@ -1,7 +1,7 @@
 "use client";
 // The basket is kept in this browser until somebody pays. It holds ids only, never prices.
 import { useSyncExternalStore } from "react";
-import { entry } from "./market.ts";
+import { known } from "./market.ts";
 
 const KEY = "noors-lanterns-basket";
 const NONE: string[] = [];
@@ -11,7 +11,7 @@ const listeners = new Set<() => void>();
 
 function load() {
   read = true;
-  try { const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]"); if (Array.isArray(saved)) list = [...new Set(saved.filter((id) => typeof id === "string" && entry(id)))]; } catch { list = NONE; }
+  try { const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]"); if (Array.isArray(saved)) list = [...new Set(saved.filter((id) => typeof id === "string" && known(id)))]; } catch { list = NONE; }
 }
 function subscribe(tell: () => void) {
   if (!read) { load(); queueMicrotask(tell); }
