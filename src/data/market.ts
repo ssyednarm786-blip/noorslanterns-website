@@ -21,6 +21,8 @@ export type Product = {
   gentle?: boolean;
   /** In US cents. */
   price: number;
+  /** The price of the printed book, in US cents. People can pre-order it, and nobody pays yet (src/lib/pre-order.ts). */
+  hardcover?: number;
   image: string;
   alt: string;
   /** A photo of the finished thing. Anything that is cut out carries the watermark. */
@@ -54,6 +56,8 @@ export const STALLS: { id: StallId; name: string; line: string }[] = [
 /** The owner chose these on January 1, 2027. */
 const PRINTABLE = 299;
 const BOOK = 599;
+/** One printed copy costs $16.33 or more at Lulu and about $10 at IngramSpark (January 2027), before shipping. Keep this price above that. */
+const HARDCOVER = 2499;
 const art = (id: string) => `/images/shop/${id}.svg`;
 const printed = (pages: string, low = "low-ink") => `${pages}, US Letter and A4, in color and ${low}`;
 const photo = (id: string, alt: string) => ({ src: `/images/shop/photo/${id}.webp`, alt });
@@ -80,7 +84,7 @@ const COVERS: Record<string, string> = {
 export const PROPHETS = GAMES[0].quests.filter((q) => q.id.startsWith("story-")).map((q) => ({ id: q.id.slice(6), name: q.name.replace("The story of ", ""), learns: q.learns }));
 const BOOKS: Product[] = [
   ...PROPHETS.map(({ id, name, learns }): Product => ({
-    id: `book-${id}`, stall: "books", name: name.includes("ﷺ") ? name : `${name} (peace be upon him)`, line: `${learns}.`, gentle: true, price: BOOK, image: art(`book-${id}`), alt: `Book cover: ${COVERS[id]}`, photo: photo(`book-${id}`, `A picture book on a small wooden ledge. The cover: ${COVERS[id][0].toLowerCase()}${COVERS[id].slice(1)}`),
+    id: `book-${id}`, stall: "books", name: name.includes("ﷺ") ? name : `${name} (peace be upon him)`, line: `${learns}.`, gentle: true, price: BOOK, hardcover: HARDCOVER, image: art(`book-${id}`), alt: `Book cover: ${COVERS[id]}`, photo: photo(`book-${id}`, `A picture book on a small wooden ledge. The cover: ${COVERS[id][0].toLowerCase()}${COVERS[id].slice(1)}`),
     includes: "Picture book PDF, to print or to read on a screen", about: "A read-aloud picture book with scenes and places from KanzQuest. The prophet is never drawn. Every page shows where its words come from in the Quran or hadith.", needs: ["A screen, or paper and a stapler"], ready: false, review: "needs scholar review",
   })),
   { id: "jannah-book", stall: "books", name: "My Jannah Book", line: "What the Quran and authentic hadith tell us about Jannah.", gentle: true, price: BOOK, image: art("jannah"), alt: "Book cover: a garden with a palace, trees and streams", photo: photo("jannah", "A picture book on a small wooden ledge. The cover: a garden with a palace, trees and streams"), includes: "Picture and activity book PDF", about: "A picture and activity book about Jannah, with a page for your child’s own good deeds. Every page shows its source.", needs: ["Paper", "Crayons or pencils"], ready: false, review: "needs scholar review" },

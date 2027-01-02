@@ -4,6 +4,7 @@ import test from "node:test";
 import { BUNDLES, PRODUCTS, PROPHETS, SESSION, STALLS } from "../src/data/market.ts";
 import { PLAIN, WORDS } from "../src/data/market-words.ts";
 import { allGentle, also, applySwap, doubles, entry, inside, money, sellable, separately, shared, swapFor, total } from "../src/lib/market.ts";
+import { mailLink, missing, toMail } from "../src/lib/pre-order.ts";
 import { ROOM_FIRST } from "../src/lib/room.ts";
 
 const root = new URL("../", import.meta.url), read = (f) => readFileSync(new URL(f, root), "utf8");
@@ -112,4 +113,18 @@ test("the Shop shows only after somebody has logged in, and a customer's own pag
   for (const [save, known] of [[null, false], [{ dim: true }, false], [{ name: null, pin: null, grown: false }, false], [{ name: ["Patient", "Lantern"] }, true], [{ pin: { salt: "a", hash: "b" } }, true], [{ grown: true }, true]]) {
     assert.equal(first(save), known, JSON.stringify(save)); assert.equal(isIn({ name: null, pin: null, grown: false, ...save }), known, JSON.stringify(save));
   }
+});
+
+test("each prophet's book has a price as a PDF and as a hardcover, and a pre-order takes no money", () => {
+  const printed = PRODUCTS.filter((p) => p.hardcover);
+  assert.deepEqual(printed.map((p) => p.id), PROPHETS.map((p) => `book-${p.id}`));
+  for (const p of printed) { assert.equal(p.price, 599); assert.equal(p.hardcover, 2499); assert.ok(p.hardcover > 1633, "more than one copy costs to print"); }
+  const button = read("src/components/shop/PreOrder.tsx");
+  assert.match(button, /<GrownUpGate[^>]*><Form/, "a grown-up answers first"); assert.doesNotMatch(button + read("src/lib/pre-order.ts"), /checkout|stripe|addToBasket/i);
+  assert.match(PLAIN.preOrder, /pay nothing today/); assert.match(read("src/app/privacy/page.tsx"), /If you pre-order a printed book/); assert.match(read("src/app/terms/page.tsx"), /A pre-order is free, and it is not a purchase/);
+  for (const f of ["src/data/market-words.ts", "src/components/shop/ShopStreet.tsx"]) assert.doesNotMatch(read(f), /scholar/i, "the owner asked for only Coming Soon");
+  assert.deepEqual(Object.keys(missing({ name: " ", email: "a@b" })), ["name", "email"]); assert.deepEqual(missing({ name: "Sara", email: " sara@b.co " }), {});
+  const order = { book: entry("book-nuh").name, price: "$24.99", name: "Sara", email: " sara@b.co ", copies: 2 };
+  assert.equal(toMail(order).subject, "Hardcover pre-order: Prophet Nuh (peace be upon him), 2 copies"); assert.equal(toMail(order).lines.email, "sara@b.co");
+  assert.match(decodeURIComponent(mailLink(order)), /^mailto:littlenoorslanterns@gmail\.com\?subject=Hardcover pre-order.*Copies: 2/s);
 });

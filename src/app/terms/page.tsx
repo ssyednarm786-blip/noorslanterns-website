@@ -50,6 +50,7 @@ export default function Terms() {
       <h2>The Shop</h2>
       <p>The Shop sells files to download, classes and 1-on-1 sessions. Every price is for one payment, and nothing in the Shop renews. Only a grown-up may buy. Stripe takes the payment, and we email you private links as soon as it is confirmed. The links work for a few days, and fresh ones are always free.</p>
       <p>You may use what you buy for your own family or in one classroom. The <a href="/shop/license/">license</a> has the details, and our <a href="/shop/refunds/">refund page</a> says when you get your money back.</p>
+      <p>You can pre-order a printed book. A pre-order is free, and it is not a purchase. When the book is ready, we email you the final price with shipping, and you decide whether to buy it.</p>
       <p>Classes are for ages 13 and up. A parent buys the class and sets up any accounts. Sessions are for adults 18 and over. In a session we give you our honest advice, but we cannot promise income, savings or any particular result, and what you do with the advice is your choice.</p>
 
       <h2>Working with us</h2>

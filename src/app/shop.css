@@ -86,6 +86,11 @@
   .shop-item > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: .8em; }
   .shop-item h1 { font-size: clamp(2rem, 3.6vw, 4rem); line-height: 1.08; }
   .shop-item .price { font-size: 1.8em; }
+  /* A book as a file and as a printed book, side by side */
+  .formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15em, 100%), 1fr)); gap: 16px; width: 100%; margin-top: .4em; }
+  .formats > section { display: flex; flex-direction: column; align-items: flex-start; gap: .5em; padding: 1.2em 1.3em 1.3em; border-radius: 12px; background: var(--color-card); }
+  .formats h2 { font-size: 1.15em; }
+  .formats > section > :is(.btn, .soon, .add) { margin-top: auto; }
   .shop-line { font-size: 1.25em; }
   .shop-item > .pack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shop-item > .pack img { grid-column: auto; aspect-ratio: 1; }

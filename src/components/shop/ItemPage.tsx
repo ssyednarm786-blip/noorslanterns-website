@@ -6,6 +6,7 @@ import { PLAIN, WORDS } from "@/data/market-words";
 import { entry, inside, isBundle, money, picture, product, sellable, separately } from "@/lib/market";
 import { AddButton } from "./AddButton";
 import { ItemCard, Pack } from "./Cards";
+import { PreOrder } from "./PreOrder";
 import { ShopFrame } from "./ShopFrame";
 
 export function ItemPage({ id }: { id: string }) {
@@ -18,6 +19,7 @@ function ProductPage({ item }: { item: Product }) {
   const [big, setBig] = useState(0);
   const shown = pages[big];
   const soon = !sellable(item.id, [item.id]);
+  const buy = soon && item.review ? <p className="soon">{PLAIN.review}</p> : <AddButton id={item.id} big />;
   return (
     <div className="shop-item">
       <div>
@@ -28,12 +30,16 @@ function ProductPage({ item }: { item: Product }) {
         <h1>{item.name}</h1>
         <p className="shop-line">{item.line}</p>
         <p>{item.about}</p>
-        <p className="price">{money(item.price)}</p>
-        {soon && item.review ? <p className="soon">{PLAIN.review}</p> : <AddButton id={item.id} big />}
+        {item.hardcover ? (
+          <div className="formats">
+            <section aria-labelledby="pdf"><h2 id="pdf">PDF file</h2><p className="price">{money(item.price)}</p><p>{PLAIN.pdf}</p>{buy}</section>
+            <section aria-labelledby="hardcover"><h2 id="hardcover">Hardcover book</h2><p className="price">{money(item.hardcover)}</p><p>{PLAIN.hardcover}</p><PreOrder item={item} /></section>
+          </div>
+        ) : <><p className="price">{money(item.price)}</p>{buy}</>}
         {soon && !item.review && <p className="shop-soon">{!item.gentle && <img src="/images/shop/biscuit-parcel.webp" alt="" width={960} height={720} />}{item.gentle ? PLAIN.soon : WORDS.soon}</p>}
         <dl className="facts">
-          <div><dt>What&rsquo;s included</dt><dd>{item.includes}</dd></div>
-          {item.needs && <div><dt>What you need</dt><dd>{item.needs.length > 1 ? <ul>{item.needs.map((n) => <li key={n}>{n}</li>)}</ul> : item.needs[0]}</dd></div>}
+          {!item.hardcover && <div><dt>What&rsquo;s included</dt><dd>{item.includes}</dd></div>}
+          {item.needs && <div><dt>What you need{item.hardcover && " for the PDF"}</dt><dd>{item.needs.length > 1 ? <ul>{item.needs.map((n) => <li key={n}>{n}</li>)}</ul> : item.needs[0]}</dd></div>}
           {item.difficulty && <div><dt>How hard is it?</dt><dd>{PLAIN.difficulty[item.difficulty]}{!item.gentle && `: ${WORDS.difficulty[item.difficulty]}`}</dd></div>}
           {item.stall === "print" && <div><dt>Low-ink version</dt><dd>{item.gentle ? PLAIN.lowInk : WORDS.lowInk}</dd></div>}
           <div><dt>Use</dt><dd>For your family or one classroom. <Link className="link" href="/shop/license/">License</Link> and <Link className="link" href="/shop/refunds/">refunds</Link></dd></div>
