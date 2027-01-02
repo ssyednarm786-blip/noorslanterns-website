@@ -57,8 +57,8 @@ test("the English letters have the same sounds as the Arabic", () => {
   for (const s of TREES) s.lines.forEach((a, i) => assert.equal(spelled(a.sounds), heard(a.text), `${s.name} ${i + 1}: ${a.sounds}`));
 });
 
-test("everything a scholar must check is on the review list", () => {
-  const review = read("quran-garden/REVIEW.md"); assert.match(review, /Nobody has reviewed this game yet/);
+test("every meaning and every dua is on the list with its source", () => {
+  const review = read("quran-garden/REVIEW.md"); assert.match(review, /Every line below shows where it comes from/);
   for (const s of TREES) { assert.ok(review.includes(s.about), s.name); for (const a of s.lines) for (const t of [a.text, a.sounds, a.means, a.who || ""]) assert.ok(review.includes(t), `REVIEW.md does not have: ${t}`); }
   assert.equal(DUAS.length, 8); for (const d of DUAS) { assert.ok(d.from.length); for (const [name, link] of d.from) { assert.match(name, /^(Bukhari|Muslim|Tirmidhi|Abu Dawud) \d+$/); assert.match(link, /^https:\/\/sunnah\.com\//); assert.ok(review.includes(`[${name}](${link})`)); assert.ok(link.replace(/[a-z]$/, "").endsWith(":" + name.split(" ").at(-1)), "the link goes to another hadith"); } }
 });

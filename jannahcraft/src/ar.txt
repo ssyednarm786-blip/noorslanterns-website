@@ -1,5 +1,5 @@
 # English => Arabic, for the whole game.
-# A native reader and a scholar have not checked these yet. Change the right side only.
+# A native reader has not checked these yet. Change the right side only.
 # ---- front page, map, menus ----
 Lighting the lantern => نُشعل الفانوس
 The game, seen from above => اللعبة من الأعلى
@@ -86,7 +86,7 @@ Left-handed => لليد اليسرى
 Puts the buttons on the other side. => ينقل الأزرار إلى الجهة الأخرى.
 Less motion => حركة أقل
 The view stays still, and nothing bobs or slides. => المنظر ثابت، ولا شيء يهتز أو ينزلق.
-Meanings are in our own plain words, with the source beside each one. A scholar has not reviewed them yet. No account, no ads and nothing to buy. Everything stays on this device, so clearing the browser's data erases it. => المعاني بكلماتنا البسيطة، وبجانب كل منها مصدره. لم يراجعها عالم بعد، ولم يراجع العربية قارئ متمكن بعد. لا حساب ولا إعلانات ولا شيء للشراء. كل شيء يبقى على هذا الجهاز، ومسح بيانات المتصفح يمحوه.
+Meanings are in our own plain words, with the source beside each one. Found a mistake? Please tell us. No account, no ads and nothing to buy. Everything stays on this device, so clearing the browser's data erases it. => المعاني بكلماتنا البسيطة، وبجانب كل منها مصدره. لم يراجع العربية قارئ متمكن بعد. إن وجدتم خطأ فأخبرونا. لا حساب ولا إعلانات ولا شيء للشراء. كل شيء يبقى على هذا الجهاز، ومسح بيانات المتصفح يمحوه.
 Sources for the Village and Garden => مصادر القرية والحديقة
 Take it home cards => بطاقات «خذها معك»
 Print the cards and sources => اطبع البطاقات والمصادر
@@ -101,7 +101,7 @@ Open => افتح
 Not quite. Please ask a grown-up. => ليس تمامًا. اسأل شخصًا كبيرًا من فضلك.
 Resting. Noor is keeping the light. => وقت الراحة. نور تحرس الضوء.
 Where the words come from => من أين جاءت الكلمات
-In plain words. A scholar has not reviewed these yet. The Village and My Garden never mention the Fire or punishment. => بكلمات بسيطة. لم يراجعها عالم بعد. القرية والحديقة لا تذكران النار ولا العذاب.
+In plain words. Found a mistake? Please tell us. The Village and My Garden never mention the Fire or punishment. => بكلمات بسيطة. إن وجدتم خطأ فأخبرونا. القرية والحديقة لا تذكران النار ولا العذاب.
 Behind the good deeds => وراء الأعمال الطيبة
 The Jannah cards => بطاقات الجنة
 Jannah cards => بطاقات الجنة
@@ -130,7 +130,7 @@ Save as a page => احفظها كصفحة
 The page is saved => حُفظت الصفحة
 It could not be saved here. => لم يمكن حفظها هنا.
 JannahCraft: take it home cards and sources => JannahCraft: بطاقات «خذها معك» والمصادر
-One small thing for real life after each good deed, with the source behind it. Cut the cards out, or keep the page on the fridge. A scholar has not reviewed these yet. => شيء صغير للحياة الحقيقية بعد كل عمل طيب، ومعه مصدره. قصّوا البطاقات أو علّقوا الصفحة على الثلاجة. لم يراجعها عالم بعد.
+One small thing for real life after each good deed, with the source behind it. Cut the cards out, or keep the page on the fridge. Found a mistake? Please tell us. => شيء صغير للحياة الحقيقية بعد كل عمل طيب، ومعه مصدره. قصّوا البطاقات أو علّقوا الصفحة على الثلاجة. إن وجدتم خطأ فأخبرونا.
 # ---- the garden ----
 Tap a piece, then tap the grass => اضغط على قطعة، ثم على العشب
 Build => ابنِ
@@ -1690,7 +1690,7 @@ He will know his people by their shining faces, hands and feet, from wudu. => ي
 Some who had known him are turned away, because of what they changed after him. => يُردّ عنه ناس كان يعرفهم، بسبب ما أحدثوا بعده.
 Al-Kawthar is a river given to him, with tents of hollow pearl on both banks and mud of musk. => الكوثر نهر أُعطيه، حافتاه قباب اللؤلؤ المجوّف، وطينه المسك.
 He ﷺ said: my pulpit is on my Basin. => أخبرنا هو ﷺ أن منبره على حوضه.
-Every prophet has a basin, and he ﷺ hopes his will have the most visitors. => لكل نبي حوض، ويرجو هو ﷺ أن يكون أكثرهم واردة.
+Every prophet has a basin, and he ﷺ hopes his will have the most visitors. (Al-Albani graded this sound, Zubair Ali Zai weak.) => لكل نبي حوض، ويرجو هو ﷺ أن يكون أكثرهم واردة. (صححه الألباني، وضعّفه زبير علي زئي.)
 Be patient until you meet me at the Basin. => أوصى النبي ﷺ: اصبروا حتى تلقوني، وموعدكم الحوض.
 The bridge is laid over the Fire. => يُضرب الصراط على جهنم.
 Every one of you will come to it. Then Allah saves those who were mindful of Him, and leaves the wrongdoers there on their knees. => كلكم سيرد عليها. ثم ينجّي الله المتقين، ويترك الظالمين فيها جاثين على ركبهم.
@@ -1783,8 +1783,8 @@ Campfire => نار صغيرة
 Sit by the fire => اجلس عند النار
 Rest at the campfire => استرح عند النار
 Every account => كل ما ورد
-In plain words, with where each one comes from. A scholar has not reviewed these yet. => المعاني بكلمات بسيطة، وليست نص الآيات والأحاديث، ومعها مصدر كل منها. لم يراجعها عالم بعد.
-The hardest accounts, about the Fire and punishment, are left out. A grown-up can turn them on. A scholar has not reviewed these yet. => حُذف أصعب ما ورد عن النار والعذاب، ويستطيع شخص كبير أن يظهره. المعاني بكلمات بسيطة، وليست نص الآيات والأحاديث. لم يراجعها عالم بعد.
+In plain words, with where each one comes from. Found a mistake? Please tell us. => المعاني بكلمات بسيطة، وليست نص الآيات والأحاديث، ومعها مصدر كل منها. إن وجدتم خطأ فأخبرونا.
+The hardest accounts, about the Fire and punishment, are left out. A grown-up can turn them on. Found a mistake? Please tell us. => حُذف أصعب ما ورد عن النار والعذاب، ويستطيع شخص كبير أن يظهره. المعاني بكلمات بسيطة، وليست نص الآيات والأحاديث. إن وجدتم خطأ فأخبرونا.
 Allah's mercy is bigger than any mistake. He said: do not lose hope in the mercy of Allah. He forgives all sins. => رحمة الله أكبر من أي خطأ. قال تعالى: لا تقنطوا من رحمة الله إن الله يغفر الذنوب جميعًا.
 Is there a grown-up you would like to talk to? You can stop here. The road will wait for you. => هل هناك شخص كبير تحب أن تتكلم معه؟ يمكنك أن تتوقف هنا. الدرب سينتظرك.
 The road ends at a garden gate. It is the garden you have been building. => ينتهي الدرب عند بوابة حديقة. إنها الحديقة التي كنت تبنيها.

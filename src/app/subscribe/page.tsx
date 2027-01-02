@@ -12,12 +12,12 @@ export const metadata: Metadata = {
   robots: subscribeLink() ? undefined : { index: false },
 };
 
-// Say only what the money really goes to. Jokes are welcome, but never about the stories, the scholars,
+// Say only what the money really goes to. Jokes are welcome, but never about the stories,
 // the price or how to cancel.
 const HELPS = [
   { title: "Games stay updated", text: "New chapters, better art and sound, and problems fixed as they come up.", icon: "M20 11a8 8 0 1 0-2 6M20 5v6h-6" },
   { title: "New games to play", text: "More stories become games, and every new game will be ready for you to play here.", icon: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14" },
-  { title: "Stories you can trust", text: "It helps me pay scholars to review what children learn here.", icon: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6" },
+  { title: "Stories you can trust", text: "It gives me more time to check every story against the Quran and authentic hadith.", icon: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6" },
 ];
 
 export default function Subscribe() {

@@ -19,8 +19,8 @@
 
 ## Still open
 
-- **A scholar's review.** Each tray has its own list, under "Points for a scholar to review". The pages say that they are waiting. Take that note (`Review.tsx`) away only after the review.
-- **The 99 Names.** Only the 20 that KanzQuest already has are made, as drafts. A scholar should choose the list first.
+- **Made simpler.** Each tray has its own list, under "Where we made the story simpler". Keep it true when you change a story. The line about our own words (`Review.tsx`) stays.
+- **The 99 Names.** Only the 20 that KanzQuest already has are made, as drafts. Take the rest only from the Quran and authentic hadith, because the best-known list comes from a weak hadith.
 - **A voice for bedtime.** Until there is one, the phone's own voice reads. Put a recording in `public/audio/bedtime/` as `adam.mp3`, `nuh.mp3`, `hud.mp3` or `yunus.mp3`, and the site uses it by itself.
 
 ## Calm Mode and KanzQuest

@@ -52,4 +52,4 @@ There is no clock, and nobody can lose. A pot holds 6 plates when Auntie Salma c
 ## Before you change the words
 
 Never rename a quest id that is live. The quest ids are in `src/app.js` and `src/stall.js`, and in `src/data/games.ts`.
-A scholar has not reviewed the religious wording yet. [REVIEW.md](REVIEW.md) lists everything that should be checked.
+[REVIEW.md](REVIEW.md) lists every religious line, to check against its source.

@@ -111,5 +111,5 @@ supabase/                Database for later, when you add parent accounts
 - The three policies (`src/app/privacy`, `src/app/terms`, `src/app/cookies`) are promises. Change them before you add
   accounts, payments, analytics or anything new that is saved, and delete notes from the email within 90 days.
 
-**For your scholar's review:** the learning goals and quest values in `src/data/games.ts`, and the
+**Read against their sources before you change them:** the learning goals and quest values in `src/data/games.ts`, and the
 greetings in `src/data/explorer.ts`.

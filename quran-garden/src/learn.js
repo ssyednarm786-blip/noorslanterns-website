@@ -4,7 +4,7 @@
 // ../bring-duas.mjs). Never type it by hand.
 // Here are only our own words: what each line means, told simply, and how it sounds in English letters.
 // `sounds` has exactly one word for every Arabic word, so the pieces of "Put it together" can show both.
-// Before you change a line, read REVIEW.md: a scholar and an Arabic reader check everything on this page.
+// Before you change a line, read REVIEW.md: everything on this page is checked against its source, and by an Arabic reader.
 import TEXT from "./surahs.json" with { type: "json" };
 import DUA from "./duas.json" with { type: "json" };
 

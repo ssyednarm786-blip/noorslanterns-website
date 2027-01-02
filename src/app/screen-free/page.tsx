@@ -40,7 +40,7 @@ export default function ScreenFree() {
             </Link></li>
           ))}
         </ul>
-        <Review>The stories are waiting for a scholar&rsquo;s review. Every story point shows its source.</Review>
+        <Review>The stories are in our own plain words, and every story point shows its source. Found a mistake? Please tell us.</Review>
       </section>
 
       <section>

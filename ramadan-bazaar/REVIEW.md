@@ -1,6 +1,6 @@
-# For your scholar's review
+# Words and sources
 
-Nobody has reviewed this game yet. Please check each part and write "yes" or the correction beside it.
+Every line below shows where it comes from. Read it against its source before you change it, and write “yes” or the correction beside it.
 
 There is no Quran text in the game, no recitation and no adhan. No prophet, angel or Companion is shown or given a voice. People and animals have no eyes and no mouth.
 

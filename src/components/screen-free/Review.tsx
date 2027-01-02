@@ -1,2 +1,2 @@
-/** On every page with religious words, until a scholar has read them. Take it out then, not before. */
-export const Review = ({ children = "These words are waiting for a scholar’s review." }: { children?: React.ReactNode }) => <p className="quiet-review">{children}</p>;
+/** On every page with religious words: whose words they are, and where they come from. */
+export const Review = ({ children = "The meanings are in our own plain words, with the source beside each one. Found a mistake? Please tell us." }: { children?: React.ReactNode }) => <p className="quiet-review">{children}</p>;

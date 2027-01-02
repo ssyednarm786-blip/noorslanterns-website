@@ -74,9 +74,9 @@ export const PROPHETS = GAMES[0].quests.filter((q) => q.id.startsWith("story-"))
 const BOOKS: Product[] = [
   ...PROPHETS.map(({ id, name, learns }): Product => ({
     id: `book-${id}`, stall: "books", name: name.includes("ﷺ") ? name : `${name} (peace be upon him)`, line: `${learns}.`, gentle: true, price: DOWNLOAD, image: art(`book-${id}`), alt: `Book cover: ${COVERS[id]}`,
-    includes: "Picture book PDF, to print or to read on a screen", about: "A read-aloud picture book with scenes and places from KanzQuest. The prophet is never drawn. Every page shows where its words come from in the Quran or hadith.", needs: ["A screen, or paper and a stapler"], ready: false, review: "needs scholar review",
+    includes: "Picture book PDF, to print or to read on a screen", about: "A read-aloud picture book with scenes and places from KanzQuest. The prophet is never drawn. Every page shows where its words come from in the Quran or hadith.", needs: ["A screen, or paper and a stapler"], ready: false, review: "words still being checked",
   })),
-  { id: "jannah-book", stall: "books", name: "My Jannah Book", line: "What the Quran and authentic hadith tell us about Jannah.", gentle: true, price: DOWNLOAD, image: art("jannah"), alt: "Book cover: a garden with a palace, trees and streams", includes: "Picture and activity book PDF", about: "A picture and activity book about Jannah, with a page for your child’s own good deeds. Every page shows its source.", needs: ["Paper", "Crayons or pencils"], ready: false, review: "needs scholar review" },
+  { id: "jannah-book", stall: "books", name: "My Jannah Book", line: "What the Quran and authentic hadith tell us about Jannah.", gentle: true, price: DOWNLOAD, image: art("jannah"), alt: "Book cover: a garden with a palace, trees and streams", includes: "Picture and activity book PDF", about: "A picture and activity book about Jannah, with a page for your child’s own good deeds. Every page shows its source.", needs: ["Paper", "Crayons or pencils"], ready: false, review: "words still being checked" },
 ];
 
 const CLASSES: Product[] = [
