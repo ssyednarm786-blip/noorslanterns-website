@@ -41,7 +41,7 @@ test("the email holds every answer, and nothing from the other form", () => {
 test("a request goes to the right address, and says so when it could not be sent", async (t) => {
   const sent = [];
   const answers = [{ success: "false" }, { success: "true" }];
-  t.mock.method(globalThis, "fetch", async (url, init) => { sent.push([url, JSON.parse(init.body)]); return Response.json(answers.shift()); });
+  t.mock.method(globalThis, "fetch", async (url, init) => { if (url === "/api/notes") return new Response("<html>", { status: 404 }); sent.push([url, JSON.parse(init.body)]); return Response.json(answers.shift()); });
   await assert.rejects(sendRequest("teaching", teaching), /try again/);
   await sendRequest("teaching", teaching);
   assert.equal(sent[1][0], "https://formsubmit.co/ajax/littlenoorslanterns@gmail.com");

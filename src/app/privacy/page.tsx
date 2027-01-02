@@ -35,7 +35,7 @@ export default function Privacy() {
       </ul>
 
       <h2>Internet addresses</h2>
-      <p>Every website has to receive an internet address (IP address) to send a page back. Here, Cloudflare receives it because it hosts the website and protects it from attacks, and FormSubmit receives it when somebody sends a note or a work request. It is used only to show the pages, deliver notes and requests, keep the site safe and stop spam. We do not use it to contact anybody, show ads, build a profile or follow anybody across websites, and we have added no tool that does.</p>
+      <p>Every website has to receive an internet address (IP address) to send a page back. Here, Cloudflare receives it because it hosts the website and protects it from attacks, and FormSubmit receives it when it carries a note or a work request for us. It is used only to show the pages, deliver notes and requests, keep the site safe and stop spam. We do not use it to contact anybody, show ads, build a profile or follow anybody across websites, and we have added no tool that does.</p>
 
       <h2>How we use it</h2>
       <p>We use notes and emails only to fix problems, make the games better, reply to grown-ups and help keep children safe. We use work requests only to reply to you and plan the work you asked about. We use payment details only to run what you paid for, answer questions and keep the records the law asks for. We do not sell personal information, and we do not share it for advertising or to train AI.</p>
@@ -44,7 +44,8 @@ export default function Privacy() {
       <p>These companies handle information for us, only so the site can work:</p>
       <ul className="mt-3 list-disc space-y-1.5 pl-6">
         <li><strong>Cloudflare</strong> hosts the website and protects it from attacks. (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare&rsquo;s privacy policy</a>)</li>
-        <li><strong>FormSubmit</strong> passes notes and work requests to our email. (<a href="https://formsubmit.co/">FormSubmit</a>)</li>
+        <li><strong>Resend</strong> passes notes and work requests to our email. (<a href="https://resend.com/legal/privacy-policy">Resend&rsquo;s privacy policy</a>)</li>
+        <li><strong>FormSubmit</strong> does the same when Resend can&rsquo;t. (<a href="https://formsubmit.co/">FormSubmit</a>)</li>
         <li><strong>Google</strong> runs our email. (<a href="https://policies.google.com/privacy">Google&rsquo;s privacy policy</a>)</li>
         <li><strong>Stripe</strong> takes payments from grown-ups. (<a href="https://stripe.com/privacy">Stripe&rsquo;s privacy policy</a>)</li>
       </ul>
@@ -55,8 +56,8 @@ export default function Privacy() {
       <table className="policy-table">
         <thead><tr><th scope="col">What, and why we need it</th><th scope="col">When it is deleted</th></tr></thead>
         <tbody>
-          <tr><td><strong className="block">Notes</strong>To fix problems and keep children safe</td><td>From our email, within 90 days. FormSubmit deletes its copy after 30 days.</td></tr>
-          <tr><td><strong className="block">Emails and work requests from grown-ups</strong>To reply and remember what was agreed</td><td>Within 12 months of the last message. FormSubmit deletes its copy of a request after 30 days.</td></tr>
+          <tr><td><strong className="block">Notes</strong>To fix problems and keep children safe</td><td>From our email, within 90 days. Resend and FormSubmit delete their copies after 30 days.</td></tr>
+          <tr><td><strong className="block">Emails and work requests from grown-ups</strong>To reply and remember what was agreed</td><td>Within 12 months of the last message. Resend and FormSubmit delete their copies of a request after 30 days.</td></tr>
           <tr><td><strong className="block">Payment records</strong>For tax and accounting</td><td>When tax law no longer asks us to keep them</td></tr>
           <tr><td><strong className="block">Saved progress</strong>So your child can carry on playing</td><td>It is only on your device, until you clear it</td></tr>
         </tbody>
