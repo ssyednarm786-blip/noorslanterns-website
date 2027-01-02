@@ -45,7 +45,7 @@ export const TRAYS: Tray[] = [
     goal: "The child matches a real object to its outline.",
     things: ["spoon", "cup", "leaf"],
     story: [
-      { say: "Long ago, Allah created Adam (AS). Allah made him from the earth.", from: [quran("3:59", "3/59"), quran("15:26–28", "15/26-28")] },
+      { say: "Allah created Adam (AS). Allah made him from the earth.", from: [quran("3:59", "3/59"), quran("15:26–28", "15/26-28")] },
       { say: "Then Allah taught Adam (AS) the names of all things.", from: [quran("2:31", "2/31")] },
       { say: "Allah asked the angels, “Can you tell Me these names?” The angels said, “We only know what You have taught us.”", from: [quran("2:31–32", "2/31-32")] },
       { say: "So Allah asked Adam (AS) to tell them the names. And he did.", from: [quran("2:33", "2/33")] },
@@ -99,7 +99,7 @@ export const TRAYS: Tray[] = [
     goal: "The child sorts objects by testing each one in water.",
     things: ["orange", "bowl", "stone"],
     story: [
-      { say: "Long ago, Allah sent Nuh (AS) to his people. He asked them to worship Allah alone.", from: [quran("11:25–26", "11/25-26")] },
+      { say: "Allah sent Nuh (AS) to his people. He asked them to worship Allah alone.", from: [quran("11:25–26", "11/25-26")] },
       { say: "Nuh (AS) kept asking for a very long time. Only a few people listened.", from: [quran("29:14", "29/14"), quran("11:40", "11/40")] },
       { say: "Allah told Nuh (AS) to build a ship. People walked past and laughed. Nuh (AS) kept on working.", from: [quran("11:37–38", "11/37-38")] },
       { say: "When the water came, Allah told Nuh (AS) to take two of every kind of animal, and the people who believed. They went aboard in the name of Allah.", from: [quran("11:40–41", "11/40-41")] },
