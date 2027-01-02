@@ -10,18 +10,18 @@ export const shortName = (id: string) => entry(id)!.name.replace("(peace be upon
 /** $10 and not $10.00, for the middle of a sentence */
 export const short = (cents: number) => money(cents).replace(".00", "");
 
-/** One thing on sale. While it is still being made, note says so in place of the price and the button. */
+/** One thing on sale. While it is still being made, note says so in place of the price and the button. Something that comes only in a pack has neither. */
 export function ItemCard({ item, note = "Coming Soon" }: { item: Product; note?: string }) {
   const { src, alt } = picture(item), done = sellable(item.id, [item.id]);
   return (
     <article className="goods">
-      <Link href={`/shop/item/${item.id}/`} className="goods-link">
+      <Link href={item.within ?? `/shop/item/${item.id}/`} className="goods-link">
         {item.photo || item.stall === "books" ? <img src={src} alt={alt} width={960} height={item.photo ? 720 : 960} loading="lazy" /> : <span className="goods-hold">{PLAIN.soon}</span>}
         <h3>{item.name}</h3>
       </Link>
       <p>{item.line}</p>
       {item.brief && <p className="goods-has">{item.brief}</p>}
-      {done ? <div className="goods-buy"><p className="price">{money(item.price)}</p><AddButton id={item.id} /></div> : <p className="soon">{note}</p>}
+      {item.within ? null : done ? <div className="goods-buy"><p className="price">{money(item.price)}</p><AddButton id={item.id} /></div> : <p className="soon">{note}</p>}
     </article>
   );
 }

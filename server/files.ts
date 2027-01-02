@@ -1,5 +1,6 @@
 // The paid files. They sit in private storage, and the only way out is through a signed link to a paid order.
-import { product } from "../src/lib/market.ts";
+import { PICK } from "../src/data/envelopes.ts";
+import { chosen, envelope, product } from "../src/lib/market.ts";
 import type { Env, Files } from "./env.ts";
 
 /** Written by scripts/shop-files.mjs when the files are uploaded. */
@@ -8,9 +9,21 @@ export type Manifest = Record<string, Stored[]>;
 
 export const manifest = async (env: Env): Promise<Manifest> => ((await env.SHOP_FILES?.get("manifest", { type: "json" })) as Manifest | null) ?? {};
 /** Finished and uploaded. Nothing else can be sold. */
-export const openItems = (all: Manifest) => Object.keys(all).filter((id) => product(id)?.ready && all[id].length > 0);
+export const openItems = (all: Manifest) => Object.keys(all).filter((id) => (envelope(id) ? PICK.ready : product(id)?.ready) && all[id].length > 0);
 
-export const folder = (id: string) => (product(id)?.name ?? id).normalize("NFKD").replace(/[^A-Za-z0-9 -]/g, "").replace(/\s+/g, " ").trim();
+export const folder = (id: string) => ((envelope(id) ?? product(id))?.name ?? id).normalize("NFKD").replace(/[^A-Za-z0-9 -]/g, "").replace(/\s+/g, " ").trim();
+
+/** What a file is called once it is on somebody's computer */
+export const fileName = (f: { name: string; key: string }) => `${f.name.replace(/ \((PDF|PNG)\)$/, "").normalize("NFKD").replace(/[^A-Za-z0-9 .-]/g, "").trim()}${f.key.slice(f.key.lastIndexOf("."))}`;
+
+/** The envelopes in an order, sorted by paper and ink, so people can open one folder and print it. Only the ones they chose are in here. */
+export function envelopeSets(all: Manifest, ids: string[]) {
+  const mine = chosen(ids).flatMap((id) => (all[id] ?? []).map((f) => ({ ...f, id })));
+  return [...new Set(mine.map((f) => f.name))].map((name) => {
+    const files = mine.filter((f) => f.name === name), label = fileName(files[0]).replace(/\.\w+$/, "");
+    return { name: name.replace("(PDF)", "(ZIP)"), label, files: files.map((f) => ({ ...f, path: `${folder(f.id)}${f.key.slice(f.key.lastIndexOf("."))}` })) };
+  });
+}
 
 const number = (size: 2 | 4, ...values: number[]) => { const b = new Uint8Array(size * values.length), v = new DataView(b.buffer); values.forEach((n, i) => (size === 2 ? v.setUint16(i * 2, n, true) : v.setUint32(i * 4, n >>> 0, true))); return b; };
 const join = (...list: Uint8Array[]) => { const out = new Uint8Array(list.reduce((n, b) => n + b.length, 0)); let at = 0; for (const b of list) { out.set(b, at); at += b.length; } return out; };

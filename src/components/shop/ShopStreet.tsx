@@ -8,6 +8,7 @@ import { wasDeclined } from "@/lib/shop-api";
 import { GrownUpGate } from "../GrownUpGate";
 import { Biscuit } from "./Biscuit";
 import { BundleCard, ItemCard, short, shortName } from "./Cards";
+import { EnvelopeCard } from "./Envelopes";
 import { SessionCard } from "./SessionCard";
 
 const LINE = Object.fromEntries(STALLS.map((s) => [s.id, s.line])) as Record<StallId, string>;
@@ -35,7 +36,7 @@ export function ShopStreet() {
     print: (
       <>
         <p>{LINE.print} Each set is {money(from("print")[0].price)}, and prints on US Letter or A4, in color or with less ink.</p>
-        <div className="goods-row">{from("print").map((p) => <ItemCard key={p.id} item={p} />)}</div>
+        <div className="goods-row">{from("print").map((p) => p.within ? <EnvelopeCard key={p.id} /> : <ItemCard key={p.id} item={p} />)}</div>
       </>
     ),
     bundles: <><p>{LINE.bundles}</p><div className="goods-row goods-row-wide">{cards("print", true)}</div></>,

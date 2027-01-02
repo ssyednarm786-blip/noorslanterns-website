@@ -76,7 +76,7 @@ src/lib/store.ts         The child's progress (saved in the browser)
 src/lib/level.ts         Lantern Levels (not shown at the moment)
 src/lib/notes.ts         Notes from the report form and Fanoos, sent to your email
 src/data/work.ts         The questions in the two "Work with me" forms
-src/data/market.ts       The Shop: everything on sale, bundles and prices. market-words.ts has its lighter lines
+src/data/market.ts       The Shop: everything on sale, bundles and prices. market-words.ts has its lighter lines, and envelopes.ts the Eid envelopes
 src/components/shop/     The Shop's pieces: stalls, basket, Biscuit the cat, booking
 server/, functions/      The Shop's server: payments, private links, bookings. Only Cloudflare runs it
 src/lib/requests.ts      Checks those forms and sends them to your email

@@ -14,6 +14,7 @@
 | To change | Edit |
 |---|---|
 | Things on sale, prices and bundles | `src/data/market.ts` |
+| The Eid envelopes, their prices, and when they go on sale | `src/data/envelopes.ts` |
 | The price of the printed books | `HARDCOVER` in `src/data/market.ts` |
 | The lighter lines, and the words that must stay plain | `src/data/market-words.ts` |
 | Your hours, and how many sessions a week | `server/times.ts` |
@@ -21,6 +22,20 @@
 | Drawings and book covers | `scripts/shop-art.mjs`, then run it |
 | Photos of finished things | `public/images/shop/photo/`, named in `photo` in `src/data/market.ts`. Anything that is cut out must carry the watermark |
 | The look of the Shop | `src/app/shop.css` |
+
+## The Eid envelopes
+
+People choose any of the 37 envelopes at `/shop/envelopes/` and pay once: any 4 for $2.99, 50 cents for each one more, and never more than $12.99.
+
+- Each envelope has its own id in the basket, and together they are one line with one price (`envelopePrice` in `src/lib/market.ts`). The server works out the price again from the ids.
+- After paying, people get only the envelopes they chose: one ZIP with a folder for each paper and ink, so a folder can be opened and printed in one go.
+- The Eidi Vault is no longer sold by itself. It stays in the Ramadan & Eid Pack, and its old address opens the envelopes page. With the pack in the basket, its four envelopes can't be bought again.
+  The Shop can't see an earlier order, so somebody who bought the pack last week can still choose them.
+- **They say "Coming Soon" until `ready` is `true` in `src/data/envelopes.ts`.** Before that: print and fold some at 100%, let the owner's shaykh see the 25 story pictures,
+  upload the files again (step 5 below), and buy all 37 once on the practice Shop.
+- For Next Eid, the envelope from Kahf, waits until the owner's shaykh has reviewed that game. Its drawing is `WAITING` in the game project's `shop/envelopes/games.mjs`.
+- No prophet's name, no Kaaba and no masjid on an envelope, because envelopes end up in the trash. The names are on the page only.
+- New pictures: `node shop/envelope-pictures.mjs <this project>/public/images/shop/envelopes` in the game project. It adds the watermark.
 
 ## The printed books
 

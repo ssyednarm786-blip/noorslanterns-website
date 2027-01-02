@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { PLAIN, WORDS } from "@/data/market-words";
 import { addToBasket, useBasket } from "@/lib/basket";
-import { entry, inside, isBundle, sellable } from "@/lib/market";
+import { entry, inside, isBundle, sellable, within as placeOf } from "@/lib/market";
 import { useShop } from "@/lib/shop-api";
 
 /** "Add to basket", or the reason why not. It works before the Shop opens too: the basket waits, and only paying is closed.
@@ -14,7 +14,7 @@ export function AddButton({ id, big }: { id: string; big?: boolean }) {
   const [added, setAdded] = useState(false);
   const e = entry(id)!, name = e.name;
   const finished = sellable(id, inside(id)); // Finished as far as this page knows. The server has the last word.
-  const within = basket.find((other) => other !== id && inside(id).every((i) => inside(other).includes(i)));
+  const within = placeOf(id, basket);
 
   if (!finished || (status?.ready && !sellable(id, status.open))) return <p className="soon">Coming Soon</p>;
   if (basket.includes(id)) {

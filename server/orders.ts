@@ -1,10 +1,11 @@
 // From a basket to a paid order, and from a paid order to private links.
+import { PICK } from "../src/data/envelopes.ts";
 import { SESSION } from "../src/data/market.ts";
 import { PLAIN, WORDS } from "../src/data/market-words.ts";
-import { allGentle, doubles, entry, inside, isBundle, money, product, sellable, total } from "../src/lib/market.ts";
+import { allGentle, chosen, count, doubles, entry, envelope, envelopeLine, envelopePrice, goods, inside, isBundle, money, product, sellable, tooFew, total } from "../src/lib/market.ts";
 import { hasCalendar } from "./calendar.ts";
 import { database, isTest, nowFor, Refusal, type Env } from "./env.ts";
-import { folder, manifest, openItems, zip, type Manifest } from "./files.ts";
+import { envelopeSets, fileName, folder, manifest, openItems, zip, type Manifest } from "./files.ts";
 import { hasMail, send, type Block } from "./mail.ts";
 import { open, sign } from "./sign.ts";
 import { cancelForRefund, forget, sessionReady } from "./sessions.ts";
@@ -31,10 +32,10 @@ export async function status(env: Env) {
 const chunks = (s: string) => Object.fromEntries((s.match(/.{1,450}/gs) ?? []).map((part, i) => [`items${i}`, part]));
 const listed = (metadata: Record<string, string>) => Object.keys(metadata).filter((k) => /^items\d+$/.test(k)).sort((a, b) => Number(a.slice(5)) - Number(b.slice(5))).map((k) => metadata[k]).join("").split(",").filter(Boolean);
 
-/** Starts a payment page. The browser sends ids only. Every price comes from src/data/market.ts on this server. */
+/** Starts a payment page. The browser sends ids only. Every price comes from src/data/market.ts and envelopes.ts on this server. */
 export async function checkout(env: Env, site: string, wanted: unknown) {
   if (!canSell(env)) throw new Refusal(PLAIN.closed, 503, "closed");
-  if (!Array.isArray(wanted) || !wanted.length || wanted.length > 60 || !wanted.every((x) => typeof x === "string")) throw new Refusal("Your basket is empty.", 400, "empty");
+  if (!Array.isArray(wanted) || !wanted.length || wanted.length > 120 || !wanted.every((x) => typeof x === "string")) throw new Refusal("Your basket is empty.", 400, "empty");
   const ids = [...new Set(wanted as string[])];
   const forSession = ids.length === 1 && ids[0] === SESSION.id;
   let lines: { name: string; description: string; price: number; tax?: string }[];
@@ -45,10 +46,13 @@ export async function checkout(env: Env, site: string, wanted: unknown) {
   } else {
     if (ids.includes(SESSION.id)) throw new Refusal("The session is booked on its own, not with other things.", 400, "alone");
     const ready = openItems(await manifest(env));
-    for (const id of ids) if (!sellable(id, ready)) throw new Refusal(`${entry(id)?.name ?? "Something in your basket"} isn’t for sale yet. Please take it out of your basket.`, 409, "soon");
+    for (const id of ids) if (!sellable(id, ready)) throw new Refusal(envelope(id) ? "The Eid envelopes aren’t for sale yet. Please take them out of your basket." : `${entry(id)?.name ?? "Something in your basket"} isn’t for sale yet. Please take it out of your basket.`, 409, "soon");
     const twice = doubles(ids);
-    if (twice.length) throw new Refusal(`${entry(twice[0].id)!.name} is already in ${entry(twice[0].within)!.name}. Please take one of them out, so you don’t pay twice.`, 409, "double");
-    lines = ids.map((id) => { const e = entry(id)!; return { name: e.name, description: isBundle(e) ? `Pack of ${e.items.length}: ${e.items.length > 6 ? "all 25 books" : e.items.map((i) => product(i)!.name).join(", ")}` : e.includes, price: e.price, tax: product(inside(id)[0])!.tax }; });
+    if (twice.length) throw new Refusal(`${(envelope(twice[0].id) ?? entry(twice[0].id))!.name} is already in ${entry(twice[0].within)!.name}. Please take one of them out, so you don’t pay twice.`, 409, "double");
+    if (tooFew(ids)) throw new Refusal(`Please choose at least ${PICK.least} envelopes.`, 400, "few");
+    const picks = chosen(ids);
+    lines = goods(ids).map((id) => { const e = entry(id)!; return { name: e.name, description: isBundle(e) ? `Pack of ${e.items.length}: ${e.items.length > 6 ? "all 25 books" : e.items.map((i) => product(i)!.name).join(", ")}` : e.includes, price: e.price, tax: product(inside(id)[0])!.tax }; });
+    if (picks.length) lines.push({ name: envelopeLine(picks.length), description: picks.length > 8 ? "Envelopes to print at home, on US Letter or A4, in color or with less ink" : picks.map((id) => envelope(id)!.name).join(", "), price: envelopePrice(picks.length), tax: PICK.tax });
   }
 
   // This Stripe account has Managed Payments on by default, so every payment says plainly whether it wants it.
@@ -62,7 +66,7 @@ export async function checkout(env: Env, site: string, wanted: unknown) {
     // Managed Payments picks its own ways to pay, and does not take our note about cards.
     ...(!managed && { allowed_payment_method_types: ["card", "link", "cashapp"], custom_text: { submit: { message: "If a card doesn’t go through, you are not charged. You can try again or use another card." } } }),
     metadata: about,
-    payment_intent_data: { description: forSession ? SESSION.name : `Noor's Lanterns Shop, ${ids.length} ${ids.length === 1 ? "item" : "items"}`, metadata: about },
+    payment_intent_data: { description: forSession ? SESSION.name : `Noor's Lanterns Shop, ${count(ids)} ${count(ids) === 1 ? "item" : "items"}`, metadata: about },
     success_url: `${site}/shop/${forSession ? "session" : "thank-you"}/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: forSession ? `${site}/shop/?left=1#grownups` : `${site}/shop/basket/?left=1`,
     expires_at: Math.floor(Date.now() / 1000) + 2 * 3600,
@@ -120,8 +124,9 @@ export const itemsOf = (order: Order) => [...new Set(order.entries.split(",").fl
 export async function linksFor(env: Env, site: string, order: Order) {
   const all = await manifest(env), e = nowFor(env) + LINK_DAYS * DAY;
   const link = async (f: string) => `${site}/api/shop/file?t=${await sign({ t: "d", o: order.id, f, e }, secret(env))}`;
-  const items = [];
-  for (const id of itemsOf(order)) items.push({ id, name: product(id)?.name ?? id, files: await Promise.all((all[id] ?? []).map(async (f, i) => ({ name: f.name, url: await link(`${id}/${i}`) }))) });
+  const items = [], mine = itemsOf(order), sets = envelopeSets(all, mine);
+  for (const id of goods(mine)) items.push({ id, name: product(id)?.name ?? id, files: await Promise.all((all[id] ?? []).map(async (f, i) => ({ name: f.name, url: await link(`${id}/${i}`) }))) });
+  if (sets.length) items.push({ id: "envelopes", name: envelopeLine(chosen(mine).length), files: await Promise.all(sets.map(async (s, i) => ({ name: s.name, url: await link(`envelopes/${i}`) }))) });
   return { items, everything: await link("all"), until: e };
 }
 
@@ -175,16 +180,19 @@ export async function file(env: Env, site: string, token: string) {
   if (nowFor(env) > ticket.e) return go(`/shop/link-asleep/#${token}`); // After the #, so the old link never reaches a log.
   const all: Manifest = await manifest(env), mine = itemsOf(order);
   const headers = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
-  if (ticket.f === "all") {
-    const { readable, size } = zip(env.SHOP_FILES!, mine.flatMap((id) => (all[id] ?? []).map((f) => ({ ...f, path: `${folder(id)}/${fileName(f)}` }))));
-    return new Response(readable, { headers: { ...headers, "Content-Type": "application/zip", "Content-Length": String(size), "Content-Disposition": 'attachment; filename="Noors-Lanterns.zip"' } });
-  }
-  const [id, index] = ticket.f.split("/"), one = mine.includes(id) ? all[id]?.[Number(index)] : undefined;
+  const sets = envelopeSets(all, mine);
+  const zipped = (name: string, list: Parameters<typeof zip>[1]) => { const { readable, size } = zip(env.SHOP_FILES!, list); return new Response(readable, { headers: { ...headers, "Content-Type": "application/zip", "Content-Length": String(size), "Content-Disposition": `attachment; filename="${name}.zip"` } }); };
+  if (ticket.f === "all") return zipped("Noors-Lanterns", [
+    ...goods(mine).flatMap((id) => (all[id] ?? []).map((f) => ({ ...f, path: `${folder(id)}/${fileName(f)}` }))),
+    ...sets.flatMap((s) => s.files.map((f) => ({ ...f, path: `Eid Envelopes/${s.label}/${f.path}` }))),
+  ]);
+  const [id, index] = ticket.f.split("/"), set = id === "envelopes" ? sets[Number(index)] : undefined;
+  if (set) return zipped(`Eid Envelopes - ${set.label}`, set.files);
+  const one = mine.includes(id) ? all[id]?.[Number(index)] : undefined;
   const body = one && (await env.SHOP_FILES!.get(one.key, { type: "stream" }));
   if (!one || !body) return go("/shop/link-asleep/?why=wrong");
   return new Response(body, { headers: { ...headers, "Content-Type": one.type, "Content-Length": String(one.size), "Content-Disposition": `attachment; filename="${folder(id)} - ${fileName(one)}"` } });
 }
-const fileName = (f: { name: string; key: string }) => `${f.name.replace(/ \((PDF|PNG)\)$/, "").normalize("NFKD").replace(/[^A-Za-z0-9 .-]/g, "").trim()}${f.key.slice(f.key.lastIndexOf("."))}`;
 
 /** Fresh links, always to the email that paid. The answer is the same whether or not we know the address. */
 export async function resend(env: Env, site: string, ask: { token?: unknown; email?: unknown }) {
