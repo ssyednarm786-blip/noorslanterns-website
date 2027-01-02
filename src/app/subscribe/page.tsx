@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 const { price, period } = PLANS["pass-monthly"];
 
-// Say only what the money really goes to. Jokes are welcome, but never about the stories, the scholars,
+// Say only what the money really goes to. Jokes are welcome, but never about the stories,
 // the price or how to cancel.
 const HELPS = [
   ["Games stay updated", "New chapters, better art and sound, and problems fixed as they come up."],
   ["New games to play", "More stories become games, and every new game will be ready for you to play here."],
-  ["Stories you can trust", "It helps me pay scholars to review what children learn here."],
+  ["Stories you can trust", "It gives me more time to check every story against the Quran and authentic hadith."],
 ];
 
 export default function Subscribe() {

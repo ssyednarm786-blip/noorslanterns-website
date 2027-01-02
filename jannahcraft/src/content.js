@@ -245,7 +245,7 @@ export const STAGES = [
       ["Some who had known him are turned away, because of what they changed after him.", "B6582 B6585", 1],
       ["Al-Kawthar is a river given to him, with tents of hollow pearl on both banks and mud of musk.", "Q108:1 B6581 M400"],
       ["He ﷺ said: my pulpit is on my Basin.", "B1196"],
-      ["Every prophet has a basin, and he ﷺ hopes his will have the most visitors.", "T2443"],
+      ["Every prophet has a basin, and he ﷺ hopes his will have the most visitors. (Al-Albani graded this sound, Zubair Ali Zai weak.)", "T2443"],
       ["Be patient until you meet me at the Basin.", "B3792"],
     ],
   },

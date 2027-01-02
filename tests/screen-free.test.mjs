@@ -54,7 +54,7 @@ test("the printables hold 25 prophets, all 99 Names, and nine things that are dr
     assert.ok(n.meaning.length <= 42 && n.mission.length <= 68, `${n.latin}: too long for its card`);
   }
   assert.deepEqual([1, 20, 21, 67, 99].map((i) => lists.names[i - 1].latin), ["Ar-Rahman", "Al-Qabid", "Al-Basit", "Al-Ahad", "As-Sabur"]);
-  assert.match(read("src/app/screen-free/print/[sheet]/page.tsx"), /sheet === "names" && <Review>/, "the cards say they are a draft until a scholar has read them");
+  assert.match(read("src/app/screen-free/print/[sheet]/page.tsx"), /sheet === "names" && <Review>/, "the cards say where the list comes from, and how it is graded");
   const drawings = read("src/components/screen-free/Things.tsx");
   assert.equal(CARDS.length, 9);
   for (const id of [...CARDS.map((c) => c.id), ...TRAYS.flatMap((t) => t.things)]) assert.ok(drawings.includes(`  ${id}: <>`), `${id} has no drawing`);

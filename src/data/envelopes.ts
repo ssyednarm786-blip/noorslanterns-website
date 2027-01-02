@@ -16,13 +16,13 @@ export const PICK = {
   photo: { src: "/images/shop/photo/envelopes.webp", alt: "Eight Eid envelopes on a wooden table, with brass coins and a crayon" },
   /** Stripe's code for artwork that is downloaded once and kept. */
   tax: "txcd_10505001",
-  /** Coming Soon until the owner has printed and folded some, and her shaykh has seen the 25 story pictures. Then set this to true. */
+  /** Coming Soon until the owner has printed and folded some, and looked through the 25 story pictures. Then set this to true. */
   ready: false,
 };
 
 const list = (group: Envelope["group"], ...all: [string, string, string][]): Envelope[] => all.map(([id, name, line]) => ({ id: `envelope-${id}`, group, name, line }));
 
-// For Next Eid, from Kahf, waits until the owner's shaykh has reviewed that game.
+// For Next Eid, from Kahf, waits until that game is open.
 export const ENVELOPES: Envelope[] = [
   ...list("games",
     ["sky", "Sky of Noor", "Color a star at each place"],

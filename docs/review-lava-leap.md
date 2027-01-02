@@ -1,6 +1,6 @@
-# Lava Leap: for a scholar to check
+# Lava Leap: questions, answers and sources
 
-**Nobody has reviewed this game yet.** It asks 100 questions, each with a right and a wrong answer. Please write “yes” or the correction beside each one.
+It asks 100 questions, each with a right and a wrong answer. Read each one against its source before you change it, and write “yes” or the correction beside it.
 
 - There is no Quran text, no recitation and no Arabic script in the game.
 - No prophet, angel or Companion is shown or given a voice. The people have no faces. The animals have eyes.

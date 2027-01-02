@@ -1,6 +1,6 @@
-# For your scholar and your Arabic reader
+# Words and sources, and points for an Arabic reader
 
-Nobody has reviewed this game yet. Please check each part and write “yes” or the correction beside it.
+Every line below shows where it comes from. Read it against its source before you change it, and write “yes” or the correction beside it.
 
 There is no recitation in the game, and no computer voice ever reads the Quran or a dua. No prophet, angel or Companion is shown or given a voice. There are no people in it. The animals have no eyes and no mouth.
 

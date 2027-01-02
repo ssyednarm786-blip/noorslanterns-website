@@ -55,4 +55,4 @@ npm test
 ## Before you change the words
 
 Never rename a quest id that is live. They are in `src/learn.js` and `src/app.js`, and in `src/data/games.ts`.
-Nobody has reviewed the meanings yet. [REVIEW.md](REVIEW.md) lists everything that should be checked.
+[REVIEW.md](REVIEW.md) lists every meaning, to check against its source.
