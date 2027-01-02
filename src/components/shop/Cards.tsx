@@ -11,7 +11,7 @@ export const shortName = (id: string) => entry(id)!.name.replace("(peace be upon
 export const short = (cents: number) => money(cents).replace(".00", "");
 
 /** One thing on sale. While it is still being made, note says so in place of the price and the button. */
-export function ItemCard({ item, note = "Coming soon" }: { item: Product; note?: string }) {
+export function ItemCard({ item, note = "Coming Soon" }: { item: Product; note?: string }) {
   const { src, alt } = picture(item), done = sellable(item.id, [item.id]);
   return (
     <article className="goods">
@@ -37,7 +37,7 @@ export function BundleCard({ bundle }: { bundle: Bundle }) {
     <article className="goods goods-pack">
       <Link href={`/shop/item/${bundle.id}/`} className="goods-link"><Pack bundle={bundle} /><h3>{bundle.name}</h3></Link>
       <p>{bundle.brief ? `${bundle.line.slice(0, -1)}: ${bundle.brief}.` : bundle.line}</p>
-      <div className="goods-buy"><p className="price">{money(bundle.price)}</p><p>You save {money(separately(bundle) - bundle.price)}.</p>{done ? <AddButton id={bundle.id} /> : <p className="soon">Coming soon</p>}</div>
+      <div className="goods-buy"><p className="price">{money(bundle.price)}</p><p>You save {money(separately(bundle) - bundle.price)}.</p>{done ? <AddButton id={bundle.id} /> : <p className="soon">Coming Soon</p>}</div>
     </article>
   );
 }
